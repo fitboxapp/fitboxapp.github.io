@@ -1977,6 +1977,7 @@ function choices(slot, c) {
     if (!inSlot(i, slot) || !i.pv || !fitsOcc(i, c.occ)) return false; var d = DRESS[c.band][slot];
     return NEED.indexOf(slot) >= 0 || (!!d || anyDay(slot)) && !(d && suits(i, c.band) <= -30);
   });
+  if (slot === "watch" && !list.length) list = items.filter(function (i) { return inSlot(i, "watch") && i.pv; }); /* always a watch, even one that isn't tagged for this occasion */
   /* sandals in the cold and the like only when there is nothing better */
   if (slot === "top") return list; /* a thin top can go under a layer */
   var good = list.filter(function (i) { return !DRESS[c.band][slot] && NEED.indexOf(slot) < 0 || suits(i, c.band) > -10; }); return good.length ? good : list;
@@ -1994,7 +1995,7 @@ function makeLook(c, keep, skip, now, wild) { /* wild = make it an experiment, i
       if (s === "over") { /* only over something it can be worn over */
         if (!t || !kindOf(t) || t.kind === "othertop" || Math.random() > (D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
       }
-      var p = s === "belt" ? (gym || (b && b.kind === "joggers") ? 0 : .95) : s === "tie" ? (t && !gym && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : ACCS.indexOf(s) >= 0 ? { watch: .85, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? 0 : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
+      var p = s === "belt" ? (gym || (b && b.kind === "joggers") ? 0 : .95) : s === "tie" ? (t && !gym && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : ACCS.indexOf(s) >= 0 ? { watch: 1, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? 0 : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
       if (Math.random() < p) l[s] = any(pool[s]).id;
     });
     if (ACCS.filter(function (y) { return l[y] && y !== "bag" && !keep[y]; }).length > 3) continue;
@@ -2075,6 +2076,16 @@ function miniLook(l, pos) { return Object.keys(l).map(function (s) { var p = pos
 function tries(occ) { return looks.filter(function (x) { return x.v === "try" && x.ids && (!occ || (x.occ || []).indexOf(occ) >= 0) && NEED.every(function (s) { return live(x.ids)[s]; }); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
 function savedAs(ids) { return tries().find(function (x) { return sameLook(live(x.ids), ids); }); }
 function wornLook(ids) { return wears.some(function (w) { return w.ids && w.id <= todayKey() && sameLook(w.ids, ids); }); }
+/* Max always wears a watch: every outfit gets the one that goes best. Leaving it out by hand still works. */
+function withWatch(ids, c) { if (ids.watch || !ids.top || !ids.bottom) return ids; var m = matcher(c), l = choices("watch", c).map(function (i) { var t = Object.assign({}, ids, { watch: i.id }); return [scoreLook(live(t), c, m), t]; }).sort(function (a, b) { return b[0] - a[0]; }); return l.length ? l[0][1] : ids; }
+/* the first time there is a watch: also on the outfits that are ready, planned or passed, not on days that are over */
+function watchAll() {
+  if (lsGet("fx-watch", 0) || !items.some(function (i) { return inSlot(i, "watch") && i.pv; })) return; lsSet("fx-watch", 1); var t = todayKey(), cx = function (d, o, b) { return { day: d, occ: o || "everyday", band: b || SEASON[Number(d.slice(5, 7)) - 1], wet: false, chill: false }; };
+  Object.keys(drafts).forEach(function (d) { if (d >= t) drafts[d].ids = withWatch(drafts[d].ids, cx(d, drafts[d].occ, drafts[d].band)); }); lsSet("fx-drafts", drafts);
+  Object.keys(occLooks).forEach(function (d) { if (d >= t) Object.keys(occLooks[d]).forEach(function (o) { var x = occLooks[d][o]; x.ids = withWatch(x.ids, cx(d, o, x.band)); }); }); lsSet("fx-occs", occLooks);
+  Object.keys(past).forEach(function (k) { if (k.slice(0, 10) >= t) past[k] = past[k].map(function (l) { return withWatch(l, cx(k.slice(0, 10), k.slice(11))); }); }); lsSet("fx-past", past);
+  var w = wears.filter(function (x) { return x.ids && x.id >= t && !x.ids.watch; }).map(function (x) { var o = clean(x); o.ids = withWatch(o.ids, cx(o.id, o.occ, o.band)); return o; }); if (w.length) putMany("wears", w);
+}
 /* a new look around the locked pieces */
 function deal(quiet) {
   var c = ctx(), d = draft(), now = nowIds(), lock = d && d.lock || {}, keep = {}; Object.keys(lock).forEach(function (s) { if (now[s]) keep[s] = now[s]; });
@@ -2082,7 +2093,7 @@ function deal(quiet) {
   var n = quiet ? 0 : lsGet("fx-shuf", 0) + 1, wild = !quiet && n % 4 === 0 && c.occ !== "dressy"; if (!quiet) lsSet("fx-shuf", n); /* every fourth shuffle tries something unusual */
   /* now and then an outfit you saved for this occasion comes up */
   var h = history(c.day), mine = !quiet && n % 5 === 0 && !Object.keys(keep).length && tries(c.occ).find(function (x) { var l = live(x.ids); return !had[lookKey(l)] && !unfit({ ids: l }, c).length && !["top", "bottom"].some(function (s) { return h[l[s]] && h[l[s]].gap <= 6; }); });
-  var got = mine ? { ids: live(mine.ids) } : makeLook(c, keep, had, now, wild);
+  var got = mine ? { ids: withWatch(live(mine.ids), c) } : makeLook(c, keep, had, now, wild);
   if (!got) { if (!quiet) toast(Object.keys(keep).length ? "Nothing goes with the locked pieces without clashing. Unlock one." : "No look fits without clashing colours. Try another occasion."); return false; }
   if (!quiet && sameLook(got.ids, now)) { toast("That's the only look that fits right now."); return false; }
   if (got.seen) { had = shown[c.occ] = {}; if (!quiet) toast("You've seen all the looks that fit, so they start again."); }
@@ -2330,7 +2341,7 @@ function renderOutfit() {
   if (!bday || (bday < todayKey() && !bdayKeep)) goDay(eveningDay()); getForecast();
   var ready = ["top", "bottom"].every(function (s) { return items.some(function (i) { return i.type === s && i.pv; }); });
   $("lkOff").hidden = ready; $("lkOn").hidden = !ready; if (!ready) return;
-  var c = ctx(), w = wornOn(bday), d = draft(); if ((!d && !w) || (d && d.auto && d.band !== c.band)) { deal(true); d = draft(); c = ctx(); }
+  watchAll(); var c = ctx(), w = wornOn(bday), d = draft(); if ((!d && !w) || (d && d.auto && d.band !== c.band)) { deal(true); d = draft(); c = ctx(); }
   var ids = nowIds(), lock = d && d.lock || {}, saved = w && sameLook(live(w.ids), ids), past = bday < todayKey();
   var days = [todayKey(), dayPlus(1)]; if (days.indexOf(bday) < 0) days.unshift(bday);
   setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === bday) + ">" + dayName(x) + "</button>"; }).join(""));
