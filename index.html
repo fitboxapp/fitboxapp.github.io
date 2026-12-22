@@ -22,20 +22,20 @@
 :root {
   color-scheme: light;
   --bg: #F3EFE8; --card: #FFFFFF; --bar: #FBF9F5; --line: #E2DBCF; --ink: #1C1A17; --muted: #625C53;
-  --accent: #1F5E5B; --on-accent: #FFFFFF; --ghost: #E9E2D6; --bad: #A4362A; --ok: #2F7D4F; --wait: #B86E14;
+  --accent: #1F5E5B; --on-accent: #FFFFFF; --ghost: #E9E2D6; --bad: #A4362A; --ok: #2F7D4F; --wait: #B86E14; --need: #8A4A08;
   --display: "Space Grotesk", Inter, system-ui, sans-serif; --body: Inter, system-ui, sans-serif;
   --nav: 60px; --stage: #FFFFFF; --check: #EEE9E0;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #171512; --card: #221F1B; --bar: #1D1A17; --line: #3A352D; --ink: #F1ECE3; --muted: #ABA396;
-  --accent: #7CC0B8; --on-accent: #0E2523; --ghost: #332E28; --bad: #F0958A; --ok: #6CC08C; --wait: #E3A34F; --stage: #5A5348; --check: #665E52;
+  --accent: #7CC0B8; --on-accent: #0E2523; --ghost: #332E28; --bad: #F0958A; --ok: #6CC08C; --wait: #E3A34F; --need: #F0BC78; --stage: #5A5348; --check: #665E52;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #171512; --card: #221F1B; --bar: #1D1A17; --line: #3A352D; --ink: #F1ECE3; --muted: #ABA396;
-    --accent: #7CC0B8; --on-accent: #0E2523; --ghost: #332E28; --bad: #F0958A; --ok: #6CC08C; --wait: #E3A34F; --stage: #5A5348; --check: #665E52;
+    --accent: #7CC0B8; --on-accent: #0E2523; --ghost: #332E28; --bad: #F0958A; --ok: #6CC08C; --wait: #E3A34F; --need: #F0BC78; --stage: #5A5348; --check: #665E52;
   }
 }
 * { box-sizing: border-box; }
@@ -125,16 +125,54 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .tagbar .shead h2 { font-size: 16px; } .tagbar .fld { margin-top: 8px; } .tagbar .fld > legend { margin-bottom: 5px; }
 .tagbar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .tagbar .chips::-webkit-scrollbar { display: none; } .tagbar .chips button { flex: none; }
 .selecting .tabs, .selecting .fab { display: none; } .selecting .grid { padding-bottom: 56dvh; }
+/* one item: the photo and a tile per tag */
+.edgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(114px, auto); gap: 10px; }
+.edgrid .stage { grid-column: span 2; grid-row: span 2; height: auto; min-height: 0; } .edgrid:not(.solo):not(.both) .stage > canvas { position: absolute; inset: 0; margin: auto; max-width: 92%; max-height: 94%; }
+.edgrid.solo { display: block; } .edgrid.solo .stage { height: 44dvh; min-height: 250px; } .editing .edgrid.solo .stage { height: 64dvh; }
+.edgrid.both { grid-auto-rows: auto; } .edgrid.both .stage { grid-column: 1 / -1; grid-row: auto; height: 34dvh; min-height: 230px; } .edgrid.both .star { grid-column: 1 / -1; min-height: 58px; } .edgrid.both .tile2 { min-height: 114px; }
+.tiles { display: contents; }
+.queue #picTools { gap: 6px; } .queue #picTools .btn { padding: 0 9px; font-size: 13px; }
+.tile2 { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0; padding: 11px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); text-align: left; overflow: hidden; }
+.tile2 small { font-size: 12.5px; font-weight: 600; color: var(--muted); } .tile2 b { font-size: 13.5px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tile2 .row { display: flex; gap: 5px; align-items: center; min-height: 36px; } .tile2 .kg { width: 42px; height: 42px; } .tile2 .ig { width: 32px; height: 32px; } .tile2 .row .ig:not(:only-child) { width: 23px; height: 23px; } .tile2 .mt, .tile2 .cmix { width: 42px; height: 38px; border-radius: 12px; }
+.tile2.opt { border: 1.5px dashed var(--line); background: none; color: var(--muted); } .tile2.need { border: 1.5px dashed var(--wait); background: color-mix(in srgb, var(--wait) 13%, var(--card)); } .tile2.need, .tile2.need small { color: var(--need); } .tile2 .add { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.tile2.star { grid-column: span 2; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; padding: 11px 16px; } .tile2.star[aria-pressed="true"] .ig path { fill: #E0A030; stroke: #B87A12; }
+.kg { width: 40px; height: 40px; flex: none; fill: currentColor; } .kg .ln { fill: none; stroke: var(--card); stroke-width: 3.5; stroke-linecap: round; } .ig { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mt, .cmix { display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); }
+.m-cotton { background: repeating-linear-gradient(90deg,#0000 0 3px,#0000000d 3px 4px),repeating-linear-gradient(0deg,#EFEAE0 0 3px,#E2DBCD 3px 4px); }
+.m-denim { background: repeating-linear-gradient(135deg,#47658A 0 2px,#5E7DA3 2px 4px); }
+.m-corduroy { background: repeating-linear-gradient(90deg,#6B4327 0 2px,#A9764B 5px,#8A5A36 8px); }
+.m-linen { background: repeating-linear-gradient(90deg,#8A795529 0 1px,#0000 1px 5px),repeating-linear-gradient(0deg,#DCCFB2 0 4px,#BCAC88 4px 5px); }
+.m-knit { background: repeating-linear-gradient(60deg,#7C828A66 0 3px,#0000 3px 7px),repeating-linear-gradient(120deg,#A7ACB3 0 3px,#C6CACF 3px 7px); }
+.m-fleece { background: radial-gradient(circle at 30% 30%,#fff 0 22%,#0000 60%) 0 0/11px 11px,#D8CDBD; }
+.m-leather { background: radial-gradient(circle at 25% 15%,#8C5B42 0,#4A2A1D 65%,#351C12 100%); }
+.m-suede { background: radial-gradient(circle,#B98D66 0 1px,#0000 1.5px) 0 0/5px 4px,#A3754D; }
+.m-canvas { background: repeating-linear-gradient(90deg,#6F774F 0 3px,#0000 3px 6px),repeating-linear-gradient(0deg,#8D956A 0 3px,#7B8359 3px 6px); }
+.m-synthetic { background: radial-gradient(circle,#1F2A33 0 1px,#0000 1.6px) 0 0/6px 6px,#4B6474; }
+.m-silk { background: linear-gradient(115deg,#8E3B5A,#D98DA8 30%,#A34A6B 48%,#E9B3C6 70%,#93405F); }
+/* the choices, opening from the bottom */
+.panx { position: fixed; inset: 0; z-index: 8; border: 0; background: rgba(20,16,12,.42); }
+.pan { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; max-height: 84dvh; overflow-y: auto; overscroll-behavior: contain; padding: 8px 18px calc(env(safe-area-inset-bottom) + 20px); background: var(--bar); border-radius: 26px 26px 0 0; box-shadow: 0 -8px 30px rgba(20,16,12,.2); animation: up .2s ease-out; }
+@keyframes up { from { transform: translateY(40px); opacity: .4; } }
+.phead { position: sticky; top: -8px; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 52px; background: var(--bar); } .phead h3 { margin: 0; font: 600 20px/1.2 var(--display); }
+.picks .fld.off { display: none; } .picks .fld { margin: 0 0 12px; } .picks .fld > legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.picks .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .picks [data-set="type"] .chips { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .picks [data-set="warm"] .chips, .picks [data-set="sty"] .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.picks .chips button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 80px; padding: 6px 3px; border-radius: 16px; font-size: 12.5px; font-weight: 600; line-height: 1.12; overflow-wrap: anywhere; }
+.picks [data-set="type"] button { min-height: 58px; border-radius: 14px; } .picks [data-set="type"] .kg { width: 28px; height: 28px; } .picks button[aria-pressed="true"] .ln { stroke: var(--accent); }
+.picks [data-set="mat"] .chips { gap: 12px 8px; } .picks [data-set="mat"] button, .picks [data-set="mat"] button[aria-pressed="true"] { min-height: 0; padding: 4px 0 0; gap: 7px; border: 0; background: none; color: var(--ink); justify-content: flex-start; font-weight: 500; } .picks .mt { width: calc(100% - 10px); height: 50px; border-radius: 13px; } .picks [data-set="mat"] button[aria-pressed="true"] { font-weight: 700; } .picks [data-set="mat"] button[aria-pressed="true"] .mt { box-shadow: 0 0 0 2.5px var(--bar), 0 0 0 5px var(--accent); }
+.tagbar .chips button { display: inline-flex; align-items: center; gap: 7px; padding-left: 10px; } .tagbar .kg { width: 24px; height: 24px; } .tagbar .ig { width: 18px; height: 18px; } .tagbar .mt { width: 22px; height: 22px; border-radius: 7px; } .tagbar button[aria-pressed="true"] .ln { stroke: var(--accent); }
+.dots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 2px; } .dots button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 5px 0 0; border: 0; background: none; font-size: 11.5px; line-height: 1.1; } .dots i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); } .dots svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; }
+.dots button[aria-pressed="true"] { font-weight: 700; } .dots button[aria-pressed="true"] i { box-shadow: 0 0 0 2.5px var(--bar), 0 0 0 5px var(--accent); } .dots button[aria-pressed="true"] svg { display: block; }
+.mix { display: flex; height: 46px; margin: 16px 0 7px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); } .mix button { border: 0; padding: 0; min-width: 0; display: grid; place-items: center; transition: flex-grow .2s; } .mix span { padding: 4px 10px; border-radius: 12px; background: #1C1A17; color: #fff; font-size: 12px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .pan { animation: none; } .mix button { transition: none; } }
 .chips button.sub { border-style: dashed; }
-.chips .x { margin-left: 8px; opacity: .6; }
-.chips button.done { font-weight: 600; color: var(--accent); border-color: var(--accent); }
 .chips button:disabled { opacity: .5; cursor: default; }
 .chips button[aria-pressed="mixed"] { border: 1.5px dashed var(--accent); color: var(--accent); }
 .sw { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; border-radius: 50%; border: 1px solid rgba(128,120,110,.55); }
 .two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two2 .btn { min-height: 50px; } #selTidy { width: 100%; }
 .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ba button { position: relative; height: 52dvh; min-height: 240px; min-width: 0; padding: 10px 8px 40px; border-radius: 18px; border: 1px solid var(--line); background: var(--stage); } .ba img { width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0; filter: drop-shadow(0 2px 3px rgba(40,30,20,.28)); } .ba img:not([src]) { visibility: hidden; }
 .ba span { position: absolute; left: 0; right: 0; bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-.queue .stage { height: 38dvh; } .queue #saveItem { position: sticky; z-index: 2; bottom: 10px; box-shadow: 0 0 0 10px var(--bg); } .queue #saveItem:disabled { opacity: 1; color: var(--muted); background: var(--ghost); border-color: var(--line); }
+.queue .edgrid.solo .stage { height: 44dvh; } .queue #saveItem { position: sticky; z-index: 2; bottom: 10px; box-shadow: 0 0 0 10px var(--bg); } .queue #saveItem:disabled { opacity: 1; color: var(--muted); background: var(--ghost); border-color: var(--line); }
 .fab { position: fixed; z-index: 4; right: max(20px, calc(50vw - 260px)); bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 18px); min-height: 52px; padding: 0 20px; gap: 8px; border-radius: 999px; font-size: 15px; box-shadow: 0 6px 18px rgba(20,40,38,.3); }
 .fab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
@@ -293,11 +331,11 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
 </nav>
 <dialog id="dlg" class="sheet" aria-labelledby="dlgTitle">
   <div class="shead"><button id="dlgCancel" class="link" type="button">Cancel</button><h2 id="dlgTitle">New item</h2><button id="edDone" class="link end" type="button" hidden>Done</button><button id="qLater" class="link end" type="button" hidden>Later</button></div>
-  <div class="stage"><canvas id="cv" hidden></canvas>
+  <div id="edGrid" class="edgrid"><div class="stage"><canvas id="cv" hidden></canvas>
     <div id="cmp" class="cmp" role="group" aria-label="Which picture to use" hidden><button type="button" data-use="0"><canvas id="cvA"></canvas><span>Original</span></button><button type="button" data-use="1"><canvas id="cvB"></canvas><span>Tidied up</span></button></div>
     <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick" id="pickLbl">Choose photos</label><p id="pickNote" class="msg">Choose as many as you like. Fitbox cuts them out one after the other.</p></div>
     <div id="busy" class="busy" role="status" hidden><span id="busyMsg"></span><div id="busyBar" class="bar"><i></i></div></div>
-  </div>
+  </div><div id="tiles" class="tiles"></div></div>
   <input id="fCam" class="sr" type="file" accept="image/*" capture="environment" tabindex="-1"><input id="fPick" class="sr" type="file" accept="image/*" tabindex="-1">
   <p id="cutMsg" class="msg bad" role="status" style="margin-top:10px"></p>
   <div id="picTools" class="tools" hidden><button id="tidyBtn" class="btn sm" type="button">Tidy up</button><button id="loopBtn" class="btn sm" type="button">Circle the clothes</button><button id="tintBtn" class="btn sm" type="button">Fix colours</button><button id="edOpen" class="btn sm" type="button">Erase or fix edges</button><button id="retake" class="btn sm" type="button">Other photo</button><button id="cutAgain" class="btn sm" type="button" hidden>Try again</button><button id="keepBg" class="btn sm" type="button" hidden>Keep the background</button></div>
@@ -312,15 +350,17 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
     <label>Brush size<input id="edSize" type="range" min="6" max="60" value="24"></label>
   </div>
   <div id="form">
-    <div id="edTags"></div>
     <p id="lastTip" class="msg" style="margin-top:12px" hidden></p>
-    <div id="colFld"><fieldset class="fld"><legend>Colours</legend><div id="colAll" class="chips"></div><p id="colTip" class="msg" style="margin-top:8px" hidden>Tap every colour in it, up to 6. Tap one again to take it off.</p></fieldset>
-    <fieldset class="fld" id="colTop"><legend>Is one of them the main colour?</legend><div id="colMain" class="chips"></div></fieldset></div>
     <div class="fld" id="nameFld"><label for="fName">Name (optional)</label><input id="fName" class="txt" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></div>
     <button id="saveItem" class="btn pri wide" type="button" disabled>Save to wardrobe</button>
     <button id="useItem" class="btn wide" type="button" style="margin-top:10px" hidden>Make a look with this</button>
     <p id="wornMsg" class="msg" style="margin-top:12px;text-align:center"></p>
     <button id="delItem" class="link bad" type="button" style="width:100%;text-align:center;margin-top:6px" hidden>Delete this item</button>
+  </div>
+  <button id="panX" class="panx" type="button" aria-label="Close the choices" tabindex="-1" hidden></button>
+  <div id="pan" class="pan" role="group" aria-labelledby="panHead" hidden><div class="phead"><h3 id="panHead"></h3><button id="panDone" class="link end" type="button">Done</button></div>
+    <div id="edTags" class="picks"></div>
+    <div id="colFld"><div id="colAll" class="dots"></div><p id="colNone" class="msg" hidden>Fitbox reads the colours once the clothes are cut out.</p><div id="colTop"><div id="colMain" class="mix"></div><p id="colTip" class="msg"></p></div></div>
   </div>
 </dialog>
 <dialog id="tdlg" class="sheet" aria-labelledby="tTitle">
@@ -708,7 +748,61 @@ var TAGS = [
   { k: "mat", name: "Material (optional)", v: MATS },
   { k: "often", name: "Habit", v: [[true, "I wear this a lot"]] }
 ];
-function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset class="fld" data-set="' + t.k + '"><legend>' + t.name + '</legend><div class="chips"' + (t.k === "type" && typeId ? ' id="' + typeId + '"' : "") + ">" + t.v.map(function (v, i) { return '<button type="button" data-k="' + t.k + '" data-i="' + i + '" data-t="' + v[0] + '" aria-pressed="false">' + v[1] + "</button>"; }).join("") + "</div></fieldset>"; }).join(""); }
+/* small drawings: [shape, lines on it] per kind */
+var KART = {
+  tshirt: ["M30 14 L42 10 Q50 18 58 10 L70 14 L90 32 L79 43 L70 36 L70 90 L30 90 L30 36 L21 43 L10 32 L30 14 Z"],
+  longtee: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 90 L30 90 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z"],
+  polo: ["M30 14 L42 10 L50 22 L58 10 L70 14 L90 32 L79 43 L70 36 L70 90 L30 90 L30 36 L21 43 L10 32 L30 14 Z", "M50 22 V44"],
+  shirt: ["M30 14 L42 10 L50 22 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 92 L30 92 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 22 V92 M58 48 H66"],
+  sshirt: ["M30 14 L42 10 L50 22 L58 10 L70 14 L90 32 L79 43 L70 36 L70 90 L30 90 L30 36 L21 43 L10 32 L30 14 Z", "M50 22 V90"],
+  blouse: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L74 44 L73 84 L27 84 L26 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M34 72 H66"],
+  sweater: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 86 L30 86 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M29 78 H71 M40 78 V86 M50 78 V86 M60 78 V86"],
+  hoodie: ["M30 14 L42 10 Q34 30 50 30 Q66 30 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L72 44 L71 88 L29 88 L28 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M36 64 H64 L68 80 H32 Z"],
+  tank: ["M30 14 L42 10 Q50 34 58 10 L70 14 Q66 30 72 40 L70 90 L30 90 L28 40 Q34 30 30 14 Z"],
+  trousers: ["M30 8 L70 8 L75 94 L56 94 L50 36 L44 94 L25 94 Z", "M37 14 V88 M63 14 V88"],
+  jeans: ["M30 8 L70 8 L74 94 L56 94 L50 36 L44 94 L26 94 Z", "M30 17 H70 M36 18 Q36 27 30 28 M64 18 Q64 27 70 28"],
+  chinos: ["M30 8 L70 8 L73 92 L55 92 L50 36 L45 92 L27 92 Z", "M36 10 L32 24 M64 10 L68 24"],
+  cargos: ["M30 8 L70 8 L78 93 L56 93 L50 36 L44 93 L22 93 Z", "M28 50 H40 V64 H27 M72 50 H60 V64 H73"],
+  joggers: ["M30 8 L70 8 L71 90 L59 90 L50 36 L41 90 L29 90 Z", "M30 15 H70 M22 84 H46 M54 84 H78"],
+  shorts: ["M30 8 L70 8 L77 52 L56 52 L50 36 L44 52 L23 52 Z", "M30 15 H70"],
+  skirt: ["M34 10 L66 10 L82 72 L18 72 Z", "M42 14 L36 70 M58 14 L64 70"],
+  sneakers: ["M8 62 L10 38 L30 40 Q40 54 62 56 L88 62 Q94 67 91 76 L8 76 Z", "M8 69 H92 M34 46 L42 42 M41 51 L49 47"],
+  sport: ["M6 60 L12 34 L30 42 Q44 52 66 52 L92 62 Q97 68 92 74 L8 74 Z", "M8 66 H94 M30 60 L52 54"],
+  boots: ["M22 10 L52 10 L52 48 Q74 50 88 60 L90 78 L20 78 Z", "M20 70 H90 M52 20 H42 M52 30 H42"],
+  loafers: ["M8 60 L12 46 Q30 58 46 50 Q66 54 88 64 Q93 69 90 76 L8 76 Z", "M38 55 L56 52 M8 70 H90"],
+  laceups: ["M8 62 L10 42 L34 42 Q46 54 66 57 L90 65 L90 76 L8 76 Z", "M8 71 H90 M34 50 L44 45 M40 54 L50 50"],
+  sandals: ["M6 66 H94 V76 H6 Z M20 66 L34 44 L46 44 L40 66 Z M62 66 L70 52 L80 54 L78 66 Z"],
+  lightjacket: ["M30 14 L42 10 L50 22 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L72 44 L71 84 L29 84 L28 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 22 V84 M30 76 H70"],
+  overshirt: ["M30 14 L42 10 L50 22 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L72 44 L71 92 L29 92 L28 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 22 V92 M35 42 H45 V54 H35 Z M55 42 H65 V54 H55 Z"],
+  denimjacket: ["M30 14 L42 10 L50 22 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 80 L30 80 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 22 V80 M30 40 H70 M38 40 L41 80 M62 40 L59 80"],
+  bomber: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L74 44 L73 78 L27 78 L26 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 16 V78 M27 70 H73"],
+  blazer: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 92 L30 92 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 32 V92 M42 10 L38 30 L50 52 L62 30 L58 10 M58 70 H67"],
+  cardigan: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 90 L30 90 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 32 V90 M36 66 H45 M55 66 H64 M46 50 h1 M46 62 h1 M46 74 h1"],
+  gilet: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q66 30 74 40 L72 88 L28 88 L26 40 Q34 30 30 14 Z", "M50 16 V88 M28 46 H72 M28 60 H72 M28 74 H72"],
+  raincoat: ["M30 14 L42 10 Q34 30 50 30 Q66 30 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L75 44 L74 95 L26 95 L25 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 30 V95 M34 66 L43 63 M66 66 L57 63"],
+  coat: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L76 44 L75 97 L25 97 L24 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 32 V97 M42 10 L36 32 L50 48 L64 32 L58 10 M28 66 H40 M60 66 H72"],
+  puffer: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L76 44 L75 86 L25 86 L24 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 16 V86 M25 44 H75 M25 58 H75 M25 72 H75"],
+  undershirt: ["M30 14 L42 10 Q50 18 58 10 L70 14 L90 32 L79 43 L70 36 L70 90 L30 90 L30 36 L21 43 L10 32 L30 14 Z"],
+  wifebeater: ["M30 14 L42 10 Q50 34 58 10 L70 14 Q66 30 72 40 L70 90 L30 90 L28 40 Q34 30 30 14 Z"],
+  thermal: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 90 L30 90 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M40 30 V88 M50 30 V88 M60 30 V88"],
+  cap: ["M14 62 Q16 28 46 26 Q74 26 78 58 L97 62 L96 70 L14 68 Z", "M46 26 V60"],
+  bucket: ["M28 26 H72 L78 54 L92 70 Q50 80 8 70 L22 54 Z", "M22 54 Q50 62 78 54"],
+  brim: ["M30 28 Q40 22 50 28 Q60 22 70 28 L75 56 Q96 58 96 64 Q50 78 4 64 Q4 58 25 56 Z", "M26 52 Q50 60 74 52"],
+  beanie: ["M20 60 Q20 20 50 20 Q80 20 80 60 V78 H20 Z", "M20 60 H80 M34 62 V78 M50 62 V78 M66 62 V78"],
+  dressbelt: ["M4 42 H80 V58 H4 Z M78 37 H96 V63 H78 Z", "M20 50 h1 M32 50 h1 M44 50 h1"],
+  casualbelt: ["M4 38 H78 V62 H4 Z M74 32 H97 V68 H74 Z", "M8 44 H70 M8 56 H70 M84 42 V58"],
+  lightscarf: ["M20 20 Q50 34 80 20 L82 34 Q66 44 60 44 L66 92 H50 L46 46 Q30 42 18 34 Z"],
+  warmscarf: ["M20 20 Q50 34 80 20 L82 34 Q66 44 60 44 L66 92 H50 L46 46 Q30 42 18 34 Z", "M26 26 Q50 36 76 26 M48 56 H60 M49 68 H62 M50 80 H64"],
+  necktie: ["M44 6 H56 L58 16 L54 21 L64 80 L50 95 L36 80 L46 21 L42 16 Z", "M42 40 L56 48 M40 56 L59 66"],
+  bowtie: ["M50 50 L14 30 V70 Z M50 50 L86 30 V70 Z M42 41 H58 V59 H42 Z"]
+};
+var TART = {"top": "tshirt", "bottom": "trousers", "shoes": "sneakers", "outer": "blazer", "base": "wifebeater", "hat": "cap", "belt": "dressbelt", "scarf": "lightscarf", "tie": "necktie"};
+var ICON = {"1": "M12 7.5 a4.5 4.5 0 1 0 .01 0 Z M12 1.5 V4 M12 20 V22.5 M1.5 12 H4 M20 12 H22.5 M4.6 4.6 L6.3 6.3 M17.7 17.7 L19.4 19.4 M19.4 4.6 L17.7 6.3 M6.3 17.7 L4.6 19.4", "2": "M7 18 H17 a4 4 0 0 0 .6-7.9 A6 6 0 0 0 6.2 11 A3.6 3.6 0 0 0 7 18 Z", "3": "M12 2 V22 M3.3 7 L20.7 17 M3.3 17 L20.7 7 M9.5 3.5 L12 6 L14.5 3.5 M9.5 20.5 L12 18 L14.5 20.5", "everyday": "M4 11 L12 4 L20 11 V20 H4 Z M10 20 V14 H14 V20", "work": "M3 8 H21 V19 H3 Z M9 8 V5 H15 V8 M3 13 H21", "out": "M5 4 H19 L12 12 Z M12 12 V20 M8 20 H16", "dressy": "M12 12 L4 7 V17 Z M12 12 L20 7 V17 Z M10.5 10.5 h3 v3 h-3 Z", "casual": "M4 15 V9 L8 9.5 Q11 13 15 13.5 L20 15 V18 H4 Z", "smart": "M10 3 H14 L15 6 L13.5 8 L16 18 L12 21 L8 18 L10.5 8 L9 6 Z", "sporty": "M13 2 L5 13 H11 L10 22 L19 10 H13 Z", "star": "M12 3 L14.7 9 L21 9.6 L16.2 13.8 L17.7 20.2 L12 16.8 L6.3 20.2 L7.8 13.8 L3 9.6 L9.3 9 Z"};
+function kindSVG(k) { var a = KART[k] || []; return '<svg class="kg" viewBox="0 0 100 100" aria-hidden="true"><path d="' + a[0] + '"/>' + (a[1] ? '<path class="ln" d="' + a[1] + '"/>' : "") + "</svg>"; }
+function iconSVG(n) { return '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[n] + '"/></svg>'; }
+/* the picture that goes with a choice */
+function tagArt(k, v) { return k === "type" ? kindSVG(TART[v]) : k === "kind" ? kindSVG(v) : k === "mat" ? '<i class="mt m-' + v + '"></i>' : k === "often" ? iconSVG("star") : iconSVG(v); }
+function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset class="fld" data-set="' + t.k + '"><legend>' + t.name + '</legend><div class="chips"' + (t.k === "type" && typeId ? ' id="' + typeId + '"' : "") + ">" + t.v.map(function (v, i) { return '<button type="button" data-k="' + t.k + '" data-i="' + i + '" data-t="' + v[0] + '" aria-pressed="false">' + tagArt(t.k, v[0]) + "<span>" + v[1] + "</span></button>"; }).join("") + "</div></fieldset>"; }).join(""); }
 function tagVals(k) { return TAGS.find(function (t) { return t.k === k; }).v; }
 function hasTag(o, t, v) { return t.many ? (o[t.k] || []).indexOf(v) >= 0 : o[t.k] === v; }
 function tagOf(b) { var t = TAGS.find(function (x) { return x.k === b.dataset.k; }); return { t: t, v: t.v[b.dataset.i][0] }; }
@@ -836,11 +930,11 @@ function newCanvas(w, h) { var c = document.createElement("canvas"); c.width = M
 $("edTags").innerHTML = tagsHTML("types");
 function openItem(it, q) {
   if (!it) cutWarm();
-  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pal: false, loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false };
+  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false };
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it; $("pickLbl").textContent = it ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.name || "" : "";
   $("delItem").hidden = !it; $("delItem").textContent = "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
-  paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
+  panOpen(""); paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
   if (it && it.pv) { var me = ed; phLoad(it).then(function (b) { return b && ed === me ? readPhoto(b) : null; }).then(function (c) {
     if (!c || ed !== me || me.src) return; me.src = me.src0 = c; me.saved = true; me.mask = newCanvas(c.width, c.height); me.mask.getContext("2d").drawImage(c, 0, 0); me.box = [0, 0, c.width, c.height]; paintEd();
     if (it.tv) return phLoad(phTidy(it)).then(function (t) { return t ? readPhoto(t) : null; }).then(function (t) { if (t && ed === me && !me.dirty && !me.tidy) { me.tidy = t; paintEd(); } });
@@ -859,7 +953,8 @@ function paintEd() {
   $("edMode").hidden = !!ed.saved;
   ed.tags.type = ed.type; paintTags($("edTags"), [ed.tags]);
   $("lastTip").hidden = !ed.filled; $("lastTip").textContent = ed.filled ? "Filled in from your last " + (typeof ed.filled === "string" ? ed.filled.replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "";
-  paintCols(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
+  var solo = hand || $("form").hidden; $("edGrid").className = "edgrid" + (solo ? " solo" : !$("cmp").hidden ? " both" : ""); $("tiles").hidden = solo; if (solo && ed.pan) panOpen("");
+  paintCols(); paintTiles(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
   var on = ed.it ? wears.filter(function (w) { return w.ids && w.id <= todayKey() && w.ids[ed.it.type] === ed.it.id; }).map(function (w) { return w.id; }).sort() : [];
   $("useItem").hidden = !ed.it || !!ed.q; $("wornMsg").textContent = on.length ? "Worn " + (on.length === 1 ? "once" : on.length + " times") + ", last: " + dayName(on[on.length - 1]) + "." : "";
   $("saveItem").disabled = busy || !ed.type || !(ok || (ed.it && ed.it.pv && !ed.src));
@@ -1266,7 +1361,7 @@ $("edTags").addEventListener("click", function (e) {
   var b = e.target.closest("[data-k]"); if (!b || !ed) return; var g = tagOf(b);
   setTag([ed.tags], g.t, g.v); ed.type = ed.tags.type || "";
   if (g.t.k === "type" || g.t.k === "kind") { if (!ed.it) { if (!ed.tagged) fillLast(); byKind(); } } else if (g.t.k === "mat") ed.autoMat = false; else { ed.tagged = true; ed.filled = false; if (g.t.k === "warm") ed.autoWarm = 0; }
-  paintEd();
+  paintEd(); if ((g.t.k === "kind" || g.t.k === "warm" || g.t.k === "mat") && ed.tags[g.t.k] === g.v) panNext();
 });
 /* a new item starts with the tags of the last one of its type, until you set one yourself */
 var LASTK = ["occ", "sty", "warm"];
@@ -1307,7 +1402,7 @@ $("useItem").addEventListener("click", function () { var it = ed && ed.it && ite
 $("addBtn").addEventListener("click", function () { openItem(null); });
 $("dlgCancel").addEventListener("click", closeItem);
 /* the phone's back button: leave the brush first, then the page */
-$("dlg").addEventListener("cancel", function (e) { e.preventDefault(); if (ed && ed.lasso) loopDone(null); else if (ed && ed.tint) tintDone(); else if (ed && ed.brush) brushDone(); else closeItem(); });
+$("dlg").addEventListener("cancel", function (e) { e.preventDefault(); if (ed && ed.pan) panOpen(""); else if (ed && ed.lasso) loopDone(null); else if (ed && ed.tint) tintDone(); else if (ed && ed.brush) brushDone(); else closeItem(); });
 $("dlg").addEventListener("close", function () { if (ed) { if (cutJob && ed.job) cutStop(); if (ed.q) qKeep(ed); ed = null; } });
 $("grid").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"), it = b && itemById(b.dataset.id); if (!it) return; if (!sel) { openItem(it); return; } if (sel[it.id]) delete sel[it.id]; else sel[it.id] = 1; renderWardrobe(); });
 
@@ -1360,25 +1455,53 @@ var SHARE = [[1], [.65, .35], [.5, .28, .22], [.4, .22, .2, .18], [.36, .16, .16
 /* main = the first one is the main colour, otherwise they all count the same */
 function setCols(list, main) { ed.cols = list.map(function (c, i) { return { c: c.c, n: c.n, p: main ? SHARE[list.length - 1][i] : Math.round(100 / list.length) / 100, u: 1 }; }); ed.colFix = true; }
 function paintCols() {
-  $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return; var mine = colsOf(ed), lead = mine.length > 1 && !even(mine), has = function (n) { return mine.some(function (c) { return c.n === n; }); };
-  var dot = function (c, on, i, more) { return '<button type="button" data-c="' + i + '"' + (on == null ? "" : ' aria-pressed="' + on + '"') + '><i class="sw" style="background:' + (/^#[0-9a-f]{6}$/i.test(c.c) ? c.c : "#888") + '"></i>' + esc(c.n) + (more || "") + "</button>"; };
-  $("colAll").innerHTML = ed.pal ? PAL.map(function (p, i) { return p.alias ? "" : dot(p, has(p.n), i); }).join("") + '<button type="button" data-c="close" class="done">Done</button>' :
-    mine.map(function (c, i) { return mine.length > 1 ? dot(c, null, "x" + i, '<span class="x" aria-label="remove">×</span>') : dot(c, null, "open"); }).join("") + '<button type="button" data-c="open">Add or change</button>';
-  $("colTip").hidden = !ed.pal; $("colTop").hidden = ed.pal || mine.length < 2;
-  $("colMain").innerHTML = '<button type="button" data-c="even" aria-pressed="' + !lead + '">No, about equal</button>' + mine.map(function (c, i) { return dot(c, lead && !i, "m" + i); }).join("");
+  var mine = ed.cols ? colsOf(ed) : [], lead = mine.length > 1 && !even(mine); $("colNone").hidden = !!ed.cols; $("colAll").hidden = !ed.cols; $("colTop").hidden = mine.length < 2;
+  setHTML("colAll", PAL.map(function (p, i) { return p.alias ? "" : '<button type="button" data-c="' + i + '" aria-pressed="' + mine.some(function (c) { return c.n === p.n; }) + '"><i style="background:' + p.c + ";color:" + (p.l[0] > 62 ? "#1C1A17" : "#fff") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></i><span>' + p.n + "</span></button>"; }).join(""));
+  setHTML("colMain", mine.map(function (c, i) { var top = lead && !i; return '<button type="button" data-c="m' + i + '" aria-pressed="' + top + '" aria-label="' + esc(c.n) + ', main colour" style="background:' + hexOf(c) + ";flex:" + (top ? mine.length : 1) + ' 1 0">' + (top ? "<span>Main</span>" : "") + "</button>"; }).join(""));
+  $("colTip").textContent = lead ? "Mostly " + mine[0].n.toLowerCase() + ". Tap it again if they are about equal." : "About equal. Tap one if it is the main colour.";
 }
+function hexOf(c) { return /^#[0-9a-f]{6}$/i.test(c.c) ? c.c : "#888"; }
 $("colFld").addEventListener("click", function (e) {
   var b = e.target.closest("[data-c]"); if (!b || !ed || !ed.cols) return; var k = b.dataset.c, n = Number(k.slice(1)), mine = colsOf(ed), lead = !even(mine) && mine.length > 1, p = PAL[k];
-  var off = function (i) { setCols(mine.filter(function (c, j) { return j !== i; }), lead && i > 0); }; /* without its main colour, the rest count the same */
-  if (k === "open") ed.pal = true; else if (k === "close") ed.pal = false; else if (k === "even") setCols(mine);
-  else if (k[0] === "x") off(n); else if (k[0] === "m") setCols([mine[n]].concat(mine.filter(function (c, i) { return i !== n; })), true);
+  if (k[0] === "m") setCols(lead && !n ? mine : [mine[n]].concat(mine.filter(function (c, i) { return i !== n; })), !(lead && !n));
   else if (p) {
     var at = mine.findIndex(function (c) { return c.n === p.n; });
-    if (at >= 0 && mine.length === 1) toast("It needs at least one colour. Tap the right one first."); else if (at >= 0) off(at);
+    if (at >= 0 && mine.length === 1) toast("It needs at least one colour. Tap the right one first."); else if (at >= 0) setCols(mine.filter(function (c, j) { return j !== at; }), lead && at > 0); /* without its main colour, the rest count the same */
     else if (mine.length === 6) toast("Up to 6 colours. Take one off first."); else setCols(mine.concat({ c: p.c, n: p.n }), lead);
   }
-  paintCols();
+  paintEd();
 });
+/* The tiles: one per tag, showing what was chosen. Orange = still needed, dashed = optional */
+var ASK = { kind: "What is it?", col: "Which colours are in it?", mat: "What is it made of?", occ: "Where do you wear it?", warm: "How warm is it?", sty: "What style is it?" };
+function names(k, v) { return tagVals(k).filter(function (x) { return v.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }); }
+function andList(a) { return a.map(function (x, i) { return i ? x.toLowerCase() : x; }).join(", ").replace(/, ([^,]*)$/, " and $1"); }
+function needs() { var t = ed.tags; return { kind: !ed.type, occ: !(t.occ || []).length, warm: !warmOf(t) && ["belt", "tie"].indexOf(ed.type) < 0 }; }
+function paintTiles() {
+  var t = ed.tags, n = needs(), w = warmOf(t), cols = ed.cols ? colsOf(ed) : [], at = 0, lead = cols.length > 1 && !even(cols), all = cols.length + (lead ? cols.length - 1 : 0);
+  var strip = cols.map(function (c, i) { var a = at; at += (lead && !i ? cols.length : 1) / all * 100; return hexOf(c) + " " + a + "% " + at + "%"; }).join(",");
+  var tile = function (k, label, art, text) { return '<button type="button" class="tile2 ' + (art ? "" : n[k] ? "need" : "opt") + '" data-p="' + k + '" aria-haspopup="true"><small>' + label + '</small><span class="row">' + (art || '<svg class="add" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>') + "</span><b>" + (art ? esc(text) : n[k] ? "Choose" : "Optional") + "</b></button>"; };
+  var many = function (k) { return (t[k] || []).map(function (v) { return tagArt(k, v); }).join(""); };
+  setHTML("tiles", tile("kind", "What is it", ed.type && (kindOf(t) ? tagArt("kind", t.kind) : tagArt("type", ed.type)), ed.type && whatIs(t)) +
+    tile("col", "Colours", cols.length && '<i class="cmix" style="background:linear-gradient(90deg,' + strip + ')"></i>', colText({ cols: cols })) +
+    tile("mat", "Material", t.mat && tagArt("mat", t.mat), names("mat", [t.mat])[0] || "") + tile("occ", "Good for", many("occ"), andList(names("occ", t.occ || []))) +
+    tile("warm", "Warmth", w && tagArt("warm", w), names("warm", [w])[0] || "") + tile("sty", "Style", many("sty"), andList(names("sty", t.sty || []))) +
+    '<button type="button" class="tile2 star" data-often="1" aria-pressed="' + !!t.often + '">' + iconSVG("star") + "<b>" + (t.often ? "You wear this a lot" : "I wear this a lot") + "</b></button>");
+}
+/* one tag's choices at a time */
+function panOpen(k) {
+  var was = ed && ed.pan; if (ed) ed.pan = k || ""; $("pan").hidden = $("panX").hidden = !k; if (!k) { if (was) { var b = $("tiles").querySelector("[data-p=" + was + "]"); if (b) b.focus({ preventScroll: true }); } return; }
+  $("panHead").textContent = ASK[k]; $("colFld").hidden = k !== "col"; $("edTags").hidden = k === "col"; $("edTags").querySelectorAll("[data-set]").forEach(function (f) { f.classList.toggle("off", f.dataset.set !== k && !(k === "kind" && f.dataset.set === "type")); });
+  $("pan").scrollTop = 0; if (was !== k) { $("pan").style.animation = "none"; void $("pan").offsetWidth; $("pan").style.animation = ""; }
+}
+/* after a choice, a new item goes on to the next tag that is still needed */
+function panNext() {
+  if (!ed) return; var n = needs(), k = ed.it || !ed.type ? "" : ["occ", "warm"].find(function (x) { return n[x] && x !== ed.pan && !(ed.asked || {})[x]; }); if (k) (ed.asked = ed.asked || {})[k] = 1; panOpen(k);
+}
+$("tiles").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b || !ed) return; if (b.dataset.often) { setTag([ed.tags], TAGS.find(function (t) { return t.k === "often"; }), true); ed.tagged = true; paintEd(); return; }
+  panOpen(b.dataset.p); $("panDone").focus({ preventScroll: true });
+});
+$("panDone").addEventListener("click", panNext); $("panX").addEventListener("click", function () { panOpen(""); });
 /* items saved before Fitbox read colours, or restored without them */
 function fillCols() {
   return items.filter(function (i) { return i.pv && !i.cols; }).reduce(function (job, it) {
