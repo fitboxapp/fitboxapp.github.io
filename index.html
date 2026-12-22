@@ -125,6 +125,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .tagbar .shead h2 { font-size: 16px; } .tagbar .fld { margin-top: 8px; } .tagbar .fld > legend { margin-bottom: 5px; }
 .tagbar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .tagbar .chips::-webkit-scrollbar { display: none; } .tagbar .chips button { flex: none; }
 .selecting .tabs, .selecting .fab { display: none; } .selecting .grid { padding-bottom: 56dvh; }
+.chips button.done { font-weight: 600; color: var(--accent); border-color: var(--accent); }
 .chips button:disabled { opacity: .5; cursor: default; }
 .chips button[aria-pressed="mixed"] { border: 1.5px dashed var(--accent); color: var(--accent); }
 .sw { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; border-radius: 50%; border: 1px solid rgba(128,120,110,.55); }
@@ -311,7 +312,7 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
   <div id="form">
     <div id="edTags"></div>
     <p id="lastTip" class="msg" style="margin-top:12px" hidden></p>
-    <fieldset class="fld" id="colFld"><legend>Main colour</legend><div id="colChips" class="chips"></div></fieldset>
+    <fieldset class="fld" id="colFld"><legend>Colours</legend><div id="colChips" class="chips"></div><p id="colTip" class="msg" style="margin-top:8px"></p></fieldset>
     <div class="fld" id="nameFld"><label for="fName">Name (optional)</label><input id="fName" class="txt" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></div>
     <button id="saveItem" class="btn pri wide" type="button" disabled>Save to wardrobe</button>
     <button id="useItem" class="btn wide" type="button" style="margin-top:10px" hidden>Make a look with this</button>
@@ -733,7 +734,7 @@ function renderWardrobe() {
   paintFilter();
   var list = items.filter(function (it) { return inFilter(it) || (sel && sel[it.id]); }).sort(function (a, b) { return (b.addedAt || 0) - (a.addedAt || 0); });
   $("fNone").hidden = !has || list.length > 0;
-  var html = list.map(function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"' + (sel ? ' aria-pressed="' + !!sel[it.id] + '"' : "") + '><span class="pic"><img alt=""></span><b>' + esc(it.name || typeName(it.type)) + "</b>" + (missing(it).length ? '<small class="todo">Needs tags</small>' : "<small>" + (it.name ? typeName(it.type) : it.cols && it.cols[0] ? esc(it.cols[0].n) : "&nbsp;") + "</small>") + "</button>"; }).join("");
+  var html = list.map(function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"' + (sel ? ' aria-pressed="' + !!sel[it.id] + '"' : "") + '><span class="pic"><img alt=""></span><b>' + esc(it.name || typeName(it.type)) + "</b>" + (missing(it).length ? '<small class="todo">Needs tags</small>' : "<small>" + (it.name ? typeName(it.type) : colsOf(it).map(function (c) { return esc(c.n); }).join(", ") || "&nbsp;") + "</small>") + "</button>"; }).join("");
   if (html !== gridHTML) $("grid").innerHTML = gridHTML = html; /* leave the tiles alone when nothing changed, or a tap during sync gets lost */
   $("grid").querySelectorAll(".tile").forEach(function (el, i) { if (list[i].pv) phShow(el.querySelector("img"), phShown(list[i])); });
   phRetry();
@@ -993,7 +994,7 @@ function tintTap(p) {
 }
 function tintDone() {
   ed.tint = false; ed.small = null; if (ed.wb && !ed.wb.w && ed.wb.g.join() === "1,1,1") ed.wb = null;
-  if (JSON.stringify(ed.wb) !== ed.wbWas) { ed.src = tinted(ed.src0, gains(ed.wb)); ed.dirty = ed.wbNew = true; ed.colFix = false; dropTidy(); seeCols(ed); if (ed.wb) lsSet("fx-wb", { g: ed.wb.g, w: ed.wb.w }); }
+  if (JSON.stringify(ed.wb) !== ed.wbWas) { ed.src = tinted(ed.src0, gains(ed.wb)); ed.dirty = ed.wbNew = true; dropTidy(); seeCols(ed); if (ed.wb) lsSet("fx-wb", { g: ed.wb.g, w: ed.wb.w }); }
   paintEd();
 }
 function amount(c) { var s = newCanvas(64, 64), x = s.getContext("2d", { willReadFrequently: true }), n = 0; x.drawImage(c, 0, 0, 64, 64); var d = x.getImageData(0, 0, 64, 64).data; for (var i = 3; i < d.length; i += 4) n += d[i]; return n / (64 * 64 * 255); }
@@ -1311,14 +1312,26 @@ function readCols(c) {
   out.forEach(function (z) { z.p = Math.round(z.p * 100) / 100; }); return out.slice(0, 3);
 }
 function seeCols(me) { if (!me.src || !me.mask || me.colFix) return; var b = maskBox(me.mask, 0); if (!b) return; var k = 240 / Math.max(b[2], b[3]); me.cols = readCols(cutTo(b, b[2] * k, b[3] * k)) || me.cols; }
+/* the colours that count: the main one first, then the others that cover enough of it */
+function colsOf(it) { return (it.cols || []).filter(function (c, i) { return !i || c.p >= .18; }); }
+var SHARE = [[1], [.65, .35], [.5, .28, .22], [.4, .22, .2, .18]];
+function setCols(list) { ed.cols = list.map(function (c, i) { return { c: c.c, n: c.n, p: SHARE[list.length - 1][i] }; }); ed.colFix = true; }
 function paintCols() {
-  $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return;
-  var dot = function (c, n, on, i) { return '<button type="button" data-c="' + i + '" aria-pressed="' + on + '"><i class="sw" style="background:' + c + '"></i>' + esc(n) + "</button>"; };
-  $("colChips").innerHTML = ed.pal ? PAL.filter(function (p) { return !p.alias; }).map(function (p, i) { return dot(p.c, p.n, p.n === ed.cols[0].n, i); }).join("") : dot(/^#[0-9a-f]{6}$/i.test(ed.cols[0].c) ? ed.cols[0].c : "#888", ed.cols[0].n, true, "main") + '<button type="button" data-c="open">Change</button>';
+  $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return; var mine = colsOf(ed), at = function (n) { return mine.findIndex(function (c) { return c.n === n; }); };
+  var dot = function (c, n, on, i, more) { return '<button type="button" data-c="' + i + '" aria-pressed="' + on + '"><i class="sw" style="background:' + (/^#[0-9a-f]{6}$/i.test(c) ? c : "#888") + '"></i>' + esc(n) + (more || "") + "</button>"; };
+  $("colChips").innerHTML = ed.pal ? PAL.filter(function (p) { return !p.alias; }).map(function (p, i) { return dot(p.c, p.n, at(p.n) >= 0, i, at(p.n) === 0 && mine.length > 1 ? " · main" : ""); }).join("") + '<button type="button" data-c="close" class="done">Done</button>' :
+    mine.map(function (c, i) { return dot(c.c, c.n, !i, "m" + i, !i && mine.length > 1 ? " · main" : ""); }).join("") + '<button type="button" data-c="open">Add or change</button>';
+  $("colTip").textContent = ed.pal ? "Tap every colour in it, up to 4. The first one is the main colour. Tap a colour again to take it off." : mine.length > 1 ? "Tap another colour to make it the main one." : ""; 
 }
 $("colChips").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-c]"); if (!b || !ed) return; var p = PAL[b.dataset.c];
-  if (p) { if (p.n !== ed.cols[0].n) { ed.cols = [{ c: p.c, n: p.n, p: ed.cols[0].p }].concat(ed.cols.slice(1).filter(function (x) { return x.n !== p.n; })); ed.colFix = true; } ed.pal = false; } else ed.pal = true;
+  var b = e.target.closest("[data-c]"); if (!b || !ed || !ed.cols) return; var k = b.dataset.c, mine = colsOf(ed), p = PAL[k];
+  if (k === "open") ed.pal = true; else if (k === "close") ed.pal = false;
+  else if (k[0] === "m") { var i = Number(k.slice(1)); if (i) setCols([mine[i]].concat(mine.filter(function (c, j) { return j !== i; }))); }
+  else if (p) {
+    var had = mine.some(function (c) { return c.n === p.n; });
+    if (had && mine.length === 1) toast("It needs at least one colour. Tap the right one first."); else if (!had && mine.length === 4) toast("Up to 4 colours. Take one off first.");
+    else setCols(had ? mine.filter(function (c) { return c.n !== p.n; }) : mine.concat({ c: p.c, n: p.n }));
+  }
   paintCols();
 });
 /* items saved before Fitbox read colours, or restored without them */
@@ -1348,9 +1361,9 @@ var LEATHER = { Black: "black", Charcoal: "black", Brown: "brown", "Dark brown":
 var tones = {};
 function tone(it) { /* what the rules need to know about an item's colours */
   var cols = it.cols || [], k = cols.map(function (c) { return c.c + c.p; }).join(), had = tones[it.id]; if (had && had.k === k) return had;
-  var all = cols.filter(function (c, i) { return !i || c.p >= .18; }).map(function (c) {
+  var all = colsOf(it).map(function (c, i) {
     var n = parseInt(String(c.c).slice(1), 16) || 0, l = [0, 0, 0]; toLab(n >> 16, n >> 8 & 255, n & 255, l);
-    var ch = Math.hypot(l[1], l[2]); return { n: c.n, l: l, ch: ch, h: (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360, calm: CALM.indexOf(c.n) >= 0 || ch < 9 };
+    var ch = Math.hypot(l[1], l[2]); return { n: c.n, main: !i, l: l, ch: ch, h: (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360, calm: CALM.indexOf(c.n) >= 0 || ch < 9 };
   });
   return tones[it.id] = { k: k, all: all, acc: all.filter(function (c) { return !c.calm; }), pat: all.length > 1 && far(all[0].l, all[1].l) > 22 };
 }
@@ -1367,7 +1380,7 @@ function both(a, b) { return (a || []).some(function (x) { return (b || []).inde
 function duo(a, b) { /* points for two items worn together. Mixed styles are fine, so style tags don't count here */
   var s = 0, A = tone(a), B = tone(b), t = [a.type, b.type].sort().join("+"), under = a.type === "base" || b.type === "base";
   if (under) return s;
-  A.acc.forEach(function (x) { B.acc.forEach(function (y) { s -= 26 * fight(x, y); }); });
+  A.acc.forEach(function (x) { B.acc.forEach(function (y) { s -= 26 * fight(x, y) * (x.main ? 1 : .7) * (y.main ? 1 : .7); }); });
   if (A.pat && B.pat) s -= 10;
   var x = A.all[0], y = B.all[0]; if (!x || !y) return s;
   if (t === "bottom+top" || t === "bottom+outer") {
@@ -1382,7 +1395,7 @@ function duo(a, b) { /* points for two items worn together. Mixed styles are fin
 function accents(list) {
   var fam = []; list.forEach(function (it) {
     if (it.type === "base") return; tone(it).acc.forEach(function (c) {
-      var f = fam.find(function (g) { return hueGap(g.h, c.h) < 35; }); if (!f) fam.push(f = { h: c.h, ch: 0, n: c.n, on: [] }); if (c.ch > f.ch) { f.ch = c.ch; f.n = c.n; } if (f.on.indexOf(it) < 0) f.on.push(it);
+      var f = fam.find(function (g) { return hueGap(g.h, c.h) < 35; }); if (!f) fam.push(f = { h: c.h, ch: 0, w: 0, n: c.n, on: [] }); f.w = Math.max(f.w, Math.min(1, c.ch / 28) * (c.main ? 1 : .4)); /* the extra colours of a pattern count less */ if (c.ch > f.ch) { f.ch = c.ch; f.n = c.n; } if (f.on.indexOf(it) < 0) f.on.push(it);
     });
   }); return fam;
 }
@@ -1407,7 +1420,7 @@ function scoreLook(l, c, m) {
     var it = list[i]; s += D[it.type] && it.warm ? D[it.type][it.warm - 1] : 0; s -= again(it, m.h); if (!(it.occ || []).length) s -= 3; if ((m.bad1[it.id] || 0) > 2) s -= 3;
     for (j = i + 1; j < list.length; j++) { var k = it.id < list[j].id ? it.id + "|" + list[j].id : list[j].id + "|" + it.id; if (m.duo[k] == null) m.duo[k] = duo(it, list[j]) - 9 * Math.min(2, m.bad2[k] || 0); s += m.duo[k]; }
   }
-  var w = accents(list).reduce(function (a, f) { return a + Math.min(1, f.ch / 28); }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
+  var w = accents(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
   var core = CORE4.map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
   if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
