@@ -155,6 +155,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .m-denim { background: repeating-linear-gradient(135deg,#47658A 0 2px,#5E7DA3 2px 4px); }
 .m-corduroy { background: repeating-linear-gradient(90deg,#6B4327 0 2px,#A9764B 5px,#8A5A36 8px); }
 .m-linen { background: repeating-linear-gradient(90deg,#8A795529 0 1px,#0000 1px 5px),repeating-linear-gradient(0deg,#DCCFB2 0 4px,#BCAC88 4px 5px); }
+.m-plush { background: radial-gradient(circle at 30% 30%,#F3E9DA 0 3px,#0000 5px) 0 0/11px 11px,radial-gradient(circle at 60% 60%,#E4D4BD 0 4px,#0000 6px) 5px 6px/12px 12px,#C9B496; }
 .m-knit { background: repeating-linear-gradient(60deg,#7C828A66 0 3px,#0000 3px 7px),repeating-linear-gradient(120deg,#A7ACB3 0 3px,#C6CACF 3px 7px); }
 .m-fleece { background: radial-gradient(circle at 30% 30%,#fff 0 22%,#0000 60%) 0 0/11px 11px,#D8CDBD; }
 .m-leather { background: radial-gradient(circle at 25% 15%,#8C5B42 0,#4A2A1D 65%,#351C12 100%); }
@@ -792,15 +793,16 @@ function typeName(t) { var x = TYPES.find(function (y) { return y[0] === t; }); 
 var KINDS = [
   ["tshirt", "top", "T-shirt", 1], ["longtee", "top", "Long-sleeve T-shirt", 2], ["polo", "top", "Polo", 1], ["shirt", "top", "Shirt", 2], ["sshirt", "top", "Short-sleeve shirt", 1], ["blouse", "top", "Blouse", 1], ["sweater", "top", "Sweater", 3], ["hoodie", "top", "Hoodie or sweatshirt", 3, "hoodie"], ["tank", "top", "Tank top", 1],
   ["trousers", "bottom", "Long trousers", 2, "trousers"], ["jeans", "bottom", "Jeans", 2], ["chinos", "bottom", "Chinos", 2], ["cargos", "bottom", "Cargo pants", 2], ["joggers", "bottom", "Joggers", 2], ["shorts", "bottom", "Shorts", 1], ["skirt", "bottom", "Skirt", 1],
-  ["sneakers", "shoes", "Sneakers", 1], ["sport", "shoes", "Running shoes", 1], ["boots", "shoes", "Boots", 3], ["loafers", "shoes", "Loafers", 1], ["laceups", "shoes", "Dress shoes", 2], ["sandals", "shoes", "Sandals", 1],
-  ["lightjacket", "outer", "Light jacket", 1], ["overshirt", "outer", "Overshirt", 1], ["denimjacket", "outer", "Denim jacket", 2], ["bomber", "outer", "Bomber", 2], ["blazer", "outer", "Blazer", 2], ["cardigan", "outer", "Cardigan", 2], ["gilet", "outer", "Vest", 1], ["raincoat", "outer", "Rain jacket", 1], ["coat", "outer", "Coat", 3], ["puffer", "outer", "Puffer", 3],
+  ["sneakers", "shoes", "Sneakers", 1], ["hightops", "shoes", "High-tops", 2], ["tabi", "shoes", "Ninja boots (tabi)", 2, "ninja boots"], ["sport", "shoes", "Running shoes", 1], ["boots", "shoes", "Boots", 3], ["loafers", "shoes", "Loafers", 1], ["laceups", "shoes", "Dress shoes", 2], ["sandals", "shoes", "Sandals", 1],
+  ["lightjacket", "outer", "Light jacket", 1], ["fleecejacket", "outer", "Fleece jacket", 2], ["plushjacket", "outer", "Plush jacket", 3], ["overshirt", "outer", "Overshirt", 1], ["denimjacket", "outer", "Denim jacket", 2], ["bomber", "outer", "Bomber", 2], ["blazer", "outer", "Blazer", 2], ["cardigan", "outer", "Cardigan", 2], ["gilet", "outer", "Vest", 1], ["raincoat", "outer", "Rain jacket", 1], ["coat", "outer", "Coat", 3], ["puffer", "outer", "Puffer", 3],
   ["undershirt", "base", "Undershirt", 1], ["wifebeater", "base", "Sleeveless", 1, "sleeveless undershirt"], ["thermal", "base", "Thermal", 3, "thermal layer"],
   ["cap", "hat", "Cap", 1], ["bucket", "hat", "Bucket hat", 1], ["brim", "hat", "Brimmed hat", 1], ["beanie", "hat", "Beanie", 3],
   ["dressbelt", "belt", "Dress belt", 0], ["casualbelt", "belt", "Casual belt", 0],
   ["lightscarf", "scarf", "Light scarf", 1], ["warmscarf", "scarf", "Winter scarf", 3],
-  ["necktie", "tie", "Tie", 0], ["bowtie", "tie", "Bow tie", 0]
+  ["necktie", "tie", "Tie", 0], ["bowtie", "tie", "Bow tie", 0],
+  ["othertop", "top", "Something else", 0, "top"], ["otherbottom", "bottom", "Something else", 0, "bottoms"], ["othershoes", "shoes", "Something else", 0, "shoes"], ["otherouter", "outer", "Something else", 0, "jacket"], ["otherbase", "base", "Something else", 0, "base layer"], ["otherhat", "hat", "Something else", 0, "hat"], ["otherbelt", "belt", "Something else", 0, "belt"], ["otherscarf", "scarf", "Something else", 0, "scarf"], ["othertie", "tie", "Something else", 0, "tie"]
 ];
-var MATS = [["cotton", "Cotton"], ["denim", "Denim"], ["corduroy", "Corduroy"], ["linen", "Linen"], ["knit", "Wool or knit"], ["fleece", "Fleece"], ["leather", "Leather"], ["suede", "Suede"], ["canvas", "Canvas"], ["synthetic", "Synthetic"], ["silk", "Silk or satin"]];
+var MATS = [["cotton", "Cotton"], ["denim", "Denim"], ["corduroy", "Corduroy"], ["linen", "Linen"], ["knit", "Wool or knit"], ["fleece", "Fleece"], ["plush", "Plush or teddy"], ["leather", "Leather"], ["suede", "Suede"], ["canvas", "Canvas"], ["synthetic", "Synthetic"], ["silk", "Silk or satin"]];
 function kindOf(it) { return KINDS.find(function (k) { return k[0] === it.kind && k[1] === it.type; }); }
 /* "Shorts" when the kind is known, otherwise "Bottom" */
 function whatIs(it) { var k = kindOf(it); return k ? k[2] : typeName(it.type); }
@@ -836,6 +838,8 @@ var KART = {
   skirt: ["M34 10 L66 10 L82 72 L18 72 Z", "M42 14 L36 70 M58 14 L64 70"],
   sneakers: ["M8 62 L10 38 L30 40 Q40 54 62 56 L88 62 Q94 67 91 76 L8 76 Z", "M8 69 H92 M34 46 L42 42 M41 51 L49 47"],
   sport: ["M6 60 L12 34 L30 42 Q44 52 66 52 L92 62 Q97 68 92 74 L8 74 Z", "M8 66 H94 M30 60 L52 54"],
+  hightops: ["M20 14 L48 12 L51 40 Q62 52 78 56 Q92 60 90 78 L18 78 Z", "M18 69 H91 M50 24 L38 27 M51 33 L39 36 M53 42 L43 46 M59 49 L51 55"],
+  tabi: ["M28 6 L54 6 L56 50 Q66 58 76 60 Q79 55 85 58 Q93 62 92 76 L22 76 Z", "M22 69 H92 M76 60 Q71 65 72 76 M28 16 H40 M28 26 H40 M28 36 H40 M42 6 V46"],
   boots: ["M22 10 L52 10 L52 48 Q74 50 88 60 L90 78 L20 78 Z", "M20 70 H90 M52 20 H42 M52 30 H42"],
   loafers: ["M8 60 L12 46 Q30 58 46 50 Q66 54 88 64 Q93 69 90 76 L8 76 Z", "M38 55 L56 52 M8 70 H90"],
   laceups: ["M8 62 L10 42 L34 42 Q46 54 66 57 L90 65 L90 76 L8 76 Z", "M8 71 H90 M34 50 L44 45 M40 54 L50 50"],
@@ -846,6 +850,8 @@ var KART = {
   bomber: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L74 44 L73 78 L27 78 L26 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 16 V78 M27 70 H73"],
   blazer: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 92 L30 92 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 32 V92 M42 10 L38 30 L50 52 L62 30 L58 10 M58 70 H67"],
   cardigan: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L71 44 L70 90 L30 90 L29 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 32 V90 M36 66 H45 M55 66 H64 M46 50 h1 M46 62 h1 M46 74 h1"],
+  fleecejacket: ["M32 14 Q36 5 42 5 H58 Q64 5 68 14 Q82 18 86 34 L94 76 L82 80 L74 46 L74 86 L26 86 L26 46 L18 80 L6 76 L14 34 Q18 18 32 14 Z", "M50 5 V86 M32 14 Q40 22 50 22 Q60 22 68 14 M31 62 L42 58 M69 62 L58 58 M27 80 H73"],
+  plushjacket: ["M30 17 Q31 8 40 8 Q45 3 50 7 Q56 3 60 8 Q69 8 70 17 Q80 17 82 26 Q89 30 87 39 Q93 45 90 52 Q96 59 92 66 Q97 75 90 80 Q83 84 80 77 Q74 71 77 64 Q72 57 74 50 Q78 58 74 64 Q79 72 74 78 Q76 88 67 88 Q60 93 54 88 Q50 92 46 88 Q39 93 33 88 Q24 88 26 78 Q21 72 26 64 Q22 58 26 50 Q28 57 23 64 Q26 71 20 77 Q17 84 10 80 Q3 75 8 66 Q4 59 10 52 Q7 45 13 39 Q11 30 18 26 Q20 17 30 17 Z", "M50 24 V88 M31 17 Q34 25 42 22 Q50 28 58 22 Q66 25 69 17 M34 38 q3 -4 6 0 M60 36 q3 -4 6 0 M40 52 q3 -4 6 0 M56 54 q3 -4 6 0 M33 66 q3 -4 6 0 M62 68 q3 -4 6 0 M41 78 q3 -4 6 0 M16 48 q3 -4 6 0 M79 50 q3 -4 6 0"],
   gilet: ["M30 14 L42 10 Q50 18 58 10 L70 14 Q66 30 74 40 L72 88 L28 88 L26 40 Q34 30 30 14 Z", "M50 16 V88 M28 46 H72 M28 60 H72 M28 74 H72"],
   raincoat: ["M30 14 L42 10 Q34 30 50 30 Q66 30 58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L75 44 L74 95 L26 95 L25 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 30 V95 M34 66 L43 63 M66 66 L57 63"],
   coat: ["M30 14 L42 10 L50 32 L58 10 L70 14 Q82 18 86 34 L94 74 L82 78 L76 44 L75 97 L25 97 L24 44 L18 78 L6 74 L14 34 Q18 18 30 14 Z", "M50 32 V97 M42 10 L36 32 L50 48 L64 32 L58 10 M28 66 H40 M60 66 H72"],
@@ -864,12 +870,13 @@ var KART = {
   necktie: ["M44 6 H56 L58 16 L54 21 L64 80 L50 95 L36 80 L46 21 L42 16 Z", "M42 40 L56 48 M40 56 L59 66"],
   bowtie: ["M50 50 L14 30 V70 Z M50 50 L86 30 V70 Z M42 41 H58 V59 H42 Z"]
 };
+["top", "bottom", "shoes", "outer", "base", "hat", "belt", "scarf", "tie"].forEach(function (t) { KART["other" + t] = ["M50 14 a36 36 0 1 0 .01 0 Z", "M38 40 Q38 28 50 28 Q63 28 62 40 Q61 48 50 52 V60 M50 70 V72"]; });
 var TART = {"top": "tshirt", "bottom": "trousers", "shoes": "sneakers", "outer": "blazer", "base": "wifebeater", "hat": "cap", "belt": "dressbelt", "scarf": "lightscarf", "tie": "necktie"};
-var ICON = {"1": "M12 7.5 a4.5 4.5 0 1 0 .01 0 Z M12 1.5 V4 M12 20 V22.5 M1.5 12 H4 M20 12 H22.5 M4.6 4.6 L6.3 6.3 M17.7 17.7 L19.4 19.4 M19.4 4.6 L17.7 6.3 M6.3 17.7 L4.6 19.4", "2": "M7 18 H17 a4 4 0 0 0 .6-7.9 A6 6 0 0 0 6.2 11 A3.6 3.6 0 0 0 7 18 Z", "3": "M12 2 V22 M3.3 7 L20.7 17 M3.3 17 L20.7 7 M9.5 3.5 L12 6 L14.5 3.5 M9.5 20.5 L12 18 L14.5 20.5", "everyday": "M4 11 L12 4 L20 11 V20 H4 Z M10 20 V14 H14 V20", "work": "M3 8 H21 V19 H3 Z M9 8 V5 H15 V8 M3 13 H21", "out": "M5 4 H19 L12 12 Z M12 12 V20 M8 20 H16", "dressy": "M12 12 L4 7 V17 Z M12 12 L20 7 V17 Z M10.5 10.5 h3 v3 h-3 Z", "casual": "M4 15 V9 L8 9.5 Q11 13 15 13.5 L20 15 V18 H4 Z", "smart": "M10 3 H14 L15 6 L13.5 8 L16 18 L12 21 L8 18 L10.5 8 L9 6 Z", "sporty": "M13 2 L5 13 H11 L10 22 L19 10 H13 Z", "star": "M12 3 L14.7 9 L21 9.6 L16.2 13.8 L17.7 20.2 L12 16.8 L6.3 20.2 L7.8 13.8 L3 9.6 L9.3 9 Z"};
+var ICON = {"retro": "M12 9.4 a2.6 2.6 0 1 0 .01 0 Z M12 9.4 C8.6 7.6 9 2.5 12 2.5 C15 2.5 15.4 7.6 12 9.4 M14.5 11.2 C15.1 7.4 20.1 6.4 21 9.2 C21.9 12.1 17.2 14 14.5 11.2 M13.5 14.1 C17.3 13.5 19.8 17.9 17.4 19.7 C14.9 21.4 11.7 17.5 13.5 14.1 M10.5 14.1 C12.3 17.5 9.1 21.4 6.6 19.7 C4.2 17.9 6.7 13.5 10.5 14.1 M9.5 11.2 C6.8 14 2.1 12.1 3 9.2 C3.9 6.4 8.9 7.4 9.5 11.2", "street": "M2 8.5 C3.2 11.5 4.6 12 6.5 12 H17.5 C19.4 12 20.8 11.5 22 8.5 M7.5 12 V14 M16.5 12 V14 M7.5 14 a2 2 0 1 0 .01 0 Z M16.5 14 a2 2 0 1 0 .01 0 Z", "workwear": "M5 4 H14 C17 4 18.6 5.4 19.5 8 H15.5 V9 H5 Z M8.6 9 H12 V20.5 a1.7 1.7 0 0 1 -3.4 0 Z", "1": "M12 7.5 a4.5 4.5 0 1 0 .01 0 Z M12 1.5 V4 M12 20 V22.5 M1.5 12 H4 M20 12 H22.5 M4.6 4.6 L6.3 6.3 M17.7 17.7 L19.4 19.4 M19.4 4.6 L17.7 6.3 M6.3 17.7 L4.6 19.4", "2": "M7 18 H17 a4 4 0 0 0 .6-7.9 A6 6 0 0 0 6.2 11 A3.6 3.6 0 0 0 7 18 Z", "3": "M12 2 V22 M3.3 7 L20.7 17 M3.3 17 L20.7 7 M9.5 3.5 L12 6 L14.5 3.5 M9.5 20.5 L12 18 L14.5 20.5", "everyday": "M4 11 L12 4 L20 11 V20 H4 Z M10 20 V14 H14 V20", "work": "M3 8 H21 V19 H3 Z M9 8 V5 H15 V8 M3 13 H21", "out": "M5 4 H19 L12 12 Z M12 12 V20 M8 20 H16", "dressy": "M12 12 L4 7 V17 Z M12 12 L20 7 V17 Z M10.5 10.5 h3 v3 h-3 Z", "casual": "M4 15 V9 L8 9.5 Q11 13 15 13.5 L20 15 V18 H4 Z", "smart": "M10 3 H14 L15 6 L13.5 8 L16 18 L12 21 L8 18 L10.5 8 L9 6 Z", "sporty": "M13 2 L5 13 H11 L10 22 L19 10 H13 Z", "star": "M12 3 L14.7 9 L21 9.6 L16.2 13.8 L17.7 20.2 L12 16.8 L6.3 20.2 L7.8 13.8 L3 9.6 L9.3 9 Z"};
 function kindSVG(k) { var a = KART[k] || []; return '<svg class="kg" viewBox="0 0 100 100" aria-hidden="true"><path d="' + a[0] + '"/>' + (a[1] ? '<path class="ln" d="' + a[1] + '"/>' : "") + "</svg>"; }
 function iconSVG(n) { return '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[n] + '"/></svg>'; }
 /* the picture that goes with a choice */
-function tagArt(k, v) { return k === "type" ? kindSVG(TART[v]) : k === "kind" ? kindSVG(v) : k === "mat" ? '<i class="mt m-' + v + '"></i>' : k === "often" ? iconSVG("star") : iconSVG(v); }
+function tagArt(k, v) { return k === "type" ? kindSVG(TART[v]) : k === "kind" ? kindSVG(v) : k === "mat" ? '<i class="mt m-' + v + '"></i>' : k === "often" ? iconSVG("star") : iconSVG(k === "sty" && v === "work" ? "workwear" : v); }
 function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset class="fld" data-set="' + t.k + '"><legend>' + t.name + '</legend><div class="chips"' + (t.k === "type" && typeId ? ' id="' + typeId + '"' : "") + ">" + t.v.map(function (v, i) { return '<button type="button" data-k="' + t.k + '" data-i="' + i + '" data-t="' + v[0] + '" aria-pressed="false">' + tagArt(t.k, v[0]) + "<span>" + v[1] + "</span></button>"; }).join("") + "</div></fieldset>"; }).join(""); }
 function tagVals(k) { return TAGS.find(function (t) { return t.k === k; }).v; }
 function hasTag(o, t, v) { return t.many ? (o[t.k] || []).indexOf(v) >= 0 : o[t.k] === v; }
@@ -1593,7 +1600,7 @@ function fillCols() {
    A look is {slot: item id}, one per type. Every possible look gets points; clashing colours rule a look out altogether. */
 var NEED = ["top", "bottom", "shoes"], CORE4 = ["top", "bottom", "outer", "shoes"], EXTRA = ["over", "outer", "base", "hat", "belt", "scarf", "tie"];
 /* the places in a look: one per type, plus "over" = a second layer on top of the T-shirt or shirt, such as a sweater. */
-var SLOTS = ["top", "over", "bottom", "shoes", "outer", "base", "hat", "belt", "scarf", "tie"], OVER = ["sweater", "hoodie", "shirt", "cardigan", "overshirt", "gilet"];
+var SLOTS = ["top", "over", "bottom", "shoes", "outer", "base", "hat", "belt", "scarf", "tie"], OVER = ["sweater", "hoodie", "shirt", "cardigan", "overshirt", "gilet", "fleecejacket"];
 function inSlot(i, s) { return s === "over" ? (i.type === "top" || i.type === "outer") && OVER.indexOf(i.kind) >= 0 && !!kindOf(i) : i.type === s; }
 function slotName(s) { return s === "over" ? "Layer" : typeName(s); }
 var BANDS = [["hot", "Hot"], ["warm", "Warm"], ["cool", "Cool"], ["cold", "Cold"]];
@@ -1606,7 +1613,7 @@ var DRESS = {
 };
 /* extra points for the kind and the material: hot, warm, cool, cold */
 var KINDW = { shorts: [5, 2, -9, -24], skirt: [3, 2, -3, -10], tank: [3, 0, -8, -14], tshirt: [2, 1, 0, 0], sweater: [-6, -2, 1, 3], sandals: [4, 1, -10, -22], boots: [-7, -2, 1, 3], beanie: [-10, -8, 0, 3], puffer: [-20, -10, -2, 4], blazer: [-8, 0, 1, 0], joggers: [-3, 0, 0, 0] };
-var MATW = { linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1] };
+var MATW = { linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], plush: [-12, -7, 1, 4], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1] };
 function suits(it, band) { /* how well an item fits the weather */
   var b = BANDS.findIndex(function (x) { return x[0] === band; }), d = DRESS[band][it.type], w = warmOf(it), k = kindOf(it), thing = it.type === "belt" || it.type === "shoes";
   return (d && w ? d[w - 1] : 0) + (k && KINDW[k[0]] ? KINDW[k[0]][b] : 0) + (MATW[it.mat] && !thing ? MATW[it.mat][b] : 0);
@@ -1620,28 +1627,31 @@ var WEARS = {
   sweater: { shirt: 6, tshirt: 3, longtee: 1, tank: 0, blouse: 3, polo: -5, sshirt: NO, sweater: NO, hoodie: NO },
   shirt: { tshirt: 3, tank: 2, longtee: -4, shirt: NO, sshirt: NO, polo: NO, blouse: NO, sweater: NO, hoodie: NO },
   cardigan: { shirt: 5, tshirt: 4, longtee: 3, blouse: 4, polo: 2, sweater: -3, hoodie: NO, sshirt: -4 },
-  overshirt: { tshirt: 6, longtee: 4, sweater: 4, shirt: 2, hoodie: 2, polo: 0, sshirt: -5, gilet: -6, cardigan: -6, overshirt: NO },
-  gilet: { sweater: 5, hoodie: 5, shirt: 3, longtee: 3, tshirt: 0, polo: 0, cardigan: NO, gilet: NO },
-  blazer: { shirt: 6, sweater: 6, tshirt: 3, polo: 3, longtee: 1, hoodie: -1, sshirt: -9, tank: NO, overshirt: NO, cardigan: 1, gilet: 1 },
-  denimjacket: { tshirt: 5, hoodie: 6, sweater: 4, longtee: 3, shirt: 1, polo: 0, sshirt: -3, overshirt: -8, cardigan: -5, gilet: NO },
-  bomber: { tshirt: 5, hoodie: 5, sweater: 4, longtee: 3, polo: 2, shirt: 0, overshirt: -8, cardigan: -5, gilet: NO },
+  fleecejacket: { tshirt: 5, longtee: 5, sweater: 2, shirt: 1, hoodie: 0, polo: 0, sshirt: -4, gilet: NO, cardigan: NO, overshirt: NO, fleecejacket: NO },
+  plushjacket: { tshirt: 5, longtee: 5, sweater: 4, hoodie: 4, shirt: 1, polo: -2, sshirt: -6, gilet: NO, cardigan: -6, overshirt: -6, fleecejacket: NO },
+  overshirt: { fleecejacket: NO, tshirt: 6, longtee: 4, sweater: 4, shirt: 2, hoodie: 2, polo: 0, sshirt: -5, gilet: -6, cardigan: -6, overshirt: NO },
+  gilet: { fleecejacket: 3, sweater: 5, hoodie: 5, shirt: 3, longtee: 3, tshirt: 0, polo: 0, cardigan: NO, gilet: NO },
+  blazer: { fleecejacket: NO, shirt: 6, sweater: 6, tshirt: 3, polo: 3, longtee: 1, hoodie: -1, sshirt: -9, tank: NO, overshirt: NO, cardigan: 1, gilet: 1 },
+  denimjacket: { fleecejacket: -6, tshirt: 5, hoodie: 6, sweater: 4, longtee: 3, shirt: 1, polo: 0, sshirt: -3, overshirt: -8, cardigan: -5, gilet: NO },
+  bomber: { fleecejacket: NO, tshirt: 5, hoodie: 5, sweater: 4, longtee: 3, polo: 2, shirt: 0, overshirt: -8, cardigan: -5, gilet: NO },
   lightjacket: { tshirt: 4, sweater: 4, shirt: 3, longtee: 3, hoodie: 3, polo: 2, overshirt: -5 },
-  raincoat: { sweater: 2, hoodie: 2 },
-  coat: { sweater: 6, shirt: 4, cardigan: 4, overshirt: 4, hoodie: 1, gilet: 2, tshirt: -1, tank: NO },
-  puffer: { hoodie: 5, sweater: 5, longtee: 2, overshirt: 2, cardigan: 0, shirt: 0, tshirt: 0, gilet: NO }
+  raincoat: { fleecejacket: 4, sweater: 2, hoodie: 2 },
+  coat: { fleecejacket: 1, sweater: 6, shirt: 4, cardigan: 4, overshirt: 4, hoodie: 1, gilet: 2, tshirt: -1, tank: NO },
+  puffer: { fleecejacket: 3, hoodie: 5, sweater: 5, longtee: 2, overshirt: 2, cardigan: 0, shirt: 0, tshirt: 0, gilet: NO }
 };
 /* top with bottom, and shoes with bottom */
 var SUITS = {
   shirt: { trousers: 4, chinos: 5, jeans: 4, cargos: -3, joggers: -10, shorts: -2 }, sshirt: { chinos: 4, shorts: 4, jeans: 2, trousers: 1, joggers: -6 }, blouse: { trousers: 4, chinos: 3, jeans: 4, skirt: 4, joggers: -8 },
   tshirt: { jeans: 5, cargos: 4, chinos: 3, joggers: 3, shorts: 4, trousers: 1 }, longtee: { jeans: 4, chinos: 3, cargos: 3, joggers: 3, trousers: 1 }, tank: { shorts: 4, joggers: 2, jeans: 0, chinos: -4, trousers: -9 },
   polo: { chinos: 5, trousers: 4, shorts: 4, jeans: 2, cargos: -2, joggers: -5 }, sweater: { trousers: 5, jeans: 5, chinos: 5, cargos: 1, joggers: 0, skirt: 3 }, hoodie: { jeans: 5, cargos: 5, joggers: 5, chinos: 3, shorts: 1, trousers: -2 },
+  hightops: { jeans: 6, cargos: 5, joggers: 5, shorts: 3, chinos: 2, trousers: -3 }, tabi: { cargos: 6, joggers: 4, jeans: 4, trousers: 3, chinos: 1, shorts: 1 },
   sneakers: { jeans: 5, chinos: 5, cargos: 4, joggers: 4, shorts: 5, trousers: 1, skirt: 2 }, sport: { joggers: 5, shorts: 4, cargos: 0, jeans: -4, chinos: -7, trousers: -12 }, boots: { jeans: 6, cargos: 4, chinos: 3, trousers: 1 },
   loafers: { chinos: 6, trousers: 5, jeans: 3, shorts: 2, cargos: -5 }, laceups: { trousers: 6, chinos: 3, jeans: -2, cargos: -11 }, sandals: { shorts: 5, jeans: -3 }
 };
 /* how smart a kind is, 0 = for sport, 4 = very smart */
-var SMART = { tank: .5, hoodie: 1, tshirt: 1.1, longtee: 1.3, sshirt: 1.8, polo: 2, sweater: 2.2, shirt: 2.7, blouse: 2.7, joggers: .5, shorts: 1, cargos: 1, jeans: 1.6, chinos: 2.3, skirt: 2, trousers: 3, sport: .4, sandals: .9, sneakers: 1.5, boots: 2.1, loafers: 2.7, laceups: 3.5, puffer: 1.2, gilet: 1.4, raincoat: 1.5, denimjacket: 1.3, bomber: 1.5, lightjacket: 1.6, overshirt: 1.7, cardigan: 2.2, coat: 2.7, blazer: 3 };
+var SMART = { tank: .5, hoodie: 1, tshirt: 1.1, longtee: 1.3, sshirt: 1.8, polo: 2, sweater: 2.2, shirt: 2.7, blouse: 2.7, joggers: .5, shorts: 1, cargos: 1, jeans: 1.6, chinos: 2.3, skirt: 2, trousers: 3, sport: .4, sandals: .9, sneakers: 1.5, hightops: 1.3, tabi: 1.6, boots: 2.1, loafers: 2.7, laceups: 3.5, puffer: 1.2, fleecejacket: 1.1, plushjacket: 1.2, gilet: 1.4, raincoat: 1.5, denimjacket: 1.3, bomber: 1.5, lightjacket: 1.6, overshirt: 1.7, cardigan: 2.2, coat: 2.7, blazer: 3 };
 function smartOf(it) { if (["top", "bottom", "shoes", "outer"].indexOf(it.type) < 0) return null; var k = kindOf(it), v = k ? SMART[k[0]] : null, t = it.sty || []; if (v == null) { if (t.length !== 1) return null; return { sporty: .8, casual: 1.5, smart: 2.7, street: 1.2, work: 1.6, retro: 1.8 }[t[0]] || null; }
-  return v + (it.mat === "denim" && it.type === "top" ? -.7 : it.mat === "fleece" ? -.5 : it.mat === "silk" ? .4 : it.mat === "linen" ? -.2 : it.mat === "leather" && k[0] === "sneakers" ? .3 : 0) + (t.length === 1 ? { sporty: -.3, smart: .3 }[t[0]] || 0 : 0); }
+  return v + (it.mat === "denim" && it.type === "top" ? -.7 : it.mat === "fleece" || it.mat === "plush" ? -.5 : it.mat === "silk" ? .4 : it.mat === "linen" ? -.2 : it.mat === "leather" && k[0] === "sneakers" ? .3 : 0) + (t.length === 1 ? { sporty: -.3, smart: .3 }[t[0]] || 0 : 0); }
 /* pairs [upper, under] from the outside in */
 function layersOf(l, by) { var a = ["outer", "over", "top"].map(function (s) { return by[l[s]]; }).filter(Boolean), out = []; for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) out.push([a[i], a[j], j === i + 1]); return out; }
 function wearsOn(up, un) { var a = kindOf(up), b = kindOf(un), r = a && b && WEARS[a[0]]; return r && r[b[0]] || 0; }
@@ -1686,8 +1696,8 @@ function together(l, c, by) {
   var ST = { retro: "retro", street: "streetwear", work: "workwear" }, core = [up, b, o, sh].filter(Boolean); Object.keys(ST).some(function (y) { var n = core.filter(function (i) { return (i.sty || []).indexOf(y) >= 0; }); if (n.length < 2) return false; add(n.length > 2 ? 6 : 4, "The " + nm(n[0]) + " and the " + nm(n[1]) + " share a " + ST[y] + " feel."); return true; });
   var d = Math.abs(light(up) - light(b)), X = tone(up).all[0], Y = tone(b).all[0]; if (X && Y) { if (d > 30) add(2.5, "Clear contrast: " + X.n.toLowerCase() + " on top, " + Y.n.toLowerCase() + " below."); }
   if (o && X && light(o) < light(up) - 8) add(1.5);
-  var M = [up, o, b, v && t].filter(function (i) { return i && i.mat; }), kinds = M.map(function (i) { return i.mat; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), rough = ["corduroy", "knit", "denim", "leather", "suede", "fleece", "linen", "canvas"];
-  var MN = { knit: "wool or knit", synthetic: "synthetic fabric" }; if (kinds.length > 1 && kinds.some(function (x) { return rough.indexOf(x) >= 0; })) add(3, kinds.slice(0, 2).map(function (x) { return MN[x] || x; }).join(" next to ").replace(/^./, function (x) { return x.toUpperCase(); }) + " gives it texture."); else if (M.length > 2 && kinds.length === 1) add(-4);
+  var M = [up, o, b, v && t].filter(function (i) { return i && i.mat; }), kinds = M.map(function (i) { return i.mat; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), rough = ["corduroy", "knit", "denim", "leather", "suede", "fleece", "plush", "linen", "canvas"];
+  var MN = { knit: "wool or knit", synthetic: "synthetic fabric", plush: "plush" }; if (kinds.length > 1 && kinds.some(function (x) { return rough.indexOf(x) >= 0; })) add(3, kinds.slice(0, 2).map(function (x) { return MN[x] || x; }).join(" next to ").replace(/^./, function (x) { return x.toUpperCase(); }) + " gives it texture."); else if (M.length > 2 && kinds.length === 1) add(-4);
   return { s: s, why: why };
 }
 var LOOSE = { shorts: { boots: -5, laceups: -9, blazer: -5, coat: -9, puffer: -7, sweater: -3 }, joggers: { laceups: -9, loafers: -6, blazer: -7, dressbelt: -14, casualbelt: -14 }, sandals: { blazer: -7, coat: -9, puffer: -9, trousers: -3, sweater: -5 }, sport: { blazer: -6, coat: -3, trousers: -4 } };
@@ -1805,7 +1815,7 @@ function makeLook(c, keep, skip, now, wild) { /* wild = make it an experiment, i
     EXTRA.forEach(function (s) {
       if (l[s] || !pool[s].length) return;
       if (s === "over") { /* only over something it can be worn over */
-        if (!t || !kindOf(t) || Math.random() > (D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
+        if (!t || !kindOf(t) || t.kind === "othertop" || Math.random() > (D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
       }
       var p = s === "belt" ? (gym || (b && b.kind === "joggers") ? 0 : .75) : s === "tie" ? (t && !gym && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
       if (Math.random() < p) l[s] = any(pool[s]).id;
@@ -1924,7 +1934,7 @@ function socksFor(ids, c) { /* {none: no socks, long, list: [{n: colour, why}]},
   var of = function (s) { return ids[s] && itemById(ids[s]); }, kind = function (i) { return i && i.kind || ""; }, b = of("bottom"), sh = of("shoes"); if (!b || !(b.cols || []).length) return null;
   var bk = kind(b), sk = kind(sh), bn = tone(b).all[0].n, l = Object.keys(ids).map(function (s) { return itemById(ids[s]); }), fam = accents(l), shorts = bk === "shorts" || bk === "skirt";
   if (sk === "sandals") return { none: true, list: [] };
-  var smart = c.occ === "dressy" || sk === "laceups", sporty = sk === "sport" || bk === "joggers", trainers = !sk || sk === "sneakers" || sk === "sport", safe = SOCKSAFE[bn] || "Charcoal", out = [];
+  var smart = c.occ === "dressy" || sk === "laceups", sporty = sk === "sport" || bk === "joggers", trainers = !sk || sk === "sneakers" || sk === "hightops" || sk === "sport", safe = SOCKSAFE[bn] || "Charcoal", out = [];
   if (smart && (bn === "Black" || bn === "Navy")) safe = bn;
   var item = function (n) { return { id: "sock " + n, type: "sock", cols: [{ c: sockCol(n).c, n: n, p: 1 }] }; };
   var calmSock = function (n) { return CALM.indexOf(n) >= 0; }, bare = function (n) { return n === "White" || n === "Cream" || n === "Light grey"; };
@@ -1954,7 +1964,7 @@ function sockSVG(n, long) { /* a pair, drawn */
 function paintSocks(ids, c) {
   var k = Object.keys(ids).length ? socksFor(ids, c) : null, d = draft(), w = wornOn(bday), had = d ? d.sock : w && w.sock, pick = k && !k.none && (k.list.find(function (x) { return x.n === had; }) || k.list[0]);
   $("sockBox").hidden = !k; if (!k) return null;
-  $("sockTxt").innerHTML = k.none ? "<b>No socks</b> with sandals." : "<b>" + (k.long ? "Long " : "Mid-calf ") + pick.n.toLowerCase() + " socks</b>" + k.feel + ". " + esc(pick.why);
+  $("sockTxt").innerHTML = k.none ? "<b>No socks</b> with sandals." : "<b>" + (k.long ? "Long " : "Mid-calf ") + pick.n.toLowerCase() + " socks</b>" + k.feel + ". " + esc(pick.why) + ((itemById(ids.shoes) || {}).kind === "tabi" ? " Take split-toe ones if the shoes have a split toe." : "");
   setHTML("sockRow", k.list.map(function (x) { return '<button type="button" data-k="' + x.n + '"' + pressed(x === pick) + ">" + sockSVG(x.n, k.long) + "<span>" + x.n + "</span></button>"; }).join("")); $("sockRow").hidden = k.none;
   return pick && { n: pick.n, long: k.long };
 }
