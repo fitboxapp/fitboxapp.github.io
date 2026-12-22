@@ -272,7 +272,8 @@ main { overflow-x: clip; }
 .swap .strip button, .strip button, .th i { border: 0; border-radius: 0; background: var(--k, var(--stage)); } .swap .strip button[aria-pressed="true"] { border: 0; box-shadow: inset 0 0 0 2.5px var(--ink); } .strip img, .th img { filter: drop-shadow(1px 2px 2px var(--sh2)); }
 .board svg.sock { position: static; width: 100%; height: 100%; filter: var(--lift); } .sock { display: block; }
 .wh { display: block; font: 400 22px/1.3 var(--poster); text-transform: uppercase; color: var(--word); } .whybox { margin-top: 2px; } .pc img { object-position: center; } .pc[data-s="bottom"] img, .pc[data-s="outer"] img, img[data-s="bottom"], img[data-s="outer"] { object-position: top; } img[data-s="top"], img[data-s="over"] { object-position: bottom; } .pc[data-s="top"] img, .pc[data-s="over"] img { object-position: bottom; } .board .lk { z-index: 9; } .board { isolation: isolate; }
-.swdo { display: flex; gap: 22px; margin: -2px 0 6px; } .swdo[hidden] { display: none; }
+.pmenu { position: absolute; z-index: 10; display: flex; transform: translate(-50%, -50%); background: var(--ink); box-shadow: 0 6px 18px var(--sh2); } .pmenu button { min-width: 58px; height: 46px; padding: 0 13px; border: 0; border-radius: 0; background: none; color: var(--bg); font-size: 15px; font-weight: 600; } .pmenu button + button { border-left: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); } .pmenu button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.setl { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; }
 .savego { display: flex; align-items: center; gap: 18px; margin-top: 14px; } .savego .btn { min-width: 110px; }
 .trybox { margin-top: 22px; } .trybox[hidden] { display: none; } .trystrip { display: flex; gap: 10px; margin: 8px -20px 0; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; } .trystrip::-webkit-scrollbar { display: none; }
 .trystrip button { flex: none; width: 132px; padding: 0 0 8px; border: 0; border-radius: 0; background: var(--stage); color: var(--ink); font-size: 12.5px; font-weight: 600; } .trystrip button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--ink); }
@@ -345,7 +346,7 @@ main { overflow-x: clip; }
     <div class="whybox"><b class="wh">Why this works</b><p id="lkNote" class="lknote" role="status"></p></div>
     <div id="sockBox" class="sockbox" hidden><b class="wh">Socks</b><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div></div>
     <div id="addPc" class="chips add" role="group" aria-label="Add a piece"></div>
-    <div id="swapBox" class="swap" hidden><div class="swh"><h2 id="swapHead"></h2><button id="swapX" class="link" type="button">Close</button></div><div id="swapDo" class="swdo"><button id="swapLk" class="link" type="button"></button><button id="swapEd" class="link" type="button">Edit details</button></div><div id="swapStrip" class="strip"></div><p id="swapNone" class="msg" hidden>Nothing of this type in your wardrobe yet.</p></div>
+    <div id="swapBox" class="swap" hidden><div class="swh"><h2 id="swapHead"></h2><button id="swapX" class="link" type="button">Close</button></div><div id="swapStrip" class="strip"></div><p id="swapNone" class="msg" hidden>Nothing of this type in your wardrobe yet.</p></div>
     <div class="two"><button id="lkGo" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>Shuffle</button><button id="lkWear" class="btn pri" type="button">Wear this</button></div>
     <div class="lkmore"><button id="lkBack" class="link" type="button" hidden>Previous look</button><button id="lkSave" class="link" type="button" aria-expanded="false">Save outfit</button><button id="lkBad" class="link" type="button" aria-expanded="false">Bad match</button><button id="lkDrop" class="link" type="button" hidden></button></div>
     <div id="saveBox" class="news" hidden><p>Where does this outfit fit?</p><div id="saveOcc" class="chips" role="group" aria-label="Occasions"></div><div class="savego"><button id="saveGo" class="btn pri sm" type="button">Save</button><button id="saveNo" class="link" type="button" hidden>Remove it</button></div></div>
@@ -394,6 +395,11 @@ main { overflow-x: clip; }
   <details class="sec" open><summary>Appearance</summary><div class="in">
     <div class="seg" id="themeSeg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
     <p class="msg">Auto follows your device. The theme is set separately on each device.</p>
+  </div></details>
+  <details class="sec" open><summary>Outfits</summary><div class="in">
+    <b class="setl">Bring in clothes I rarely wear</b>
+    <div class="seg" id="rareSeg" role="group" aria-label="Bring in clothes I rarely wear"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div>
+    <p class="msg">Off: Shuffle leans towards what you always wear, just not the same piece two days in a row. Set separately on each device.</p>
   </div></details>
   <details class="sec" open><summary>Your data</summary><div class="in">
     <div class="kv"><span>Saved</span><span id="dataState"></span></div>
@@ -1836,7 +1842,9 @@ function history(day) {
   }); return h;
 }
 var AGAIN = { top: [30, 18, 10, 5], base: [12, 4, 0, 0], bottom: [12, 7, 3, 0], shoes: [4, 2, 0, 0], outer: [3, 1, 0, 0], hat: [4, 2, 0, 0], scarf: [6, 3, 1, 0], belt: [0, 0, 0, 0], tie: [10, 6, 3, 1] };
-function again(it, h) { var g = h[it.id] ? h[it.id].gap : 999, a = AGAIN[it.type] || AGAIN.hat; return g <= 1 ? a[0] : g <= 3 ? a[1] : g <= 6 ? a[2] : g <= 10 ? a[3] : 0; }
+function again(it, h) { var g = h[it.id] ? h[it.id].gap : 999, a = AGAIN[it.type] || AGAIN.hat; if (!rareOn()) return g <= 1 ? a[0] : 0; return g <= 1 ? a[0] : g <= 3 ? a[1] : g <= 6 ? a[2] : g <= 10 ? a[3] : 0; }
+/* Settings: with this off, clothes you always wear come first */
+function rareOn() { return lsGet("fx-rare", true) !== false; }
 /* the usual clothes, and the ones that hang there unworn */
 function usual(it, h) { return !!it.often || (h[it.id] && h[it.id].n >= 4); }
 function rare(it, h) { return !usual(it, h) && (!h[it.id] || h[it.id].gap > 21); }
@@ -1853,7 +1861,7 @@ function scoreLook(l, c, m) {
   var core = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
   var tw = twistOf(l, m.by); if (tw && m.wild) { var tk = tw.slice(0, 12); if (m.wild[tk] == null) m.wild[tk] = (tk === "pale trouser" ? 8 : 16) + Math.random() * 30; s += m.wild[tk]; } else if (tw) s -= 5; /* luck decides which experiment, so they differ */ s += together(l, c, m.by).s * .8;
-  if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
+  if (m.habit && !rareOn()) s += 5 * core.filter(function (x) { return usual(x, m.h); }).length; else if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
   if (m.pair[(l.top || "") + "|" + (l.bottom || "")]) s -= 14;
   return s;
 }
@@ -2000,7 +2008,7 @@ function aboutLook(ids, c) {
     var on = f.length === 1 && f[0].on[0], R = together(ids, c, by).why; R.push(!f.length ? [5, "Only calm colours, so nothing competes."] : f.length === 1 ? [6, (low(f[0]) + (on ? " " + (kindOf(on) ? calls({ type: on.type, kind: on.kind }) : on.type === "outer" ? "jacket" : on.type === "bottom" ? "trousers" : typeName(on.type).toLowerCase()) : "")).replace(/^/, "The ") + (on && (on.type === "shoes" || (on.type === "bottom" && on.kind !== "skirt")) ? " are" : " is") + " the one colour that stands out, the rest stays calm."] : [2, "Two colours that go together: " + listOf(f.slice(0, 2).map(low)) + "."]);
     R.sort(function (a, b) { return b[0] - a[0]; }).slice(0, tw ? 2 : 3).forEach(function (r) { t.push(esc(r[1])); });
   }
-  if (items.some(function (i) { return usual(i, h); })) { var r = l.filter(function (i) { return CORE4.indexOf(i.type) >= 0 && rare(i, h); }); if (r.length && r.length < 3) t.push("You rarely wear the " + esc(listOf(r.map(calls))) + "."); }
+  if (rareOn() && items.some(function (i) { return usual(i, h); })) { var r = l.filter(function (i) { return CORE4.indexOf(i.type) >= 0 && rare(i, h); }); if (r.length && r.length < 3) t.push("You rarely wear the " + esc(listOf(r.map(calls))) + "."); }
   if (c.wet) t.push("Rain is likely from " + pad(c.sky.wet) + ":00.");
   return t.join(" ");
 }
@@ -2083,7 +2091,7 @@ function renderOutfit() {
   var pos = places(ids), html = SLOTS.map(function (s) {
     var it = ids[s] && itemById(ids[s]), p = pos[s], at = p && "left:" + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (p[4] ? ";transform:rotate(" + p[4] + "deg)" : ""); if (!p) return "";
     if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>No ' + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet") + "</span></button>";
-    return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(slotName(s) + ": " + calls(it) + ". Swap or keep") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button>' + (slotOpen !== s && !lock[s] ? "" : '<button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(slotName(s).toLowerCase()) + '" style="left:' + Math.min(99, p[0] + p[2]) + "%;top:" + Math.max(3, p[1] + 2) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>');
+    return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(slotName(s) + ": " + calls(it) + ". Swap, keep or edit") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button>' + (slotOpen === s ? '<div class="pmenu" role="group" aria-label="' + esc(calls(it)) + '" style="left:' + Math.max(25, Math.min(75, p[0] + p[2] / 2)) + "%;top:" + Math.max(7, Math.min(88, p[1] + p[3] / 2)) + '%"><button type="button" data-m="swap">Swap</button><button type="button" data-l="' + s + '"' + pressed(lock[s]) + ">" + (lock[s] ? "Kept" : "Keep") + '</button><button type="button" data-m="edit">Edit</button></div>' : !lock[s] ? "" : '<button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(slotName(s).toLowerCase()) + '" style="left:' + Math.min(99, p[0] + p[2]) + "%;top:" + Math.max(3, p[1] + 2) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>');
   }).join("");
   var sock = paintSocks(ids, c); if (sock) { var q = pos.socks; html += '<button type="button" class="pc sk" style="left:' + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + "%;z-index:" + q[5] + ";transform:rotate(" + q[4] + 'deg)" aria-label="' + sock.n + ' socks. Other colours">' + sockSVG(sock.n, sock.long) + "</button>"; }
   setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
@@ -2091,7 +2099,6 @@ function renderOutfit() {
   $("addPc").hidden = !add.length; setHTML("addPc", add.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(slotOpen === s) + ">+ " + slotName(s) + "</button>"; }).join(""));
   $("swapBox").hidden = !slotOpen;
   if (slotOpen) {
-    $("swapDo").hidden = !ids[slotOpen]; $("swapLk").textContent = lock[slotOpen] ? "Kept. Let go" : "Keep this"; $("swapLk").setAttribute("aria-pressed", !!lock[slotOpen]);
     var r = rankFor(slotOpen, ids, c); $("swapHead").textContent = (ids[slotOpen] ? "Swap the " : slotOpen === "shoes" ? "Add " : slotOpen === "outer" ? "Add an " : "Add a ") + ({ outer: "outer layer", base: "base layer", over: "layer" }[slotOpen] || typeName(slotOpen).toLowerCase());
     setHTML("swapStrip", (ids[slotOpen] && EXTRA.indexOf(slotOpen) >= 0 ? '<button type="button" class="out" data-p="">Leave out</button>' : "") + r.map(function (x) { return '<button type="button" data-p="' + esc(x.it.id) + '"' + pressed(ids[slotOpen] === x.it.id) + ' aria-label="' + esc(calls(x.it)) + '"><img alt="" data-i="' + esc(x.it.id) + '">' + (x.clash ? "<em>Clashes</em>" : x.no ? "<em>" + esc(x.no) + "</em>" : x.off ? "<em>Not for " + { everyday: "everyday", work: "work", out: "going out", dressy: "dressy days" }[c.occ] + "</em>" : "") + "</button>"; }).join(""));
     $("swapNone").hidden = r.length > 0; $("swapStrip").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
@@ -2123,13 +2130,12 @@ $("wxFix").addEventListener("click", function () {
 $("board").addEventListener("click", function (e) {
   if (e.target.closest(".sk")) { $("sockBox").scrollIntoView({ block: "end", behavior: "smooth" }); return; }
   var l = e.target.closest("[data-l]"), b = e.target.closest("[data-s]");
+  var m = e.target.closest("[data-m]"); if (m) { if (m.dataset.m === "swap") bring("swapBox"); else { var it = itemById(nowIds()[slotOpen]); if (it) openItem(it); } return; }
   if (l) change(function (o) { o.lock = Object.assign({}, o.lock); if (o.lock[l.dataset.l]) delete o.lock[l.dataset.l]; else o.lock[l.dataset.l] = 1; });
-  else if (b) { slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); bring("swapBox"); }
+  else if (b) { slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); }
 });
 $("addPc").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); bring("swapBox"); } });
 $("swapStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; remember(); var s = slotOpen; if (!b.dataset.p) slotOpen = null; change(function (o) { if (b.dataset.p) o.ids[s] = b.dataset.p; else { delete o.ids[s]; delete o.lock[s]; } }); });
-$("swapEd").addEventListener("click", function () { var it = itemById(nowIds()[slotOpen]); if (it) openItem(it); });
-$("swapLk").addEventListener("click", function () { var s = slotOpen; if (s) change(function (o) { o.lock = Object.assign({}, o.lock); if (o.lock[s]) delete o.lock[s]; else o.lock[s] = 1; }); });
 $("swapX").addEventListener("click", function () { slotOpen = null; renderAll(); });
 $("lkGo").addEventListener("click", function () { slotOpen = null; saveOpen = null; badOpen = false; deal(false); renderAll(); });
 $("lkBack").addEventListener("click", function () { var p = trail.pop(); if (p) change(function (o) { o.ids = p; }); });
@@ -2304,6 +2310,8 @@ function barColour() { document.querySelector('meta[name="theme-color"]').setAtt
     $("themeSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.th === t)); });
     barColour();
   }
+  function paintRare() { $("rareSeg").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === rareOn())); }); }
+  $("rareSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { lsSet("fx-rare", b.dataset.v === "1"); paintRare(); } }); paintRare();
   $("themeSeg").addEventListener("click", function (e) {
     var b = e.target.closest("[data-th]"); if (!b) return;
     try { if (b.dataset.th === "auto") localStorage.removeItem("fx-theme"); else localStorage.setItem("fx-theme", b.dataset.th); } catch (x) {}
