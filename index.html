@@ -2076,7 +2076,7 @@ function miniLook(l, pos) { return Object.keys(l).map(function (s) { var p = pos
 function tries(occ) { return looks.filter(function (x) { return x.v === "try" && x.ids && (!occ || (x.occ || []).indexOf(occ) >= 0) && NEED.every(function (s) { return live(x.ids)[s]; }); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
 function savedAs(ids) { return tries().find(function (x) { return sameLook(live(x.ids), ids); }); }
 function wornLook(ids) { return wears.some(function (w) { return w.ids && w.id <= todayKey() && sameLook(w.ids, ids); }); }
-/* Max always wears a watch: every outfit gets the one that goes best. Leaving it out by hand still works. */
+/* a watch is always worn: every outfit gets the one that goes best. Leaving it out by hand still works. */
 function withWatch(ids, c) { if (ids.watch || !ids.top || !ids.bottom) return ids; var m = matcher(c), l = choices("watch", c).map(function (i) { var t = Object.assign({}, ids, { watch: i.id }); return [scoreLook(live(t), c, m), t]; }).sort(function (a, b) { return b[0] - a[0]; }); return l.length ? l[0][1] : ids; }
 /* the first time there is a watch: also on the outfits that are ready, planned or passed, not on days that are over */
 function watchAll() {
@@ -2115,8 +2115,8 @@ function places(l) {
   if (!l.outer && !l.over) { p.scarf = [1, 40, 19, 42, 0, 4]; p.tie = [16, 58, 12, 38, 0, 4]; }
   /* accessories go where there is room: beside the trousers first, then on the right */
   var full = ["shoes", "scarf", "tie", "hat", "base", "belt", "socks"].filter(function (s) { return l[s] || s === "socks"; }).map(function (s) { return s === "belt" ? [74, 42, 11, 33] : p[s]; });
-  ["bag"].concat(ACCS.filter(function (s) { return s !== "bag"; })).forEach(function (s) {
-    if (!l[s]) return; var at = null, sizes = s === "bag" ? [24, 18, 14] : [13, 10, 8, 7], free = function (x, y, w) { return !full.some(function (f) { return x < f[0] + f[2] - 1 && f[0] < x + w - 1 && y < f[1] + f[3] - 1 && f[1] < y + w - 1; }); };
+  ["watch", "bag"].concat(ACCS.filter(function (s) { return s !== "bag" && s !== "watch"; })).forEach(function (s) {
+    if (!l[s]) return; var at = null, sizes = s === "watch" ? [27, 24, 20, 16, 12] : s === "bag" ? [24, 18, 14] : [16, 13, 10, 8, 7], free = function (x, y, w) { return !full.some(function (f) { return x < f[0] + f[2] - 1 && f[0] < x + w - 1 && y < f[1] + f[3] - 1 && f[1] < y + w - 1; }); };
     sizes.some(function (w) {
       for (var side = 28; side < 40; side += 10) for (var y = 99 - w; y >= 62; y -= 3) for (var x = 1; x + w <= side; x += 3) if (free(x, y, w)) { at = [x, y, w]; return true; }
       for (y = 16; y < 62; y += 3) if (free(99 - w, y, w)) { at = [99 - w, y, w]; return true; } return false;
