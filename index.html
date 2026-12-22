@@ -125,6 +125,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .tagbar .shead h2 { font-size: 16px; } .tagbar .fld { margin-top: 8px; } .tagbar .fld > legend { margin-bottom: 5px; }
 .tagbar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .tagbar .chips::-webkit-scrollbar { display: none; } .tagbar .chips button { flex: none; }
 .selecting .tabs, .selecting .fab { display: none; } .selecting .grid { padding-bottom: 56dvh; }
+.chips .x { margin-left: 8px; opacity: .6; }
 .chips button.done { font-weight: 600; color: var(--accent); border-color: var(--accent); }
 .chips button:disabled { opacity: .5; cursor: default; }
 .chips button[aria-pressed="mixed"] { border: 1.5px dashed var(--accent); color: var(--accent); }
@@ -312,7 +313,8 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
   <div id="form">
     <div id="edTags"></div>
     <p id="lastTip" class="msg" style="margin-top:12px" hidden></p>
-    <fieldset class="fld" id="colFld"><legend>Colours</legend><div id="colChips" class="chips"></div><p id="colTip" class="msg" style="margin-top:8px"></p></fieldset>
+    <div id="colFld"><fieldset class="fld"><legend>Main colour</legend><div id="colMain" class="chips"></div></fieldset>
+    <fieldset class="fld"><legend>Pattern colours (optional)</legend><div id="colPat" class="chips"></div><p id="colTip" class="msg" style="margin-top:8px" hidden>Stripes, checks, prints or details. Up to 3.</p></fieldset></div>
     <div class="fld" id="nameFld"><label for="fName">Name (optional)</label><input id="fName" class="txt" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></div>
     <button id="saveItem" class="btn pri wide" type="button" disabled>Save to wardrobe</button>
     <button id="useItem" class="btn wide" type="button" style="margin-top:10px" hidden>Make a look with this</button>
@@ -734,7 +736,7 @@ function renderWardrobe() {
   paintFilter();
   var list = items.filter(function (it) { return inFilter(it) || (sel && sel[it.id]); }).sort(function (a, b) { return (b.addedAt || 0) - (a.addedAt || 0); });
   $("fNone").hidden = !has || list.length > 0;
-  var html = list.map(function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"' + (sel ? ' aria-pressed="' + !!sel[it.id] + '"' : "") + '><span class="pic"><img alt=""></span><b>' + esc(it.name || typeName(it.type)) + "</b>" + (missing(it).length ? '<small class="todo">Needs tags</small>' : "<small>" + (it.name ? typeName(it.type) : colsOf(it).map(function (c) { return esc(c.n); }).join(", ") || "&nbsp;") + "</small>") + "</button>"; }).join("");
+  var html = list.map(function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"' + (sel ? ' aria-pressed="' + !!sel[it.id] + '"' : "") + '><span class="pic"><img alt=""></span><b>' + esc(it.name || typeName(it.type)) + "</b>" + (missing(it).length ? '<small class="todo">Needs tags</small>' : "<small>" + (it.name ? typeName(it.type) : esc(colText(it)) || "&nbsp;") + "</small>") + "</button>"; }).join("");
   if (html !== gridHTML) $("grid").innerHTML = gridHTML = html; /* leave the tiles alone when nothing changed, or a tap during sync gets lost */
   $("grid").querySelectorAll(".tile").forEach(function (el, i) { if (list[i].pv) phShow(el.querySelector("img"), phShown(list[i])); });
   phRetry();
@@ -806,7 +808,7 @@ function newCanvas(w, h) { var c = document.createElement("canvas"); c.width = M
 $("edTags").innerHTML = tagsHTML("types");
 function openItem(it, q) {
   if (!it) cutWarm();
-  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pal: false, loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false };
+  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pal: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false };
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it; $("pickLbl").textContent = it ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.name || "" : "";
   $("delItem").hidden = !it; $("delItem").textContent = "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
@@ -1314,24 +1316,24 @@ function readCols(c) {
 function seeCols(me) { if (!me.src || !me.mask || me.colFix) return; var b = maskBox(me.mask, 0); if (!b) return; var k = 240 / Math.max(b[2], b[3]); me.cols = readCols(cutTo(b, b[2] * k, b[3] * k)) || me.cols; }
 /* the colours that count: the main one first, then the others that cover enough of it */
 function colsOf(it) { return (it.cols || []).filter(function (c, i) { return !i || c.p >= .18; }); }
+function colText(it) { var n = colsOf(it).map(function (c) { return c.n; }), p = n.slice(1).map(function (x) { return x.toLowerCase(); }); return (n[0] || "") + (p.length ? " with " + (p.length > 1 ? p.slice(0, -1).join(", ") + " and " : "") + p[p.length - 1] : ""); }
 var SHARE = [[1], [.65, .35], [.5, .28, .22], [.4, .22, .2, .18]];
 function setCols(list) { ed.cols = list.map(function (c, i) { return { c: c.c, n: c.n, p: SHARE[list.length - 1][i] }; }); ed.colFix = true; }
-function paintCols() {
-  $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return; var mine = colsOf(ed), at = function (n) { return mine.findIndex(function (c) { return c.n === n; }); };
-  var dot = function (c, n, on, i, more) { return '<button type="button" data-c="' + i + '" aria-pressed="' + on + '"><i class="sw" style="background:' + (/^#[0-9a-f]{6}$/i.test(c) ? c : "#888") + '"></i>' + esc(n) + (more || "") + "</button>"; };
-  $("colChips").innerHTML = ed.pal ? PAL.filter(function (p) { return !p.alias; }).map(function (p, i) { return dot(p.c, p.n, at(p.n) >= 0, i, at(p.n) === 0 && mine.length > 1 ? " · main" : ""); }).join("") + '<button type="button" data-c="close" class="done">Done</button>' :
-    mine.map(function (c, i) { return dot(c.c, c.n, !i, "m" + i, !i && mine.length > 1 ? " · main" : ""); }).join("") + '<button type="button" data-c="open">Add or change</button>';
-  $("colTip").textContent = ed.pal ? "Tap every colour in it, up to 4. The first one is the main colour. Tap a colour again to take it off." : mine.length > 1 ? "Tap another colour to make it the main one." : ""; 
+function paintCols() { /* ed.pal = which list is open: "main", "pat" or none */
+  $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return; var mine = colsOf(ed), pat = mine.slice(1), has = function (n) { return pat.some(function (c) { return c.n === n; }); };
+  var dot = function (c, on, i, more) { return '<button type="button" data-c="' + i + '"' + (on == null ? "" : ' aria-pressed="' + on + '"') + '><i class="sw" style="background:' + (/^#[0-9a-f]{6}$/i.test(c.c) ? c.c : "#888") + '"></i>' + esc(c.n) + (more || "") + "</button>"; };
+  var all = function (on, skip) { return PAL.map(function (p, i) { return p.alias || p.n === skip ? "" : dot(p, on(p.n), i); }).join(""); };
+  $("colMain").innerHTML = ed.pal === "main" ? all(function (n) { return n === mine[0].n; }) : dot(mine[0], true, "main") + '<button type="button" data-c="main">Change</button>';
+  $("colPat").innerHTML = ed.pal === "pat" ? all(has, mine[0].n) + '<button type="button" data-c="close" class="done">Done</button>' :
+    pat.map(function (c, i) { return dot(c, null, "x" + (i + 1), '<span class="x" aria-label="remove">×</span>'); }).join("") + '<button type="button" data-c="pat">' + (pat.length ? "Add or change" : "Add") + "</button>";
+  $("colTip").hidden = ed.pal !== "pat";
 }
-$("colChips").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-c]"); if (!b || !ed || !ed.cols) return; var k = b.dataset.c, mine = colsOf(ed), p = PAL[k];
-  if (k === "open") ed.pal = true; else if (k === "close") ed.pal = false;
-  else if (k[0] === "m") { var i = Number(k.slice(1)); if (i) setCols([mine[i]].concat(mine.filter(function (c, j) { return j !== i; }))); }
-  else if (p) {
-    var had = mine.some(function (c) { return c.n === p.n; });
-    if (had && mine.length === 1) toast("It needs at least one colour. Tap the right one first."); else if (!had && mine.length === 4) toast("Up to 4 colours. Take one off first.");
-    else setCols(had ? mine.filter(function (c) { return c.n !== p.n; }) : mine.concat({ c: p.c, n: p.n }));
-  }
+$("colFld").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-c]"); if (!b || !ed || !ed.cols) return; var k = b.dataset.c, mine = colsOf(ed), pat = mine.slice(1), p = PAL[k], not = function (c) { return c.n !== p.n; };
+  if (k === "main" || k === "pat") ed.pal = k; else if (k === "close") ed.pal = "";
+  else if (k[0] === "x") setCols(mine.filter(function (c, i) { return i !== Number(k.slice(1)); }));
+  else if (p && ed.pal === "main") { if (p.n !== mine[0].n) setCols([{ c: p.c, n: p.n }].concat(pat.filter(not))); ed.pal = ""; }
+  else if (p) { if (!pat.every(not)) setCols([mine[0]].concat(pat.filter(not))); else if (pat.length === 3) toast("Up to 3 pattern colours. Take one off first."); else setCols(mine.concat({ c: p.c, n: p.n })); }
   paintCols();
 });
 /* items saved before Fitbox read colours, or restored without them */
@@ -1365,7 +1367,7 @@ function tone(it) { /* what the rules need to know about an item's colours */
     var n = parseInt(String(c.c).slice(1), 16) || 0, l = [0, 0, 0]; toLab(n >> 16, n >> 8 & 255, n & 255, l);
     var ch = Math.hypot(l[1], l[2]); return { n: c.n, main: !i, l: l, ch: ch, h: (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360, calm: CALM.indexOf(c.n) >= 0 || ch < 9 };
   });
-  return tones[it.id] = { k: k, all: all, acc: all.filter(function (c) { return !c.calm; }), pat: all.length > 1 && far(all[0].l, all[1].l) > 22 };
+  return tones[it.id] = { k: k, all: all, acc: all.filter(function (c) { return !c.calm; }), pat: all.some(function (c) { return far(all[0].l, c.l) > 22; }) };
 }
 function hueGap(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
 /* 0 = the two colours sit well together, 1 = they fight. Pale and dull colours never fight much. */
@@ -1391,6 +1393,12 @@ function duo(a, b) { /* points for two items worn together. Mixed styles are fin
   if (t === "bottom+shoes" && (a.type === "shoes" ? x : y).n.indexOf("rown") > 0 && (a.type === "shoes" ? y : x).n === "Black") s -= 6;
   return s;
 }
+/* does one item pick up a colour from the other's pattern, like blue trousers with a white jacket that has blue in it? */
+function picks(a, b) {
+  if (a.type === "base" || b.type === "base") return 0; var A = tone(a).all, B = tone(b).all;
+  var hit = function (pat, x) { return pat.slice(1).reduce(function (v, c) { return Math.max(v, c.n === x.n || far(c.l, x.l) < 14 || (Math.min(c.ch, x.ch) > 12 && hueGap(c.h, x.h) < 22) ? (x.ch < 9 ? .5 : 1) : 0); }, 0); }; /* black, white and grey go with everything, so matching them says less */
+  return A.length && B.length ? Math.max(hit(A, B[0]), hit(B, A[0])) : 0;
+}
 /* groups the accents of a look by colour family. One clear accent is the favourite, then all calm. */
 function accents(list) {
   var fam = []; list.forEach(function (it) {
@@ -1415,11 +1423,12 @@ function rare(it, h) { return !usual(it, h) && (!h[it.id] || h[it.id].gap > 21);
 function lookKey(l) { return CORE4.map(function (s) { return l[s] || "-"; }).join("|"); }
 /* c = {day, occ, band, wet} */
 function scoreLook(l, c, m) {
-  var list = Object.keys(l).map(function (s) { return m.by[l[s]]; }).filter(Boolean), s = 0, i, j, D = DRESS[c.band];
+  var list = Object.keys(l).map(function (s) { return m.by[l[s]]; }).filter(Boolean), s = 0, pick = 0, i, j, D = DRESS[c.band];
   for (i = 0; i < list.length; i++) {
     var it = list[i]; s += D[it.type] && it.warm ? D[it.type][it.warm - 1] : 0; s -= again(it, m.h); if (!(it.occ || []).length) s -= 3; if ((m.bad1[it.id] || 0) > 2) s -= 3;
-    for (j = i + 1; j < list.length; j++) { var k = it.id < list[j].id ? it.id + "|" + list[j].id : list[j].id + "|" + it.id; if (m.duo[k] == null) m.duo[k] = duo(it, list[j]) - 9 * Math.min(2, m.bad2[k] || 0); s += m.duo[k]; }
+    for (j = i + 1; j < list.length; j++) { var k = it.id < list[j].id ? it.id + "|" + list[j].id : list[j].id + "|" + it.id; if (m.duo[k] == null) { m.duo[k] = duo(it, list[j]) - 9 * Math.min(2, m.bad2[k] || 0); m.pick[k] = picks(it, list[j]); } s += m.duo[k]; pick += m.pick[k]; }
   }
+  s += 8 * Math.min(1.5, pick); /* picking up a pattern colour once looks planned, everywhere looks like a uniform */
   var w = accents(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
   var core = CORE4.map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
@@ -1430,7 +1439,7 @@ function scoreLook(l, c, m) {
 function clashIn(l, m) { var a = Object.keys(l).filter(function (s) { return s !== "base"; }).map(function (s) { return m.by[l[s]]; }).filter(Boolean); for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) if (clashes(a[i], a[j])) return [a[i], a[j]]; return null; }
 /* everything the scoring looks up, collected once per question */
 function matcher(c) {
-  var m = { by: {}, duo: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, habit: false };
+  var m = { by: {}, duo: {}, pick: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, habit: false };
   items.forEach(function (i) { m.by[i.id] = i; }); m.outer = c.band !== "hot" && choices("outer", c).length > 0;
   m.habit = items.filter(function (i) { return CORE4.indexOf(i.type) >= 0 && usual(i, m.h); }).length > 1;
   wears.forEach(function (w) { if (w.ids && w.id !== c.day && Math.abs(dayDiff(c.day, w.id)) <= 14) m.pair[(w.ids.top || "") + "|" + (w.ids.bottom || "")] = 1; });
