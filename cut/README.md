@@ -6,3 +6,4 @@ Runs on the device; photos are not sent anywhere for this.
 - `small.json`: byte changes that turn the model from 1024 to 768 pixels, for devices without enough memory.
 - `ort*`: [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.21.0 (MIT).
 - `worker.js`: loads the model, runs it and tidies the result.
+- `frame.html`: the hidden page the worker runs in. `sw.js` isolates it, so Chrome can use up to four processor cores.

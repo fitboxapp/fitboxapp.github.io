@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Fitbox cut-out</title>
+<script>
+/* A hidden page around worker.js. sw.js isolates this page only, which lets the worker use several processor cores
+   without touching the Google sign-in window on the main page. */
+var w = new Worker("worker.js"), me = location.origin;
+w.onmessage = function (e) { parent.postMessage({ cut: e.data }, me, e.data.mask ? [e.data.mask.buffer] : []); };
+w.onerror = function () { parent.postMessage({ cut: { error: "run" } }, me); };
+addEventListener("message", function (e) { if (e.origin === me && e.data.size) w.postMessage(e.data, e.data.px ? [e.data.px.buffer] : []); });
+</script>

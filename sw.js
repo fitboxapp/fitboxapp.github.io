@@ -1,10 +1,10 @@
 /* Fitbox offline support.
    The app shell is cached so it opens without signal; your wardrobe itself is kept offline by Firebase. */
-const VERSION = "fitbox-v2";
+const VERSION = "fitbox-v3";
 const SHELL = `${VERSION}-shell`, ASSETS = `${VERSION}-assets`;
-/* the cut-out model is 57 MB: its own cache, so app updates don't download it again. Rename it when a file in cut/ changes. */
+/* the cut-out model and its engine are 57 MB: their own cache, so app updates don't download them again. Rename it when one of those files changes. */
 const CUT = "fitcut-1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./favicon-32.png"];
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./favicon-32.png", "./cut/frame.html", "./cut/worker.js"];
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/"; /* same version as FB_VER in index.html */
 const LIBS = ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"].map(f => FB + f);
 
@@ -22,14 +22,15 @@ self.addEventListener("activate", e => {
     .then(() => self.clients.claim()));
 });
 
+const isApp = req => req.mode === "navigate" && !req.url.includes("/cut/");
 async function networkFirst(req) {
   const c = await caches.open(SHELL);
   try {
     const res = await fetch(req);
-    if (res && res.ok) c.put(req.mode === "navigate" ? "./index.html" : req, res.clone());
+    if (res && res.ok) c.put(isApp(req) ? "./index.html" : req, res.clone());
     return res;
   } catch (e) {
-    return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" && await c.match("./index.html")) || Response.error();
+    return (await c.match(req, { ignoreSearch: true })) || (isApp(req) && await c.match("./index.html")) || Response.error();
   }
 }
 
@@ -51,12 +52,19 @@ async function cutFile(e, req) {
   return res;
 }
 
+/* Isolating the hidden cut-out page lets it use several processor cores (Chrome; other browsers ignore this header) */
+function isolated(res) {
+  if (!res.ok) return res;
+  const h = new Headers(res.headers); h.set("Document-Isolation-Policy", "isolate-and-credentialless");
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   // The page and its own files: try the network so updates arrive, fall back to the cache offline
-  if (url.origin === self.location.origin && url.pathname.startsWith("/cut/")) { e.respondWith(cutFile(e, req)); return; }
+  if (url.origin === self.location.origin && url.pathname.startsWith("/cut/")) { e.respondWith((/\/(frame\.html|worker\.js)$/.test(url.pathname) ? networkFirst(req) : cutFile(e, req)).then(isolated)); return; }
   if (url.origin === self.location.origin) { e.respondWith(networkFirst(req)); return; }
   // Fonts and the Firebase library never change for a given URL
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" ||

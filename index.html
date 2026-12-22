@@ -99,6 +99,12 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
 .editing .stage canvas { touch-action: none; cursor: crosshair; }
 .stage .pick { display: flex; flex-direction: column; gap: 10px; padding: 20px; text-align: center; position: absolute; inset: 0; justify-content: center; background: var(--card); }
 .stage .busy { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 11px 13px; border-radius: 13px; background: var(--card); border: 1px solid var(--line); font-size: 13.5px; }
+.cmp { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--card); }
+.cmp button { position: relative; min-width: 0; padding: 0 0 38px; border: 0; background: var(--stage); }
+.cmp button + button { border-left: 1px solid var(--line); }
+.cmp canvas { position: absolute; left: 6%; top: 10px; width: 88%; height: calc(100% - 58px); object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40,30,20,.28)); }
+.cmp span { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 7px 4px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.cmp button[aria-pressed="true"] span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .bar { height: 5px; margin-top: 8px; border-radius: 9px; background: var(--ghost); overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 9px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
@@ -210,12 +216,13 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
 <dialog id="dlg" class="sheet" aria-labelledby="dlgTitle">
   <div class="shead"><button id="dlgCancel" class="link" type="button">Cancel</button><h2 id="dlgTitle">New item</h2><button id="edDone" class="link end" type="button" hidden>Done</button></div>
   <div class="stage"><canvas id="cv" hidden></canvas>
+    <div id="cmp" class="cmp" role="group" aria-label="Which picture to use" hidden><button type="button" data-use="0"><canvas id="cvA"></canvas><span>Original</span></button><button type="button" data-use="1"><canvas id="cvB"></canvas><span>Tidied up</span></button></div>
     <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick">Choose a photo</label></div>
     <div id="busy" class="busy" role="status" hidden><span id="busyMsg"></span><div id="busyBar" class="bar"><i></i></div></div>
   </div>
   <input id="fCam" class="sr" type="file" accept="image/*" capture="environment" tabindex="-1"><input id="fPick" class="sr" type="file" accept="image/*" tabindex="-1">
   <p id="cutMsg" class="msg bad" role="status" style="margin-top:10px"></p>
-  <div id="picTools" class="tools" hidden><button id="edOpen" class="btn sm" type="button">Erase or fix edges</button><button id="retake" class="btn sm" type="button">Other photo</button><button id="cutAgain" class="btn sm" type="button" hidden>Try again</button><button id="keepBg" class="btn sm" type="button" hidden>Keep the background</button></div>
+  <div id="picTools" class="tools" hidden><button id="tidyBtn" class="btn sm" type="button">Tidy up</button><button id="edOpen" class="btn sm" type="button">Erase or fix edges</button><button id="retake" class="btn sm" type="button">Other photo</button><button id="cutAgain" class="btn sm" type="button" hidden>Try again</button><button id="keepBg" class="btn sm" type="button" hidden>Keep the background</button></div>
   <div id="edTools" class="tools" hidden>
     <div class="seg" id="edMode" role="group" aria-label="Brush"><button type="button" data-m="erase" aria-pressed="true">Erase</button><button type="button" data-m="back" aria-pressed="false">Bring back</button></div>
     <button id="edUndo" class="btn sm" type="button" disabled>Undo</button>
@@ -275,6 +282,11 @@ function phForget(id) { if (phUrl[id]) { URL.revokeObjectURL(phUrl[id].url); del
 function phDrop(ids) { ids.forEach(phForget); return phDo("readwrite", function (o) { ids.forEach(function (id) { o.delete(id); }); return {}; }).catch(function () {}); }
 function phClear() { Object.keys(phUrl).forEach(phForget); return phDo("readwrite", function (o) { return o.clear(); }).catch(function () {}); }
 /* the photo for an item: this device first, then the account. null = not there (yet) */
+/* A tidied picture is a second one, "{item id}-t" with version tv; the original is always kept. it.tidy = show the tidied one. */
+function phOrig(it) { return { id: it.id, pv: it.pv }; }
+function phTidy(it) { return { id: it.id + "-t", pv: it.tv }; }
+function phShown(it) { return it.tidy && it.tv ? phTidy(it) : phOrig(it); }
+function phAll(it) { return (it.pv ? [phOrig(it)] : []).concat(it.tv ? [phTidy(it)] : []); }
 function phLoad(it) {
   return phGet(it.id).then(function (r) {
     if (r && r.pv === it.pv) return r.blob;
@@ -297,9 +309,9 @@ function phShow(img, it) {
 }
 /* an item can arrive before its photo has: look again for a while */
 var phTries = 0, phT = null;
-function phRetry() { clearTimeout(phT); if (phTries < 8) phT = setTimeout(function () { phTries++; if (document.querySelector("#grid img:not([src])")) renderAll(); }, 2000 * Math.pow(1.6, phTries)); }
+function phRetry() { clearTimeout(phT); if (phTries < 8) phT = setTimeout(function () { phTries++; if (view === "wardrobe" && document.querySelector("#grid img:not([src])")) renderAll(); }, 2000 * Math.pow(1.6, phTries)); }
 function phPush(list) {
-  list.forEach(function (it) {
+  list.reduce(function (a, it) { return a.concat(phAll(it)); }, []).forEach(function (it) {
     phGet(it.id).then(function (r) {
       if (!r || r.up || r.pv !== it.pv || !cloud) return;
       return r.blob.arrayBuffer().then(function (b) {
@@ -394,7 +406,7 @@ function cloudSet(name, objs) {
 function cloudDel(name, ids) {
   var col = cloud.cols[name];
   for (var i = 0; i < ids.length; i += 400) { var b = fbDb.batch(); ids.slice(i, i + 400).forEach(function (id) { b.delete(col.doc(id)); }); b.commit().catch(saveFailed); }
-  if (name === "items") ids.forEach(function (id) { cloud.photos.doc(id).delete().catch(function () {}); });
+  if (name === "items") ids.forEach(function (id) { [id, id + "-t"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); });
   noteDeleted(name, ids);
 }
 function fullSync(name) {
@@ -568,17 +580,35 @@ function renderAll() {
 /* ---------- Wardrobe ---------- */
 var TYPES = [["top", "Top"], ["bottom", "Bottom"], ["shoes", "Shoes"], ["outer", "Outer"], ["base", "Base"], ["hat", "Hat"], ["belt", "Belt"], ["scarf", "Scarf"], ["tie", "Tie"]];
 function typeName(t) { var x = TYPES.find(function (y) { return y[0] === t; }); return x ? x[1] : "Item"; }
+var gridHTML = "";
 function renderWardrobe() {
   var has = items.length > 0; $("grid").hidden = !has; $("rack").hidden = $("wdEmpty").hidden = has;
   var list = items.slice().sort(function (a, b) { return (b.addedAt || 0) - (a.addedAt || 0); });
-  $("grid").innerHTML = list.map(function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"><span class="pic"><img alt=""></span><b>' + esc(it.name || typeName(it.type)) + "</b><small>" + (it.name ? typeName(it.type) : "&nbsp;") + "</small></button>"; }).join("");
-  $("grid").querySelectorAll(".tile").forEach(function (el, i) { if (list[i].pv) phShow(el.querySelector("img"), list[i]); });
+  var html = list.map(function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"><span class="pic"><img alt=""></span><b>' + esc(it.name || typeName(it.type)) + "</b><small>" + (it.name ? typeName(it.type) : "&nbsp;") + "</small></button>"; }).join("");
+  if (html !== gridHTML) $("grid").innerHTML = gridHTML = html; /* leave the tiles alone when nothing changed, or a tap during sync gets lost */
+  $("grid").querySelectorAll(".tile").forEach(function (el, i) { if (list[i].pv) phShow(el.querySelector("img"), phShown(list[i])); });
   phRetry();
 }
 
 /* ---------- Background cut-out (runs on this device, see cut/README.md) ---------- */
-var cutW = null, cutIdle = null, cutJob = null;
-function cutStop() { if (cutW) cutW.terminate(); cutW = null; clearTimeout(cutIdle); if (cutJob) { var j = cutJob; cutJob = null; try { localStorage.removeItem("fx-cutrun"); } catch (e) {} j.rej(new Error("stopped")); } }
+var cutW = null, cutIdle = null, cutJob = null, cutDog = null;
+/* The worker lives in a hidden page of its own, which may use several processor cores (see cut/frame.html) */
+function cutOpen() {
+  var f = document.createElement("iframe"), w = { onmessage: null }, up = false, wait = [];
+  function hear(e) { if (e.source === f.contentWindow && e.origin === location.origin && e.data && e.data.cut && w.onmessage) w.onmessage({ data: e.data.cut }); }
+  function send(d) { f.contentWindow.postMessage(d, location.origin, d.px ? [d.px.buffer] : []); }
+  w.postMessage = function (d) { if (up) send(d); else wait.push(d); };
+  w.terminate = function () { window.removeEventListener("message", hear); f.remove(); };
+  f.onload = function () { up = true; wait.splice(0).forEach(send); };
+  window.addEventListener("message", hear); f.hidden = true; f.title = "Cut-out"; f.src = "cut/frame.html"; document.body.appendChild(f);
+  return w;
+}
+/* First time on this device: start the big download as soon as the Add window opens, not after the photo is taken */
+function cutWarm() {
+  if (cutW || lsGet("fx-cutgot", 0)) return;
+  cutW = cutOpen(); cutW.postMessage({ size: 768 }); clearTimeout(cutIdle); cutIdle = setTimeout(cutStop, 900000);
+}
+function cutStop() { clearTimeout(cutDog); if (cutW) cutW.terminate(); cutW = null; clearTimeout(cutIdle); if (cutJob) { var j = cutJob; cutJob = null; try { localStorage.removeItem("fx-cutrun"); } catch (e) {} j.rej(new Error("stopped")); } }
 /* If the browser closed Fitbox in the middle of a cut-out (out of memory), use the lighter version from then on */
 (function () { if (lsRaw("fx-cutrun")) { lsSet("fx-cutsize", 768); try { localStorage.removeItem("fx-cutrun"); } catch (e) {} } })();
 function cutOut(src, onStep) {
@@ -589,13 +619,16 @@ function cutOut(src, onStep) {
       var c = document.createElement("canvas"); c.width = c.height = size;
       var x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, size, size);
       var px = x.getImageData(0, 0, size, size).data;
-      if (!cutW) cutW = new Worker("cut/worker.js");
+      if (!cutW) cutW = cutOpen();
       clearTimeout(cutIdle); cutJob = { rej: rej };
-      function end() { cutJob = null; try { localStorage.removeItem("fx-cutrun"); } catch (e) {} cutIdle = setTimeout(cutStop, 90000); }
+      function end() { cutJob = null; clearTimeout(cutDog); try { localStorage.removeItem("fx-cutrun"); } catch (e) {} cutIdle = setTimeout(cutStop, 90000); }
       cutW.onmessage = function (e) {
         var d = e.data;
-        if (d.load != null) onStep(d.load < 1 ? "load" : "start", d.load);
-        else if (d.run) { lsSet("fx-cutrun", 1); onStep("run"); }
+        if (d.load != null) { if (d.load === 1) lsSet("fx-cutgot", 1); onStep(d.load < 1 ? "load" : "start", d.load); }
+        else if (d.run) {
+          lsSet("fx-cutrun", 1); onStep("run");
+          cutDog = setTimeout(function () { end(); cutStop(); rej(new Error("run")); }, 180000); /* the hidden page can run out of memory without a word */
+        }
         else if (d.empty) { end(); rej(new Error("empty")); }
         else if (d.error) { end(); rej(new Error(d.error)); }
         else {
@@ -604,8 +637,7 @@ function cutOut(src, onStep) {
           m.getContext("2d").putImageData(im, 0, 0); res(m);
         }
       };
-      cutW.onerror = function () { end(); cutStop(); rej(new Error("run")); };
-      cutW.postMessage({ size: size, px: px }, [px.buffer]);
+      cutW.postMessage({ size: size, px: px });
     });
   }
   return run().catch(function (e) {
@@ -620,20 +652,24 @@ var ed = null, cv = $("cv");
 function newCanvas(w, h) { var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
 $("types").innerHTML = TYPES.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + t[1] + "</button>"; }).join("");
 function openItem(it) {
-  ed = { it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0 };
+  if (!it) cutWarm();
+  ed = { it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false };
   $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.name || "" : "";
   $("delItem").hidden = !it; $("delItem").textContent = "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
   paintEd(); $("dlg").showModal(); $("dlg").scrollTop = 0;
   if (it && it.pv) { var me = ed; phLoad(it).then(function (b) { return b && ed === me ? readPhoto(b) : null; }).then(function (c) {
     if (!c || ed !== me || me.src) return; me.src = c; me.saved = true; me.mask = newCanvas(c.width, c.height); me.mask.getContext("2d").drawImage(c, 0, 0); me.box = [0, 0, c.width, c.height]; paintEd();
+    if (it.tv) return phLoad(phTidy(it)).then(function (t) { return t ? readPhoto(t) : null; }).then(function (t) { if (t && ed === me && !me.dirty && !me.tidy) { me.tidy = t; paintEd(); } });
   }).catch(function () {}); }
 }
-function closeItem() { if (cutJob) cutStop(); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
+function closeItem() { if (ed && ed.ctl) ed.ctl.abort(); if (cutJob) cutStop(); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
 function paintEd() {
   var ok = !!(ed.src && ed.mask), busy = !!ed.job;
   $("dlg").classList.toggle("editing", ed.brush);
   $("pick").hidden = !!ed.src || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
   $("picTools").hidden = ed.brush || busy || !(ed.src || (ed.it && ed.it.pv)); $("edOpen").hidden = !ok; $("cutAgain").hidden = $("keepBg").hidden = ok || !ed.src;
+  $("tidyBtn").hidden = !ok || !TIDY_URL; $("tidyBtn").textContent = ed.tidy ? "Tidy up again" : "Tidy up";
+  $("cmp").hidden = !(ok && ed.tidy) || ed.brush || busy; if (!$("cmp").hidden) paintCmp();
   $("edTools").hidden = $("edDone").hidden = !ed.brush; $("form").hidden = ed.brush; $("dlgCancel").style.visibility = ed.brush ? "hidden" : ""; $("edUndo").disabled = !ed.undo.length;
   /* a saved cut-out has no background left to bring back */
   $("edMode").hidden = !!ed.saved;
@@ -665,6 +701,46 @@ function maskBox(mask, gap) {
   var x0 = Math.max(0, l * sx - g), y0 = Math.max(0, t * sy - g), x1 = Math.min(mask.width, (r + 1) * sx + g), y1 = Math.min(mask.height, (b + 1) * sy + g);
   return [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)];
 }
+/* After erasing something big, specks and faint edges of it stay behind. They are hard to see but kept the picture as wide as before,
+   so the garment looked small. Drops bits that aren't attached to a piece of at least 4% of the biggest one. True if anything went. */
+function dropBits(mask) {
+  var k = Math.min(1, 512 / Math.max(mask.width, mask.height)), c = newCanvas(mask.width * k, mask.height * k), w = c.width, h = c.height, x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(mask, 0, 0, w, h);
+  var im = x.getImageData(0, 0, w, h), d = im.data, n = w * h, lab = new Int32Array(n), area = [0], i, p, q, px, py, a, b;
+  for (i = 0; i < n; i++) {
+    if (lab[i] || d[i * 4 + 3] < 60) continue;
+    var id = area.length, st = [i]; lab[i] = id; area.push(0);
+    while (st.length) {
+      p = st.pop(); area[id]++; px = p % w; py = (p - px) / w;
+      for (b = -1; b < 2; b++) for (a = -1; a < 2; a++) { q = p + b * w + a; if (px + a >= 0 && px + a < w && py + b >= 0 && py + b < h && !lab[q] && d[q * 4 + 3] >= 60) { lab[q] = id; st.push(q); } }
+    }
+  }
+  var big = area.reduce(function (m, v) { return Math.max(m, v); }, 0), keep = new Uint8Array(n), gone = false; if (!big) return false;
+  for (i = 0; i < n; i++) if (lab[i] && area[lab[i]] >= big * .04) {
+    px = i % w; py = (i - px) / w;
+    for (b = Math.max(0, py - 2); b <= Math.min(h - 1, py + 2); b++) for (a = Math.max(0, px - 2); a <= Math.min(w - 1, px + 2); a++) keep[b * w + a] = 1;
+  }
+  for (i = 0; i < n; i++) { if (!keep[i] && d[i * 4 + 3]) gone = true; d[i * 4 + 3] = keep[i] ? 255 : 0; }
+  if (!gone) return false;
+  x.putImageData(im, 0, 0); var m = mask.getContext("2d"); m.globalCompositeOperation = "destination-in"; m.drawImage(c, 0, 0, mask.width, mask.height); m.globalCompositeOperation = "source-over"; return true;
+}
+/* Once per device: crop pictures that were saved before dropBits existed */
+function recropSaved() {
+  if (lsGet("fx-recrop", 0)) return;
+  items.reduce(function (job, it) {
+    return job.then(function () { return it.pv && !it.tv ? phGet(it.id) : null; }).then(function (r) {
+      if (!r || r.pv !== it.pv) return;
+      return readPhoto(r.blob).then(function (c) {
+        if (!dropBits(c)) return; var b = maskBox(c, .01); if (!b || b[2] * b[3] > .85 * c.width * c.height) return;
+        return shrink(900, c).then(function (blob) {
+          var o = itemById(it.id), now = Date.now(); if (!o || o.pv !== it.pv || (ed && ed.it && ed.it.id === it.id)) return;
+          o = clean(o); o.pv = now; return phSet({ id: o.id, pv: now, blob: blob, up: false }).then(function () { put("items", o); });
+        });
+      });
+    });
+  }, Promise.resolve()).then(function () { if (items.length) lsSet("fx-recrop", 1); }).catch(function () {});
+}
+setTimeout(recropSaved, 3000);
 function readPhoto(file) {
   return new Promise(function (res, rej) {
     var u = URL.createObjectURL(file), i = new Image();
@@ -677,14 +753,14 @@ function takePhoto(file) {
   var me = ed, seq = ++me.seq; $("cutMsg").textContent = "";
   readPhoto(file).then(function (c) {
     if (ed !== me || me.seq !== seq) return;
-    me.src = c; me.mask = null; me.saved = false; me.dirty = true; me.undo = []; runCut();
+    me.src = c; me.mask = null; me.saved = false; me.dirty = true; me.undo = []; dropTidy(); runCut();
   }, function () { if (ed === me) $("cutMsg").textContent = "This photo couldn't be opened. Try another one, or take it with the camera here."; });
 }
 function runCut() {
   var me = ed, seq = ++me.seq; me.job = seq; me.mask = null; $("cutMsg").textContent = ""; busyBar("Getting ready…", null); paintEd();
   cutOut(me.src, function (step, part) {
     if (ed !== me || me.seq !== seq) return;
-    if (step === "load") busyBar("Getting the cut-out tool. This happens once.", part); else busyBar(step === "run" ? "Cutting out the background…" : "Starting the cut-out tool…", null);
+    if (step === "load") busyBar("Getting the cut-out tool (57 MB). Only the first time on this device.", part); else busyBar(step === "run" ? "Cutting out the background…" : "Starting the cut-out tool…", null);
   }).then(function (m) {
     if (ed !== me || me.seq !== seq) return;
     me.mask = newCanvas(me.src.width, me.src.height); var x = me.mask.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, me.mask.width, me.mask.height);
@@ -700,10 +776,88 @@ $("retake").addEventListener("click", function () { $("cutMsg").textContent = ""
 $("cutAgain").addEventListener("click", runCut);
 $("keepBg").addEventListener("click", function () { ed.mask = newCanvas(ed.src.width, ed.src.height); ed.mask.getContext("2d").fillRect(0, 0, ed.mask.width, ed.mask.height); ed.box = [0, 0, ed.src.width, ed.src.height]; $("cutMsg").textContent = ""; paintEd(); });
 
+/* ---------- Tidy up: a small AI on Cloudflare makes a neat product photo of the cut-out (see worker/) ---------- */
+var TIDY_URL = ""; /* empty = button hidden */
+function dropTidy() { ed.tidy = null; ed.tidyNew = false; ed.useTidy = false; }
+function fit(c, pic) { var b = maskBox(pic, .01) || [0, 0, pic.width, pic.height], k = Math.min(1, 700 / Math.max(b[2], b[3])); c.width = Math.max(1, Math.round(b[2] * k)); c.height = Math.max(1, Math.round(b[3] * k)); c.getContext("2d").drawImage(pic, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height); }
+function paintCmp() {
+  fit($("cvA"), cutTo([0, 0, ed.src.width, ed.src.height], ed.src.width, ed.src.height)); fit($("cvB"), ed.tidy);
+  $("cmp").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.use === "1") === ed.useTidy)); });
+}
+$("cmp").addEventListener("click", function (e) { var b = e.target.closest("[data-use]"); if (b) { ed.useTidy = b.dataset.use === "1"; paintCmp(); } });
+/* only the cut-out is sent, on plain grey, never the whole photo. A hand left in the cut-out does go along. */
+function onGrey(box, size, pad) {
+  var c = newCanvas(size, size), x = c.getContext("2d"), k = size * (1 - pad) / Math.max(box[2], box[3]), w = Math.max(1, Math.round(box[2] * k)), h = Math.max(1, Math.round(box[3] * k));
+  x.fillStyle = "#E8E8E8"; x.fillRect(0, 0, size, size); x.imageSmoothingQuality = "high"; x.drawImage(cutTo(box, w, h), Math.round((size - w) / 2), Math.round((size - h) / 2)); return c;
+}
+/* a close-up of the fabric helps the AI keep the pattern: a square fully inside the garment, preferring the chest, below the collar */
+function closeUp(b) {
+  var side = Math.round(Math.min(b[2], b[3]) * .3), best = null, top = 0, c = newCanvas(24, 24), x = c.getContext("2d", { willReadFrequently: true });
+  if (side < 60) return null;
+  [[.62, .45], [.38, .45], [.5, .5], [.62, .35], [.38, .35], [.35, .65], [.65, .65], [.5, .3]].forEach(function (p) {
+    var q = [Math.round(b[0] + b[2] * p[0] - side / 2), Math.round(b[1] + b[3] * p[1] - side / 2), side, side]; x.clearRect(0, 0, 24, 24); x.drawImage(ed.mask, q[0], q[1], side, side, 0, 0, 24, 24);
+    var d = x.getImageData(0, 0, 24, 24).data, s = 0; for (var i = 3; i < d.length; i += 4) s += d[i];
+    if (s > top + 255) { top = s; best = q; }
+  });
+  return best && top > 24 * 24 * 255 * .97 ? best : null;
+}
+function lin(v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
+var LIN = Array.from({ length: 256 }, function (_, i) { return lin(i); });
+function labF(t) { return t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+function toLab(r, g, b, o) {
+  r = LIN[r]; g = LIN[g]; b = LIN[b];
+  var x = labF((.4124 * r + .3576 * g + .1805 * b) / .95047), y = labF(.2126 * r + .7152 * g + .0722 * b), z = labF((.0193 * r + .1192 * g + .9505 * b) / 1.08883);
+  o[0] = 116 * y - 16; o[1] = 500 * (x - y); o[2] = 200 * (y - z);
+}
+function unF(t) { return t > .206893 ? t * t * t : (t - 16 / 116) / 7.787; }
+function gam(v) { return 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055); }
+function middle(c) { /* the garment's median colour */
+  var d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data, o = [0, 0, 0], v = [[], [], []], step = 4 * Math.max(1, Math.floor(d.length / 4 / 60000));
+  for (var i = 0; i < d.length; i += step) if (d[i + 3] > 240) { toLab(d[i], d[i + 1], d[i + 2], o); v[0].push(o[0]); v[1].push(o[1]); v[2].push(o[2]); }
+  return v[0].length ? v.map(function (a) { a.sort(function (p, q) { return p - q; }); return a[a.length >> 1]; }) : null;
+}
+/* the AI shifts colours: move them back to the original's (brightness too, but only for dark clothes, where a shadow can't be the reason) */
+function matchColour(c, want) {
+  var got = middle(c); if (!got || !want) return;
+  var dl = want[0] < 50 ? want[0] - got[0] : 0, da = want[1] - got[1], db = want[2] - got[2], x = c.getContext("2d"), im = x.getImageData(0, 0, c.width, c.height), d = im.data, o = [0, 0, 0];
+  for (var i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue; toLab(d[i], d[i + 1], d[i + 2], o);
+    var y = (o[0] + dl + 16) / 116, X = .95047 * unF(y + (o[1] + da) / 500), Y = unF(y), Z = 1.08883 * unF(y - (o[2] + db) / 200);
+    d[i] = gam(3.2406 * X - 1.5372 * Y - .4986 * Z); d[i + 1] = gam(-.9689 * X + 1.8758 * Y + .0415 * Z); d[i + 2] = gam(.0557 * X - .204 * Y + 1.057 * Z);
+  }
+  x.putImageData(im, 0, 0);
+}
+function runTidy() {
+  var me = ed, user = fbAuth && fbAuth.currentUser; $("cutMsg").textContent = "";
+  if (!me.type) { $("cutMsg").textContent = "Pick a type first, so the AI knows what it's looking at."; return; }
+  if (!user) { $("cutMsg").textContent = "Sign in first (in Settings). Tidying up only works with your account."; return; }
+  if (navigator.onLine === false) { $("cutMsg").textContent = "Tidying up needs a connection."; return; }
+  var b = maskBox(me.mask, .01); if (!b) return;
+  var whole = cutTo(b, b[2] * Math.min(1, 900 / Math.max(b[2], b[3])), b[3] * Math.min(1, 900 / Math.max(b[2], b[3]))), want = middle(whole), near = closeUp(b);
+  var seq = ++me.seq, stale = function () { return ed !== me || me.seq !== seq; }, ctl = me.ctl = new AbortController(), slow = setTimeout(function () { ctl.abort(); }, 120000);
+  me.job = seq; busyBar("Tidying up with Cloudflare's AI…", null); paintEd();
+  Promise.all([user.getIdToken(), toBlob(onGrey(b, 510, .1), "image/png"), near ? toBlob(onGrey(near, 510, 0), "image/png") : null]).then(function (r) {
+    var f = new FormData(); f.append("image", r[1], "a.png"); if (r[2]) f.append("detail", r[2], "b.png"); f.append("type", me.type); f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
+    return fetch(TIDY_URL + "/tidy", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: ctl.signal });
+  }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || "ai"); }); })
+    .then(readPhoto).then(function (pic) {
+      if (stale()) return; busyBar("Cutting out the result…", null);
+      return cutOut(pic, function () {}).then(function (m) {
+        if (stale()) return; var x = pic.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, pic.width, pic.height); x.globalCompositeOperation = "source-over";
+        matchColour(pic, want); me.tidy = pic; me.tidyNew = true; me.useTidy = true;
+      });
+    }).catch(function (e) {
+      if (stale()) return;
+      $("cutMsg").textContent = e.message === "limit" ? "Today's free tidy-ups are used up. They come back at " + new Date(Date.UTC(2026, 0, 1)).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + "." :
+        e.message === "account" ? "Tidying up only works for the account Fitbox was set up with." : "Tidying up didn't work this time. Your photo is unchanged, so you can try again.";
+    }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); });
+}
+$("tidyBtn").addEventListener("click", runTidy);
+
 /* Brush */
 var edMode = "erase", stroke = null;
 $("edOpen").addEventListener("click", function () { edMode = "erase"; paintMode(); ed.brush = true; ed.undo = []; paintEd(); $("dlg").scrollTop = 0; });
-function brushDone() { ed.brush = false; ed.undo = []; var b = maskBox(ed.mask, .06); if (b && !ed.saved) ed.box = b; paintEd(); }
+function brushDone() { ed.brush = false; if (ed.undo.length) dropBits(ed.mask); ed.undo = []; var b = maskBox(ed.mask, .06); if (b) ed.box = b; paintEd(); }
 $("edDone").addEventListener("click", brushDone);
 function paintMode() { $("edMode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === edMode)); }); }
 $("edMode").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) { edMode = b.dataset.m; paintMode(); } });
@@ -718,32 +872,39 @@ function brushTo(p) {
 cv.addEventListener("pointerdown", function (e) {
   if (!ed || !ed.brush || stroke) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
   var m = newCanvas(ed.mask.width, ed.mask.height); m.getContext("2d").drawImage(ed.mask, 0, 0); ed.undo.push(m); if (ed.undo.length > 8) ed.undo.shift(); $("edUndo").disabled = false;
-  ed.dirty = true; stroke = brushAt(e); brushTo(stroke);
+  ed.dirty = true; dropTidy(); stroke = brushAt(e); brushTo(stroke);
 });
 cv.addEventListener("pointermove", function (e) { if (stroke && ed) brushTo(brushAt(e)); });
 ["pointerup", "pointercancel"].forEach(function (t) { cv.addEventListener(t, function () { stroke = null; }); });
 
 /* Save. WebP keeps a cut-out around 100 KB; browsers that can't write it (Safari) get a smaller PNG. A Firestore doc holds 1 MB. */
 function toBlob(c, type, q) { return new Promise(function (res) { c.toBlob(res, type, q); }); }
-function shrink(side) {
-  var b = maskBox(ed.mask, .01); if (!b) return Promise.reject(new Error("empty"));
-  var k = Math.min(1, side / Math.max(b[2], b[3])), c = cutTo(b, b[2] * k, b[3] * k);
+function shrink(side, pic) { /* pic: a finished cut-out, else the one being edited */
+  var b = maskBox(pic || ed.mask, .01); if (!b) return Promise.reject(new Error("empty"));
+  var k = Math.min(1, side / Math.max(b[2], b[3])), c = pic ? newCanvas(b[2] * k, b[3] * k) : cutTo(b, b[2] * k, b[3] * k);
+  if (pic) { var px = c.getContext("2d"); px.imageSmoothingQuality = "high"; px.drawImage(pic, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height); }
   return toBlob(c, "image/webp", .86).then(function (w) { return w && w.type === "image/webp" ? w : toBlob(c, "image/png"); }).then(function (w) {
-    if (!w) throw new Error("save"); return w.size > 700000 && side > 300 ? shrink(Math.round(side * .8)) : w;
+    if (!w) throw new Error("save"); return w.size > 700000 && side > 300 ? shrink(Math.round(side * .8), pic) : w;
   });
 }
 $("types").addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (b) { ed.type = b.dataset.t; paintEd(); } });
 $("saveItem").addEventListener("click", function () {
   var me = ed, it = me.it ? clean(itemById(me.it.id) || me.it) : { id: newId(), addedAt: Date.now() }; $("saveItem").disabled = true;
   it.type = me.type; it.name = $("fName").value.trim();
-  (me.dirty && me.mask ? shrink(900).then(function (b) { it.pv = Date.now(); return phSet({ id: it.id, pv: it.pv, blob: b, up: false }); }) : Promise.resolve()).then(function () {
+  var now = Date.now(), oldTidy = !!it.tv, job = Promise.resolve();
+  if (me.dirty && me.mask) job = shrink(900).then(function (b) { it.pv = now; return phSet({ id: it.id, pv: now, blob: b, up: false }); });
+  job.then(function () {
+    if (!me.tidy) { if (me.dirty && oldTidy) { delete it.tv; delete it.tidy; return phDrop([it.id + "-t"]); } return; }
+    it.tidy = me.useTidy; if (!me.tidyNew) return;
+    return shrink(900, me.tidy).then(function (b) { it.tv = now; return phSet({ id: it.id + "-t", pv: now, blob: b, up: false }); });
+  }).then(function () {
     if (ed !== me) return; closeItem(); phTries = 0; put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe.");
   }).catch(function (e) { if (ed !== me) return; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
 });
 function itemById(id) { return items.find(function (i) { return i.id === id; }); }
 $("delItem").addEventListener("click", function () {
   var b = $("delItem"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete it for good"; return; }
-  var id = ed.it.id; closeItem(); delMany("items", [id]); phDrop([id]); toast("Deleted.");
+  var id = ed.it.id; closeItem(); delMany("items", [id]); phDrop([id, id + "-t"]); toast("Deleted.");
 });
 $("addBtn").addEventListener("click", function () { openItem(null); });
 $("dlgCancel").addEventListener("click", closeItem);
@@ -774,7 +935,7 @@ $("grid").addEventListener("click", function (e) { var b = e.target.closest("[da
 function toDataUrl(b) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(b); }); }
 $("bkDown").addEventListener("click", function () {
   var btn = $("bkDown"), photos = {}, miss = 0; btn.disabled = true; $("bkMsg").textContent = "Collecting your photos…";
-  items.filter(function (i) { return i.pv; }).reduce(function (p, it) {
+  items.reduce(function (a, i) { return a.concat(phAll(i)); }, []).reduce(function (p, it) {
     return p.then(function () { return phLoad(it); }).then(function (b) { if (!b) { miss++; return; } return toDataUrl(b).then(function (d) { photos[it.id] = { pv: it.pv, data: d }; }); });
   }, Promise.resolve()).then(function () {
     var blob = new Blob([JSON.stringify({ app: "fitbox", v: 2, at: new Date().toISOString(), items: items, wears: wears, photos: photos })], { type: "application/json" });
@@ -790,7 +951,7 @@ $("bkFile").addEventListener("change", function () {
     if (!j || j.app !== "fitbox" || !Array.isArray(j.items) || !Array.isArray(j.wears)) { $("bkMsg").textContent = "That isn't a Fitbox backup."; return; }
     var okId = function (x) { return x && typeof x.id === "string" && /^[A-Za-z0-9-]+$/.test(x.id); };
     var it = j.items.filter(okId), we = j.wears.filter(okId), ph = j.photos || {};
-    return Promise.all(it.map(function (x) {
+    return Promise.all(it.reduce(function (a, i) { return a.concat(phAll(i)); }, []).map(function (x) {
       var p = Object.prototype.hasOwnProperty.call(ph, x.id) ? ph[x.id] : null; if (!p || p.pv !== x.pv || !/^data:image\/(webp|png);base64,/.test(p.data)) return;
       return fetch(p.data).then(function (r) { return r.blob(); }).then(function (b) { return phSet({ id: x.id, pv: x.pv, blob: b, up: false }); });
     })).then(function () {

@@ -1,11 +1,12 @@
-/* Background cut-out, off the main thread. In: {size, px: RGBA bytes of a size x size picture}. Out: {mask: size x size alpha}. */
+/* Background cut-out, off the main thread. In: {size, px: RGBA bytes of a size x size picture}. Out: {mask: size x size alpha}.
+   {size} without a picture only downloads the model, so it is there by the time a photo is picked. */
 "use strict";
 importScripts("ort.wasm.min.js");
-ort.env.wasm.numThreads = 1; /* GitHub Pages can't turn on shared memory, so one thread */
+ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1; /* several cores only where sw.js could isolate frame.html */
 ort.env.wasm.wasmPaths = new URL("./", self.location.href).href;
-let ready = null, readySize = 0;
+let ready = null, readySize = 0, file = null;
 
-async function load(size) {
+async function download() {
   const res = await fetch("model.onnx"); if (!res.ok) throw new Error("download");
   const total = Number(res.headers.get("content-length")) || 44297879, rd = res.body.getReader();
   let buf = new Uint8Array(total), at = 0;
@@ -14,7 +15,12 @@ async function load(size) {
     if (at + value.length > buf.length) { const b = new Uint8Array(Math.max(buf.length * 2, at + value.length)); b.set(buf); buf = b; }
     buf.set(value, at); at += value.length; postMessage({ load: Math.min(1, at / total) });
   }
-  buf = buf.subarray(0, at);
+  return buf.subarray(0, at);
+}
+
+async function load(size) {
+  if (!file) file = download();
+  let buf; try { buf = await file; } finally { file = null; }
   if (size === 768) for (const [i, v] of await (await fetch("small.json")).json()) buf[i] = v;
   postMessage({ load: 1 });
   return ort.InferenceSession.create(buf, { executionProviders: ["wasm"], enableCpuMemArena: false, enableMemPattern: false });
@@ -46,6 +52,7 @@ function tidy(a, S) {
 
 onmessage = async e => {
   const { size, px } = e.data;
+  if (!px) { if (!file && !ready) { file = download(); file.catch(() => { file = null; }); } return; }
   try {
     if (!ready || readySize !== size) { ready = load(size); readySize = size; }
     const ses = await ready, n = size * size, f = new Float32Array(3 * n);
