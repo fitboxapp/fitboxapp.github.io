@@ -131,7 +131,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two2 .btn { min-height: 50px; } #selTidy { width: 100%; }
 .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ba button { position: relative; height: 52dvh; min-height: 240px; min-width: 0; padding: 10px 8px 40px; border-radius: 18px; border: 1px solid var(--line); background: var(--stage); } .ba img { width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0; filter: drop-shadow(0 2px 3px rgba(40,30,20,.28)); } .ba img:not([src]) { visibility: hidden; }
 .ba span { position: absolute; left: 0; right: 0; bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-.queue .stage { height: 54dvh; }
+.queue .stage { height: 38dvh; } .queue #saveItem { position: sticky; z-index: 2; bottom: 10px; box-shadow: 0 0 0 10px var(--bg); } .queue #saveItem:disabled { opacity: 1; color: var(--muted); background: var(--ghost); border-color: var(--line); }
 .fab { position: fixed; z-index: 4; right: max(20px, calc(50vw - 260px)); bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 18px); min-height: 52px; padding: 0 20px; gap: 8px; border-radius: 999px; font-size: 15px; box-shadow: 0 6px 18px rgba(20,40,38,.3); }
 .fab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
@@ -310,6 +310,7 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
   </div>
   <div id="form">
     <div id="edTags"></div>
+    <p id="lastTip" class="msg" style="margin-top:12px" hidden></p>
     <fieldset class="fld" id="colFld"><legend>Main colour</legend><div id="colChips" class="chips"></div></fieldset>
     <div class="fld" id="nameFld"><label for="fName">Name (optional)</label><input id="fName" class="txt" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></div>
     <button id="saveItem" class="btn pri wide" type="button" disabled>Save to wardrobe</button>
@@ -826,14 +827,12 @@ function paintEd() {
   /* a saved cut-out has no background left to bring back */
   $("edMode").hidden = !!ed.saved;
   ed.tags.type = ed.type; paintTags($("edTags"), [ed.tags]);
-  $("edTags").querySelectorAll("fieldset").forEach(function (f) { f.hidden = !!ed.q && f.dataset.set !== "type"; });
-  $("edTags").querySelector("legend").textContent = ed.q ? "Looks good? Tap what it is to save it" : "Type";
-  $("types").querySelectorAll("button").forEach(function (b) { b.disabled = !!ed.q && (!ok || busy); });
-  $("nameFld").hidden = $("saveItem").hidden = !!ed.q; paintCols(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
+  $("lastTip").hidden = !ed.filled; $("lastTip").textContent = ed.filled ? "Filled in from your last " + ({ outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "";
+  paintCols(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
   var on = ed.it ? wears.filter(function (w) { return w.ids && w.id <= todayKey() && w.ids[ed.it.type] === ed.it.id; }).map(function (w) { return w.id; }).sort() : [];
   $("useItem").hidden = !ed.it || !!ed.q; $("wornMsg").textContent = on.length ? "Worn " + (on.length === 1 ? "once" : on.length + " times") + ", last: " + dayName(on[on.length - 1]) + "." : "";
   $("saveItem").disabled = busy || !ed.type || !(ok || (ed.it && ed.it.pv && !ed.src));
-  $("saveItem").textContent = ok && !ed.type ? "Pick a type to save" : ed.it ? "Save changes" : "Save to wardrobe";
+  $("saveItem").textContent = ok && !ed.type ? "Pick a type to save" : ed.it ? "Save changes" : ed.q ? (qLeft() ? "Save and next" : "Save") : "Save to wardrobe";
   drawEd();
 }
 function cutTo(box, w, h) { /* the kept part of the photo */
@@ -1234,8 +1233,14 @@ function shrink(side, pic) { /* pic: a finished cut-out, else the one being edit
 }
 $("edTags").addEventListener("click", function (e) {
   var b = e.target.closest("[data-k]"); if (!b || !ed) return; var g = tagOf(b);
-  setTag([ed.tags], g.t, g.v); ed.type = ed.tags.type || ""; paintEd(); if (ed.q) $("saveItem").click();
+  setTag([ed.tags], g.t, g.v); ed.type = ed.tags.type || "";
+  if (g.t.k !== "type") { ed.tagged = true; ed.filled = false; } else if (!ed.it && !ed.tagged) fillLast();
+  paintEd();
 });
+/* a new item starts with the tags of the last one of its type, until you set one yourself */
+var LASTK = ["occ", "sty", "warm"];
+function fillLast() { var l = lsGet("fx-last", {})[ed.type]; LASTK.forEach(function (k) { if (l && l[k] != null) ed.tags[k] = clean(l[k]); else delete ed.tags[k]; }); ed.filled = !!l && LASTK.some(function (k) { return l[k] != null; }); }
+function keepLast(it) { var a = lsGet("fx-last", {}), o = {}; LASTK.forEach(function (k) { if (it[k] != null) o[k] = it[k]; }); a[it.type] = o; lsSet("fx-last", a); }
 $("saveItem").addEventListener("click", function () {
   var me = ed, it = me.it ? clean(itemById(me.it.id) || me.it) : { id: newId(), addedAt: Date.now() }; $("saveItem").disabled = true;
   it.type = me.type; it.name = $("fName").value.trim(); if (me.sig && !me.it) it.sig = me.sig;
@@ -1248,7 +1253,7 @@ $("saveItem").addEventListener("click", function () {
     it.tidy = me.useTidy; if (!me.tidyNew) return;
     return shrink(900, me.tidy).then(function (b) { it.tv = now; return phSet({ id: it.id + "-t", pv: now, blob: b, up: false }); });
   }).then(function () {
-    if (ed !== me) return; if (me.q) { me.q = null; qDrop(me.from); put("items", it); toast("Saved as " + typeName(it.type) + "."); qNext(); return; }
+    if (ed !== me) return; if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); put("items", it); toast("Saved as " + typeName(it.type) + "."); qNext(); return; }
     closeItem(); phTries = 0; put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe.");
   }).catch(function (e) { if (ed !== me) return; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
 });
@@ -1307,7 +1312,7 @@ function readCols(c) {
 }
 function seeCols(me) { if (!me.src || !me.mask || me.colFix) return; var b = maskBox(me.mask, 0); if (!b) return; var k = 240 / Math.max(b[2], b[3]); me.cols = readCols(cutTo(b, b[2] * k, b[3] * k)) || me.cols; }
 function paintCols() {
-  $("colFld").hidden = !!ed.q || !ed.cols; if ($("colFld").hidden) return;
+  $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return;
   var dot = function (c, n, on, i) { return '<button type="button" data-c="' + i + '" aria-pressed="' + on + '"><i class="sw" style="background:' + c + '"></i>' + esc(n) + "</button>"; };
   $("colChips").innerHTML = ed.pal ? PAL.filter(function (p) { return !p.alias; }).map(function (p, i) { return dot(p.c, p.n, p.n === ed.cols[0].n, i); }).join("") : dot(/^#[0-9a-f]{6}$/i.test(ed.cols[0].c) ? ed.cols[0].c : "#888", ed.cols[0].n, true, "main") + '<button type="button" data-c="open">Change</button>';
 }
@@ -1630,7 +1635,7 @@ $("stRest").addEventListener("click", function () { wdF = "rest"; setView("wardr
 $("lgAdd").addEventListener("change", function () { var v = $("lgAdd").value; $("lgAdd").value = ""; if (/^\d{4}-\d\d-\d\d$/.test(v)) { if (v > dayPlus(1)) toast("Choose today or an earlier day."); else openDay(v); } });
 
 /* ---------- Many photos at once ----------
-   Every photo first goes into the "queue" store on this device: {id, at, sig, src, st, mask, thumb, loop, tries}.
+   Every photo first goes into the "queue" store on this device: {id, at, sig, src, st, mask, thumb, loop, tries, said: tags chosen so far}.
    st: wait (to cut out) -> check (cut out, for you to look at) or fail. Saving it as an item takes it out, so closing the app loses nothing. */
 var qList = [], qBusy = null, qSaving = null, qSeen = {}, qUrl = {}, qHTML = "", qT = null, qStep = "", qLock = null, qOff = false;
 function qPut(r) { return phDo("readwrite", function (o) { return o.put(r); }, "queue"); }
@@ -1675,7 +1680,7 @@ function qPump() {
     if (cutJob || (ed && ed.job)) throw new Error("stopped"); c = tinted(c, gains(r.wb));
     return cutWith(c, r.loop, function (s) { if (s === "run") t0 = Date.now(); if (s !== qStep) { qStep = s; paintQ(); } }).then(function (m) { return qStore(r, c, m); });
   }).then(function () { r.tries = 0; qOff = false; var ms = Date.now() - t0, old = lsGet("fx-cutms", 0); lsSet("fx-cutms", Math.round(old ? old * .7 + ms * .3 : ms)); }, function (e) {
-    if (e.message === "stopped") r.tries--; else if (e.message === "download") { r.tries--; off = qOff = true; } else { r.st = "fail"; r.tries = 0; }
+    if (e.message === "stopped") r.tries--; else if (e.message === "download") { r.tries--; off = qOff = true; } else if (e.message !== "empty" && r.tries < 2) cutStop(); /* something technical: once more, with a fresh start */ else { r.st = "fail"; r.tries = 0; }
   }).then(function () { return qList.indexOf(r) >= 0 ? qPut(r) : null; }).catch(function () {}).then(function () { qBusy = null; paintQ(); qT = setTimeout(qPump, off ? 15000 : 60); });
 }
 window.addEventListener("online", qPump);
@@ -1703,10 +1708,12 @@ function qNext() {
   var r = qList.find(function (x) { return x.st !== "wait" && !qSeen[x.id]; }); if (r) { qOpen(r); return; }
   if (ed) { ed.q = null; closeItem(); } renderWardrobe(); qPump();
 }
+function qLeft() { return qList.filter(function (x) { return x.st !== "wait" && !qSeen[x.id]; }).length; }
 function qOpen(r) {
   qSeen[r.id] = 1; if (qBusy === r) cutStop();
   openItem(null, r); var me = ed; me.from = r; me.sig = r.sig; me.loop = r.loop; me.wb = r.wb || null; me.dirty = true;
-  var left = qList.filter(function (x) { return x.st !== "wait" && !qSeen[x.id]; }).length; $("dlgTitle").textContent = left ? left + " more after this" : "Last one";
+  if (r.said) { me.tags = clean(r.said.tags); me.type = me.tags.type || ""; me.tagged = r.said.tagged; me.filled = r.said.filled; $("fName").value = r.said.name; if (r.said.cols) { me.cols = r.said.cols; me.colFix = true; } }
+  paintEd(); $("dlg").scrollTop = 0; var left = qLeft(); $("dlgTitle").textContent = left ? left + " more after this" : "Last one";
   readPhoto(r.src).then(function (c) { return (r.mask ? readPhoto(r.mask) : Promise.resolve(null)).then(function (m) {
     if (ed !== me) return; me.src0 = c; me.src = tinted(c, gains(me.wb));
     if (m) { me.mask = newCanvas(c.width, c.height); var x = me.mask.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, c.width, c.height); me.box = maskBox(me.mask, .06) || [0, 0, c.width, c.height]; me.touched = !!r.hand; if (!r.loop && !r.hand) me.raw = me.mask; seeCols(me); }
@@ -1716,8 +1723,9 @@ function qOpen(r) {
 /* leaving a photo for later keeps what you did to it */
 function qKeep(me) {
   var r = me.q; if (qList.indexOf(r) < 0 || !me.src) return;
+  r.said = { tags: clean(me.tags), tagged: !!me.tagged, filled: !!me.filled, name: $("fName").value, cols: me.colFix ? me.cols : null };
   r.loop = me.loop; r.wb = me.wb; r.hand = me.touched; if (!me.mask) { if (me.job) { r.st = "wait"; r.tries = 0; } qPut(r).catch(function () {}); qPump(); return; }
-  if (me.mask === me.changed && !me.touched && !me.wbNew) return;
+  if (me.mask === me.changed && !me.touched && !me.wbNew) { qPut(r).catch(function () {}); return; }
   qStore(r, me.src, me.mask).then(function () { return qPut(r); }).catch(function () {}).then(function () { paintQ(); qPump(); });
 }
 
