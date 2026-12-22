@@ -667,7 +667,7 @@ function typeName(t) { var x = TYPES.find(function (y) { return y[0] === t; }); 
 var TAGS = [
   { k: "type", name: "Type", v: TYPES },
   { k: "occ", name: "Good for", many: true, v: [["everyday", "Everyday"], ["work", "Work"], ["out", "Going out"], ["dressy", "Dressy"]] },
-  { k: "sty", name: "Style", many: true, v: [["casual", "Casual"], ["smart", "Smart"], ["sporty", "Sporty"]] },
+  { k: "sty", name: "Style (optional)", many: true, v: [["casual", "Casual"], ["smart", "Smart"], ["sporty", "Sporty"]] },
   { k: "warm", name: "Warmth", v: [[1, "Light"], [2, "Medium"], [3, "Warm"]] },
   { k: "often", name: "Habit", v: [[true, "I wear this a lot"]] }
 ];
@@ -683,7 +683,7 @@ function setTag(objs, t, v) {
     else if (all) delete o[t.k]; else o[t.k] = v;
   });
 }
-function missing(it) { return ["type", "occ", "sty", "warm"].filter(function (k) { return k === "warm" ? !it.warm && ["belt", "tie"].indexOf(it.type) < 0 : k === "type" ? !it.type : !(it[k] || []).length; }); }
+function missing(it) { return ["type", "occ", "warm"].filter(function (k) { return k === "warm" ? !it.warm && ["belt", "tie"].indexOf(it.type) < 0 : k === "type" ? !it.type : !(it[k] || []).length; }); }
 
 /* Filter and select */
 var wdF = "all", sel = null, filterHTML = "";
@@ -1244,9 +1244,8 @@ function fight(a, b) {
 var CLASH = .7;
 function clashes(a, b) { return tone(a).acc.some(function (x) { return tone(b).acc.some(function (y) { return fight(x, y) > CLASH; }); }); }
 function both(a, b) { return (a || []).some(function (x) { return (b || []).indexOf(x) >= 0; }); }
-function duo(a, b) { /* points for two items worn together */
+function duo(a, b) { /* points for two items worn together. Mixed styles are fine, so style tags don't count here */
   var s = 0, A = tone(a), B = tone(b), t = [a.type, b.type].sort().join("+"), under = a.type === "base" || b.type === "base";
-  if (a.sty && b.sty && !under) { if (both(a.sty, b.sty)) s += 2; else s -= both(a.sty.concat(b.sty), ["sporty"]) ? (both(a.sty.concat(b.sty), ["smart"]) ? 25 : 8) : 5; }
   if (under) return s;
   A.acc.forEach(function (x) { B.acc.forEach(function (y) { s -= 26 * fight(x, y); }); });
   if (A.pat && B.pat) s -= 10;
@@ -1325,7 +1324,7 @@ function makeLook(c, keep, skip, now) {
     var t = m.by[l.top], b = m.by[l.bottom], gym = (t && both(t.sty, ["sporty"]) && !both(t.sty, ["smart"])) || (b && both(b.sty, ["sporty"]) && !both(b.sty, ["smart"]));
     EXTRA.forEach(function (s) {
       if (l[s] || !pool[s].length) return;
-      var p = s === "belt" ? (gym ? 0 : .75) : s === "tie" ? (t && both(t.sty, ["smart"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85);
+      var p = s === "belt" ? (gym ? 0 : .75) : s === "tie" ? (t && !gym && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85);
       if (Math.random() < p) l[s] = any(pool[s]).id;
     });
     var k = lookKey(l), full = TYPES.map(function (y) { return l[y[0]] || ""; }).join(); if (seen[full]) continue; seen[full] = 1;
@@ -1387,12 +1386,12 @@ function remember() { var n = nowIds(); if (Object.keys(n).length) { trail.push(
 /* a new look around the locked pieces */
 function deal(quiet) {
   var c = ctx(), d = draft(), now = nowIds(), lock = d && d.lock || {}, keep = {}; Object.keys(lock).forEach(function (s) { if (now[s]) keep[s] = now[s]; });
-  if (Object.keys(now).length) shown[lookKey(now)] = 1;
-  var got = makeLook(c, keep, shown, now);
+  var had = shown[c.occ] = shown[c.occ] || {}; if (Object.keys(now).length) had[lookKey(now)] = 1;
+  var got = makeLook(c, keep, had, now);
   if (!got) { if (!quiet) toast(Object.keys(keep).length ? "Nothing goes with the locked pieces without clashing. Unlock one." : "No look fits without clashing colours. Try another occasion."); return false; }
   if (!quiet && sameLook(got.ids, now)) { toast("That's the only look that fits right now."); return false; }
-  if (got.seen) { shown = {}; if (!quiet) toast("You've seen all the looks that fit, so they start again."); }
-  if (!quiet) remember(); shown[lookKey(got.ids)] = 1;
+  if (got.seen) { had = shown[c.occ] = {}; if (!quiet) toast("You've seen all the looks that fit, so they start again."); }
+  if (!quiet) remember(); had[lookKey(got.ids)] = 1;
   saveDraft({ ids: got.ids, lock: lock, occ: c.occ, feel: c.feel, auto: !!quiet && !wornOn(bday), band: c.band }); return true;
 }
 /* a plan that no longer suits the forecast: which pieces are wrong now? */
