@@ -876,7 +876,11 @@ function runCut() {
 }
 ["fCam", "fPick"].forEach(function (id) { $(id).addEventListener("change", function () { var fs = [].slice.call($(id).files), f = fs[0]; $(id).value = ""; if (fs.length > 1 && !ed.it) { closeItem(); addMany(fs); } else if (f && ed) takePhoto(f); }); });
 $("retake").addEventListener("click", function () { $("cutMsg").textContent = ""; ed.src = ed.mask = null; ed.undo = []; ed.seq++; paintEd(); $("pick").hidden = false; });
-$("cutAgain").addEventListener("click", runCut);
+/* starts over: forgets the line and the erasing. The first cut-out is still here, unless the app was closed in between */
+$("cutAgain").addEventListener("click", function () {
+  ed.loop = null; if (!ed.raw) { runCut(); return; }
+  ed.mask = ed.raw; ed.box = maskBox(ed.mask, .06) || [0, 0, ed.src.width, ed.src.height]; ed.touched = false; ed.undo = []; ed.dirty = true; $("cutMsg").textContent = ""; dropTidy(); seeCols(ed); paintEd();
+});
 $("keepBg").addEventListener("click", function () { ed.mask = newCanvas(ed.src.width, ed.src.height); ed.mask.getContext("2d").fillRect(0, 0, ed.mask.width, ed.mask.height); ed.box = [0, 0, ed.src.width, ed.src.height]; ed.dirty = true; seeCols(ed); $("cutMsg").textContent = ""; paintEd(); });
 /* Cut out only what's inside a line drawn around it. loop = points as parts of the photo's width and height */
 function loopPic(w, h, loop) {
@@ -1022,7 +1026,7 @@ $("tidyBtn").addEventListener("click", runTidy);
 
 /* Brush */
 var edMode = "erase", stroke = null;
-$("edOpen").addEventListener("click", function () { edMode = "erase"; paintMode(); ed.brush = true; ed.undo = []; paintEd(); $("dlg").scrollTop = 0; });
+$("edOpen").addEventListener("click", function () { edMode = "erase"; paintMode(); ed.brush = true; ed.undo = []; if (ed.mask === ed.raw) { ed.mask = newCanvas(ed.raw.width, ed.raw.height); ed.mask.getContext("2d").drawImage(ed.raw, 0, 0); } paintEd(); $("dlg").scrollTop = 0; });
 function brushDone() { ed.brush = false; if (ed.undo.length) { dropBits(ed.mask); ed.touched = true; seeCols(ed); } ed.undo = []; var b = maskBox(ed.mask, .06); if (b) ed.box = b; paintEd(); }
 $("edDone").addEventListener("click", function () { if (ed.lasso) loopDone(null); else if (ed.tint) tintDone(); else brushDone(); });
 function paintMode() { $("edMode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === edMode)); }); }
@@ -1233,14 +1237,14 @@ function qOpen(r) {
   var left = qList.filter(function (x) { return x.st !== "wait" && !qSeen[x.id]; }).length; $("dlgTitle").textContent = left ? left + " more after this" : "Last one";
   readPhoto(r.src).then(function (c) { return (r.mask ? readPhoto(r.mask) : Promise.resolve(null)).then(function (m) {
     if (ed !== me) return; me.src0 = c; me.src = tinted(c, gains(me.wb));
-    if (m) { me.mask = newCanvas(c.width, c.height); var x = me.mask.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, c.width, c.height); me.box = maskBox(me.mask, .06) || [0, 0, c.width, c.height]; if (!r.loop) me.raw = me.mask; seeCols(me); }
+    if (m) { me.mask = newCanvas(c.width, c.height); var x = me.mask.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, c.width, c.height); me.box = maskBox(me.mask, .06) || [0, 0, c.width, c.height]; me.touched = !!r.hand; if (!r.loop && !r.hand) me.raw = me.mask; seeCols(me); }
     me.changed = me.mask; if (r.st === "fail") $("cutMsg").textContent = "No clear piece of clothing found. Circle it, and Fitbox tries again."; paintEd();
   }); }).catch(function () { if (ed === me) $("cutMsg").textContent = "This photo couldn't be opened."; });
 }
 /* leaving a photo for later keeps what you did to it */
 function qKeep(me) {
   var r = me.q; if (qList.indexOf(r) < 0 || !me.src) return;
-  r.loop = me.loop; r.wb = me.wb; if (!me.mask) { if (me.job) { r.st = "wait"; r.tries = 0; } qPut(r).catch(function () {}); qPump(); return; }
+  r.loop = me.loop; r.wb = me.wb; r.hand = me.touched; if (!me.mask) { if (me.job) { r.st = "wait"; r.tries = 0; } qPut(r).catch(function () {}); qPump(); return; }
   if (me.mask === me.changed && !me.touched && !me.wbNew) return;
   qStore(r, me.src, me.mask).then(function () { return qPut(r); }).catch(function () {}).then(function () { paintQ(); qPump(); });
 }
