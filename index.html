@@ -777,7 +777,7 @@ $("cutAgain").addEventListener("click", runCut);
 $("keepBg").addEventListener("click", function () { ed.mask = newCanvas(ed.src.width, ed.src.height); ed.mask.getContext("2d").fillRect(0, 0, ed.mask.width, ed.mask.height); ed.box = [0, 0, ed.src.width, ed.src.height]; $("cutMsg").textContent = ""; paintEd(); });
 
 /* ---------- Tidy up: a small AI on Cloudflare makes a neat product photo of the cut-out (see worker/) ---------- */
-var TIDY_URL = ""; /* empty = button hidden */
+var TIDY_URL = "https://fitbox-tidy.maximn93.workers.dev";
 function dropTidy() { ed.tidy = null; ed.tidyNew = false; ed.useTidy = false; }
 function fit(c, pic) { var b = maskBox(pic, .01) || [0, 0, pic.width, pic.height], k = Math.min(1, 700 / Math.max(b[2], b[3])); c.width = Math.max(1, Math.round(b[2] * k)); c.height = Math.max(1, Math.round(b[3] * k)); c.getContext("2d").drawImage(pic, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height); }
 function paintCmp() {
