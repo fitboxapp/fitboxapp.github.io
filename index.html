@@ -1323,7 +1323,7 @@ function paintCols() { /* ed.pal = which list is open: "main", "pat" or none */
   $("colFld").hidden = !ed.cols; if ($("colFld").hidden) return; var mine = colsOf(ed), pat = mine.slice(1), has = function (n) { return pat.some(function (c) { return c.n === n; }); };
   var dot = function (c, on, i, more) { return '<button type="button" data-c="' + i + '"' + (on == null ? "" : ' aria-pressed="' + on + '"') + '><i class="sw" style="background:' + (/^#[0-9a-f]{6}$/i.test(c.c) ? c.c : "#888") + '"></i>' + esc(c.n) + (more || "") + "</button>"; };
   var all = function (on, skip) { return PAL.map(function (p, i) { return p.alias || p.n === skip ? "" : dot(p, on(p.n), i); }).join(""); };
-  $("colMain").innerHTML = ed.pal === "main" ? all(function (n) { return n === mine[0].n; }) : dot(mine[0], true, "main") + '<button type="button" data-c="main">Change</button>';
+  $("colMain").innerHTML = ed.pal === "main" ? all(function (n) { return n === mine[0].n; }) : (pat.length ? dot(mine[0], true, "x0", '<span class="x" aria-label="remove">×</span>') : dot(mine[0], true, "main")) + '<button type="button" data-c="main">Change</button>';
   $("colPat").innerHTML = ed.pal === "pat" ? all(has, mine[0].n) + '<button type="button" data-c="close" class="done">Done</button>' :
     pat.map(function (c, i) { return dot(c, null, "x" + (i + 1), '<span class="x" aria-label="remove">×</span>'); }).join("") + '<button type="button" data-c="pat">' + (pat.length ? "Add or change" : "Add") + "</button>";
   $("colTip").hidden = ed.pal !== "pat";
@@ -1332,7 +1332,7 @@ $("colFld").addEventListener("click", function (e) {
   var b = e.target.closest("[data-c]"); if (!b || !ed || !ed.cols) return; var k = b.dataset.c, mine = colsOf(ed), pat = mine.slice(1), p = PAL[k], not = function (c) { return c.n !== p.n; };
   if (k === "main" || k === "pat") ed.pal = k; else if (k === "close") ed.pal = "";
   else if (k[0] === "x") setCols(mine.filter(function (c, i) { return i !== Number(k.slice(1)); }));
-  else if (p && ed.pal === "main") { if (p.n !== mine[0].n) setCols([{ c: p.c, n: p.n }].concat(pat.filter(not))); ed.pal = ""; }
+  else if (p && ed.pal === "main") { if (p.n !== mine[0].n) setCols([{ c: p.c, n: p.n }].concat(pat.filter(not))); else if (pat.length) setCols(pat); ed.pal = ""; } /* taking the main one off makes the next one main */
   else if (p) { if (!pat.every(not)) setCols([mine[0]].concat(pat.filter(not))); else if (pat.length === 3) toast("Up to 3 pattern colours. Take one off first."); else setCols(mine.concat({ c: p.c, n: p.n })); }
   paintCols();
 });
