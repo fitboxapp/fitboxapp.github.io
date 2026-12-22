@@ -1,7 +1,9 @@
 /* Fitbox offline support.
    The app shell is cached so it opens without signal; your wardrobe itself is kept offline by Firebase. */
-const VERSION = "fitbox-v1";
+const VERSION = "fitbox-v2";
 const SHELL = `${VERSION}-shell`, ASSETS = `${VERSION}-assets`;
+/* the cut-out model is 57 MB: its own cache, so app updates don't download it again. Rename it when a file in cut/ changes. */
+const CUT = "fitcut-1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./favicon-32.png"];
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/"; /* same version as FB_VER in index.html */
 const LIBS = ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"].map(f => FB + f);
@@ -16,7 +18,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith("fitbox-") && !k.startsWith(VERSION + "-")).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => (k.startsWith("fitbox-") && !k.startsWith(VERSION + "-")) || (k.startsWith("fitcut-") && k !== CUT)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -41,11 +43,20 @@ async function cacheFirst(req) {
   } catch (e) { return Response.error(); }
 }
 
+async function cutFile(e, req) {
+  const c = await caches.open(CUT), hit = await c.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok) e.waitUntil(c.put(req, res.clone()).catch(() => {})); /* not awaited, so the page can show download progress */
+  return res;
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   // The page and its own files: try the network so updates arrive, fall back to the cache offline
+  if (url.origin === self.location.origin && url.pathname.startsWith("/cut/")) { e.respondWith(cutFile(e, req)); return; }
   if (url.origin === self.location.origin) { e.respondWith(networkFirst(req)); return; }
   // Fonts and the Firebase library never change for a given URL
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" ||
