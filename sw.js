@@ -1,6 +1,6 @@
 /* Fitbox offline support.
    The app shell is cached so it opens without signal; your wardrobe itself is kept offline by Firebase. */
-const VERSION = "fitbox-v20";
+const VERSION = "fitbox-v21";
 const SHELL = `${VERSION}-shell`, ASSETS = `${VERSION}-assets`;
 /* the cut-out model and its engine are 57 MB: their own cache, so app updates don't download them again. Rename it when one of those files changes. */
 const CUT = "fitcut-1";

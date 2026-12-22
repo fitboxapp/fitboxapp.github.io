@@ -1914,7 +1914,10 @@ function goDay(d) { bday = d; slotOpen = null; badOpen = wxOpen = false; trail =
 function wornOn(d) { return wears.find(function (w) { return w.id === d && w.ids; }) || null; }
 /* a plan beats a look that was only dealt automatically, or one tried out before it (on another device) */
 function draft() { var d = drafts[bday], w = wornOn(bday); return d && !(w && (d.auto || w.at > (d.at || 0))) ? d : null; }
-function saveDraft(o) { var t = dayPlus(-1), all = {}; Object.keys(drafts).forEach(function (d) { if (d >= t || d === bday) all[d] = drafts[d]; }); o.at = Date.now(); all[bday] = o; drafts = all; lsSet("fx-drafts", all); }
+function saveDraft(o) { var t = dayPlus(-1), all = {}; Object.keys(drafts).forEach(function (d) { if (d >= t || d === bday) all[d] = drafts[d]; }); o.at = Date.now(); all[bday] = o; drafts = all; lsSet("fx-drafts", all); keepOcc(o); }
+/* every occasion keeps its own outfit for the day, until you shuffle it */
+var occLooks = lsGet("fx-occs", {}), trails = {};
+function keepOcc(o) { var t = dayPlus(-1), all = {}; Object.keys(occLooks).forEach(function (d) { if (d >= t || d === bday) all[d] = occLooks[d]; }); all[bday] = Object.assign({}, all[bday]); all[bday][o.occ] = { ids: o.ids, lock: o.lock, sock: o.sock, auto: o.auto }; occLooks = all; lsSet("fx-occs", all); }
 function ctx() {
   var d = draft() || {}, w = wornOn(bday), sky = skyOf(bday), auto = sky ? bandOf(sky.f) : w && w.band || SEASON[Number(bday.slice(5, 7)) - 1];
   return { day: bday, occ: d.occ || w && w.occ || lsGet("fx-occ", "everyday"), band: d.feel || w && !draft() && w.feel || auto, auto: auto, feel: d.feel || w && !draft() && w.feel || null, sky: sky, wet: !!(sky && sky.wet != null), chill: !!(sky && sky.lo < 17) };
@@ -2067,8 +2070,11 @@ function renderOutfit() {
 var bdayKeep = false; /* an older day opened from the log */
 $("daySeg").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b && b.dataset.d !== bday) { goDay(b.dataset.d); bdayKeep = bdayKeep && bday < todayKey(); renderAll(); } });
 $("occChips").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-o]"); if (!b || b.dataset.o === ctx().occ) return; var was = drafts[bday]; lsSet("fx-occ", b.dataset.o); remember();
-  var c = ctx(), o = { ids: nowIds(), lock: was && was.lock || {}, occ: b.dataset.o, feel: c.feel, band: c.band }; saveDraft(o); if (!deal(true)) { toast("No look for " + occName(b.dataset.o).toLowerCase() + " fits without clashing colours."); } renderAll();
+  var b = e.target.closest("[data-o]"), c = ctx(); if (!b || b.dataset.o === c.occ) return; var occ = b.dataset.o, d = draft(), w = wornOn(bday), was = d || w || {}; lsSet("fx-occ", occ); slotOpen = null; badOpen = false;
+  if (Object.keys(nowIds()).length) keepOcc({ ids: nowIds(), lock: was.lock || {}, occ: c.occ, sock: was.sock, auto: was.auto }); trails[bday + c.occ] = trail; trail = trails[bday + occ] || [];
+  var old = (occLooks[bday] || {})[occ], o = { ids: old ? live(old.ids) : nowIds(), lock: old && old.lock || {}, occ: occ, feel: c.feel, band: c.band };
+  if (old && old.sock) o.sock = old.sock; var fine = old && NEED.every(function (s) { return o.ids[s]; }) && !unfit({ ids: o.ids }, c).length; saveDraft(o);
+  if (!fine && !deal(true)) toast("No look for " + occName(occ).toLowerCase() + " fits without clashing colours."); renderAll();
 });
 $("wxPill").addEventListener("click", function () { wxOpen = !wxOpen; renderAll(); });
 $("wxBands").addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (!b) return; remember(); wxOpen = false; change(function (o) { o.feel = b.dataset.b || null; }); deal(true); renderAll(); });
