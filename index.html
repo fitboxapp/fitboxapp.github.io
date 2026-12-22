@@ -7,8 +7,8 @@
 <meta name="description" content="Picks an outfit from your own clothes, for the weather and the occasion.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon2-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fitbox">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,18 +259,21 @@ main { overflow-x: clip; }
 #lkOn #daySeg, #lkOn #occChips, .fbar .chips { gap: 22px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; }
 #lkOn #daySeg button, #lkOn #occChips button, .fbar .chips button { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; box-shadow: none; }
 #lkOn #daySeg button[aria-pressed="true"], #lkOn #occChips button[aria-pressed="true"], .fbar .chips button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; }
-#lkOn #daySeg { padding-top: 4px; } #lkOn #occChips { overflow-x: auto; scrollbar-width: none; margin-right: -20px; }
+#lkOn #daySeg { position: relative; z-index: 3; align-self: flex-start; padding-top: 4px; } #dayWord { pointer-events: none; } /* the big letters reach over the tabs */
+#daySeg button, #occChips button, .fbar .chips button { position: relative; } #daySeg button::after, #occChips button::after, .fbar .chips button::after { content: ""; position: absolute; inset: 0 -11px; } @media (hover: hover) { #lkOn #daySeg button:hover, #lkOn #occChips button:hover, .fbar .chips button:hover { color: var(--ink); } } #lkOn #occChips { overflow-x: auto; scrollbar-width: none; margin-right: -20px; }
 #lkOn { gap: 10px; } #lkOn > .news, #lkOn > .swap { border-width: 1.5px; border-color: var(--ink); }
 .hero { position: relative; display: flex; justify-content: space-between; margin: -10px 0 0; } .hero #dayWord { font: 400 clamp(120px, 40vw, 176px)/1.16 var(--poster); letter-spacing: -2px; margin-left: -6px; color: var(--word); text-transform: uppercase; }
 .hero .side { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; padding-top: 20px; text-align: right; font-size: 15px; font-weight: 600; line-height: 1.45; }
 .pill { align-self: flex-end; max-width: 150px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; line-height: 1.45; text-align: right; } .pill .cv { display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 6px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg); } .pill::after { display: none; }
 #swapBox .strip button { background: var(--stage); } #board { align-self: stretch; width: auto; max-width: none; margin: -58px -20px 0; overflow: visible; border: 0; background: none; } .board { border: 0; background: var(--stage); }
-@media (min-width: 601px) { #board { align-self: center; width: 100%; max-width: max(320px, calc((100dvh - 330px) * .911)); margin: -58px 0 0; } }
+@media (min-width: 601px) { #board { align-self: center; width: 100%; max-width: max(320px, calc((100dvh - 410px) * .911)); margin: -58px 0 0; } }
 #wxBands:not([hidden]) ~ #board, #wxNews:not([hidden]) ~ #board { margin-top: 6px; } /* these sit between the big day and the board */
 .pc.on { box-shadow: 0 0 0 2px var(--ink); } .pc em, .strip em { border-radius: 0; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 11.5px; }
 .board .lk svg { border: 0; background: var(--card); stroke: var(--muted); box-shadow: 0 1px 4px rgba(0,0,0,.22); } .board .lk[aria-pressed="true"] svg { background: var(--ink); stroke: var(--bg); }
 .two { gap: 0; padding: 0; border-top: 1.5px solid var(--ink); } .two .btn { min-height: 58px; border: 0; border-radius: 0; font-size: 17px; } .two .btn:not(.pri) { background: var(--bg); } .two .btn:disabled { opacity: 1; background: var(--ghost); color: var(--ink); }
 .swap .strip button, .strip button, .th i { border: 0; border-radius: 0; background: var(--k, var(--stage)); } .swap .strip button[aria-pressed="true"] { border: 0; box-shadow: inset 0 0 0 2.5px var(--ink); } .strip img, .th img { filter: drop-shadow(1px 2px 2px var(--sh2)); }
+.board svg.sock { position: static; width: 100%; height: 100%; filter: var(--lift); } .sock { display: block; }
+.sockbox p { margin: 4px 0 6px; } .sockbox > div { display: flex; gap: 8px; } .sockbox button { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 6px 12px 6px 6px; border: 1.5px solid #0000; border-radius: var(--r); background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; } .sockbox button[aria-pressed="true"] { border-color: var(--ink); } .sockbox .sock { width: 32px; height: 48px; flex: none; filter: var(--lift-s); } .sockbox { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 78px); }
 /* wardrobe: one band per type, the clothes stand in front of the letters */
 .fbar { margin: 0 -20px 0 0; align-items: center; } .fbar .chips { padding-right: 14px; } .fbar .chips button.sub { font-weight: 500; }
 .grid { display: block; gap: 0; margin: 4px -20px 0; } .band { position: relative; overflow: hidden; background: var(--k, var(--b1)); }
@@ -328,6 +331,7 @@ main { overflow-x: clip; }
     <div id="wxNews" class="news" role="status" hidden><p id="wxNewsTxt"></p><button id="wxFix" class="btn sm" type="button">Swap what doesn't fit</button></div>
     <div id="board" class="board"></div>
     <div id="occChips" class="chips" role="group" aria-label="Occasion"></div>
+    <div id="sockBox" class="sockbox" hidden><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div></div>
     <div id="addPc" class="chips add" role="group" aria-label="Add a piece"></div>
     <div id="swapBox" class="swap" hidden><div class="swh"><h2 id="swapHead"></h2><button id="swapX" class="link" type="button">Close</button></div><div id="swapStrip" class="strip"></div><p id="swapNone" class="msg" hidden>Nothing of this type in your wardrobe yet.</p></div>
     <p id="lkNote" class="lknote" role="status"></p>
@@ -1793,7 +1797,7 @@ function places(l) {
   var p = { bottom: [32, 48, 36, 50], shoes: [68, 73, 30, 24], tie: [17, 57, 13, 40], scarf: [2, 57, 15, 40], belt: [69, 52, 28, 18] };
   if (l.outer) { p.outer = [-3, 0, 53, 54]; p.top = l.hat || l.base ? [45, 6, 38, 43] : [46, 8, 53, 43]; p.hat = [82, 3, 16, 17]; p.base = [82, 23, 16, 23]; }
   else { p.top = [l.hat || l.base ? 18 : 26, 2, 48, 46]; p.hat = [71, 5, 24, 18]; p.base = [73, 25, 20, 23]; }
-  if (!l.tie && !l.scarf) p.bottom = [13, 47, 50, 53]; if (!l.belt) p.shoes = [65, 62, 34, 35];
+  if (!l.tie && !l.scarf) p.bottom = [13, 47, 50, 53]; if (!l.belt) p.shoes = [66, 68, 33, 31];
   return p;
 }
 function calls(it) { return it.name || ((it.cols && it.cols[0] ? it.cols[0].n.toLowerCase() + " " : "") + (kindOf(it) ? kindOf(it)[4] || kindOf(it)[2].replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "jacket", base: "base layer", bottom: "bottoms" }[it.type] || typeName(it.type).toLowerCase())); }
@@ -1805,6 +1809,59 @@ function aboutLook(ids, c) {
   if (c.wet) t.push("Rain is likely from " + pad(c.sky.wet) + ":00.");
   return t.join(" ");
 }
+/* ---------- Socks ----------
+   Advice only: Max owns nearly every colour, mostly long ones, so socks are not items. From style guides (Gentleman's Gazette, FashionBeans, Permanent Style, Mr Porter, Opumo):
+   follow the trousers, a shade lighter or darker, not the shoes; or repeat a colour from higher up; or let one bold sock be the accent of a calm look. The smarter the shoes, the quieter the sock.
+   White is for sneakers and sports shoes. Mid-calf with shorts, none with sandals. */
+var SOCKSAFE = { Black: "Charcoal", Charcoal: "Grey", Grey: "Charcoal", "Light grey": "Grey", White: "Light grey", Cream: "Beige", Beige: "Tan", Tan: "Brown", Brown: "Dark brown", "Dark brown": "Brown", Navy: "Blue", Blue: "Navy", Denim: "Navy", "Light blue": "Blue", Teal: "Navy", "Dark green": "Olive", Green: "Dark green", Olive: "Dark green", Khaki: "Olive", Rust: "Brown", Burgundy: "Charcoal" };
+var SOCKBOLD = { Black: ["Red", "Burgundy", "Mustard", "Light blue"], Charcoal: ["Purple", "Burgundy", "Orange", "Pink"], Grey: ["Dark green", "Purple", "Burgundy", "Pink"], "Light grey": ["Pink", "Burgundy", "Dark green"], White: ["Light blue", "Red", "Dark green"], Navy: ["Burgundy", "Mustard", "Pink", "Orange"], Denim: ["Pink", "Mustard", "Burgundy", "Rust"], Blue: ["Rust", "Burgundy", "Mustard", "Pink"], "Light blue": ["Burgundy", "Pink", "Mustard"],
+  Brown: ["Light blue", "Mustard", "Burgundy", "Dark green"], "Dark brown": ["Light blue", "Mustard", "Burgundy", "Dark green"], Tan: ["Dark green", "Burgundy", "Blue"], Beige: ["Dark green", "Burgundy", "Blue"], Cream: ["Dark green", "Burgundy", "Blue"], Khaki: ["Dark green", "Burgundy", "Rust"], Olive: ["Rust", "Burgundy", "Mustard"], "Dark green": ["Rust", "Burgundy", "Mustard"], Burgundy: ["Mustard", "Light blue"], Teal: ["Mustard", "Rust"] };
+var QUIET = ["Burgundy", "Dark green", "Purple", "Blue", "Rust"]; /* colours that are still fine with smart shoes */
+/* start somewhere else for every look, so it is not the same colour each time */
+function turned(a, key) { var n = 0; for (var i = 0; i < key.length; i++) n = (n * 31 + key.charCodeAt(i)) % 9973; n %= a.length; return a.slice(n).concat(a.slice(0, n)); }
+function sockCol(n) { return PAL.find(function (p) { return p.n === n; }); }
+function socksFor(ids, c) { /* {none: no socks, long, list: [{n: colour, why}]}, best first */
+  var of = function (s) { return ids[s] && itemById(ids[s]); }, kind = function (i) { return i && i.kind || ""; }, b = of("bottom"), sh = of("shoes"); if (!b || !(b.cols || []).length) return null;
+  var bk = kind(b), sk = kind(sh), bn = tone(b).all[0].n, l = Object.keys(ids).map(function (s) { return itemById(ids[s]); }), fam = accents(l), shorts = bk === "shorts" || bk === "skirt";
+  if (sk === "sandals") return { none: true, list: [] };
+  var smart = c.occ === "dressy" || sk === "laceups", sporty = sk === "sport" || bk === "joggers", trainers = !sk || sk === "sneakers" || sk === "sport", safe = SOCKSAFE[bn] || "Charcoal", out = [];
+  if (smart && (bn === "Black" || bn === "Navy")) safe = bn;
+  var item = function (n) { return { id: "sock " + n, type: "sock", cols: [{ c: sockCol(n).c, n: n, p: 1 }] }; };
+  var calmSock = function (n) { return CALM.indexOf(n) >= 0; }, bare = function (n) { return n === "White" || n === "Cream" || n === "Light grey"; };
+  var fine = function (n) { var x = item(n); return !out.some(function (o) { return o.n === n; }) && !(smart && !calmSock(n) && QUIET.indexOf(n) < 0) && !l.some(function (i) { return i.type !== "base" && clashes(x, i); }) &&
+    (calmSock(n) || !sh || !tone(sh).all.length || far(tone(sh).all[0].l, sockCol(n).l) > 12); };
+  var add = function (n, why) { if (n && out.length < 3 && fine(n)) { out.push({ n: n, why: why }); return true; } };
+  var echo = function () { /* repeat a colour from higher up */
+    ["top", "outer", "scarf", "hat"].some(function (s) { var i = of(s); if (!i) return false; return tone(i).acc.some(function (x) {
+      var n = PAL.filter(function (p) { return !p.alias && CALM.indexOf(p.n) < 0; }).reduce(function (m, p) { return far(p.l, x.l) < far(m.l, x.l) ? p : m; }).n;
+      return n !== bn && add(n, "Picks up the " + x.n.toLowerCase() + " of your " + (kindOf(i) ? calls({ type: i.type, kind: i.kind }) : { top: "top", outer: "jacket", scarf: "scarf", hat: "hat" }[s]) + "."); }); });
+  };
+  var bold = function () { if (!fam.length) turned(SOCKBOLD[bn] || ["Burgundy"], lookKey(ids)).some(function (n) { return add(n, "The one accent in a calm outfit."); }); };
+  var quiet = function () { add(safe, safe === bn ? "Same colour as the " + (bk === "jeans" ? "jeans" : "trousers") + ", the smart choice." : "Close to your " + (bk === "jeans" ? "jeans" : bk === "joggers" ? "joggers" : "trousers") + ", so it stays calm."); };
+  if (shorts) { if (sk === "loafers") add("Cream", "Softer than white with loafers."); else add("White", "Clean and simple with " + (bk === "skirt" ? "a skirt" : "shorts") + "."); add("Grey", "Quieter than white."); echo(); add("Cream", "Softer than white."); }
+  else if (sporty) { if (trainers) add("White", "The classic with sporty clothes."); add("Grey", "Quieter than white."); echo(); quiet(); }
+  else if (smart || c.occ === "work") { quiet(); echo(); bold(); if (smart) add("Charcoal", "Dark and quiet."); }
+  else { echo(); bold(); quiet(); if (trainers) add("White", "A fresh, sporty touch with sneakers."); }
+  if (out.length < 2) add("Charcoal", "Goes with nearly everything."); if (out.length < 2) add("Grey", "Goes with nearly everything.");
+  var feel = c.band === "cold" ? ", thick and warm" : c.band === "hot" ? ", thin" : smart ? ", thin and smooth" : b.mat === "corduroy" || b.mat === "denim" || bk === "jeans" || sk === "boots" ? ", a bit thicker with ribs" : "";
+  return { long: !shorts, feel: feel, list: out };
+}
+function sockSVG(n, long) { /* a pair, drawn */
+  var y = long ? 4 : 38, leg = "M12 " + y + " H35 V66 Q35 73 41 78 L53 87 Q60 94 54 101 Q48 107 39 102 L18 89 Q12 84 12 74 Z", ribs = ""; for (var x = 15; x < 35; x += 3.4) ribs += "M" + x + " " + (y + 1) + " V" + (y + 13);
+  var one = '<path d="' + leg + '" fill="' + sockCol(n).c + '"/><path d="M31 ' + y + " H35 V66 Q35 73 41 78 L53 87 Q60 94 54 101 Q48 107 39 102 L34 99 Q50 100 48 92 L36 82 Q30 76 31 66 Z\" fill=\"#000\" opacity=\".13\"/><path d=\"M16 " + (y + 16) + ' V76" stroke="#fff" stroke-width="3" opacity=".13" stroke-linecap="round"/><path d="' + ribs + " M12 " + (y + 14) + ' H35" stroke="#000" stroke-width="1" opacity=".2"/><path d="M13 80 Q22 74 34 70 M42 104 Q45 94 54 88" stroke="#000" stroke-width="1" opacity=".16"/>';
+  return '<svg class="sock" viewBox="6 0 72 110" aria-hidden="true" fill="none"><g transform="translate(17 -1)">' + one + "</g><g>" + one + "</g></svg>";
+}
+function paintSocks(ids, c) {
+  var k = Object.keys(ids).length ? socksFor(ids, c) : null, d = draft(), w = wornOn(bday), had = d ? d.sock : w && w.sock, pick = k && !k.none && (k.list.find(function (x) { return x.n === had; }) || k.list[0]);
+  $("sockBox").hidden = !k; if (!k) return null;
+  $("sockTxt").innerHTML = k.none ? "<b>No socks</b> with sandals." : "<b>" + (k.long ? "Long " : "Mid-calf ") + pick.n.toLowerCase() + " socks</b>" + k.feel + ". " + esc(pick.why);
+  setHTML("sockRow", k.list.map(function (x) { return '<button type="button" data-k="' + x.n + '"' + pressed(x === pick) + ">" + sockSVG(x.n, k.long) + "<span>" + x.n + "</span></button>"; }).join("")); $("sockRow").hidden = k.none;
+  return pick && { n: pick.n, long: k.long };
+}
+$("sockRow").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-k]"), d = draft(), w = wornOn(bday); if (!b) return;
+  if (d) { d = clean(d); d.sock = b.dataset.k; saveDraft(d); } else if (w) { w = clean(w); w.sock = b.dataset.k; put("wears", w); } renderAll();
+});
 function occName(o) { var x = tagVals("occ").find(function (v) { return v[0] === o; }); return x ? x[1] : ""; }
 function skyText(s) { return (s.lo === s.hi ? s.hi : s.lo + "–" + s.hi) + "°" + (s.wet != null ? " · rain from " + pad(s.wet) + ":00" : ""); }
 function setHTML(id, h) { var e = $(id); if (e._h !== h) { e.innerHTML = e._h = h; return true; } }
@@ -1833,6 +1890,7 @@ function renderOutfit() {
     if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>No ' + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet") + "</span></button>";
     return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(typeName(s) + ": " + calls(it) + ". Swap") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button><button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(typeName(s).toLowerCase()) + '" style="left:' + (p[0] + p[2]) + "%;top:" + p[1] + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>';
   }).join("");
+  var sock = paintSocks(ids, c); if (sock) { var q = !ids.belt ? [73, 48, 17, 21] : ids.scarf ? [56, 77, 13, 21] : [1, 77, 13, 21]; html += '<button type="button" class="pc sk" style="left:' + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + '%" aria-label="' + sock.n + ' socks. Other colours">' + sockSVG(sock.n, sock.long) + "</button>"; }
   setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
   var add = EXTRA.filter(function (s) { return !ids[s] && items.some(function (i) { return i.type === s && i.pv; }); });
   $("addPc").hidden = !add.length; setHTML("addPc", add.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(slotOpen === s) + ">+ " + typeName(s) + "</button>"; }).join(""));
@@ -1861,6 +1919,7 @@ $("wxFix").addEventListener("click", function () {
   var got = makeLook(c, keep, null, null) || makeLook(c, {}, null, null); if (!got) { toast("Nothing better fits the new forecast."); return; } remember(); change(function (o) { o.ids = got.ids; });
 });
 $("board").addEventListener("click", function (e) {
+  if (e.target.closest(".sk")) { $("sockBox").scrollIntoView({ block: "end", behavior: "smooth" }); return; }
   var l = e.target.closest("[data-l]"), b = e.target.closest("[data-s]");
   if (l) change(function (o) { o.lock = Object.assign({}, o.lock); if (o.lock[l.dataset.l]) delete o.lock[l.dataset.l]; else o.lock[l.dataset.l] = 1; });
   else if (b) { slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); bring("swapBox"); }
@@ -1877,7 +1936,7 @@ $("badBox").addEventListener("click", function (e) {
   var d = draft(); if (d) { d = clean(d); d.lock = {}; saveDraft(d); } if (deal(true)) toast("Noted. That look won't come back."); renderAll();
 });
 $("lkWear").addEventListener("click", function () {
-  var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
+  var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
   delete drafts[bday]; lsSet("fx-drafts", drafts); trail = []; slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log.");
 });
 $("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); toast("Removed from your wear log."); });
