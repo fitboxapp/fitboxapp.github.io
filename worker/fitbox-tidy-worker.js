@@ -7,25 +7,35 @@
 //
 // POST /tidy  multipart form: image, detail (optional close-up), type (top, bottom, ...), seed
 //             header Authorization: Bearer <Firebase ID token>. Answers with the picture, or {error}.
-const VERSION = "2026.12.22.1";
+const VERSION = "2026.12.22.2";
 const PROJECT = "fitbox-618ef";
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const ORIGINS = ["https://fitboxapp.github.io"];
 const KEYS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const MAX = 1500000;
 
-const HOW = {
-  shoes: "clean, the pair side by side, seen from the same angle",
-  hat: "clean, in good shape, front view",
-  belt: "clean, neatly laid out", scarf: "ironed smooth, neatly folded", tie: "ironed smooth, laid flat and straight"
+// Per type: what it is, its name, how to show it, what to keep. Naming only the parts a type can have matters:
+// a prompt that mentioned a collar and sleeves for everything once gave a pair of trousers a shirt collar and a chest pocket.
+const IRON = "ironed smooth, laid flat, symmetrical, front view";
+const TYPES = {
+  top: ["a top, worn on the upper body", "top", IRON, "same neckline, front, sleeve length, body length and hem"],
+  base: ["an undershirt or thin base layer, worn on the upper body", "undershirt", IRON, "same neckline, straps or sleeve length, body length and hem"],
+  outer: ["a jacket, coat or other outer layer, worn on the upper body", "outer layer", IRON, "same neckline, front fastening, sleeve length (or sleeveless), body length and hem"],
+  bottom: ["clothing for the legs only: trousers, jeans, shorts or a skirt", "legwear", "ironed smooth, laid flat, front view, fully fastened, any fly or front opening shut flat, the waistband one straight closed line at the top", "same shape, not longer than in image 1, same waistband, pockets, seams and hem"],
+  shoes: ["a pair of shoes", "shoes", "clean, the pair side by side, seen from the same angle", "same shape, sole, upper and fastening"],
+  hat: ["a hat", "hat", "clean, in good shape, seen from the same angle", "same shape, brim and trim"],
+  belt: ["a belt", "belt", "clean, neatly laid out", "same width, buckle and holes"],
+  scarf: ["a scarf", "scarf", "ironed smooth, neatly folded", "same edges and fringe"],
+  tie: ["a necktie", "necktie", "ironed smooth, laid flat and straight", "same width and tip"]
 };
 function prompt(type, detail) {
-  const how = Object.hasOwn(HOW, type) ? HOW[type] : "ironed smooth, laid flat, symmetrical, front view";
-  return "Turn image 1 into a professional online-shop product photo of the same garment: " + how +
-    ", soft even light, plain light grey background, no hanger, no person. Keep the garment identical to image 1: same exact colour and shade, " +
-    "same pattern spacing and line thickness, same length and loose proportions, same collar, buttons, pockets, sleeves, hem and logo. Do not add anything." +
-    (detail ? " Image 2 is a close-up of the same fabric: copy its pattern, colour and details exactly." : "") +
-    (type === "bottom" ? " Remove the belt and leave the belt loops empty." : "");
+  const [what, name, how, keep] = Object.hasOwn(TYPES, type) ? TYPES[type] : ["a piece of clothing", "garment", IRON, "same shape and length"];
+  return "Image 1 shows " + what + ". Turn it into a professional online-shop product photo of the same " + name + ": " + how +
+    ", soft even light, plain light grey background, no hanger, no person. Keep it identical to image 1: same exact colour and shade, " +
+    "same pattern spacing and line thickness, same loose proportions, " + keep +
+    ". Buttons, pockets, seams and logos only where image 1 has them. Do not add anything." +
+    (detail ? " Image 2 is only a close-up of the same fabric: copy its pattern, colour and texture." : "") +
+    (type === "bottom" ? " Remove any belt." : "");
 }
 
 let keys = null, keysTill = 0;
