@@ -296,6 +296,7 @@ main { overflow-x: clip; }
 .dcheck { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin: 0 0 22px; padding: 15px 16px; border: 0; background: var(--ink); color: var(--bg); text-align: left; } .dcheck b { display: block; font-size: 17px; } .dcheck small { font-size: 14px; } .dcheck svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dtabs { gap: 20px !important; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 8px 0; } .dtabs::-webkit-scrollbar { display: none; } .dtabs button { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; } .dtabs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; }
 [data-v="discover"] .wh, .sheet .wh { color: var(--ink); } .toptabs { display: flex; gap: 22px; margin: 0 0 12px; padding-top: 4px; } .toptabs button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; } .toptabs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; } .toptabs i { margin-left: 5px; font-style: normal; font-weight: 500; }
+#meBody { display: block; width: 180px; height: 270px; margin: 16px auto 4px; } #meBody[hidden] { display: none; }
 .body2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; } .body2 label { font-size: 14px; font-weight: 600; } .body2 label > span { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-weight: 500; color: var(--muted); } .body2 input { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: 500 17px/1 var(--body); } .body2 input:invalid { border-color: var(--bad); } .more { margin-top: 10px; } .more > summary { min-height: 44px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; } .more > summary::-webkit-details-marker { display: none; }
 .bshops b { flex: 1 0 100%; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
 .want { display: grid; grid-template-columns: 124px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1.5px solid var(--ink); } .want .btile { width: 124px; min-height: 0; height: 132px; align-self: start; } .want h3 { margin: 0; font: 700 17px/1.25 var(--body); } .want p { margin: 4px 0 0; } .want .bshops { grid-column: 1 / -1; margin: 14px 0 0; } .want .lkmore { margin: 6px 0 0; } #dList { margin-top: 18px; }
@@ -468,6 +469,7 @@ main { overflow-x: clip; }
     <div class="seg" id="sexSeg" role="group" aria-label="Body of the mannequin"><button type="button" data-v="m">Man</button><button type="button" data-v="f">Woman</button></div>
     <div class="body2"><label>Height<span><input id="meH" type="number" inputmode="numeric" min="130" max="215" data-k="h">cm</span></label><label>Weight<span><input id="meKg" type="number" inputmode="decimal" step="0.5" min="35" max="180" data-k="kg">kg</span></label></div>
     <details class="more"><summary>More measurements, if you know them</summary><div class="body2"><label>Chest<span><input id="meChest" type="number" inputmode="numeric" min="60" max="160" data-k="chest">cm</span></label><label>Waist<span><input id="meWaist" type="number" inputmode="numeric" min="50" max="160" data-k="waist">cm</span></label><label>Hips<span><input id="meHips" type="number" inputmode="numeric" min="60" max="170" data-k="hips">cm</span></label><label>Inside leg<span><input id="meInseam" type="number" inputmode="numeric" min="55" max="105" data-k="inseam">cm</span></label></div></details>
+    <canvas id="meBody" width="340" height="510" hidden role="img" aria-label="Your mannequin"></canvas>
     <p id="meMsg" class="msg" role="status"></p>
   </div></details>
   <details class="sec" open><summary>Outfits</summary><div class="in">
@@ -3038,13 +3040,13 @@ function meSet(k, v) { var x = clean(me1()); if (v == null || v === "") delete x
 function shopFor() { return me1().shop || "m"; }
 function paintMe() {
   var x = me1(), on = function (id, v) { $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }; on("shopSeg", shopFor()); on("sexSeg", x.sex || "m");
-  document.querySelectorAll(".body2 input").forEach(function (i) { if (i !== document.activeElement) i.value = x[i.dataset.k] || ""; });
+  document.querySelectorAll(".body2 input").forEach(function (i) { if (i !== document.activeElement) i.value = x[i.dataset.k] || ""; }); paintBody();
 }
 $("shopSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { meSet("shop", b.dataset.v); paintMe(); } });
 $("sexSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { meSet("sex", b.dataset.v); paintMe(); } });
 document.querySelectorAll(".body2 input").forEach(function (i) { i.addEventListener("change", function () {
-  var ok = i.checkValidity() && !(i.value === "" && i.validity.badInput); $("meMsg").textContent = ok ? ME_SAY : "Between " + i.min + " and " + i.max + " " + i.nextSibling.textContent + ", please. This one isn't saved."; if (ok) meSet(i.dataset.k, i.value === "" ? null : Number(i.value)); }); });
-var ME_SAY = "For your mannequin in \u201cShow it on\u201d. It gets your build in the next update. Only you can see these numbers.", HERS = ["skirt", "blouse"];
+  var ok = i.checkValidity() && !(i.value === "" && i.validity.badInput); $("meMsg").textContent = ok ? ME_SAY : "Between " + i.min + " and " + i.max + " " + i.nextSibling.textContent + ", please. This one isn't saved."; if (ok) { meSet(i.dataset.k, i.value === "" ? null : Number(i.value)); paintBody(); } }); });
+var ME_SAY = "For your mannequin in \u201cShow it on\u201d. Only you can see these numbers.", ME_ODD = "These numbers don't quite fit together, so the mannequin may be off. Could you check them?", HERS = ["skirt", "blouse"];
 $("meMsg").textContent = ME_SAY;
 var BUY = [
   ["tshirt", "cotton", "everyday out", "White Black Navy Grey Olive Burgundy Rust,Dark green,Light blue,Cream"], ["longtee", "cotton", "everyday out", "White Black Navy Grey Olive Burgundy Cream"], ["polo", "cotton", "everyday work out", "Navy White Burgundy Black,Dark green,Light blue"],
@@ -3304,10 +3306,79 @@ function onShapes(l, tuck, shut) {
   if (g("over") && !shut) body(g("over"), ONHEM[onLen(g("over"))], ["cardigan", "overshirt", "shirt", "gilet"].indexOf(g("over").kind) >= 0);
   if (g("outer")) body(g("outer"), ONHEM[onLen(g("outer"))], !shut); return out;
 }
+/* ---------- Your build ----------
+   The mannequin in "Show it on" gets your measurements. Data: bodies/bodies.json (42 generic bodies + "ref", the one in mannequin.png), pictures bodies/<name>.webp, 512 x 768.
+   bodyFor(me, list)   me = {sex, h, kg, chest, waist, hips, inseam}, any of them may be missing -> body, or null = keep mannequin.png and change nothing
+   bodyDraw(x, img, b) draws the mannequin on the 510 x 510 canvas, like drawImage(m, 85, 0, 340, 510) did, with your leg length
+   bodyShapes(s, b, list)  s = the result of onShapes: the same shapes, moved to fit this body */
+var BODY_OFF = { waist: 1.5 }; // a tape sits a little looser than the 3D body
+function bodyFor(me, list) {
+  var G = ["chest", "waist", "hips"], num = function (v) { return typeof v === "number" && v > 0; }, any = num(me.kg) || G.some(function (k) { return num(me[k]); });
+  if (!any && !num(me.inseam) && me.sex !== "f") return null;
+  var sex = me.sex === "f" ? "f" : "m", h = num(me.h) ? me.h : sex === "f" ? 163 : 176, bmi = num(me.kg) ? me.kg / (h * h / 1e4) : any ? 0 : sex === "f" ? 21 : 22, best = null, low = 1e9;
+  list.forEach(function (b) {
+    if (b.sex !== sex) return; var s = bmi ? Math.pow((bmi - b.bmi) / b.bmi / .07, 2) : 0;
+    G.forEach(function (k) { if (num(me[k])) s += Math.pow(((me[k] - (BODY_OFF[k] || 0)) / h - b[k] / b.h) / (b[k] / b.h) / .04, 2); });
+    s += { mid: 0, soft: .15, fit: .3 }[b.kind]; if (s < low) { low = s; best = b; }
+  });
+  var b = JSON.parse(JSON.stringify(best)), Y = b.y, was = (Y.foot - Y.crotch) / Y.foot, leg = b.inseam / b.h; b.legs = 1; b.up = 1;
+  if (num(me.inseam) && num(me.h)) { leg = Math.max(leg - .04, Math.min(leg + .04, me.inseam / me.h)); b.legs = leg / (b.inseam / b.h); b.up = (Y.foot - (Y.foot - Y.crotch) * b.legs) / Y.crotch; }
+  b.miss = Math.round(Math.sqrt(low) * 10) / 10; return b; /* over about 4: these numbers don't fit together, or the build is outside the set */
+}
+function bodyY(b, y) { return y <= b.y.crotch ? y * b.up : b.y.crotch * b.up + (y - b.y.crotch) * b.legs; }
+function bodyDraw(x, img, b) {
+  var k = 510 / 768, c = b.y.crotch, m = bodyY(b, c); x.drawImage(img, 0, 0, 512, c, 85, 0, 340, m * k); x.drawImage(img, 0, c, 512, 768 - c, 85, m * k, 340, (bodyY(b, 768) - m) * k);
+}
+function bodyShapes(shapes, b, list) {
+  var R = list.find(function (z) { return z.name === "ref"; }), k = 510 / 768, C = 255.5;
+  var walk = function (v, from, to) { for (var i = 1; i < from.length - 1 && v > from[i]; i++); var a = from[i - 1], d = from[i] - a || 1; return to[i - 1] + (v - a) * (to[i] - to[i - 1]) / d; };
+  var ys = function (z) { return [0, z.y.neck, z.y.waist, z.y.crotch, z.y.knee, z.y.ankle, z.y.foot, 768]; }, row = function (l, y) { var t = Math.max(0, Math.min(l.length - 1.001, (y - 160) / 16)), i = Math.floor(t); return l[i] + (l[i + 1] - l[i]) * (t - i); };
+  var arm = function (z, n, y) { var p = [z.sh, z.el, z.wr], q = p.map(function (s) { return s[1][1]; }); return walk(y, [0].concat(q, 768), [p[0][n][0]].concat(p.map(function (s) { return s[n][0]; }), p[2][n][0])); };
+  var move = function (p) {
+    var y = p[1] / k, ax = Math.abs(p[0] - C) / k, sg = p[0] < C ? -1 : 1, y2 = walk(y, ys(R), ys(b)), x2;
+    if (y < R.y.crotch) { /* body, then arms: the shapes keep the same room around the body as on mannequin.png */
+      var side = 89, side2 = side + row(b.rows, y2) - row(R.rows, y), ai = 91, ai2 = Math.max(side2 + 2, ai + arm(b, 0, y2) - arm(R, 0, y)), ao = 117, ao2 = Math.max(ai2 + 8, ao + arm(b, 1, y2) - arm(R, 1, y));
+      if (y > R.wr[1][1] + 30) x2 = ax <= side ? ax * side2 / side : ax + side2 - side; else x2 = ax <= side ? ax * side2 / side : ax <= ai ? side2 + (ax - side) * (ai2 - side2) / (ai - side) : ax <= ao ? ai2 + (ax - ai) * (ao2 - ai2) / (ao - ai) : ax + ao2 - ao;
+    } else { var o = row(R.rows, y), i = Math.min(row(R.inner, y), o - 5), o2 = row(b.rows, y2), i2 = Math.min(row(b.inner, y2), o2 - 5); x2 = ax >= o ? ax + o2 - o : ax >= i ? i2 + (ax - i) * (o2 - i2) / (o - i) : i ? ax * i2 / i : ax; }
+    return [C + sg * x2 * k, bodyY(b, y2) * k];
+  };
+  return shapes.map(function (s) { /* long edges get points in between, so that they follow the body */
+    var out = []; s[1].forEach(function (p, i, l) { var q = l[(i + 1) % l.length], n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 10)); for (var t = 0; t < n; t++) out.push(move([p[0] + (q[0] - p[0]) * t / n, p[1] + (q[1] - p[1]) * t / n])); }); return [s[0], out];
+  });
+}
+/* The AI makes every mannequin average unless the words name the build too. [up to this BMI, what it is, what must show] */
+var BODY_SAY = {
+  soft: [[18, "very thin", "thin arms and legs"], [20, "slim", "narrow waist and slim legs"], [22, "slim to average", "flat stomach"], [24, "average", "average waist"], [26, "slightly stocky", "slightly soft waist"], [29, "stocky", "small belly and full thighs"], [31.5, "heavyset", "belly, a wide waist and full thighs"], [35, "heavy", "clear round belly, a wide waist and thick thighs"], [39, "plus-size", "big round belly, a wide waist and thick legs"], [99, "very heavy plus-size", "very big round belly, a very wide waist and thick arms and legs"]],
+  mid: [[20, "slim", "narrow waist and slim legs"], [22, "slim to average", "flat stomach"], [24, "average", "flat stomach and normal shoulders"], [26, "sturdy", "broad chest"], [29, "sturdy and broad", "broad chest and strong thighs"], [99, "big and broad", "broad chest, a wide waist and strong thighs"]],
+  fit: [[20, "lean athletic", "narrow waist"], [22, "athletic", "firm shoulders and a narrow waist"], [24, "athletic", "broad shoulders and a narrow waist"], [26, "muscular", "broad shoulders, a big chest and a narrow waist"], [99, "very muscular", "very broad shoulders, a big chest and a narrow waist"]]
+};
+function bodyWords(b) { var w = BODY_SAY[b.kind].find(function (x) { return b.bmi <= x[0]; }); return [w[1] + (b.sex === "f" ? " female" : " male"), (b.sex === "f" ? "a bust, hips wider than the waist, " : "") + "a " + w[2]]; }
+/* p = the text of onPrompt */
+function bodyPrompt(p, b) {
+  var w = bodyWords(b); return p.replace("Image 1 shows a white egg-head mannequin", "Image 1 shows a white egg-head mannequin with the build of a " + w[0].replace(/ (fe)?male$/, "") + (b.sex === "f" ? " woman" : " man") + " (" + w[1] + ")").replace("the same mannequin, same pose,", "the same " + w[0] + " mannequin, exactly as wide as in image 1, with " + w[1] + " visible under the clothes, same pose,");
+}
+/* after the shapes are painted: lets the light and shade of the body show through them. img = the body picture */
+function bodyShade(x, img, b) { x.save(); x.globalCompositeOperation = "multiply"; bodyDraw(x, img, b); x.restore(); }
+/* the list of bodies, fetched once. Without it everything uses mannequin.png */
+var bodies = null, bodyWait = null;
+function bodyReady() {
+  if (bodies) return Promise.resolve(); if (bodyWait) return bodyWait;
+  bodyWait = fetch("./bodies/bodies.json").then(function (r) { if (!r.ok) throw new Error("bodies"); return r.json(); }).then(function (l) { bodies = l; }).catch(function () {}).then(function () { bodyWait = null; }); return bodyWait;
+}
+function bodyNow() { return bodies ? bodyFor(me1(), bodies) : null; }
+function bodyPic(b) { return fetch(b ? "./bodies/" + b.name + ".webp" : "./mannequin.png").then(function (r) { if (!r.ok) throw new Error("photo"); return r.blob(); }).then(readPhoto); }
+/* the small picture of it in Settings */
+function paintBody() {
+  return bodyReady().then(function () {
+    var b = bodyNow(), c = $("meBody"), key = b ? b.name + b.legs : ""; if (b && b.miss > 4) $("meMsg").textContent = ME_ODD; else if ($("meMsg").textContent === ME_ODD) $("meMsg").textContent = ME_SAY;
+    if (!b) { c.hidden = true; c.dataset.b = ""; return; } if (c.dataset.b === key) return; c.dataset.b = key;
+    return bodyPic(b).then(function (m) { if (c.dataset.b !== key) return; var x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(1, 0, 0, 1, -85, 0); x.imageSmoothingQuality = "high"; bodyDraw(x, m, b); c.hidden = false; }).catch(function () { c.dataset.b = ""; c.hidden = true; });
+  });
+}
 function onGuide(l, tuck, shut) {
-  return fetch("./mannequin.png").then(function (r) { if (!r.ok) throw new Error("photo"); return r.blob(); }).then(readPhoto).then(function (m) {
-    var c = newCanvas(510, 510), x = c.getContext("2d"); x.fillStyle = "#E8E8E8"; x.fillRect(0, 0, 510, 510); x.imageSmoothingQuality = "high"; x.drawImage(m, 85, 0, 340, 510);
-    onShapes(l, tuck, shut).forEach(function (s) { x.fillStyle = s[0]; x.beginPath(); s[1].forEach(function (p, i) { x[i ? "lineTo" : "moveTo"](p[0], p[1]); }); x.closePath(); x.fill(); }); return c;
+  var b = bodyNow(); return bodyPic(b).then(function (m) {
+    var c = newCanvas(510, 510), x = c.getContext("2d"); x.fillStyle = "#E8E8E8"; x.fillRect(0, 0, 510, 510); x.imageSmoothingQuality = "high"; if (b) bodyDraw(x, m, b); else x.drawImage(m, 85, 0, 340, 510);
+    var z = onShapes(l, tuck, shut); if (b) z = bodyShapes(z, b, bodies); z.forEach(function (s) { x.fillStyle = s[0]; x.beginPath(); s[1].forEach(function (p, i) { x[i ? "lineTo" : "moveTo"](p[0], p[1]); }); x.closePath(); x.fill(); }); if (b) bodyShade(x, m, b); return c;
   });
 }
 /* several cut-outs on one grey picture, each in its own box: [x, y, w, h] */
@@ -3325,7 +3396,7 @@ function onSheets(l, tuck, shut) {
   return Promise.all([onGuide(l, tuck, shut), onSheet(up.map(function (s) { return l[s]; }), up.map(function (s, i) { return [i % cols * 510 / cols, Math.floor(i / cols) * 510 / rows, 510 / cols, 510 / rows]; })),
     onSheet(low.map(function (s) { return l[s]; }), [[0, 0, 280, 510], l.belt ? [280, 0, 230, 330] : [280, 0, 230, 510], [280, 330, 230, 180]])]);
 }
-function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } return "on-" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : ""); }
+function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); return "on-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : ""); }
 /* the drawing on this device, then a newer one from your other device */
 function onLoad(id, show) {
   return phGet(id).then(function (r) {
@@ -3340,13 +3411,14 @@ function onSave(id, blob) {
 function onAsk(l, tuck, shut) {
   var user = fbAuth && fbAuth.currentUser, ctl = new AbortController(), slow; if (!user) return Promise.reject(new Error("signin"));
   return onSheets(l, tuck, shut).then(function (c) { return Promise.all([user.getIdToken()].concat(c.map(function (x, i) { return toBlob(x, i ? "image/jpeg" : "image/png", .95); }))); }).then(function (r) {
-    var f = new FormData(); f.append("prompt", onPrompt(l, tuck, shut)); r.slice(1).forEach(function (b, i) { f.append("image" + i, b, "p" + i); }); f.append("width", "512"); f.append("height", "768"); f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
+    var f = new FormData(), y = bodyNow(), t = onPrompt(l, tuck, shut); f.append("prompt", y ? bodyPrompt(t, y) : t); r.slice(1).forEach(function (b, i) { f.append("image" + i, b, "p" + i); }); f.append("width", "512"); f.append("height", "768"); f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
     slow = setTimeout(function () { ctl.abort(); }, 150000); return fetch(TIDY_URL + "/show", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: ctl.signal });
   }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); })
     .then(readPhoto).then(function (c) { return toBlob(c, "image/webp", .9); }).finally(function () { clearTimeout(slow); });
 }
 function onTuck(l) { var i = itemById(l.top); return ["hoodie", "sweater", "blouse"].indexOf(i.kind) < 0 && i.type === "top"; }
-function onOpen(ids) {
+function onOpen(ids) { if (bodies) onOpen2(ids); else bodyReady().then(function () { onOpen2(ids); }); }
+function onOpen2(ids) {
   var l = {}; ONTOP.concat(ONLOW).forEach(function (s) { if (ids[s] && (itemById(ids[s]) || {}).pv) l[s] = ids[s]; }); if (!onOk(l)) return;
   on = { open: {}, l: l, tuck: onTuck(l), rec: null, msg: "", skip: Object.keys(ids).some(function (s) { return ACCS.indexOf(s) >= 0; }) }; onShow(); if (!$("odlg").open) $("odlg").showModal(); $("odlg").scrollTop = 0;
 }
