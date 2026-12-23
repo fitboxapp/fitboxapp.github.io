@@ -1,4 +1,4 @@
-// Fitbox tidy-up: a small Cloudflare Worker that turns a clothes cut-out into a neat product photo with Workers AI.
+// Fitbox AI: a small Cloudflare Worker between Fitbox and Workers AI: tidies up clothes photos, draws an outfit on a mannequin, answers the stylist's questions.
 // Only the owner's signed-in Fitbox account may use it. Nothing is stored.
 //
 // Set up in Cloudflare (Settings of this Worker):
@@ -7,9 +7,12 @@
 //
 // POST /tidy  multipart form: image, detail (optional close-up), type (top, bottom, ...), seed
 //             header Authorization: Bearer <Firebase ID token>. Answers with the picture, or {error}.
-const VERSION = "2026.12.22.2";
+// POST /show  multipart form: prompt, image0 to image2, width, height, seed. Same sign-in. Answers with the picture, or {error}.
+// POST /ask   JSON: messages, schema (optional), max, temperature. Same sign-in. Answers with {text}, or {error}.
+const VERSION = "2026.12.23.1";
 const PROJECT = "fitbox-618ef";
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
+const TEXT = "@cf/google/gemma-4-26b-a4b-it";
 const ORIGINS = ["https://fitboxapp.github.io"];
 const KEYS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const MAX = 1500000;
@@ -62,26 +65,48 @@ async function allowed(req, env) {
   try { return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytes(p[2]), new TextEncoder().encode(p[0] + "." + p[1])); } catch (e) { return false; }
 }
 
-async function tidy(req, env) {
-  if (Number(req.headers.get("content-length")) > MAX) return [413, "size"];
-  const f = await req.formData(), image = f.get("image"), detail = f.get("detail"), type = String(f.get("type") || "");
-  const ok = x => x && typeof x !== "string" && /^image\/(png|jpeg|webp)$/.test(x.type) && x.size < MAX;
-  if (!ok(image) || (detail && !ok(detail))) return [400, "image"];
-  const seed = Math.abs(parseInt(f.get("seed"), 10) || 1);
+const isPic = x => x && typeof x !== "string" && /^image\/(png|jpeg|webp)$/.test(x.type) && x.size < MAX;
+const why = e => { console.log("ai", String(e)); return /4006|neurons|allocation/i.test(String(e)) ? [429, "limit"] : [502, "ai"]; };
+async function draw(env, text, pics, w, h, seed) {
   for (let i = 0; ; i++) {
     const form = new FormData();
-    form.append("prompt", prompt(type, !!detail)); form.append("input_image_0", image, "a"); if (detail) form.append("input_image_1", detail, "b");
-    form.append("width", "1024"); form.append("height", "1024"); form.append("seed", String(seed + i));
+    form.append("prompt", text); pics.forEach((p, n) => form.append("input_image_" + n, p, "p" + n));
+    form.append("width", String(w)); form.append("height", String(h)); form.append("seed", String(seed + i));
     const wrap = new Response(form);
     try {
       const r = await env.AI.run(MODEL, { multipart: { body: wrap.body, contentType: wrap.headers.get("content-type") } });
       return r && r.image ? bytes(r.image) : [502, "ai"];
     } catch (e) {
-      console.log("ai", String(e));
-      if (/4006|neurons|allocation/i.test(String(e))) return [429, "limit"];
-      if (!/3030|flagged/i.test(String(e)) || i) return [502, "ai"]; /* the safety filter sometimes trips on plain clothes: one more try */
+      const no = why(e); if (no[0] === 429 || !/3030|flagged/i.test(String(e)) || i) return no; /* the safety filter sometimes trips on plain clothes: one more try */
     }
   }
+}
+const seedOf = f => Math.abs(parseInt(f.get("seed"), 10) || 1);
+
+async function show(req, env) {
+  if (Number(req.headers.get("content-length")) > 2 * MAX) return [413, "size"];
+  const f = await req.formData(), text = String(f.get("prompt") || ""), pics = [0, 1, 2].map(n => f.get("image" + n)).filter(Boolean);
+  if (!pics.length || !pics.every(isPic) || !text || text.length > 4000) return [400, "image"];
+  const side = k => Math.min(1024, Math.max(256, parseInt(f.get(k), 10) || 512));
+  return draw(env, text, pics, side("width"), side("height"), seedOf(f));
+}
+
+async function ask(req, env) {
+  if (Number(req.headers.get("content-length")) > MAX) return [413, "size"];
+  const q = await req.json(); if (!Array.isArray(q.messages) || !q.messages.length) return [400, "question"];
+  const body = { messages: q.messages, max_completion_tokens: Math.min(1500, q.max || 700), temperature: q.temperature ?? 0.6, chat_template_kwargs: { enable_thinking: false } };
+  if (q.schema) body.response_format = { type: "json_schema", json_schema: { name: "answer", schema: q.schema } };
+  try {
+    const r = await env.AI.run(TEXT, body), t = r && (r.response ?? r.choices?.[0]?.message?.content);
+    return t ? { text: typeof t === "string" ? t : JSON.stringify(t) } : [502, "ai"];
+  } catch (e) { return why(e); }
+}
+
+async function tidy(req, env) {
+  if (Number(req.headers.get("content-length")) > MAX) return [413, "size"];
+  const f = await req.formData(), image = f.get("image"), detail = f.get("detail"), type = String(f.get("type") || "");
+  if (!isPic(image) || (detail && !isPic(detail))) return [400, "image"];
+  return draw(env, prompt(type, !!detail), detail ? [image, detail] : [image], 1024, 1024, seedOf(f));
 }
 
 export default {
@@ -92,10 +117,12 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...h, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "authorization", "Access-Control-Max-Age": "86400" } });
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/version") return say(200, { version: VERSION, ready: !!(env.AI && env.OWNER) });
-    if (req.method !== "POST" || path !== "/tidy") return say(404, { error: "not found" });
+    const job = { "/tidy": tidy, "/show": show, "/ask": ask }[path];
+    if (req.method !== "POST" || !job) return say(404, { error: "not found" });
     try {
       if (!(await allowed(req, env))) return say(403, { error: "account" });
-      const r = await tidy(req, env);
+      const r = await job(req, env);
+      if (r.text) return say(200, r);
       return Array.isArray(r) ? say(r[0], { error: r[1] }) : new Response(r, { headers: { ...h, "Content-Type": r[0] === 0x89 ? "image/png" : "image/jpeg" } });
     } catch (e) { console.log("error", String(e)); return say(500, { error: "server" }); }
   }
