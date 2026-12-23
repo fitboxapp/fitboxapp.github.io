@@ -339,6 +339,7 @@ main { overflow-x: clip; }
 .ownrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; margin: 8px 0 22px; } .ownrow button { height: auto; padding: 8px 6px 9px; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.2; } .ownrow small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); } .ownrow img { height: 92px; margin-bottom: 7px; } .pairs { list-style: none; margin: 6px 0 0; padding: 0; } .pairs li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 44px; border-top: 1px solid var(--line); }
 .trybox { margin-top: 22px; } .trybox[hidden] { display: none; } .trystrip { display: flex; gap: 10px; margin: 8px -20px 0; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; } .trystrip::-webkit-scrollbar { display: none; }
 .skeep { margin: 0 0 10px; } .skeep[hidden] { display: none; } .tcard { position: relative; flex: none; } .trystrip .tx { border: 0; position: absolute; z-index: 3; top: 0; right: 0; width: 40px; height: 40px; padding: 0; background: none; font-size: 20px; line-height: 1; } .trystrip .tx::before { content: ""; position: absolute; z-index: -1; inset: 7px; border-radius: 50%; background: var(--bg); }
+.whrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; } #dNew { flex: none; display: inline-flex; align-items: center; gap: 7px; } #dNew svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .neww { margin: 24px 0 8px; } #newSeg + .msg { margin-top: 10px; }
 [data-v="outfit"] .toast { bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 148px); } [data-v="outfit"] .toast.low { bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 14px); }
 .likebox { margin: 14px 0; display: flex; gap: 12px; align-items: center; } .likebox[hidden] { display: none; } #likePic { flex: none; width: 84px; } .likebox p { margin: 0 0 8px; } .likebox .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; } .toast button { margin: -8px -6px -8px 12px; padding: 8px 6px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
@@ -461,7 +462,7 @@ main { overflow-x: clip; }
   <div id="dTabs" class="toptabs" role="group" aria-label="Discover"></div>
   <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it against your clothes before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
-  <div id="dOn" hidden><b class="wh">Goes with your clothes</b><div id="dOcc" class="chips dtabs" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
+  <div id="dOn" hidden><div class="whrow"><b class="wh">Goes with your clothes</b><button id="dNew" class="btn sm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>New ideas</button></div><div id="dOcc" class="chips dtabs" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
   <div id="dList" hidden><div id="dWant" class="wants"></div><div id="dNoWant" class="empty"><h2>Your list is empty</h2><p>Tap a piece under Ideas and choose "Save to my list". It waits here with links to the shops.</p></div></div>
   <p id="dCred" class="msg cred">Based on what you own, the styling rules behind Shuffle, and what you wear, save and mark as a bad match. For an idea for one outfit, open it and tap "What to buy for it".</p>
 </section>
@@ -1606,17 +1607,17 @@ function matchColour(c, want, near) { /* near: only what has about the main colo
 /* Tidied up in two ways: flat, as if ironed and laid out (/tidy), or worn, filled out as if somebody invisible is in it (/show, which takes its words from here) */
 function canWear(it) { return ["top", "base", "outer", "bottom"].indexOf(it.type) >= 0; }
 var NOTON = "This Google account isn't on the list for the AI yet. The person who set Fitbox up can add it in Cloudflare.";
-function wornText(it, near) {
-  var k = kindOf(it), other = !k || /^other/.test(k[0]), low = it.type === "bottom", skirt = it.kind === "skirt", n = low ? (skirt ? "skirt" : ONKIND[it.kind] || (other ? "pair of trousers or shorts" : it.kind === "trousers" ? "pair of trousers" : it.kind === "shorts" ? "pair of shorts" : "pair of " + k[2].toLowerCase())) : ONKIND[it.kind] || (other ? "garment for the upper body" : k[2].toLowerCase());
-  return "Image 1 shows a " + n + ". Turn it into a professional online-shop product photo of the same " + n + " as if an invisible person wears it (ghost mannequin): filled out with natural volume, hanging straight and symmetrical, front view, steamed so the creases are gone. No person, no skin, no mannequin, no hanger, no hands. Even soft studio light, plain medium grey background. Keep it identical to image 1: same exact colour and shade, same pattern spacing and line thickness, same loose proportions, " +
-    (low ? "same length and width, same waistband, pockets, pleats, seams and hem. The front is fully fastened, a belt only if image 1 has one, neatly closed" : "same neckline, front, sleeve length, body length and hem. The inside of the back of the neck is visible where it is open") +
-    ". Buttons, pockets, seams, labels and logos only where image 1 has them. Do not add anything." + (near ? " Image 2 is only a close-up of the same fabric: copy its pattern, colour and texture." : "");
+function wornText(it) {
+  var k = kindOf(it), other = !k || /^other/.test(k[0]), low = it.type === "bottom", skirt = it.kind === "skirt", n = low ? (skirt ? "skirt" : ONKIND[it.kind] || (other ? "trousers or shorts" : k[2].toLowerCase())) : ONKIND[it.kind] || (other ? "garment for the upper body" : k[2].toLowerCase());
+  var c = it.cols && it.cols.length ? colText(it).toLowerCase() + " " : "", white = /w$/.test(lightHow(it));
+  return "The " + c + (ONPAT[it.pat] && it.pat !== "plain" ? ONPAT[it.pat] + " " : "") + n + " from the picture, with the same " + (low ? (it.pleat === "yes" ? "pleats, " : "") + "waistband and hem. A belt only if the picture has one: it keeps its own colour and leather and is neatly closed. The inside of the waistband at the back is visible." : "neckline, front, sleeves, body length and hem. The inside of the back of the neck is visible where it is open.") +
+    " Studio product photo for a clothing shop: the garment looks worn by an invisible person (ghost mannequin), filled out with natural volume, symmetrical, straight from the front, softly steamed so the creases are gone, even soft studio light, plain " + (white ? "medium" : "light") + " grey background. No hanger, no hands, no person, no body, no skin. Keep exactly the same garment: same colour, same pattern, same buttons, same labels, same length. Do not add anything.";
 }
 /* The AI part. pic = a finished cut-out. Answers with the AI's raw picture. */
 function askTidy(pic, it, worn, signal) {
   var user = fbAuth && fbAuth.currentUser, b = maskBox(pic, .01), near = b && closeUp(pic, b); if (!user) return Promise.reject(new Error("signin")); if (!b) return Promise.reject(new Error("empty"));
   return Promise.all([user.getIdToken(), toBlob(onGrey(pic, b, 510, .1), "image/png"), near ? toBlob(onGrey(pic, near, 510, 0), "image/png") : null]).then(function (r) {
-    var f = new FormData(); if (worn) { f.append("prompt", wornText(it, !!r[2])); f.append("image0", r[1], "a.png"); if (r[2]) f.append("image1", r[2], "b.png"); f.append("width", "768"); f.append("height", "1024"); }
+    var f = new FormData(); if (worn) { f.append("prompt", wornText(it)); f.append("image0", r[1], "a.png"); f.append("width", "768"); f.append("height", "1024"); }
     else { f.append("image", r[1], "a.png"); if (r[2]) f.append("detail", r[2], "b.png"); f.append("type", it.type); } f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
     return fetch(TIDY_URL + (worn ? "/show" : "/tidy"), { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: signal });
   }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); });
@@ -2795,6 +2796,7 @@ var HELP = {
     ["Make a look with this", "On a piece's page. Builds tomorrow's outfit around it."]]],
   discover: ["Discover", "Ideas for clothes to buy that go with what you already own.", [
     ["Ideas", "Pieces that fit many of your clothes. Choose an occasion to narrow them down."],
+    ["New ideas", "Shows other pieces that go with your clothes. The ones you've seen come back later."],
     ["Tap an idea", "See it with your own clothes, choose another colour, and open a search in secondhand and other shops."],
     ["Save to my list", "Keeps it under \u201cShopping\u201d at the top, with its shop links."],
     ["Not for me", "It won't be suggested again, and Fitbox learns your taste from it."],
@@ -3346,9 +3348,15 @@ function buyRank(occ) {
     var room = Math.min(1.35, Math.max(.75, share[x.type] * main / (of + .5)));
     return { x: x, f: f, s: f.share * (1 + .06 * f.q) * (.15 + .85 * D) * room / (1 + .35 * own) * (1 + .5 * likes(T.c, x.type + x.cols[0].n) + .5 * likes(T.k, x.kind)), new: !own };
   }).filter(Boolean).sort(function (a, b) { return b.s - a.s; });
+  /* "New ideas": what was shown before goes to the back, longest ago first. Only the better part of the list takes turns */
+  var seen = lsGet("fx-dseen", {}), last = 0, just = {}, whole = null, at = function (r) { return seen[r.x.kind + r.x.cols[0].n] || 0; }; Object.keys(seen).forEach(function (k) { last = Math.max(last, seen[k]); });
+  if (last && all.length) {
+    var top = all[0].s; all = all.filter(function (r, i) { return i < 24 || r.s > top * .5; }); all.forEach(function (r) { if (at(r) === last) just[r.x.kind] = 1; }); var w = function (r) { return r.s * (just[r.x.kind] ? .55 : 1); };
+    whole = all.sort(function (a, b) { return at(a) - at(b) || w(b) - w(a); }); all = whole.filter(function (r) { return at(r) !== last; });
+  }
   /* six different ones: at most two of a type, no kind twice, no colour three times, and two with a real colour */
   var out = [], n = {}, take = function (r) { var c = r.x.cols[0].n; if (out.length > 5 || n[r.x.kind] || (n[r.x.type] || 0) > 1 || (n["c" + c] || 0) > 1) return; out.push(r); n[r.x.kind] = 1; n[r.x.type] = (n[r.x.type] || 0) + 1; n["c" + c] = (n["c" + c] || 0) + 1; };
-  var col = all.filter(function (r) { return tone(r.x).acc.length; }), first = all.filter(function (r) { return !tone(r.x).acc.length; }); first.some(function (r) { take(r); return out.length > 3; }); col.some(function (r) { take(r); return out.length > 5; }); all.forEach(take);
+  var col = all.filter(function (r) { return tone(r.x).acc.length; }), first = all.filter(function (r) { return !tone(r.x).acc.length; }); first.some(function (r) { take(r); return out.length > 3; }); col.some(function (r) { take(r); return out.length > 5; }); all.forEach(take); if (whole && out.length < 4) whole.forEach(take);
   return out.sort(function (a, b) { return b.s - a.s; });
 }
 /* what would lift this outfit: one piece per place, only if nothing you own does it as well */
@@ -3429,6 +3437,10 @@ function renderDiscover() {
 $("dOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (b) { dOcc = b.dataset.o; renderAll(); } });
 $("dTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === dTab) return; dTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
 $("dWant").addEventListener("click", function (e) { var b = e.target.closest("[data-a]"), id = b && b.closest("[data-w]").dataset.w; if (!id) return; delMany("looks", [id]); if (b.dataset.a === "off") { toast("Taken off the list."); return; } setView("wardrobe"); toast("Nice. Add a photo of it, and it joins your outfits."); openItem(null); });
+$("dNew").addEventListener("click", function () {
+  var seen = lsGet("fx-dseen", {}), t = Date.now(); dRank.forEach(function (r) { seen[r.x.kind + r.x.cols[0].n] = t; }); lsSet("fx-dseen", seen); renderDiscover();
+  if (!fxOff()) $("dGrid").querySelectorAll("button").forEach(function (e, i) { fxGo(e, [{ translate: "0 26px", scale: .92, opacity: 0 }, {}], 380, i * 45, "cubic-bezier(.3,1.3,.5,1)"); });
+});
 ["dGrid", "dEx", "dWant"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) buyOpen(b.dataset.k, b.dataset.n); }); });
 $("dCheck").addEventListener("click", function () { buyOpen(bs && bs.kind || "sweater", bs && bs.n || "Navy", null, true); });
 
