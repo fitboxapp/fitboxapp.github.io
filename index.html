@@ -2572,7 +2572,7 @@ function renderOutfit() {
   var shut = dayShut(); if (shut && drafts[bday]) { delete drafts[bday]; lsSet("fx-drafts", drafts); } if (shut) wxOpen = false; $("lkOn").classList.toggle("shut", shut);
   watchAll(); var c = ctx(), w = wornOn(bday), d = draft(); if ((!d && !w) || (d && d.auto && d.band !== c.band)) { deal(true); d = draft(); c = ctx(); }
   var ids = nowIds(), lock = d && d.lock || {}, saved = w && sameLook(live(w.ids), ids), past = bday < todayKey();
-  var days = [todayKey(), dayPlus(1)]; if (days.indexOf(bday) < 0) days.unshift(bday);
+  var days = [dayPlus(1), todayKey()]; if (days.indexOf(bday) < 0) days.push(bday); /* newest first, like the log */
   setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === bday) + ">" + dayName(x) + "</button>"; }).join(""));
   setHTML("occChips", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === c.occ) + ">" + v[1] + "</button>"; }).join(""));
   var bn = BANDS.find(function (b) { return b[0] === c.band; })[1].toLowerCase();
