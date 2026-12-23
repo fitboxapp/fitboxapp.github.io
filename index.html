@@ -529,7 +529,7 @@ main { overflow-x: clip; }
     <div class="kv"><span>Google account</span><span id="acct">Not signed in</span></div>
     <div class="kv"><span>Sync</span><span id="syncState"></span></div>
     <div class="row"><button id="signInBtn" class="btn pri" type="button" hidden>Sign in with Google</button><button id="signOutBtn" class="btn" type="button" hidden>Sign out</button></div>
-    <p id="syncMsg" class="msg" role="status"></p>
+    <p id="syncMsg" class="msg" role="status"></p><p id="verSay" class="msg"></p>
   </div></details>
   <details class="sec" open><summary>Appearance</summary><div class="in">
     <div class="seg" id="themeSeg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
@@ -4208,13 +4208,29 @@ function paintAi(l, c) {
 }
 $("mAi").addEventListener("click", function (e) { if (e.target.closest("button")) { critAsk(); paintMine(); } });
 
+/* ---------- New versions ----------
+   A window that stays open for days would go on showing the old Fitbox. So it asks for a new one when you come back to it and every 15 minutes, and starts again by itself,
+   but never while you are doing something: no window open, nothing being typed or worked on, and nothing touched for 8 seconds. */
+function newer(reg) {
+  if (window.caches) caches.keys().then(function (k) { var v = Math.max.apply(null, k.map(function (x) { return +(/^fitbox-v(\d+)-/.exec(x) || [0, 0])[1]; })); if (v > 0) $("verSay").textContent = "Fitbox version " + v + ". New versions load by themselves."; }).catch(function () {});
+  var sw = navigator.serviceWorker, had = !!sw.controller, wait = null, last = Date.now();
+  var again = function () {
+    clearTimeout(wait); var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+    if (document.querySelector("dialog[open]") || typing || working() || phPend || navigator.onLine === false || !document.hidden && Date.now() - busyAt < 8000) { wait = setTimeout(again, 3000); return; }
+    location.reload();
+  };
+  sw.addEventListener("controllerchange", function () { if (!had) { had = true; return; } again(); });
+  var ask = function () { last = Date.now(); reg.update().catch(function () {}); };
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - last > 6e4) ask(); }); setInterval(function () { if (!document.hidden) ask(); }, 9e5);
+}
+
 /* ---------- Start ---------- */
 (function start() {
   var t = lsGet("fx-tab", "outfit");
   setView(VIEWS.indexOf(t) >= 0 ? t : "outfit");
   try { if (sessionStorage.getItem("fx-signedout")) { sessionStorage.removeItem("fx-signedout"); toast("Signed out. Your clothes are safe in your account."); } } catch (e) {}
   startSync(); qLoad(); tPump();
-  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").then(newer).catch(function () {});
   /* "Today" moves at midnight */
   document.addEventListener("visibilitychange", function () { if (document.hidden) { try { localStorage.removeItem("fx-cutrun"); } catch (e) {} } }); /* closed by you, not by a crash */
   var left = Date.now();

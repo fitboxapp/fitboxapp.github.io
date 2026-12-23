@@ -1,6 +1,6 @@
 /* Fitbox offline support.
    The app shell is cached so it opens without signal; your wardrobe itself is kept offline by Firebase. */
-const VERSION = "fitbox-v81";
+const VERSION = "fitbox-v82";
 const SHELL = `${VERSION}-shell`, ASSETS = `${VERSION}-assets`;
 /* the cut-out model and its engine are 57 MB: their own cache, so app updates don't download them again. Rename it when one of those files changes. */
 const CUT = "fitcut-1";
@@ -26,7 +26,8 @@ const isApp = req => req.mode === "navigate" && !req.url.includes("/cut/");
 async function networkFirst(req) {
   const c = await caches.open(SHELL);
   try {
-    const res = await fetch(req);
+    /* asks the server every time: the browser would otherwise show a page up to ten minutes old */
+    const res = await (isApp(req) ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" }));
     if (res && res.ok) c.put(isApp(req) ? "./index.html" : req, res.clone());
     return res;
   } catch (e) {
