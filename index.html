@@ -480,7 +480,7 @@ main { overflow-x: clip; }
     <b class="setl">Search shops for</b>
     <div class="seg" id="shopSeg" role="group" aria-label="Search shops for"><button type="button" data-v="m">Men</button><button type="button" data-v="f">Women</button><button type="button" data-v="mf">Both</button></div>
     <p class="msg">Used for the shop links in Discover.</p>
-    <b class="setl">Your measurements</b>
+    <b class="setl">Your mannequin</b>
     <div class="seg" id="sexSeg" role="group" aria-label="Body of the mannequin"><button type="button" data-v="m">Man</button><button type="button" data-v="f">Woman</button></div>
     <div class="body2"><label>Height<span><input id="meH" type="number" inputmode="numeric" min="130" max="215" data-k="h">cm</span></label><label>Weight<span><input id="meKg" type="number" inputmode="decimal" step="0.5" min="35" max="180" data-k="kg">kg</span></label></div>
     <details class="more"><summary>More measurements, if you know them</summary><div class="body2"><label>Chest<span><input id="meChest" type="number" inputmode="numeric" min="60" max="160" data-k="chest">cm</span></label><label>Waist<span><input id="meWaist" type="number" inputmode="numeric" min="50" max="160" data-k="waist">cm</span></label><label>Hips<span><input id="meHips" type="number" inputmode="numeric" min="60" max="170" data-k="hips">cm</span></label><label>Inside leg<span><input id="meInseam" type="number" inputmode="numeric" min="55" max="105" data-k="inseam">cm</span></label></div></details>
@@ -2692,7 +2692,7 @@ var HELP = {
   settings: ["Settings", "Your account, your measurements and how Fitbox picks outfits.", [
     ["Account", "Sign in to keep your phone and computer the same. The dot on the settings button is green when everything is saved online."],
     ["Appearance", "Light, dark, or the same as your device."],
-    ["You", "Which shops to search, and your measurements for the mannequin. Only you can see them."],
+    ["You", "Men, women or both decides which shops are searched and which mannequin you get. With both, choose the mannequin yourself. Your measurements give it your build. Only you can see them."],
     ["Outfits", "Whether Shuffle brings in clothes you rarely wear. Pieces you never want together are listed here too, so you can undo that."],
     ["Your data", "Download everything as a backup, photos included, or put a backup back."]]],
   stylist: ["The stylist", "Ask anything about what to wear, for example \u201cWhat should I wear to a winter wedding?\u201d. You get up to five outfits from your own clothes, each with a reason.", [
@@ -3168,13 +3168,15 @@ function tastePair(a, b, T) { var A = tone(a).all[0], B = tone(b).all[0]; return
 /* About you: one private document in your account, looks {id "me", v "me", shop m/f/mf, sex m/f, h, kg, chest, waist, hips, inseam} */
 function me1() { return looks.find(function (x) { return x.id === "me"; }) || { id: "me", v: "me" }; }
 function meSet(k, v) { var x = clean(me1()); if (v == null || v === "") delete x[k]; else x[k] = v; put("looks", x); }
+/* the mannequin follows men / women, unless you chose its body yourself (sexU) */
+function bodySex() { var x = me1(); return x.sexU ? x.sex : x.shop === "f" ? "f" : x.sex || "m"; }
 function shopFor() { return me1().shop || "m"; }
 function paintMe() {
-  var x = me1(), on = function (id, v) { $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }; on("shopSeg", shopFor()); on("sexSeg", x.sex || "m");
+  var x = me1(), on = function (id, v) { $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }; on("shopSeg", shopFor()); on("sexSeg", bodySex());
   document.querySelectorAll(".body2 input").forEach(function (i) { if (i !== document.activeElement) i.value = x[i.dataset.k] || ""; }); paintBody();
 }
-$("shopSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { meSet("shop", b.dataset.v); paintMe(); } });
-$("sexSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { meSet("sex", b.dataset.v); paintMe(); } });
+$("shopSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.shop = b.dataset.v; if (x.shop !== "mf") { x.sex = x.shop; delete x.sexU; } put("looks", x); paintMe(); });
+$("sexSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.sex = b.dataset.v; x.sexU = 1; put("looks", x); paintMe(); });
 document.querySelectorAll(".body2 input").forEach(function (i) { i.addEventListener("change", function () {
   var ok = i.checkValidity() && !(i.value === "" && i.validity.badInput); $("meMsg").textContent = ok ? ME_SAY : "Between " + i.min + " and " + i.max + " " + i.nextSibling.textContent + ", please. This one isn't saved."; if (ok) { meSet(i.dataset.k, i.value === "" ? null : Number(i.value)); paintBody(); } }); });
 var ME_SAY = "For your mannequin in \u201cSee it on a mannequin\u201d. Only you can see these numbers.", ME_ODD = "These numbers don't quite fit together, so the mannequin may be off. Could you check them?", HERS = ["skirt", "blouse"];
@@ -3496,14 +3498,14 @@ function bodyReady() {
   if (bodies) return Promise.resolve(); if (bodyWait) return bodyWait;
   bodyWait = fetch("./bodies/bodies.json").then(function (r) { if (!r.ok) throw new Error("bodies"); return r.json(); }).then(function (l) { bodies = l; }).catch(function () {}).then(function () { bodyWait = null; }); return bodyWait;
 }
-function bodyNow() { return bodies ? bodyFor(me1(), bodies) : null; }
+function bodyNow() { return bodies ? bodyFor(Object.assign({}, me1(), { sex: bodySex() }), bodies) : null; }
 function bodyPic(b) { return fetch(b ? "./bodies/" + b.name + ".webp" : "./mannequin.png").then(function (r) { if (!r.ok) throw new Error("photo"); return r.blob(); }).then(readPhoto); }
 /* the small picture of it in Settings */
 function paintBody() {
   return bodyReady().then(function () {
-    var b = bodyNow(), c = $("meBody"), key = b ? b.name + b.legs : ""; if (b && b.miss > 4) $("meMsg").textContent = ME_ODD; else if ($("meMsg").textContent === ME_ODD) $("meMsg").textContent = ME_SAY;
-    if (!b) { c.hidden = true; c.dataset.b = ""; return; } if (c.dataset.b === key) return; c.dataset.b = key;
-    return bodyPic(b).then(function (m) { if (c.dataset.b !== key) return; var x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(1, 0, 0, 1, -85, 0); x.imageSmoothingQuality = "high"; bodyDraw(x, m, b); c.hidden = false; }).catch(function () { c.dataset.b = ""; c.hidden = true; });
+    var b = bodyNow(), c = $("meBody"), key = b ? b.name + b.legs : "plain"; if (b && b.miss > 4) $("meMsg").textContent = ME_ODD; else if ($("meMsg").textContent === ME_ODD) $("meMsg").textContent = ME_SAY;
+    if (c.dataset.b === key) return; c.dataset.b = key;
+    return bodyPic(b).then(function (m) { if (c.dataset.b !== key) return; var x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(1, 0, 0, 1, -85, 0); x.imageSmoothingQuality = "high"; if (b) bodyDraw(x, m, b); else x.drawImage(m, 85, 0, 340, 510); c.hidden = false; }).catch(function () { c.dataset.b = ""; c.hidden = true; });
   });
 }
 function onGuide(l, tuck, shut) {
