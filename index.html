@@ -96,7 +96,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 #swapBox, #badBox, #saveBox, #whereBox { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 78px); }
 .pc { position: absolute; padding: 0; border: 0; background: none; border-radius: var(--r); } .pc img { width: 100%; height: 100%; object-fit: contain; display: block; filter: var(--lift); } .pc img:not([src]) { visibility: hidden; }
 .pc em, .strip em { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 1px 6px; border-radius: 7px; background: var(--card); color: var(--muted); font: 600 10.5px/1.5 var(--body); white-space: nowrap; }
-.board .pc.none svg { position: static; width: 70%; height: 70%; } .pc.none { display: grid; place-items: center; align-content: center; font-size: 12px; color: var(--muted); }
+.board .pc.none svg { position: static; width: 70%; height: 70%; } .pc.none span { white-space: nowrap; font-weight: 600; color: var(--ink); } .pc.none { display: grid; place-items: center; align-content: center; font-size: 12px; color: var(--muted); }
 .board .lk { position: absolute; width: 40px; height: 40px; margin: -9px 0 0 -31px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
 .board .lk svg { position: static; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .board .lk[aria-pressed="true"] svg { background: var(--accent); border-color: var(--accent); stroke: var(--on-accent); }
@@ -2505,13 +2505,13 @@ function renderOutfit() {
   $("wxNews").hidden = !off.length; if (off.length) $("wxNewsTxt").textContent = "The forecast changed since you planned this. It's now " + bn + " weather" + (c.sky ? ", " + skyText(c.sky) : "") + ".";
   var pos = places(ids), html = SLOTS.map(function (s) {
     var it = ids[s] && itemById(ids[s]), p = pos[s], at = p && "left:" + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (p[4] ? ";transform:rotate(" + p[4] + "deg)" : ""); if (!p) return "";
-    if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>No ' + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet") + "</span></button>";
-    return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(slotName(s) + ": " + calls(it) + ". Swap, keep or edit") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button>' + (slotOpen === s ? '<div class="pmenu" role="group" aria-label="' + esc(calls(it)) + '" style="left:' + Math.max(8, Math.min(93, p[0] + p[2])) + "%;top:" + Math.max(1, Math.min(76, p[1])) + '%">' +
-      [['data-m="swap"', "Swap", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"], ['data-l="' + s + '"' + pressed(lock[s]), lock[s] ? "Kept. Tap to let go" : "Keep", "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0" + (lock[s] ? "v3" : "")], ['data-m="edit"', "Edit details", "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"]].map(function (x) { return "<button type=\"button\" " + x[0] + ' title="' + x[1] + '" aria-label="' + x[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg></button>'; }).join("") + "</div>" : !lock[s] ? "" : '<button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(slotName(s).toLowerCase()) + '" style="left:' + Math.min(99, p[0] + p[2]) + "%;top:" + Math.max(3, p[1] + 2) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>');
+    if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>' + (choices(s, c).length ? "+ " + slotName(s) : "No " + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet")) + "</span></button>";
+    return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(slotName(s) + ": " + calls(it) + ". Swap, keep, edit or take off") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button>' + (slotOpen === s ? '<div class="pmenu" role="group" aria-label="' + esc(calls(it)) + '" style="left:' + Math.max(8, Math.min(93, p[0] + p[2])) + "%;top:" + Math.max(1, Math.min(65, p[1])) + '%">' +
+      [['data-m="swap"', "Swap", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"], ['data-l="' + s + '"' + pressed(lock[s]), lock[s] ? "Kept. Tap to let go" : "Keep", "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0" + (lock[s] ? "v3" : "")], ['data-m="edit"', "Edit details", "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"], ['data-m="off"', "Take it off", "M6 6l12 12M18 6L6 18"]].map(function (x) { return "<button type=\"button\" " + x[0] + ' title="' + x[1] + '" aria-label="' + x[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg></button>'; }).join("") + "</div>" : !lock[s] ? "" : '<button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(slotName(s).toLowerCase()) + '" style="left:' + Math.min(99, p[0] + p[2]) + "%;top:" + Math.max(3, p[1] + 2) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>');
   }).join("");
   var sock = paintSocks(ids, c); if (sock) { var q = pos.socks; html += '<button type="button" class="pc sk" style="left:' + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + "%;z-index:" + q[5] + ";transform:rotate(" + q[4] + 'deg)" aria-label="' + sock.n + ' socks. Other colours">' + sockSVG(sock.n, sock.long) + "</button>"; }
   setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
-  var add = EXTRA.filter(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); });
+  var add = NEED.concat(EXTRA).filter(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); });
   $("addPc").hidden = !add.length; setHTML("addPc", add.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(slotOpen === s) + ">+ " + slotName(s) + "</button>"; }).join(""));
   $("swapBox").hidden = !slotOpen;
   if (slotOpen) {
@@ -2521,7 +2521,7 @@ function renderOutfit() {
   }
   paintHonest(ids, c); $("lkNote").innerHTML = Object.keys(ids).length ? aboutLook(ids, c) : "No look fits without clashing colours. Try another occasion, or add more clothes.";
   var todo = items.filter(function (i) { return missing(i).length; }).length; $("lkTodo").hidden = !todo; $("lkTodo").textContent = count(todo, "item") + (todo === 1 ? " needs" : " need") + " tags, so looks are partly a guess. Tag them"; var nk = items.filter(noKind).length; $("lkKind").hidden = !!todo || !nk; $("lkKind").textContent = count(nk, "item") + (nk === 1 ? " doesn't" : " don't") + " say what " + (nk === 1 ? "it is" : "they are") + ", like T-shirt or shirt. Add it for better looks";
-  $("lkWear").textContent = saved ? (bday > todayKey() ? "Planned" : past ? "Saved" : "Wearing this") : past ? "I wore this" : "Wear this"; $("lkWear").disabled = !!saved || !Object.keys(ids).length;
+  $("lkWear").textContent = saved ? (bday > todayKey() ? "Planned" : past ? "Saved" : "Wearing this") : past ? "I wore this" : "Wear this"; $("lkWear").disabled = !!saved || !Object.keys(ids).length; lackS = Object.keys(ids).length ? NEED.find(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); }) || "" : ""; if (lackS) { $("lkWear").disabled = false; $("lkWear").textContent = { top: "Add a top", bottom: "Add bottoms", shoes: "Add shoes" }[lackS]; }
   $("whereBox").hidden = !saved; if (saved) { $("whereQ").textContent = past ? "Where did you wear it?" : "Where will you wear it?"; setHTML("whereOcc", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === w.occ) + ">" + v[1] + "</button>"; }).join("")); }
   visit(ids); var pl = pastList(), pi = pastAt(ids); $("lkBack").disabled = pi < 1; $("lkFwd").disabled = pi < 0 || pi > pl.length - 2; $("lkBack").hidden = $("lkFwd").hidden = pl.length < 2;
   $("lkBad").setAttribute("aria-expanded", badOpen); $("lkDrop").hidden = !w; $("lkDrop").textContent = past || bday === todayKey() ? "I didn't wear this" : "Remove the plan"; $("badBox").hidden = !badOpen; if (!badOpen) pairSel = null;
@@ -2549,10 +2549,15 @@ $("wxFix").addEventListener("click", function () {
   var c = ctx(), w = wornOn(bday); if (!w) return; var off = unfit(w, c), keep = {}, ids = live(w.ids); Object.keys(ids).forEach(function (s) { if (off.indexOf(s) < 0) keep[s] = ids[s]; });
   var got = makeLook(c, keep, null, null) || makeLook(c, {}, null, null); if (!got) { toast("Nothing better fits the new forecast."); return; } remember(); change(function (o) { o.ids = got.ids; });
 });
+/* out of this outfit, not out of the wardrobe. What lay over the top takes its place */
+function takeOff(s) {
+  if (!s || !nowIds()[s]) return; remember(); slotOpen = null;
+  handEdit(function (o) { var up = s === "top" && o.ids.over && itemById(o.ids.over); o.ids = Object.assign({}, o.ids); o.lock = Object.assign({}, o.lock); delete o.ids[s]; delete o.lock[s]; if (up && inSlot(up, "top")) { o.ids.top = o.ids.over; delete o.ids.over; delete o.lock.over; } });
+}
 $("board").addEventListener("click", function (e) {
   if (e.target.closest(".sk")) { $("sockBox").scrollIntoView({ block: "end", behavior: "smooth" }); return; }
   var l = e.target.closest("[data-l]"), b = e.target.closest("[data-s]");
-  var m = e.target.closest("[data-m]"); if (m) { if (m.dataset.m === "swap") bring("swapBox"); else { var it = itemById(nowIds()[slotOpen]); if (it) { var ids = nowIds(); openItem(it, null, SLOTS.map(function (s) { return ids[s]; }).filter(Boolean)); } } return; }
+  var m = e.target.closest("[data-m]"); if (m) { if (m.dataset.m === "swap") bring("swapBox"); else if (m.dataset.m === "off") takeOff(slotOpen); else { var it = itemById(nowIds()[slotOpen]); if (it) { var ids = nowIds(); openItem(it, null, SLOTS.map(function (s) { return ids[s]; }).filter(Boolean)); } } return; }
   if (l) change(function (o) { o.lock = Object.assign({}, o.lock); if (o.lock[l.dataset.l]) delete o.lock[l.dataset.l]; else o.lock[l.dataset.l] = 1; });
   else if (b) {
     if (e.detail) { /* a click, not a key: the top piece that has cloth there */
@@ -2733,7 +2738,9 @@ $("mSave").addEventListener("click", function () { put("looks", Object.assign({ 
 /* where an outfit is worn can differ from the tab it was found under */
 function wearAt(d, occ) { var w = wornOn(d); if (!w || !w.ids || w.occ === occ) return; w = clean(w); w.occ = occ; if (drafts[d]) { delete drafts[d]; lsSet("fx-drafts", drafts); } put("wears", w); toast(w.id > todayKey() ? "Planned for " + occName(occ).toLowerCase() + "." : "Saved under " + occName(occ).toLowerCase() + "."); }
 $("whereOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (b) wearAt(bday, b.dataset.o); });
+var lackS = "";
 $("lkWear").addEventListener("click", function () {
+  if (lackS) { slotOpen = lackS; badOpen = false; renderAll(); bring("swapBox"); return; }
   var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
   delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); bring("whereBox");
 });
