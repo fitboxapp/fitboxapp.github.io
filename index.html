@@ -405,8 +405,8 @@ main { overflow-x: clip; }
 /* movement */
 .stage .busy { z-index: 2; } #fxl { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; } #fxl .board { position: absolute; margin: 0; background: none; border: 0; overflow: visible; aspect-ratio: auto; } #fxl .fly { position: absolute; object-fit: contain; filter: var(--lift-s); }
 #board .tick { position: absolute; z-index: 10; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--ink); pointer-events: none; display: grid; place-items: center; } #board .tick svg { width: 56px; height: 56px; fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } [data-theme=dark] #fxl .tick svg { stroke: #141415; }
-.steam::after, .opic.busy::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); pointer-events: none; animation: steam 1.9s ease-in-out infinite; } [data-theme=dark] .steam::after { opacity: .45; }
-@keyframes steam { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
+.steam::after, .opic.busy::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, transparent 38%, rgba(255,255,255,.8) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat; pointer-events: none; animation: steam 1.9s ease-in-out infinite; } [data-theme=dark] .steam::after { opacity: .45; }
+@keyframes steam { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .steam::after, .opic.busy::after { display: none; } .sdot svg { transition: none; } }
 .logo { display: block; background: #F2C9C4; } .logo .th, #g-logo .th { fill: none; stroke: #E4574B; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; } .nd path { fill: #1F2028; } .nd rect { fill: #FBF3E6; }
 .mark { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 34px 0 14px; } .mark svg { width: 68px; height: 68px; border-radius: 16px; } .mark b { font: 400 46px/1 var(--poster); letter-spacing: -.3px; text-transform: uppercase; }
@@ -435,6 +435,9 @@ main { overflow-x: clip; }
 #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft { overflow: visible; z-index: 2; } #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft > #cv { inset: auto; left: -9%; bottom: 2%; width: 116%; height: 118%; max-width: none; max-height: none; object-fit: contain; object-position: 50% 100%; filter: var(--lift-s); pointer-events: none; }
 /* the log slides: sizes that never depend on what is inside, and no shadows on pictures this small */
 .lgbig > div { contain: strict; } .wk { contain: size layout style; } .lgstrip .ot img { filter: none; } @media (pointer: coarse) { .lgbig .ot img { filter: drop-shadow(3px 7px 7px var(--sh2)); } }
+/* small things stay inside their box, only clothes stick out */
+#dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft:is([data-t="hat"], [data-t="belt"], [data-t="scarf"], [data-t="tie"], [data-t="acc"]) > #cv { left: 18%; bottom: 18%; width: 64%; height: 64%; object-position: 50% 50%; }
+#dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft[data-t="shoes"] > #cv { left: 2%; bottom: 3%; width: 96%; height: 104%; }
 </style>
 </head>
 <body>
@@ -1747,7 +1750,11 @@ function wornText(it) {
 }
 /* The AI part. pic = a finished cut-out. Answers with the AI's raw picture. */
 function askTidy(pic, it, worn, signal) {
-  var user = fbAuth && fbAuth.currentUser, b = maskBox(pic, .01), near = b && closeUp(pic, b); if (!user) return Promise.reject(new Error("signin")); if (!b) return Promise.reject(new Error("empty"));
+  /* Cloudflare's safety check sometimes trips over plain clothes. Then once more, without the close-up of the fabric */
+  return askTidy1(pic, it, worn, signal).catch(function (e) { if (e.message !== "ai" || signal && signal.aborted) throw e; return askTidy1(pic, it, worn, signal, true); });
+}
+function askTidy1(pic, it, worn, signal, plain) {
+  var user = fbAuth && fbAuth.currentUser, b = maskBox(pic, .01), near = b && !plain && closeUp(pic, b); if (!user) return Promise.reject(new Error("signin")); if (!b) return Promise.reject(new Error("empty"));
   return Promise.all([user.getIdToken(), toBlob(onGrey(pic, b, 510, .1), "image/png"), near ? toBlob(onGrey(pic, near, 510, 0), "image/png") : null]).then(function (r) {
     var f = new FormData(); if (worn) { f.append("prompt", wornText(it)); f.append("image0", r[1], "a.png"); f.append("width", "768"); f.append("height", "1024"); }
     else { f.append("image", r[1], "a.png"); if (r[2]) f.append("detail", r[2], "b.png"); f.append("type", it.type); } f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
@@ -1757,7 +1764,7 @@ function askTidy(pic, it, worn, signal) {
 /* cuts the garment out of the AI's picture and gives it the original's colour */
 function cutTidy(raw, was, worn) {
   return readPhoto(raw).then(function (pic) {
-    return cutOut(pic, function () {}).then(function (m) {
+    return cutOut(pic, function () {}).catch(function () { throw new Error("cut"); }).then(function (m) {
       var x = pic.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, pic.width, pic.height); x.globalCompositeOperation = "source-over"; matchColour(pic, middle(was), worn); return pic;
     });
   });
@@ -1825,7 +1832,8 @@ function runTidy(worn) {
   }).catch(function (e) {
     if (stale()) return;
     $("cutMsg").textContent = e.message === "limit" ? USEDUP : e.message === "not found" ? NOWORN :
-      e.message === "account" ? NOTON : "Tidying up didn't work this time. Your photo is unchanged, so you can try again.";
+      e.message === "account" ? NOTON : e.message === "ai" ? "Cloudflare's AI refused this picture twice. That happens with some photos for no clear reason. Your photo is unchanged. Trying later can help." :
+      e.message === "cut" ? "The AI made its picture, but Fitbox couldn't cut it out. Your photo is unchanged, so you can try again." : e.name === "AbortError" ? "Cloudflare took longer than two minutes, so Fitbox stopped. Your photo is unchanged, so you can try again." : "Tidying up didn't work this time (" + e.message + "). Your photo is unchanged, so you can try again.";
   }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); if (me.shine) { me.shine = false; if (!fxOff()) fxGo($("cv"), [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], 650, 0, "ease-in-out"); } });
 }
 $("tidyBtn").addEventListener("click", function () { if (!canWear({ type: ed.type })) return runTidy(false); var p = $("tidyPick"); p.hidden = !p.hidden; if (!p.hidden) p.querySelector("button").focus({ preventScroll: true }); });
