@@ -401,7 +401,8 @@ main { overflow-x: clip; }
 @media (hover: hover) { .tabs button:hover { color: var(--ink); } } @media (prefers-reduced-motion: reduce) { .tabs button, #tabLine, #tabLine.fwd, #tabLine.back { transition: none; } }
 .head { position: relative; } .hbtns { position: absolute; top: 8px; right: -10px; display: flex; align-items: center; } .hbtns .sdot { margin: 0 !important; } .head > div { min-height: 44px; } [data-v="wardrobe"] .head > div { display: grid; align-items: center; } .ibtn { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 14px/22px var(--body); } .ibtn::before { content: ""; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; box-sizing: border-box; border: 1.8px solid currentColor; border-radius: 50%; }
 
-#idlg h2 { font-size: 17px; } .ihead { margin: 6px 0 8px; font: 400 58px/1.12 var(--poster); letter-spacing: -.5px; text-transform: uppercase; } .iwhat { margin: 0 0 18px; font-size: 16.5px; line-height: 1.45; } .ilist { margin: 0; padding: 0; list-style: none; } .ilist li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; } .ilist b { display: block; }
+#idlg h2 { font-size: 17px; } .ihead { margin: 6px 0 8px; font: 400 58px/1.12 var(--poster); letter-spacing: -.5px; text-transform: uppercase; } .iwhat { margin: 0 0 18px; font-size: 16.5px; line-height: 1.45; } .ilist { border-bottom: 1px solid var(--line); } .ilist details { border-top: 1px solid var(--line); } .ilist summary { display: flex; align-items: center; justify-content: space-between; min-height: 62px; font: 400 26px/1.2 var(--poster); text-transform: uppercase; cursor: pointer; list-style: none; } .ilist summary::-webkit-details-marker { display: none; } .ilist summary::after { content: "+"; font: 400 26px/1 var(--body); } .ilist details[open] summary::after { content: "\2212"; }
+.ilist ul { margin: 0; padding: 0 0 12px; list-style: none; } .ilist li { padding: 7px 0; font-size: 15.5px; line-height: 1.4; } .ilist b { display: block; }
 /* movement */
 .stage .busy { z-index: 2; } #fxl { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; } #fxl .board { position: absolute; margin: 0; background: none; border: 0; overflow: visible; aspect-ratio: auto; } #fxl .fly { position: absolute; object-fit: contain; filter: var(--lift-s); }
 #board .tick { position: absolute; z-index: 10; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--ink); pointer-events: none; display: grid; place-items: center; } #board .tick svg { width: 56px; height: 56px; fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } [data-theme=dark] #fxl .tick svg { stroke: #141415; }
@@ -443,6 +444,7 @@ main { overflow-x: clip; }
 #dlg:not(.editing):not(.queue) .edgrid.both .stage.soft { height: 29dvh; overflow: visible; z-index: 2; } #dlg:not(.editing):not(.queue) .edgrid.both .cmp canvas { left: 2%; width: 96%; top: -34px; height: calc(100% - 16px); object-position: 50% 12%; pointer-events: none; }
 #dlg:not(.editing):not(.queue) .edgrid.both .stage.soft:is([data-t="shoes"], [data-t="hat"], [data-t="belt"], [data-t="scarf"], [data-t="tie"], [data-t="acc"]) .cmp canvas { left: 6%; width: 88%; top: 10px; height: calc(100% - 58px); object-position: 50% 50%; }
 #cmpHide { float: right; min-height: 40px; margin: -12px 0 0 16px; } .mks.five.open { display: flex; justify-content: flex-start; gap: 24px; }
+#lkOn .mks.five { grid-template-columns: repeat(4, minmax(0, 1fr)); } #lkMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkOn .cred { padding-bottom: 64px; }
 </style>
 </head>
 <body>
@@ -490,13 +492,14 @@ main { overflow-x: clip; }
     <div id="whereBox" class="where" hidden><b id="whereQ"></b><div id="whereOcc" class="chips occ4" role="group" aria-labelledby="whereQ"></div><button id="lkDrop" class="link" type="button"></button></div>
     <div id="likeBox" class="news likebox" hidden><div id="likePic"></div><div><p id="likeTxt"></p><div class="row"><button class="btn pri sm" data-l="yes" type="button">Add to my outfits</button><button class="link" data-l="more" type="button">Not sure yet</button><button class="link" data-l="no" type="button">Didn't work</button></div></div></div>
     <div id="occChips" class="chips occ4" role="group" aria-label="Occasion"></div>
-    <div class="mks five"><button id="lkFix" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l1.900 5.600 5.600 1.900-5.600 1.900L12 18.500l-1.900-5.600L4.500 11l5.600-1.900zM19 16.500v5M16.500 19h5"/></svg><span>Improve it</span></button><button id="lkMine" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 8l2.5 4L8 10.5V20h8v-9.5l2.5 1.5L21 8l-6-4c-1 2-5 2-6 0Z"/></svg><span>Make your own</span></button><button id="lkShow" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M12 5.500v2M8 7.500h8l.8 3-1.800 3.500 1.200 3.500H7.800L9 14l-1.800-3.500zM12 17.500v4M8.500 21.500h7"/></svg><span>On a mannequin</span></button><span class="mkw"><button id="lkSty" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><span>Ask the stylist</span></button><button id="lkStyI" class="ibtn" type="button" aria-label="What the stylist does">i</button></span><button id="lkAdd" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a piece</span></button></div>
+    <div class="mks five"><button id="lkFix" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l1.900 5.600 5.600 1.900-5.600 1.900L12 18.500l-1.900-5.600L4.500 11l5.600-1.900zM19 16.500v5M16.500 19h5"/></svg><span>Improve it</span></button><button id="lkShow" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M12 5.500v2M8 7.500h8l.8 3-1.800 3.500 1.200 3.500H7.800L9 14l-1.800-3.500zM12 17.500v4M8.500 21.500h7"/></svg><span>On a mannequin</span></button><span class="mkw"><button id="lkSty" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><span>Ask the stylist</span></button><button id="lkStyI" class="ibtn" type="button" aria-label="What the stylist does">i</button></span><button id="lkAdd" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a piece</span></button></div>
     <div id="addPc" class="chips add" role="group" aria-label="Add a piece" hidden></div>
     <div id="swapBox" class="swap" hidden><div class="swh"><h2 id="swapHead"></h2><button id="swapX" class="link" type="button">Close</button></div><div id="swapStrip" class="strip"></div><p id="swapNone" class="msg" hidden>Nothing of this type in your wardrobe yet.</p></div>
     <div id="sockBox" class="sockbox" hidden><b class="wh">Socks</b><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div><div class="mks"><button id="sockMore" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7v9l-1 5-6 4H6l-1-3 4-4z"/></svg><span id="sockMoreT">Other colour</span></button></div><div id="sockAll" class="bcols" role="group" aria-label="All sock colours" hidden></div></div>
     <div class="whybox"><b class="wh" id="lkWhy">Why this works</b><div id="lkCrit" class="mcrit lkcrit" hidden></div><div id="lkNote" class="lknote"></div></div>
     <button id="lkTodo" class="link todo" type="button" hidden></button><button id="lkKind" class="link todo" type="button" hidden></button>
     <p class="msg cred">Tap a piece to swap it, edit it, or keep it when you shuffle. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
+    <button id="lkMine" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make an outfit</button>
   </div>
 </section>
 
@@ -638,7 +641,7 @@ main { overflow-x: clip; }
 </dialog>
 <dialog id="idlg" class="sheet" aria-labelledby="iTitle">
   <div class="shead"><button id="iX" class="link" type="button">Close</button><h2>What you can do here</h2><span></span></div>
-  <div class="ihead" id="iTitle"></div><p id="iWhat" class="iwhat"></p><ul id="iList" class="ilist"></ul>
+  <div class="ihead" id="iTitle"></div><p id="iWhat" class="iwhat"></p><div id="iList" class="ilist"></div>
 </dialog>
 <dialog id="asdlg" class="sheet" aria-labelledby="asTitle">
   <div class="shead"><button id="asX" class="link" type="button">Close</button><h2 id="asTitle">Ask the stylist</h2><span></span></div>
@@ -1325,7 +1328,7 @@ function paintLooks() {
   var tab = oTab || lsGet("fx-otab", "") || (fav.length || !list.length ? "fav" : "try"), none = !(tab === "fav" ? fav : list).length;
   setHTML("oTabs", [["fav", "My outfits"], ["try", "To try"]].map(function (x) { return '<button type="button" data-o="' + x[0] + '"' + pressed(x[0] === tab) + ">" + x[1] + "</button>"; }).join(""));
   [["try", list], ["fav", fav]].forEach(function (z) { $(z[0] + "Box").hidden = z[0] !== tab || !z[1].length; setHTML(z[0] + "Strip", z[1].map(function (x, i) { return tryCard(x, {}, c).replace('class="tcard"', 'class="tcard" data-t="' + DAYCOL[(i + (z[0] === "try" ? 3 : 0)) % 7] + '"'); }).join("")); if (z[1].length) showPics(z[0] + "Strip"); });
-  $("wNone").hidden = !none; $("wNoneH").textContent = tab === "fav" ? "None yet" : "Nothing to try"; $("wNoneT").textContent = !can ? "Add some clothes first. The outfits you save wait here." : tab === "fav" ? "The outfits you know you like live here. Tap the heart on one in To try, or on a day in the log." : "Tap Save on an outfit and it waits here until you've worn it."; $("wMake").hidden = can && tab === "fav"; $("wMake").textContent = can ? "Make your own" : "Go to clothes";
+  $("wNone").hidden = !none; $("wNoneH").textContent = tab === "fav" ? "None yet" : "Nothing to try"; $("wNoneT").textContent = !can ? "Add some clothes first. The outfits you save wait here." : tab === "fav" ? "The outfits you know you like live here. Tap the heart on one in To try, or on a day in the log." : "Tap Save on an outfit and it waits here until you've worn it."; $("wMake").hidden = can && tab === "fav"; $("wMake").textContent = can ? "Make an outfit" : "Go to clothes";
 }
 $("wTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === wTab) return; if (sel) selEnd(); wTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
 var oTab = "";
@@ -2980,6 +2983,9 @@ function fitBoard() {
   var b = $("board"), h, p = fitBoard.p; if (view !== "outfit" || !b.offsetWidth) return;
   if (!p) { p = fitBoard.p = document.createElement("i"); p.style.cssText = "position:absolute;top:0;width:0;height:100svh;visibility:hidden"; document.body.appendChild(p); }
   h = Math.round(p.offsetHeight - b.getBoundingClientRect().top - scrollY - document.querySelector(".shuf").offsetHeight - document.querySelector(".tabs").offsetHeight - 12);
+  /* the corner holds "Make an outfit". The occasions fit above it, or wait below the first screen when the clothes would get much smaller */
+  var free = h, full = Math.round((b.parentNode.clientWidth + (innerWidth < 601 ? 40 : 0)) / .911), fab = $("lkMine").offsetHeight + 4, two = h - fab - $("occChips").offsetHeight - 14; h = two >= full * .88 ? two : h - fab;
+  var gap = h === two ? 0 : Math.max(0, free + 12 - Math.max(220, Math.min(h, full))); if (gap !== fitBoard.g) { fitBoard.g = gap; document.querySelector(".shuf").style.marginBottom = gap ? gap + "px" : ""; }
   if (h !== fitBoard.h) { fitBoard.h = h; b.style.setProperty("--fit", h + "px"); }
 }
 window.addEventListener("resize", fitBoard); if (window.ResizeObserver) { new ResizeObserver(fitBoard).observe($("lkOn")); new ResizeObserver(fitBoard).observe(document.querySelector(".shuf")); }
@@ -3081,66 +3087,79 @@ $("addPc").addEventListener("click", function (e) { var b = e.target.closest("[d
 $("swapStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; remember(); var s = slotOpen; if (!b.dataset.p) slotOpen = null; fxDo(b.dataset.p ? "swing" : "drop", function () { handEdit(function (o) { if (b.dataset.p) { o.ids[s] = b.dataset.p; if (s === "top" && !oneP(o.ids) && !o.ids.bottom) { var fill = rankFor("bottom", live(o.ids), ctx()).find(function (x) { return !x.clash && !x.off; }); if (fill) o.ids.bottom = fill.it.id; } } else { delete o.ids[s]; delete o.lock[s]; } }); }); });
 /* ---------- The i on every tab ----------
    One place for all explanations. Changed or added a feature? Change its line here too. [title, what it is for, [[what, how], ...]] */
+/* what the i on every tab shows: [title, one sentence, groups]. A group = [name, [[thing, one short sentence], ...]]. Closed until tapped. Leave out what a button already says */
 var HELP = {
-  outfit: ["Wear", "Pick what you wear tomorrow. Fitbox lays out an outfit from your own clothes that fits the weather, the occasion and each other.", [
-    ["The big word Shuffle", "Gives you another outfit. The arrows beside it bring back earlier ones."],
-    ["Wear this, the tick", "Plans the outfit and puts it in your log. It counts as worn, unless you change it."],
-    ["Save, the bookmark", "Saves the outfit for later. It waits in Wardrobe, under Outfits."],
-    ["A dress or jumpsuit", "Takes the place of the top and the bottom. Tap it and choose a top to go back to two pieces."],
-    ["Tap a piece", "Four small buttons appear: swap it, keep it while you shuffle, edit it, or take it off."],
-    ["Today", "What you wear today stays as it is. Tap the big word \u201cChange\u201d if you want something else after all."],
-    ["Everyday, Work, Going out, Dressy", "Each occasion has its own outfit."],
-    ["The weather", "Tap it to dress for warmer or colder weather than the forecast says."],
-    ["Add a piece", "A layer, a hat, a tie and so on."],
-    ["Make your own", "Build an outfit yourself, get tips while you do, and let Fitbox critique it."],
-    ["Not this, the cross", "Says what's wrong with it and shuffles on. That outfit, or those two pieces together, won't come back."],
-    ["Improve it", "What would make this outfit better, with clothes you own and with something new. Tap an idea to see it on the outfit first."],
-    ["On a mannequin", "The AI draws the outfit on a mannequin with your build. It takes about a minute."],
-    ["Below the outfit", "Socks that go with it and why it works."]]],
-  wardrobe: ["Wardrobe", "Clothes shows everything you own, by type, what you wear most first. Outfits shows the ones you saved.", [
-    ["My outfits", "Outfits you know you like. Move one here with the heart in To try, or on a day in the log. Once you've worn an outfit to try, Fitbox asks too."],
-    ["To try", "What you saved but haven't decided on yet. Tap one to wear it, or change it. The heart moves it to My outfits, the \u00d7 removes it."],
-    ["Add clothes", "Take a photo or choose many at once. Fitbox cuts the clothes out one after the other."],
-    ["Tap a piece", "Change its colours, material, warmth, how it fits or its brand. The arrows at the top go to the next piece."],
-    ["Studio light", "Every photo gets even light, clean white and crisper fabric by itself, right after the cut-out."],
-    ["Tidy up", "On a piece's page. The AI makes the photo look neat: Flat is ironed and laid out, Worn is filled out as if somebody invisible wears it. You compare and choose; later, Compare on the piece's page shows both again. Shoes always turn with the toes to the right."],
-    ["What's wrong with it?", "Under a tidied picture. Write what isn't right, such as \u201cthe sleeves are too short\u201d, and the AI tries again with that in mind."],
-    ["The icons at the top", "Show one type. Below them you can narrow it further, for example to shirts."],
-    ["Not worn lately", "Shows only the clothes you've been leaving in the wardrobe."],
-    ["Needs tags, No kind yet", "Shows clothes that miss something. The more Fitbox knows, the better the outfits."],
-    ["Select", "Tag or tidy up many pieces in one go."],
-    ["Make a look with this", "On a piece's page. Builds tomorrow's outfit around it."]]],
-  discover: ["Discover", "Ideas for clothes to buy that go with what you already own.", [
-    ["Ideas", "Pieces that fit many of your clothes. Choose an occasion to narrow them down."],
-    ["New ideas", "Shows other pieces that go with your clothes. The ones you've seen come back later."],
-    ["Tap an idea", "See it with your own clothes, choose another colour, and open a search in secondhand and other shops."],
-    ["Save to my list", "Keeps it under \u201cShopping\u201d at the top, with its shop links."],
-    ["Not for me", "It won't be suggested again, and Fitbox learns your taste from it."],
-    ["Shopping", "Your list. Tap \u201cBought it\u201d when you have it."],
-    ["Seen something you like?", "Check a piece against your wardrobe before you buy it."]]],
-  log: ["Log", "What you wore, day by day. Fitbox uses it to avoid repeating outfits.", [
-    ["Swipe, or use the arrows", "Goes through the days, the newest on the right."],
-    ["The week below", "Sunday to Saturday. Swipe it or use its arrows for another week. Tap a day to see it, or a plus to add what you wore."],
-    ["The big dates on top", "Tap them to jump to a month or a year. Months without outfits are pale."],
-    ["Add to my outfits, the heart", "Keeps it in your wardrobe, under Outfits, and counts as liked. Tap it again to take it out."],
-    ["Didn't work", "Asks why, so Fitbox doesn't suggest it again. Tap it again to take it back."],
-    ["Wore something else", "Opens that day, so you can change what you wore. Tapping the big outfit does the same."],
-    ["Date and place", "Tap them beside the big letters to move the outfit to another day or change where you wore it."],
-    ["Add an earlier day", "For something you wore but didn't log."],
-    ["On a mannequin", "Draws that day's outfit, or shows it if it's already drawn."],
-    ["Improve it", "Ideas that make that outfit better. The new version is saved for next time, the log keeps what you wore."]]],
-  settings: ["Settings", "Your account, your measurements and how Fitbox picks outfits.", [
-    ["Account", "Sign in to keep your phone and computer the same. The dot on the settings button is green when everything is saved online."],
-    ["Appearance", "Light, dark, or the same as your device."],
-    ["You", "Men, women or both decides which shops are searched and which mannequin you get. With both, choose the mannequin yourself. Your measurements give it your build. Only you can see them."],
-    ["Outfits", "Whether Shuffle brings in clothes you rarely wear. Pieces you never want together are listed here too, so you can undo that."],
-    ["Your data", "Download everything as a backup, photos included, or put a backup back."]]],
-  stylist: ["The stylist", "Ask anything about what to wear, for example \u201cWhat should I wear to a winter wedding?\u201d. You get up to five outfits from your own clothes, each with a reason.", [
-    ["What it sees", "Only the list of your clothes in words, never your photos."],
-    ["What it costs", "Nothing. Each question uses a little of the free daily AI allowance, the same one as Tidy up."]]]
+  outfit: ["Wear", "Tomorrow's outfit, made from your own clothes for the weather and the occasion.", [
+    ["Get another outfit", [
+      ["Shuffle", "Lays out a new one. The arrows bring back earlier ones."],
+      ["Not this", "Asks why, and that outfit won't come back."],
+      ["Occasions", "Everyday, Work, Going out and Dressy each have their own."],
+      ["Weather", "Tap it to dress warmer or cooler than the forecast."]]],
+    ["Change this one", [
+      ["Tap a piece", "Swap it, keep it while you shuffle, edit it or take it off."],
+      ["A dress or jumpsuit", "Takes the place of top and bottom. Swap it for a top to go back."],
+      ["Improve it", "Ideas that make it better, shown on the outfit first."],
+      ["Make an outfit", "Build your own and get tips on it."]]],
+    ["Keep or wear it", [
+      ["Wear this", "Puts it in your log for that day."],
+      ["Save", "Keeps it in Wardrobe, under Outfits."],
+      ["Today", "Stays as you wore it. Tap \u201cChange\u201d for something else."]]],
+    ["Ask the AI", [
+      ["Ask the stylist", "Outfits for anything you describe, such as a wedding."],
+      ["On a mannequin", "Draws the outfit on your build, in about a minute."]]]]],
+  wardrobe: ["Wardrobe", "Everything you own, what you wear most first, and the outfits you saved.", [
+    ["Add and find clothes", [
+      ["Add clothes", "One photo or many at once. Fitbox cuts them out."],
+      ["Icons at the top", "Show one type, then narrow it down."],
+      ["Needs tags", "Pieces that miss something. More tags, better outfits."],
+      ["Select", "Tag or tidy up many at once."]]],
+    ["A piece's page", [
+      ["The boxes", "Tap one to change colours, material, warmth and so on."],
+      ["Make a look with this", "Builds tomorrow's outfit around it."]]],
+    ["Better photos", [
+      ["Tidy up", "The AI irons it and lays it flat, or fills it out as if worn. Shoes point right."],
+      ["Compare", "Shows the original beside the tidied picture, so you can choose."],
+      ["What's wrong with it?", "Write what isn't right, and the AI tries again."]]],
+    ["Outfits", [
+      ["My outfits", "The ones you know you like."],
+      ["To try", "Saved, not decided yet. The heart moves one to My outfits."]]]]],
+  discover: ["Discover", "Clothes to buy that go with what you already own.", [
+    ["Ideas", [
+      ["Tap an idea", "See it with your clothes, change its colour, and search the shops."],
+      ["New ideas", "Shows others. The ones you've seen come back later."],
+      ["Not for me", "Won't come back, and Fitbox learns your taste."]]],
+    ["Shopping", [
+      ["Your list", "What you saved, with secondhand and other shops."],
+      ["Seen something you like?", "Check it against your wardrobe before you buy."]]]]],
+  log: ["Log", "What you wore, so outfits don't repeat.", [
+    ["Find a day", [
+      ["Swipe", "The outfits go day by day, the row below by week."],
+      ["The big dates", "Tap them to jump to a month or year."]]],
+    ["Add or change a day", [
+      ["The plus", "Adds what you wore on an empty day."],
+      ["Date and place", "Tap them beside the outfit to change them."],
+      ["Wore something else", "Changes the clothes of that day."]]],
+    ["Say how it was", [
+      ["Add to my outfits", "You liked it. Keeps it in Wardrobe, under Outfits."],
+      ["Didn't work", "Asks why, so it isn't suggested again."],
+      ["Improve it", "Saves a better version for next time. The log stays."],
+      ["On a mannequin", "Draws that day's outfit."]]]]],
+  settings: ["Settings", "Your account, your measurements and how outfits are picked.", [
+    ["Account and data", [
+      ["Account", "Keeps phone and computer the same. A green dot means all is saved."],
+      ["Your data", "A backup of everything, photos too."]]],
+    ["You and your outfits", [
+      ["You", "Decides the shops and the mannequin. Only you see your measurements."],
+      ["Outfits", "Whether Shuffle uses clothes you rarely wear, and pairs you ruled out."]]]]],
+  stylist: ["The stylist", "Describe where you're going. You get up to five outfits from your own clothes, each with a reason.", [
+    ["", [
+      ["What it sees", "Only your clothes in words, never your photos."],
+      ["What it costs", "Nothing. It shares the free daily AI use with Tidy up."]]]]]
 };
 function helpOpen(k) {
-  var h = HELP[k]; $("iTitle").textContent = h[0]; $("iWhat").textContent = h[1]; $("iList").innerHTML = h[2].filter(function (x) { return x[0] !== "A dress or jumpsuit" || shopFor() !== "m"; }).map(function (x) { return "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>"; }).join("");
+  var h = HELP[k]; $("iTitle").textContent = h[0]; $("iWhat").textContent = h[1]; $("iList").innerHTML = h[2].map(function (g) {
+    var l = "<ul>" + g[1].filter(function (x) { return x[0] !== "A dress or jumpsuit" || shopFor() !== "m"; }).map(function (x) { return "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>"; }).join("") + "</ul>"; return g[0] ? '<details name="help"><summary>' + esc(g[0]) + "</summary>" + l + "</details>" : l;
+  }).join("");
   $("idlg").querySelector("h2").textContent = k === "stylist" ? "How it works" : "What you can do here"; $("idlg").showModal(); $("idlg").scrollTop = 0;
 }
 $("helpBtn").addEventListener("click", function () { helpOpen(view); }); $("lkStyI").addEventListener("click", function () { helpOpen("stylist"); }); $("iX").addEventListener("click", function () { $("idlg").close(); });
@@ -3225,7 +3244,7 @@ function paintPairs() {
   $("pairSet").hidden = !l.length; setHTML("pairList", l.map(function (x) { var t = x.kinds ? "Any " + x.kinds.map(kw).join(" with ") : x.pair.map(function (i) { return calls(itemById(i)); }).join(" with "); return "<li><span>" + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</span><button type="button" class="link" data-id="' + esc(x.id) + '" aria-label="Allow ' + esc(t) + ' again">Allow again</button></li>'; }).join(""));
 }
 $("pairList").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) { delMany("looks", [b.dataset.id]); toast("Allowed again."); } });
-/* ---------- Make your own outfit, with a critique ----------
+/* ---------- Make an outfit yourself, with a critique ----------
    critiqueOf gives {verdict: works | almost | off, good: [], fix: [{k, t, sev}], swaps: [{s, out, in, why}]}, the same fields the AI stylist will answer with later. */
 var mk = null;
 /* what a swap puts right, by the kind of problem */
