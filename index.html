@@ -423,12 +423,14 @@ main { overflow-x: clip; }
 .mks.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } #lkOn .mks.five { margin: 6px -8px 2px; } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
 .mkday { gap: 9px; } @media (max-width: 400px) { .hero .mkday .mk { min-width: 42px; } } @media (max-width: 340px) { .hero .mkday { gap: 4px; } .hero .mkday .mk { white-space: normal; width: 44px; min-width: 0 !important; } } @media (max-width: 370px) { .mkday .mk { font-size: 11.5px; } #lkOn #board { margin-top: -16px; } .hero .side { padding-top: 6px; } #lgMks .mk { font-size: 12px; } }
 #sGo.one { grid-template-columns: 1fr; } #sGrid [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #lgOn #badBox { margin: 4px 0 12px; }
-.lgbig .nr .ot { will-change: transform; } .lgstrip .ot { will-change: transform, opacity; }
+.lgbig .nr .ot { will-change: transform; } 
 /* clothes stick out: over the next outfit, over the big word, over their own name */
 #oTabs { margin: 6px 0 14px; } #wLooks .trybox { margin-top: 0; } .trygrid { isolation: isolate; gap: 0; overflow-x: clip; } .trygrid .tcard { display: flex; flex-direction: column; padding-bottom: 10px; } .trygrid .tcard::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--k); } .trygrid [data-id] { background: none; padding-bottom: 6px; } .trygrid .mini { width: 98%; margin: 16px 0 4px 3%; overflow: visible; } .trygrid .tx { top: auto; bottom: 2px; } .trygrid .tofav { align-self: center; } .trygrid [data-id]:first-child { overflow: visible; }
 .rowx { margin-top: -86px; padding-top: 40px; } .rowx .tile { pointer-events: auto; } .rowx .tile:first-child { width: 142px; z-index: 1; } .rowx .tile:first-child .pic { transform: rotate(-4deg) scale(1.17); transform-origin: 40% 100%; }
 .edname { display: none; margin: 0 0 -14px -1px; font: 400 min(66px, calc((100vw - 40px) / var(--n) * 2.25))/1.22 var(--poster); letter-spacing: -.5px; text-transform: uppercase; white-space: nowrap; color: var(--word); } #dlg:not(.editing):not(.queue) .edname:has(+ .edgrid:not(.solo):not(.both) > .stage.soft) { display: block; } @media (min-width: 601px) { .edname { font-size: min(66px, calc(1080px / var(--n))); } }
 #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft { overflow: visible; z-index: 2; } #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft > #cv { inset: auto; left: -9%; bottom: 2%; width: 116%; height: 118%; max-width: none; max-height: none; object-fit: contain; object-position: 50% 100%; filter: var(--lift-s); pointer-events: none; }
+/* the log slides: sizes that never depend on what is inside, and no shadows on pictures this small */
+.lgbig > div { contain: strict; } .wk { contain: size layout style; } .lgstrip .ot img { filter: none; } @media (pointer: coarse) { .lgbig .ot img { filter: drop-shadow(3px 7px 7px var(--sh2)); } }
 </style>
 </head>
 <body>
@@ -3325,7 +3327,8 @@ var WDS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var lgList = [], lgCur = "", lgWeek = "", lgWeeks = [], lgYear = 0;
 function plusDays(d, n) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return ymd(x); }
 function sunOf(d) { return plusDays(d, -new Date(d + "T12:00:00").getDay()); }
-function weekName(k) {
+var weekNames = {}; function weekName(k) { return weekNames[k] || (weekNames[k] = weekName1(k)); }
+function weekName1(k) {
   var a = new Date(k + "T12:00:00"), b = new Date(plusDays(k, 6) + "T12:00:00"), m = function (x) { return x.toLocaleDateString("en-GB", { month: "short" }).replace("Sept", "Sep"); }, ya = a.getFullYear(), yb = b.getFullYear();
   return ya !== yb ? a.getDate() + " " + m(a) + " " + ya + " \u2013 " + b.getDate() + " " + m(b) + " " + yb : a.getMonth() !== b.getMonth() ? a.getDate() + " " + m(a) + " \u2013 " + b.getDate() + " " + m(b) + " " + yb : a.getDate() + " \u2013 " + b.getDate() + " " + b.toLocaleDateString("en-GB", { month: "long" }) + " " + yb;
 }
@@ -3333,7 +3336,7 @@ function weekShort(k) { var a = new Date(k + "T12:00:00"), e = plusDays(k, 6), b
 function days7(k) { return [0, 1, 2, 3, 4, 5, 6].map(function (n) { return plusDays(k, n); }); }
 /* of a week: the outfit on the same weekday, or the one closest to it */
 function lgSame(L) { var dow = new Date(lgCur + "T12:00:00").getDay(), far = function (w) { return Math.abs(new Date(w.id + "T12:00:00").getDay() - dow); }; return L.sort(function (a, b) { return far(a) - far(b); })[0]; }
-var lgS = null, lgRaf = 0; function lgSoon() { clearTimeout(lgS); lgS = setTimeout(function () { if (view === "log" && lgList.length) lgFill(); }, 520); }
+var lgS = null, lgRaf = 0; function lgSoon() { clearTimeout(lgS); lgS = setTimeout(function () { if (lgHold) { lgSoon(); return; } if (view === "log" && lgList.length) lgFill(); }, 520); }
 function lgAt() { return lgList.findIndex(function (w) { return w.id === lgCur; }); }
 function lgIn(k) { var e = plusDays(k, 6); return lgList.filter(function (w) { return w.id >= k && w.id <= e; }); }
 /* pictures and words only for the days near the one you look at, a year of outfits would be thousands */
@@ -3411,9 +3414,14 @@ $("lgWk").addEventListener("click", function () { lgCalShow($("lgCal").hidden); 
 $("lgCal").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; e.stopPropagation(); if (b.dataset.y) { lgYear += +b.dataset.y; lgCalPaint(); return; } var w = lgList.find(function (x) { return x.id.slice(0, 7) === b.dataset.m; }); lgCalShow(false); if (w) lgGo(w.id); });
 document.addEventListener("click", function (e) { if (!$("lgCal").hidden && !e.target.closest(".lgwk")) lgCalShow(false); }); document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("lgCal").hidden) lgCalShow(false); });
 var lgT = null, lgU = null;
-$("lgBig").addEventListener("scroll", function () { clearTimeout(lgT); lgT = setTimeout(function () { var B = $("lgBig"), w = B.clientWidth && lgList[Math.round(B.scrollLeft / B.clientWidth)]; if (w && w.id !== lgCur && !B.inert) { badOpen = false; lgCur = w.id; lgWeek = sunOf(w.id); lgStrip(); } lgFill(true); lgSoon(); }, 90); }, { passive: true });
+var lgHold = false;
+["lgBig", "lgDays"].forEach(function (id) {
+  $(id).addEventListener("touchstart", function () { lgHold = true; }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (t) { $(id).addEventListener(t, function (e) { lgHold = e.touches.length > 0; if (!lgHold) $(id).dispatchEvent(new Event("scroll")); }, { passive: true }); });
+});
+$("lgBig").addEventListener("scroll", function () { clearTimeout(lgT); lgT = setTimeout(function () { if (lgHold) return; var B = $("lgBig"), w = B.clientWidth && lgList[Math.round(B.scrollLeft / B.clientWidth)]; if (w && w.id !== lgCur && !B.inert) { badOpen = false; lgCur = w.id; lgWeek = sunOf(w.id); lgStrip(); } lgFill(true); lgSoon(); }, 90); }, { passive: true });
 var lgAuto = 0;
-$("lgDays").addEventListener("scroll", function () { /* only a hand that swipes needs the next week filled in on the way */ if (Date.now() > lgAuto && !lgRaf) lgRaf = requestAnimationFrame(function () { var S = $("lgDays"), n = Math.round(S.scrollLeft / (S.clientWidth || 1)); lgRaf = 0; if (S.children[n] && !S.children[n]._h) lgFill(true); }); clearTimeout(lgU); lgU = setTimeout(function () { var S = $("lgDays"), k = S.clientWidth && lgWeeks[Math.round(S.scrollLeft / S.clientWidth)]; if (k && k !== lgWeek) lgWeekGo(k); }, 110); }, { passive: true });
+$("lgDays").addEventListener("scroll", function () { /* only a hand that swipes needs the next week filled in on the way */ if (Date.now() > lgAuto && !lgRaf) lgRaf = requestAnimationFrame(function () { var S = $("lgDays"), n = Math.round(S.scrollLeft / (S.clientWidth || 1)); lgRaf = 0; if (S.children[n] && !S.children[n]._h) lgFill(true); }); clearTimeout(lgU); lgU = setTimeout(function () { if (lgHold) return; var S = $("lgDays"), k = S.clientWidth && lgWeeks[Math.round(S.scrollLeft / S.clientWidth)]; if (k && k !== lgWeek) lgWeekGo(k); }, 110); }, { passive: true });
 window.addEventListener("resize", function () { if (view === "log" && lgList.length) { if (sunOf(lgCur) === lgWeek) lgGo(lgCur, true); else lgStrip(true); } });
 $("lgPrev").addEventListener("click", function () { lgStep(-1); }); $("lgNext").addEventListener("click", function () { lgStep(1); }); $("lgWkL").addEventListener("click", function () { lgWeekStep(-1); }); $("lgWkR").addEventListener("click", function () { lgWeekStep(1); });
 $("lgBig").addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); lgStep(e.key === "ArrowRight" ? 1 : -1); } });
