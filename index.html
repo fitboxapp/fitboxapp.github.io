@@ -92,7 +92,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .pill { align-self: flex-start; min-height: 38px; padding: 0 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); font-size: 13.5px; text-align: left; }
 .pill::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 9px; border-right: 1.8px solid var(--muted); border-bottom: 1.8px solid var(--muted); transform: rotate(45deg); }
 .news { padding: 12px 14px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); } .news p { margin: 0 0 10px; }
-#board { aspect-ratio: 350 / 384; width: 100%; max-width: max(300px, calc((100dvh - 390px) * .911)); align-self: center; background: var(--stage); } @media (max-width: 600px) { #board { max-width: none; } }
+#board { aspect-ratio: 350 / 384; width: 100%; max-width: max(300px, calc((100dvh - 390px) * .911)); align-self: center; background: var(--stage); }
 #swapBox, #badBox, #saveBox, #whereBox { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 78px); }
 .pc { position: absolute; padding: 0; border: 0; background: none; border-radius: var(--r); } .pc img { width: 100%; height: 100%; object-fit: contain; display: block; filter: var(--lift); } .pc img:not([src]) { visibility: hidden; }
 .pc em, .strip em { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 1px 6px; border-radius: 7px; background: var(--card); color: var(--muted); font: 600 10.5px/1.5 var(--body); white-space: nowrap; }
@@ -105,7 +105,14 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .swap .strip { margin-top: 2px; } .swap .strip button { width: 88px; height: 112px; } .swap .strip button:has(em) { padding-bottom: 32px; } .swap .strip button[aria-pressed="true"] { border: 2px solid var(--accent); } .strip .out { font-size: 13px; background: var(--bg); }
 .strip em { bottom: 0; width: 100%; padding: 2px 3px; white-space: normal; text-align: center; line-height: 1.2; }
 .lknote { margin: 0; } .lknote p { margin: 0 0 11px; line-height: 1.5; } .lknote p b:first-child { display: block; }
-.two { position: sticky; z-index: 3; bottom: calc(var(--nav) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 -20px; padding: 8px 20px; background: var(--bg); } .two .btn { min-height: 50px; font-size: 15px; gap: 8px; } .two svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* the big word: tap it and the letters tumble with the clothes. The arrows always keep their place */
+.shuf { position: sticky; z-index: 3; bottom: calc(var(--nav) + env(safe-area-inset-bottom)); margin: 0 -20px; background: var(--bg); } .shuf svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.wrow { display: flex; align-items: center; padding: 0 8px 0 18px; } .word { display: flex; margin: 0 auto 0 0; padding: 0; border: 0; background: none; color: var(--word); font: 400 clamp(56px, 18.5vw, 84px)/1.14 var(--poster); text-transform: uppercase; overflow: hidden; } .word[hidden] { display: none; } .word span { display: block; }
+.wrow .arr { flex: 0 0 52px; min-height: 60px; padding: 0; border: 0; background: none; } .wrow .arr svg { width: 28px; height: 28px; } .wrow .arr[hidden] { display: none; } .wrow .arr:disabled { opacity: .25; }
+.grow { display: flex; } .grow .btn { min-height: 54px; border: 0; border-radius: 0; font-size: 17px; gap: 8px; } #lkSave { flex: 0 0 34%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); } #lkSave[hidden] { display: none; } #lkSave.had svg { fill: currentColor; } #lkSave[aria-expanded="true"] { background: var(--ink); color: var(--bg); } #lkWear { flex: 1; } #lkWear:disabled { opacity: 1; background: var(--ghost); color: var(--ink); }
+/* a low window: everything on one line, or the bar would cover the clothes */
+@media (max-height: 650px) { .shuf { display: flex; } .wrow { flex: none; padding: 0 0 0 12px; } .word { font-size: 40px; } .wrow .arr { flex-basis: 36px; min-height: 54px; } .grow { flex: 1; min-width: 0; } #lkSave { flex-basis: 48px; padding: 0; } #lkSaveT { display: none; } #lkWear { min-width: 0; padding: 0 4px; font-size: 16px; } }
+#wxPill:disabled { opacity: 1; color: inherit; } #wxPill:disabled .cv { display: none; } #lkMine { width: 100%; min-height: 50px; margin: 0 0 6px; }
 .sugs { margin: 4px 0 0 !important; } .lkmore { display: flex; flex-wrap: wrap; gap: 0 22px; margin: -6px 0; } .link.todo { color: var(--wait); margin: -6px 0; } .cred a { color: inherit; }
 .th { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .th i { width: 48px; height: 52px; padding: 4px; border-radius: var(--r); background: var(--stage); border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; color: var(--muted); } .th img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .addday { position: relative; margin-top: 16px; } .addday input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .addday input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
@@ -282,20 +289,17 @@ main { overflow-x: clip; }
 #wxBands button { display: block; width: 100%; min-height: 42px; padding: 0 13px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } #wxBands button[aria-pressed="true"] { background: var(--ink); color: var(--bg); } @media (hover: hover) { #wxBands button:not([aria-pressed="true"]):hover { background: var(--bg); } }
 .hero .side { position: relative; z-index: 7; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-end; padding-top: 20px; text-align: right; font-size: 15px; font-weight: 600; line-height: 1.45; }
 .pill { align-self: flex-end; max-width: 150px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; line-height: 1.45; text-align: right; } .pill .cv { display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 6px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg); } .pill::after { display: none; }
-#swapBox .strip button { background: var(--stage); } #board { align-self: stretch; width: auto; max-width: none; margin: -58px -20px 0; overflow: visible; border: 0; background: none; } .board { border: 0; background: var(--stage); }
-@media (min-width: 601px) { #board { align-self: center; width: 100%; max-width: max(320px, calc((100dvh - 480px) * .911)); margin: -58px 0 0; } }
+#swapBox .strip button { background: var(--stage); } #board { align-self: center; width: calc(100% + 40px); max-width: max(290px, calc((100dvh - 372px) * .911)); margin: -58px -20px 0; overflow: visible; border: 0; background: none; } .board { border: 0; background: var(--stage); }
+@media (min-width: 601px) { #board { align-self: center; width: 100%; max-width: max(320px, calc((100dvh - 540px) * .911)); margin: -58px 0 0; } }
 #wxNews:not([hidden]) ~ #board { margin-top: 6px; } /* these sit between the big day and the board */
 .pc em, .strip em { border-radius: 0; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 11.5px; }
 .board .lk svg { border: 0; background: var(--card); stroke: var(--muted); box-shadow: 0 1px 4px rgba(0,0,0,.22); } .board .lk[aria-pressed="true"] svg { background: var(--ink); stroke: var(--bg); }
-.two { gap: 0; padding: 0; } .two .btn { min-height: 58px; border: 0; border-radius: 0; font-size: 17px; } .two .btn:not(.pri) { background: var(--bg); } .two .btn:disabled { opacity: 1; background: var(--ghost); color: var(--ink); }
 .swap .strip button, .strip button, .th i { border: 0; border-radius: 0; background: var(--k, var(--stage)); } .swap .strip button[aria-pressed="true"] { border: 0; box-shadow: inset 0 0 0 2.5px var(--ink); } .strip img, .th img { filter: drop-shadow(1px 2px 2px var(--sh2)); }
 .board svg.sock { position: static; width: 100%; height: 100%; filter: var(--lift); } .sock { display: block; }
 .wh { display: block; font: 400 22px/1.3 var(--poster); text-transform: uppercase; color: var(--word); } .whybox { margin-top: 2px; } .pc img { object-position: center; } .pc[data-s="bottom"] img, .pc[data-s="outer"] img, img[data-s="bottom"], img[data-s="outer"] { object-position: top; } img[data-s="top"], img[data-s="over"] { object-position: bottom; } .pc[data-s="top"] img, .pc[data-s="over"] img { object-position: bottom; } .board .lk { z-index: 9; } .board { isolation: isolate; }
 .pmenu { position: absolute; z-index: 10; display: flex; flex-direction: column; transform: translateX(-50%); } .pmenu button { width: 42px; height: 38px; padding: 0; border: 0; background: none; display: grid; place-items: center; } .pmenu svg { width: 30px; height: 30px; padding: 6.5px; border-radius: 50%; background: var(--card); fill: none; stroke: var(--ink); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 1px 5px var(--sh2); } .pmenu button[aria-pressed="true"] svg { background: var(--ink); stroke: var(--bg); } @media (hover: hover) { .pmenu button:hover svg { background: var(--ink); stroke: var(--bg); } }
 .setl { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; }
 .stage.soft, .stage.soft .cmp button { background: var(--k); transition: background .25s; } .stage.soft .cmp { background: none; }
-.two.four .btn.lksave { flex: 0 0 60px; margin-left: -1.5px; padding: 0; box-shadow: inset 0 0 0 1.5px var(--ink); } .lksave[hidden] { display: none; } .two .lksave svg { width: 25px; height: 25px; } .lksave.had svg { fill: currentColor; } .two .lksave[aria-expanded="true"] { background: var(--ink); color: var(--bg); } .two.four .btn svg { flex: none; } #lkFree { box-shadow: inset 0 0 0 1.5px var(--ink); } .two.four .btn[hidden] { display: none; } #wxPill:disabled { opacity: 1; color: inherit; } #wxPill:disabled .cv { display: none; }
-@media (max-width: 370px) { .two.four .arr { flex-basis: 36px; } .two.four .btn.lksave { flex-basis: 48px; } .two.four .btn { font-size: 15px; } }
 #lkOn .where .link { margin-top: 4px; }
 .where { margin-top: 12px; } .where[hidden] { display: none; } .where b { display: block; margin-bottom: 10px; font-size: 16px; }
 .pc { transition: filter .18s; } .board:has(.pc.on) .pc:not(.on) { filter: saturate(.45) contrast(.55) brightness(1.2); } [data-theme=dark] .board:has(.pc.on) .pc:not(.on) { filter: saturate(.5) brightness(.5); } .pc:focus:not(:focus-visible) { outline: none; }
@@ -317,13 +321,13 @@ main { overflow-x: clip; }
 .bshops { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .bshops a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1.5px solid var(--ink); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; } .bgo { position: sticky; z-index: 2; bottom: calc(-20px - env(safe-area-inset-bottom)); margin: 18px -20px calc(-20px - env(safe-area-inset-bottom)); padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--card); } #sdlg, #bdlg { background: var(--card); } .blooks .mini, .slook .mini { isolation: isolate; } .bgo .btn:only-child, .bgo .btn[hidden] + .btn { grid-column: 1 / -1; }
 .pc img, .mini img { transition: none; } .pc img.long, .mini img.long, .ot img.long { transform: rotate(90deg); } .pc img.sq, .mini img.sq, .ot img.sq { transform: scale(.72); }
 .picks [data-set="type"] button[data-t="acc"] { font-size: 10.5px; }
-.two.four { display: flex; } .two.four .btn { flex: 1 1 0; min-width: 0; padding: 0 6px; } .two.four .arr { flex: 0 0 48px; padding: 0; } #lkGo { box-shadow: inset 0 0 0 1.5px var(--ink); } .two.four .arr:disabled { background: var(--bg); opacity: 1; } .two.four .arr:disabled svg { opacity: .25; } .two.four .btn[hidden] { display: none; } #lkWear { flex-basis: 12%; } #addPc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; } #addPc::-webkit-scrollbar { display: none; } #addPc button { flex: none; }
+#addPc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; } #addPc::-webkit-scrollbar { display: none; } #addPc button { flex: none; }
 .savego { display: flex; align-items: center; gap: 18px; margin-top: 14px; } .savego .btn { min-width: 110px; }
 .fbar #fChips { gap: 4px; padding: 0 16px 0 0; margin: 0 0 0 -8px; } .fbar #fChips button { display: grid; justify-items: center; align-content: end; gap: 5px; min-width: 62px; min-height: 66px; padding: 4px 8px 11px; font-size: 13px; background-position: 50% calc(100% - 2px); background-size: calc(100% - 16px) 2.5px; } .fbar #fChips button::after { inset: 0; } #fChips .kg { width: 32px; height: 32px; opacity: .55; } #fChips [aria-pressed="true"] .kg { opacity: 1; } #fChips .ln { stroke: var(--bg); }
 #view-wardrobe .fsub { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 10px -20px 0 0; padding-right: 20px; } #view-wardrobe .fsub[hidden] { display: none; } .fsub::-webkit-scrollbar { display: none; } .fsub button { flex: none; } .fsub small { font-size: 13px; font-weight: 500; opacity: .7; }
 @media (min-width: 800px) { .fbar #fChips { gap: 0; flex-wrap: wrap; } .fbar #fChips button { min-width: 0; padding-left: 3px; padding-right: 3px; font-size: 12px; background-size: calc(100% - 6px) 2.5px; } .fbar { margin-right: -14px; } .fbar #fChips { padding-right: 0; justify-content: space-between; } }
 .ftool { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0; } .ftool[hidden] { display: none; } .ftool > .link { flex: none; margin-left: auto; } .fsw { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; } .fsw::-webkit-scrollbar { display: none; } .fsw button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px 0 9px; border: 1.5px solid var(--line); background: none; color: var(--ink); font-size: 14px; font-weight: 600; } .fsw svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .fsw i { font: 500 18px/1 inherit; font-style: normal; } .fsw button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-#asGo { margin-top: 12px; } .minebtn { margin: 4px 0 6px; } #lkMine { width: 60px; min-height: 60px; padding: 0; bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkMine svg { width: 26px; height: 26px; } #lkOn { padding-bottom: 66px; } .lkcrit { margin: 4px 0 10px; } .qres { display: grid; gap: 26px; margin: 18px 0 8px; } .qres .slook { margin: 0 -20px 10px; } .qres p { margin: 0 0 4px; line-height: 1.45; } #asTxt { width: 100%; min-height: 84px; padding: 12px; font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 0; resize: vertical; } #asIdeas { margin: 10px 0 14px; } .aiby { margin: 8px 0 0; } .minebtn .btn[hidden] + .btn { grid-column: 1 / -1; }
+#asGo { margin-top: 12px; } .minebtn { margin: 4px 0 6px; } #lkOn { padding-bottom: 20px; } .lkcrit { margin: 4px 0 10px; } .qres { display: grid; gap: 26px; margin: 18px 0 8px; } .qres .slook { margin: 0 -20px 10px; } .qres p { margin: 0 0 4px; line-height: 1.45; } #asTxt { width: 100%; min-height: 84px; padding: 12px; font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 0; resize: vertical; } #asIdeas { margin: 10px 0 14px; } .aiby { margin: 8px 0 0; } .minebtn .btn[hidden] + .btn { grid-column: 1 / -1; }
 .opic { position: relative; margin: 0 -20px 14px; background: #E8E8E8; display: grid; place-items: center; height: min(62dvh, 135vw); overflow: hidden; } .opic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } #odlg .wh { display: block; margin-top: 18px; } .opic .mini { position: relative; height: auto; width: 250px; aspect-ratio: 350 / 384; } .opic.busy .mini { opacity: .35; }
 .opic p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 12px 20px; text-align: center; font-weight: 600; color: #1C1A17; } .opic.busy p { animation: obusy 1.6s ease-in-out infinite alternate; } @keyframes obusy { from { opacity: 1; } to { opacity: .45; } } @media (prefers-reduced-motion: reduce) { .opic.busy p { animation: none; } }
 .ofix { margin: 8px 0 14px; border-bottom: 1px solid var(--line); } .ofix details { border-top: 1px solid var(--line); } .ofix summary { display: flex; align-items: center; gap: 12px; min-height: 64px; cursor: pointer; list-style: none; } .ofix summary::-webkit-details-marker { display: none; } .ofix summary::after { content: "+"; margin-left: auto; font-size: 24px; line-height: 1; } .ofix [open] summary::after { content: "–"; } .ofix summary img { width: 46px; height: 52px; object-fit: contain; } .ofix summary b, .ofix summary small { display: block; } .ofix summary small { margin-top: 2px; font-size: 13.5px; color: var(--muted); } .ogrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 2px 0 16px; } .ogrid label > span { display: block; margin-bottom: 4px; font-size: 13.5px; font-weight: 600; } .ogrid select { width: 100%; min-height: 44px; } #sShow, #mShow { display: block; margin: 0 auto 10px; } #sShow[hidden], #mShow[hidden] { display: none; } #mdlg { background: var(--card); } #mdlg .slook { margin-bottom: 0; } #mLook .mini { position: relative; } #mLook .gh { position: absolute; fill: color-mix(in srgb, var(--ink) 11%, transparent); }
@@ -334,7 +338,11 @@ main { overflow-x: clip; }
 .pairrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; } .pairrow button, .ownrow button { position: relative; height: 92px; padding: 6px; border: 0; border-radius: 0; background: var(--stage); } .pairrow img, .ownrow img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(1px 2px 2px var(--sh2)); } .pairrow button[aria-pressed="true"], .ownrow button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #pairGo { display: grid; gap: 8px; margin-top: 12px; } #pairGo[hidden] { display: none; } #pairGo .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 12px; white-space: normal; line-height: 1.25; }
 .ownrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; margin: 8px 0 22px; } .ownrow button { height: auto; padding: 8px 6px 9px; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.2; } .ownrow small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); } .ownrow img { height: 92px; margin-bottom: 7px; } .pairs { list-style: none; margin: 6px 0 0; padding: 0; } .pairs li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 44px; border-top: 1px solid var(--line); }
 .trybox { margin-top: 22px; } .trybox[hidden] { display: none; } .trystrip { display: flex; gap: 10px; margin: 8px -20px 0; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; } .trystrip::-webkit-scrollbar { display: none; }
-.trystrip button { flex: none; width: 132px; padding: 0 0 8px; border: 0; border-radius: 0; background: var(--stage); color: var(--ink); font-size: 12.5px; font-weight: 600; } .trystrip button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--ink); }
+.skeep { margin: 0 0 10px; } .skeep[hidden] { display: none; } .tcard { position: relative; flex: none; } .trystrip .tx { border: 0; position: absolute; z-index: 3; top: 0; right: 0; width: 40px; height: 40px; padding: 0; background: none; font-size: 20px; line-height: 1; } .trystrip .tx::before { content: ""; position: absolute; z-index: -1; inset: 7px; border-radius: 50%; background: var(--bg); }
+.neww { margin: 24px 0 8px; } #newSeg + .msg { margin-top: 10px; }
+[data-v="outfit"] .toast { bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 148px); } [data-v="outfit"] .toast.low { bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 14px); }
+.likebox { margin: 14px 0; display: flex; gap: 12px; align-items: center; } .likebox[hidden] { display: none; } #likePic { flex: none; width: 84px; } .likebox p { margin: 0 0 8px; } .likebox .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; } .toast button { margin: -8px -6px -8px 12px; padding: 8px 6px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+.trystrip [data-id] { width: 132px; padding: 0 0 8px; border: 0; border-radius: 0; background: var(--stage); color: var(--ink); font-size: 12.5px; font-weight: 600; } .trystrip [data-id][aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--ink); }
 .mini { position: relative; display: block; height: 142px; margin: 8px 12px 6px; } .mini img { position: absolute; object-fit: contain; filter: drop-shadow(1px 2px 2px var(--sh2)); }
 .cmpfit { grid-column: 1 / -1; margin: 0; padding: 4px 0; } .cmpfit b { display: block; margin-bottom: 8px; font-size: 14px; } p.cmpfit { text-align: center; } .cmpfit[hidden] { display: none; }
 .sockbox p { margin: 4px 0 6px; } .sockbox > #sockRow { display: flex; flex-wrap: wrap; gap: 8px; } .sockbox > [hidden], .sockbox > #sockRow[hidden] { display: none; } .sockbox .bcols button { min-height: 0; padding: 7px; border: 0; }  .sockbox .bcols i { width: 100%; } .sockbox #sockMore { padding: 0; border: 0; min-height: 44px; font-size: 15px; } .sockbox button { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 6px 12px 6px 6px; border: 1.5px solid #0000; border-radius: var(--r); background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; } .sockbox button[aria-pressed="true"] { border-color: var(--ink); } .sockbox .sock { width: 32px; height: 48px; flex: none; filter: var(--lift-s); } .sockbox { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 78px); }
@@ -373,7 +381,7 @@ main { overflow-x: clip; }
 #idlg h2 { font-size: 17px; } .ihead { margin: 6px 0 8px; font: 400 58px/1.12 var(--poster); letter-spacing: -.5px; text-transform: uppercase; } .iwhat { margin: 0 0 18px; font-size: 16.5px; line-height: 1.45; } .ilist { margin: 0; padding: 0; list-style: none; } .ilist li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; } .ilist b { display: block; }
 /* movement */
 .stage .busy { z-index: 2; } #fxl { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; } #fxl .board { position: absolute; margin: 0; background: none; border: 0; overflow: visible; aspect-ratio: auto; } #fxl .fly { position: absolute; object-fit: contain; filter: var(--lift-s); }
-#fxl .tick { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; } #fxl .tick svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } [data-theme=dark] #fxl .tick svg { stroke: #141415; }
+#board .tick { position: absolute; z-index: 10; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--ink); pointer-events: none; display: grid; place-items: center; } #board .tick svg { width: 56px; height: 56px; fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } [data-theme=dark] #fxl .tick svg { stroke: #141415; }
 .steam::after, .opic.busy::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); pointer-events: none; animation: steam 1.9s ease-in-out infinite; } [data-theme=dark] .steam::after { opacity: .45; }
 @keyframes steam { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
 @media (prefers-reduced-motion: reduce) { .steam::after, .opic.busy::after { display: none; } .sdot svg { transition: none; } }
@@ -412,18 +420,21 @@ main { overflow-x: clip; }
     <div class="hero"><span id="dayWord" aria-hidden="true"></span><div class="side"><span id="dayDate"></span><button id="wxPill" class="pill" type="button" aria-expanded="false" aria-controls="wxBands"></button><div id="wxBands" role="group" aria-label="Dress for" hidden></div></div></div>
     <div id="wxNews" class="news" role="status" hidden><p id="wxNewsTxt"></p><button id="wxFix" class="btn sm" type="button">Swap what doesn't fit</button></div>
     <div id="board" class="board"></div>
-    <div class="two four"><button id="lkBack" class="btn arr" type="button" aria-label="Previous look" title="Previous look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lkGo" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>Shuffle</button><button id="lkFwd" class="btn arr" type="button" aria-label="Next look" title="Next look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button><button id="lkFree" class="btn" type="button" aria-label="Change today's outfit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Change</button><button id="lkSave" class="btn lksave" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></button><button id="lkWear" class="btn pri" type="button">Wear this</button></div>
+    <div class="shuf"><div class="wrow"><button id="lkGo" class="word" type="button" aria-label="Shuffle"><span>S</span><span>h</span><span>u</span><span>f</span><span>f</span><span>l</span><span>e</span></button><button id="lkFree" class="word" type="button" aria-label="Change today's outfit" hidden><span>C</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span></button><button id="lkBack" class="btn arr" type="button" aria-label="Previous look" title="Previous look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lkFwd" class="btn arr" type="button" aria-label="Next look" title="Next look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div><div class="grow"><button id="lkSave" class="btn lksave" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span id="lkSaveT">Save</span></button><button id="lkWear" class="btn pri" type="button">Wear this</button></div></div>
     <div id="saveBox" class="news" hidden><p>Where does this outfit fit?</p><div id="saveOcc" class="chips" role="group" aria-label="Occasions"></div><div class="savego"><button id="saveGo" class="btn pri sm" type="button">Save</button><button id="saveNo" class="link" type="button" hidden>Remove it</button></div></div>
     <div id="whereBox" class="where" hidden><b id="whereQ"></b><div id="whereOcc" class="chips" role="group" aria-labelledby="whereQ"></div><button id="lkDrop" class="link" type="button"></button></div>
+    <div id="likeBox" class="news likebox" hidden><div id="likePic"></div><div><p id="likeTxt"></p><div class="row"><button class="btn pri sm" data-l="yes" type="button">Save to my outfits</button><button class="link" data-l="more" type="button">Not sure yet</button><button class="link" data-l="no" type="button">Remove it</button></div></div></div>
     <div id="occChips" class="chips" role="group" aria-label="Occasion"></div>
     <div id="addPc" class="chips add" role="group" aria-label="Add a piece"></div>
     <div id="swapBox" class="swap" hidden><div class="swh"><h2 id="swapHead"></h2><button id="swapX" class="link" type="button">Close</button></div><div id="swapStrip" class="strip"></div><p id="swapNone" class="msg" hidden>Nothing of this type in your wardrobe yet.</p></div>
     <div class="lkmore"><button id="lkBad" class="link" type="button" aria-expanded="false">Bad match</button></div>
-    <div class="two2 minebtn"><button id="lkShow" class="btn" type="button">See it on a mannequin</button><span class="withi"><button id="lkSty" class="btn" type="button">Ask the stylist</button><button id="lkStyI" class="ibtn" type="button" aria-label="What the stylist does">i</button></span></div><button id="lkMine" class="btn pri fab" type="button" aria-label="Make your own outfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <div class="two2 minebtn"><button id="lkShow" class="btn" type="button">See it on a mannequin</button><span class="withi"><button id="lkSty" class="btn" type="button">Ask the stylist</button><button id="lkStyI" class="ibtn" type="button" aria-label="What the stylist does">i</button></span></div>
+    <button id="lkMine" class="btn" type="button">Make your own outfit</button>
     <div id="badBox" class="news" hidden><p id="badQ">What's wrong with it?</p><div id="badWhy" class="chips"><button type="button" data-w="pair">Two pieces don't go together</button><button type="button" data-w="colours">Colours</button><button type="button" data-w="style">Style</button><button type="button" data-w="weather">Too warm or cold</button><button type="button" data-w="taste">Just not me</button></div><div id="pairBox" hidden><div id="pairRow" class="pairrow" role="group" aria-label="Pieces in this outfit"></div><div id="pairGo" hidden><button id="pairOne" class="btn sm" type="button"></button><button id="pairAll" class="btn sm" type="button"></button></div></div></div>
     <div id="sockBox" class="sockbox" hidden><b class="wh">Socks</b><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div><button id="sockMore" class="link" type="button" aria-expanded="false">Choose another colour</button><div id="sockAll" class="bcols" role="group" aria-label="All sock colours" hidden></div></div>
     <div class="whybox"><b class="wh" id="lkWhy">Why this works</b><div id="lkCrit" class="mcrit lkcrit" hidden></div><div id="lkNote" class="lknote"></div><div class="lkmore sugs"><button id="lkOwn" class="link" type="button">Add from my wardrobe</button><button id="lkAsk" class="link" type="button">What to buy for it</button></div></div>
     <div id="tryBox" class="trybox" hidden><b class="wh">Outfits to try</b><div id="tryStrip" class="trystrip"></div></div>
+    <div id="favBox" class="trybox" hidden><b class="wh">My outfits</b><div id="favStrip" class="trystrip"></div></div>
     <button id="lkTodo" class="link todo" type="button" hidden></button><button id="lkKind" class="link todo" type="button" hidden></button>
     <p class="msg cred">Tap a piece to swap it, edit it, or keep it when you shuffle. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
   </div>
@@ -441,7 +452,7 @@ main { overflow-x: clip; }
     <div data-t="top"><svg viewBox="0 0 100 100"><use href="#g-shirt"/></svg></div><div data-t="top"><svg viewBox="0 0 100 100"><use href="#g-tee"/></svg></div><div data-t="outer"><svg viewBox="0 0 100 100"><use href="#g-jacket"/></svg></div>
     <div data-t="bottom"><svg viewBox="0 0 100 100"><use href="#g-trousers"/></svg></div><div data-t="shoes"><svg viewBox="0 0 100 100"><use href="#g-shoe"/></svg></div><div data-t="hat"><svg viewBox="0 0 100 100"><use href="#g-hat"/></svg></div>
   </div>
-  <div id="wdEmpty" class="empty"><h2>Your wardrobe is empty</h2><p>Add your first piece from a photo. Lay it flat or hang it up, against a background that isn't the same colour.</p></div>
+  <div id="wdEmpty" class="empty"><h2>Your wardrobe is empty</h2><p>Add your first piece from a photo. Lay it flat or hang it up, against a background that isn't the same colour.</p><b class="wh neww">Which clothes do you wear?</b><div class="seg" id="newSeg" role="group" aria-label="Which clothes do you wear?"><button type="button" data-v="m">Men's</button><button type="button" data-v="f">Women's</button><button type="button" data-v="mf">Both</button></div><p class="msg">For the shops, the stylist and the mannequin. You can change it in Settings.</p></div>
   <div id="tagBar" class="tagbar" role="region" aria-label="Tags for the selected clothes" hidden><div class="shead"><button id="selAll" class="link" type="button">Select all</button><h2 id="selHead" role="status"></h2><button id="selDone" class="link end" type="button">Done</button></div><button id="selTidy" class="btn sm" type="button">Tidy up these photos</button><div id="tAsk" hidden><p id="tAskTxt" style="margin:4px 0 12px"></p><div class="three3"><button id="tNo" class="btn" type="button">Not now</button><button id="tYes" class="btn pri" type="button">Flat</button><button id="tWorn" class="btn pri" type="button">Worn</button></div></div><div id="tagSets"></div></div>
   <button id="addBtn" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add clothes</button>
 </section>
@@ -546,7 +557,7 @@ main { overflow-x: clip; }
 </dialog>
 <dialog id="sdlg" class="sheet" aria-labelledby="sTitle">
   <div class="shead"><button id="sX" class="link" type="button">Close</button><h2 id="sTitle">What to add</h2><span></span></div>
-  <div id="sLook" class="slook"></div><button id="sShow" class="link" type="button">See it on a mannequin</button><div id="sOwnBox"><b class="wh">Add from your wardrobe</b><p id="sOwnSay" class="msg"></p><div id="sOwn" class="ownrow"></div><div id="sSwapBox"><b class="wh">Or swap one</b><p class="msg">Pieces you own that would work better than what is there now.</p><div id="sSwap" class="ownrow"></div></div></div><div id="sBuyBox"><b class="wh">Worth buying for it</b><p id="sSay" class="bline"></p><div id="sGrid" class="bgrid"></div></div>
+  <div id="sLook" class="slook"></div><div id="sKeep" class="two2 skeep" hidden><button id="sDel" class="btn" type="button">Remove</button><button id="sFav" class="btn" type="button">Save to my outfits</button></div><button id="sShow" class="link" type="button">See it on a mannequin</button><div id="sOwnBox"><b class="wh">Add from your wardrobe</b><p id="sOwnSay" class="msg"></p><div id="sOwn" class="ownrow"></div><div id="sSwapBox"><b class="wh">Or swap one</b><p class="msg">Pieces you own that would work better than what is there now.</p><div id="sSwap" class="ownrow"></div></div></div><div id="sBuyBox"><b class="wh">Worth buying for it</b><p id="sSay" class="bline"></p><div id="sGrid" class="bgrid"></div></div>
   <div id="sGo" class="two2 bgo" hidden><button id="sOpen" class="btn" type="button">Change it</button><button id="sWear" class="btn pri" type="button">Wear this</button><button id="sUse" class="btn pri" type="button">Use this outfit</button></div>
 </dialog>
 <dialog id="mdlg" class="sheet" aria-labelledby="mTitle">
@@ -716,7 +727,10 @@ function clothAt(pc, X, Y) {
 
 /* ---------- Toast ---------- */
 var toastT = null;
-function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200); }
+function toast(msg, undo) {
+  var t = $("toast"); t.textContent = msg; t.hidden = false; t.classList.remove("low"); clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, undo ? 7000 : 3200);
+  if (undo) { var b = document.createElement("button"); b.type = "button"; b.textContent = "Undo"; b.addEventListener("click", function () { t.hidden = true; undo(); }); t.appendChild(b); }
+}
 
 /* ---------- Writes: local first, then the account ---------- */
 function persist(name) { lsSet(COL[name].key, COL[name].get()); }
@@ -1178,7 +1192,7 @@ function bandName() { var p = wdF.split("/"), k = p[1] && KINDS.find(function (x
 $("grid").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { wdF = b.dataset.f; renderWardrobe(); window.scrollTo(0, 0); } });
 var gridHTML = "";
 function renderWardrobe() {
-  var has = items.length > 0, any = has || qList.length > 0 || !!qSaving; $("grid").hidden = $("fBar").hidden = $("fTool").hidden = !has; $("rack").hidden = $("wdEmpty").hidden = any; paintQ(); paintT();
+  segOn("newSeg", me1().shop); var has = items.length > 0, any = has || qList.length > 0 || !!qSaving; $("grid").hidden = $("fBar").hidden = $("fTool").hidden = !has; $("rack").hidden = $("wdEmpty").hidden = any; paintQ(); paintT();
   if (!has && sel) selEnd(); if (sel) Object.keys(sel).forEach(function (id) { if (!itemById(id)) delete sel[id]; });
   paintFilter();
   var list = items.filter(function (it) { return inFilter(it) || (sel && sel[it.id]); });
@@ -1591,6 +1605,7 @@ function matchColour(c, want, near) { /* near: only what has about the main colo
 }
 /* Tidied up in two ways: flat, as if ironed and laid out (/tidy), or worn, filled out as if somebody invisible is in it (/show, which takes its words from here) */
 function canWear(it) { return ["top", "base", "outer", "bottom"].indexOf(it.type) >= 0; }
+var NOTON = "This Google account isn't on the list for the AI yet. The person who set Fitbox up can add it in Cloudflare.";
 function wornText(it, near) {
   var k = kindOf(it), other = !k || /^other/.test(k[0]), low = it.type === "bottom", skirt = it.kind === "skirt", n = low ? (skirt ? "skirt" : ONKIND[it.kind] || (other ? "pair of trousers or shorts" : it.kind === "trousers" ? "pair of trousers" : it.kind === "shorts" ? "pair of shorts" : "pair of " + k[2].toLowerCase())) : ONKIND[it.kind] || (other ? "garment for the upper body" : k[2].toLowerCase());
   return "Image 1 shows a " + n + ". Turn it into a professional online-shop product photo of the same " + n + " as if an invisible person wears it (ghost mannequin): filled out with natural volume, hanging straight and symmetrical, front view, steamed so the creases are gone. No person, no skin, no mannequin, no hanger, no hands. Even soft studio light, plain medium grey background. Keep it identical to image 1: same exact colour and shade, same pattern spacing and line thickness, same loose proportions, " +
@@ -1677,7 +1692,7 @@ function runTidy(worn) {
   }).catch(function (e) {
     if (stale()) return;
     $("cutMsg").textContent = e.message === "limit" ? USEDUP : e.message === "not found" ? NOWORN :
-      e.message === "account" ? "Tidying up only works for the account Fitbox was set up with." : "Tidying up didn't work this time. Your photo is unchanged, so you can try again.";
+      e.message === "account" ? NOTON : "Tidying up didn't work this time. Your photo is unchanged, so you can try again.";
   }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); if (me.shine) { me.shine = false; if (!fxOff()) fxGo($("cv"), [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], 650, 0, "ease-in-out"); } });
 }
 $("tidyBtn").addEventListener("click", function () { if (!canWear({ type: ed.type })) return runTidy(false); var p = $("tidyPick"); p.hidden = !p.hidden; if (!p.hidden) p.querySelector("button").focus({ preventScroll: true }); });
@@ -1720,7 +1735,7 @@ function tPump() {
   }).catch(function (e) {
     var m = e.message; if (m === "gone") return;
     if (m === "limit") { r.tries--; return; }
-    if (m === "account") { r.tries--; tNote = "Tidying up only works for the account Fitbox was set up with."; wait = 0; return; }
+    if (m === "account") { r.tries--; tNote = NOTON; wait = 0; return; }
     if (m === "not found") { r.tries--; tNote = NOWORN; wait = 0; return; }
     if (m === "stopped") { if (r.st === "wait" && r.tries) r.tries--; wait = 1500; return; }
     if (m === "download") { wait = 15000; return; }
@@ -2023,7 +2038,7 @@ var DRESS = {
 /* extra points for the kind and the material: hot, warm, cool, cold */
 var KINDW = { shorts: [5, 2, -9, -24], skirt: [3, 2, -3, -10], tank: [3, 0, -8, -14], tshirt: [2, 1, 0, 0], sweater: [-6, -2, 1, 3], sandals: [4, 1, -10, -22], moccasins: [2, 2, -2, -9], boots: [-7, -2, 1, 3], beanie: [-10, -8, 0, 3], puffer: [-20, -10, -2, 4], blazer: [-8, 0, 1, 0], joggers: [-3, 0, 0, 0] };
 var MATW = { linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], plush: [-12, -7, 1, 4], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1] };
-/* Max feels the cold: from 12 degrees down an outfit needs a sweater, a hoodie or something as warm, as the top or over it. A coat on a shirt isn't enough. */
+/* From 12 degrees down an outfit needs a sweater, a hoodie or something as warm, as the top or over it. A coat on a shirt isn't enough. */
 var SNUG = ["sweater", "hoodie", "cardigan", "fleecejacket", "plushjacket"];
 function snug(i) { return !!i && i.kind !== "gilet" && (SNUG.indexOf(i.kind) >= 0 || (i.type === "top" && warmOf(i) >= 3)); }
 function bare12(l, by, c) { return c.band === "cold" && !!l.top && !snug(by[l.top]) && !snug(by[l.over]); }
@@ -2357,7 +2372,15 @@ function pastGo(l) { slotOpen = saveOpen = null; badOpen = false; change(functio
 function pastStep(n) { var l = pastList(), i = pastAt(nowIds()), x = i < 0 ? null : l[i + n]; if (x) pastGo(x); }
 /* an outfit as worn, small */
 function miniLook(l, pos) { return Object.keys(l).map(function (s) { var p = pos[s]; return p ? '<img alt="" data-s="' + s + '" data-i="' + esc(l[s]) + '" style="left:' + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (p[4] ? ";transform:rotate(" + p[4] + "deg)" : "") + '">' : ""; }).join(""); }
-/* outfits saved to try: looks {v: "try", ids, occ: [occasions]} */
+/* outfits saved to try: looks {v: "try", ids, occ: [occasions]}. One you liked after wearing it gets fav (when): then it's in "My outfits". asked = the last day we asked about */
+function triedOn(x) { var l = live(x.ids), d = ""; wears.forEach(function (w) { if (w.ids && w.id <= todayKey() && w.id > d && NEED.concat("over").every(function (s) { return (w.ids[s] || "") === (l[s] || ""); })) d = w.id; }); return d; }
+function likeAsk() { var t = todayKey(), late = new Date().getHours() >= 18; return tries().find(function (x) { var d = x.fav ? "" : triedOn(x); return d && d > (x.asked || "") && (d < t || late); }); }
+function tryFav(x, on) { x = clean(x); if (on) x.fav = Date.now(); else delete x.fav; put("looks", x); renderAll(); }
+function tryDrop(x) { var old = clean(x); delMany("looks", [x.id]); renderAll(); toast(x.fav ? "Removed from My outfits." : "Removed from Outfits to try.", function () { old.id = newId(); put("looks", old); renderAll(); }); }
+function tryCard(x, ids, c) {
+  var l = live(x.ids), d = x.fav ? "" : triedOn(x), what = listOf(Object.keys(l).map(function (s) { return calls(itemById(l[s])); }));
+  return '<span class="tcard"><button type="button" data-id="' + esc(x.id) + '"' + pressed(sameLook(l, ids)) + ' aria-label="' + esc((x.fav ? "My outfit: " : "Outfit to try: ") + what) + '"><span class="mini">' + miniLook(l, places(l)) + "</span>" + (x.fav ? (x.occ || []).map(occName).join(", ") : d ? "Worn" : unfit({ ids: l }, c).length ? "Not for this weather" : "Not worn yet") + '</button><button class="tx" type="button" data-x="' + esc(x.id) + '" aria-label="' + esc("Remove " + what) + '" title="Remove">\u00d7</button></span>';
+}
 function tries(occ) { return looks.filter(function (x) { return x.v === "try" && x.ids && (!occ || (x.occ || []).indexOf(occ) >= 0) && NEED.every(function (s) { return live(x.ids)[s]; }); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
 function savedAs(ids) { return tries().find(function (x) { return sameLook(live(x.ids), ids); }); }
 function wornLook(ids) { return wears.some(function (w) { return w.ids && w.id <= todayKey() && sameLook(w.ids, ids); }); }
@@ -2578,7 +2601,7 @@ function lessonOf(ids, c) {
 function aboutLook(ids, c) {
   var by = {}, l = Object.keys(ids).map(function (s) { return by[ids[s]] = itemById(ids[s]); }), h = history(c.day), t = [], hit = clashIn(ids, { by: by }), bad = misfit(ids, by), html = "";
   if (hit && ruledOut(hit[0], hit[1])) t.push("You said the " + esc(calls(hit[0])) + " and the " + esc(calls(hit[1])) + " don't go together."); else if (hit) t.push("The " + esc(calls(hit[0])) + " and the " + esc(calls(hit[1])) + " clash. Swap one of them."); if (bad && bad[0] && bad[1]) t.push("The " + esc(calls(bad[0])) + " doesn't sit well over the " + esc(calls(bad[1])) + ".");
-  if (savedAs(ids)) t.push("<b>From your outfits to try.</b>"); var ok = !hit && !(bad && bad[0] && bad[1]);
+  var sv = savedAs(ids); if (sv) t.push(sv.fav ? "<b>One of My outfits.</b>" : "<b>From your outfits to try.</b>"); var ok = !hit && !(bad && bad[0] && bad[1]);
   if (ok) { var tw = twistOf(ids, by); if (tw) t.push("<b>An experiment</b> " + esc(tw.charAt(0).toUpperCase() + tw.slice(1)) + "."); }
   if (rareOn() && items.some(function (i) { return usual(i, h); })) { var r = l.filter(function (i) { return CORE4.indexOf(i.type) >= 0 && rare(i, h); }); if (r.length && r.length < 3) t.push("You rarely wear the " + esc(listOf(r.map(calls))) + "."); }
   if (c.wet) t.push("Rain is likely from " + pad(c.sky.wet) + ":00.");
@@ -2586,7 +2609,7 @@ function aboutLook(ids, c) {
   return html || "<p>Add a top and a bottom to see why it works.</p>";
 }
 /* ---------- Socks ----------
-   Advice only: Max owns nearly every colour, mostly long ones, so socks are not items. From style guides (Gentleman's Gazette, FashionBeans, Permanent Style, Mr Porter, Opumo):
+   Advice only: socks are not items. From style guides (Gentleman's Gazette, FashionBeans, Permanent Style, Mr Porter, Opumo):
    follow the trousers, a shade lighter or darker, not the shoes; or repeat a colour from higher up; or let one bold sock be the accent of a calm look. The smarter the shoes, the quieter the sock.
    White is for sneakers and sports shoes. Mid-calf with shorts, none with sandals. */
 var SOCKSAFE = { Black: "Charcoal", Charcoal: "Grey", Grey: "Charcoal", "Light grey": "Grey", White: "Light grey", Cream: "Beige", Beige: "Tan", Tan: "Brown", Brown: "Dark brown", "Dark brown": "Brown", Navy: "Blue", Blue: "Navy", Denim: "Navy", "Light blue": "Blue", Teal: "Navy", "Dark green": "Olive", Green: "Dark green", Olive: "Dark green", Khaki: "Olive", Rust: "Brown", Burgundy: "Charcoal" };
@@ -2697,9 +2720,11 @@ function renderOutfit() {
   if (pairSel) { pairSel = pairSel.filter(function (s) { return ids[s]; }); var P2 = pairSel.map(function (s) { return itemById(ids[s]); }), both2 = P2.length === 2, kn = both2 && kindOf(P2[0]) && kindOf(P2[1]) && P2[0].kind !== P2[1].kind && P2.every(function (i) { return i.kind.indexOf("other"); }), kw = function (i) { return calls({ type: i.type, kind: i.kind }); };
     if (setHTML("pairRow", Object.keys(ids).filter(function (s) { return s !== "base"; }).map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(pairSel.indexOf(s) >= 0) + ' aria-label="' + esc(calls(itemById(ids[s]))) + '"><img alt="" data-i="' + esc(ids[s]) + '"></button>'; }).join(""))) showPics("pairRow");
     $("pairGo").hidden = !both2; if (both2) { $("pairOne").textContent = kn ? "Only these two" : "Never these two together"; $("pairAll").hidden = !kn; if (kn) $("pairAll").textContent = "Never any " + kw(P2[0]) + " with " + kw(P2[1]); } }
-  $("lkShow").hidden = !onOk(ids); $("lkSty").parentNode.hidden = !TIDY_URL; var had = savedAs(ids); $("lkSave").hidden = !NEED.every(function (s) { return ids[s]; }); $("lkSave").title = had ? "Saved. Change or remove it" : "Save outfit"; $("lkSave").setAttribute("aria-label", $("lkSave").title); $("lkSave").classList.toggle("had", !!had); $("lkSave").setAttribute("aria-expanded", !!saveOpen); $("saveBox").hidden = !saveOpen;
+  $("lkShow").hidden = !onOk(ids); $("lkSty").parentNode.hidden = !TIDY_URL; var had = savedAs(ids); $("lkSave").hidden = !NEED.every(function (s) { return ids[s]; }); $("lkSave").title = had ? "Saved. Change or remove it" : "Save outfit"; $("lkSave").setAttribute("aria-label", $("lkSave").title); $("lkSave").classList.toggle("had", !!had); $("lkSaveT").textContent = had ? "Saved" : "Save"; $("lkSave").setAttribute("aria-expanded", !!saveOpen); $("saveBox").hidden = !saveOpen;
   if (saveOpen) { setHTML("saveOcc", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(saveOpen.indexOf(v[0]) >= 0) + ">" + v[1] + "</button>"; }).join("")); $("saveGo").disabled = !saveOpen.length; $("saveNo").hidden = !had; }
-  var list = tries(c.occ); $("tryBox").hidden = !list.length; if (setHTML("tryStrip", list.map(function (x) { var l = live(x.ids), pos = places(l); return '<button type="button" data-id="' + esc(x.id) + '"' + pressed(sameLook(l, ids)) + ' aria-label="' + esc("Outfit to try: " + listOf(Object.keys(l).map(function (s) { return calls(itemById(l[s])); }))) + '"><span class="mini">' + miniLook(l, pos) + "</span>" + (wornLook(l) ? "Worn" : unfit({ ids: l }, c).length ? "Not for this weather" : "Not worn yet") + "</button>"; }).join("")) || list.length) $("tryStrip").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
+  var list = tries(c.occ).filter(function (x) { return !x.fav; }), mine = tries().filter(function (x) { return x.fav; }).sort(function (a, b) { var f = function (x) { return (x.occ || []).indexOf(c.occ) >= 0 ? 1 : 0; }; return f(b) - f(a) || b.fav - a.fav; });
+  [["try", list], ["fav", mine]].forEach(function (z) { $(z[0] + "Box").hidden = !z[1].length; setHTML(z[0] + "Strip", z[1].map(function (x) { return tryCard(x, ids, c); }).join("")); if (z[1].length) showPics(z[0] + "Strip"); });
+  var ask = likeAsk(); $("likeBox").hidden = !ask; if (ask) { var al = live(ask.ids), ad = triedOn(ask); $("likeBox").dataset.id = ask.id; $("likeTxt").textContent = "You wore this " + (ad === todayKey() ? "today" : ad === dayPlus(-1) ? "yesterday" : "on " + dayName(ad, true)) + ". Did you like it?"; setHTML("likePic", '<span class="mini">' + miniLook(al, places(al)) + "</span>"); showPics("likePic"); }
   phRetry();
 }
 /* on a low screen Shuffle and Wear this float over the outfit: keep the small buttons above them */
@@ -2745,15 +2770,16 @@ $("swapStrip").addEventListener("click", function (e) { var b = e.target.closest
    One place for all explanations. Changed or added a feature? Change its line here too. [title, what it is for, [[what, how], ...]] */
 var HELP = {
   outfit: ["Outfit", "Pick what you wear tomorrow. Fitbox lays out an outfit from your own clothes that fits the weather, the occasion and each other.", [
-    ["Shuffle", "Gives you another outfit. The arrows beside it bring back earlier ones."],
+    ["The big word Shuffle", "Gives you another outfit. The arrows beside it bring back earlier ones."],
     ["Wear this", "Plans the outfit and puts it in your log. It counts as worn, unless you change it."],
-    ["The bookmark", "Saves the outfit for later. It waits under \u201cOutfits to try\u201d, by occasion."],
+    ["Save", "Saves the outfit for later. It waits under \u201cOutfits to try\u201d, by occasion. The \u00d7 removes it."],
+    ["My outfits", "Once you've worn an outfit to try, Fitbox asks if you liked it. \u201cSave to my outfits\u201d keeps it there. You can also tap an outfit to try and save it at any time."],
     ["Tap a piece", "Four small buttons appear: swap it, keep it while you shuffle, edit it, or take it off."],
-    ["Today", "What you wear today stays as it is. Tap \u201cChange\u201d if you want something else after all."],
+    ["Today", "What you wear today stays as it is. Tap the big word \u201cChange\u201d if you want something else after all."],
     ["Everyday, Work, Going out, Dressy", "Each occasion has its own outfit."],
     ["The weather", "Tap it to dress for warmer or colder weather than the forecast says."],
     ["+ Layer, + Hat and so on", "Adds a piece to the outfit."],
-    ["The big +", "Build an outfit yourself, get tips while you do, and let Fitbox critique it."],
+    ["Make your own outfit", "Build an outfit yourself, get tips while you do, and let Fitbox critique it."],
     ["Bad match", "Says what's wrong with it. That outfit, or those two pieces together, won't come back."],
     ["See it on a mannequin", "The AI draws the outfit on a mannequin with your build. It takes about a minute."],
     ["Below the outfit", "Socks that go with it, why it works, what to add from your wardrobe and what to buy for it."]]],
@@ -2823,15 +2849,12 @@ function fxDo(how, change, way) {
     else if (how === "deal") fxGo(e, [{ translate: w + "px -50px", rotate: 24 * (way || 1) + "deg", opacity: 0 }, { opacity: 1, offset: .3 }, {}], 430, 150 + n++ * 55, "cubic-bezier(.3,1.3,.5,1)");
   });
 }
-/* the clothes fly into the log, and the log gets a tick */
+/* the clothes stay where they are: they settle with one bounce and get a tick stamped on them */
 function fxWear() {
-  if (fxOff() || view !== "outfit") return; var t = document.querySelector('.tabs [data-tab="log"]'), l = fxLayer(), n = 0; if (!t) return; var r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-  $("board").querySelectorAll(".pc[data-s] img[src]").forEach(function (g) {
-    var q = g.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight || !q.width) return; var c = g.cloneNode(), dx = x - q.left - q.width / 2, dy = y - q.top - q.height / 2; c.className = "fly"; c.removeAttribute("data-i"); c.style.cssText = "left:" + q.left + "px;top:" + q.top + "px;width:" + q.width + "px;height:" + q.height + "px"; l.appendChild(c);
-    fxGo(c, [{ opacity: .95 }, { translate: dx * .4 + "px " + (dy * .3 - 60) + "px", scale: .7, rotate: "8deg", offset: .42 }, { translate: dx + "px " + dy + "px", scale: .06, rotate: "26deg", opacity: .7 }], 540, n++ * 45, "ease-in-out").onfinish = function () { c.remove(); };
-  });
-  var k = document.createElement("i"); k.className = "tick"; k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; k.style.left = x + "px"; k.style.top = y - 26 + "px"; l.appendChild(k);
-  fxGo(k, [{ scale: 0, rotate: "-40deg" }, { scale: 1.3, rotate: "8deg", offset: .22 }, { scale: 1, offset: .36 }, { scale: 1, opacity: 1, offset: .85 }, { scale: .6, opacity: 0 }], 1300, 480).onfinish = function () { k.remove(); };
+  if (fxOff() || view !== "outfit") return; var b = $("board"), n = 0, k = document.createElement("i");
+  b.querySelectorAll(".pc[data-s]").forEach(function (e) { fxGo(e, [{}, { translate: "0 -14px", scale: 1.05, offset: .3 }, { translate: "0 5px", scale: .975, offset: .6 }, { translate: "0 -2px", scale: 1.006, offset: .82 }, {}], 520, n++ * 28, "ease-in-out"); });
+  k.className = "tick"; k.setAttribute("aria-hidden", "true"); k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; b.appendChild(k);
+  fxGo(k, [{ scale: 2.4, rotate: "-24deg", opacity: 0, easing: "ease-in" }, { scale: .9, rotate: "-8deg", opacity: 1, offset: .13 }, { scale: 1.04, rotate: "-8deg", offset: .19 }, { scale: 1, rotate: "-8deg", opacity: 1, offset: .24 }, { scale: 1, rotate: "-8deg", opacity: 1, offset: .85 }, { scale: 1, rotate: "-8deg", opacity: 0 }], 1700, 330).onfinish = function () { k.remove(); };
 }
 /* clothes that are new in the wardrobe swing on their hanger, their neighbours sway */
 function fxLand() {
@@ -2845,7 +2868,7 @@ function fxLand() {
 document.addEventListener("click", function (e) { var was = slotOpen; if (view !== "outfit" || !was || !e.target.closest || e.target.closest(".pc[data-s], .pmenu, .lk, #swapBox, #addPc, dialog, .tabs")) return; setTimeout(function () { if (slotOpen === was) { slotOpen = null; renderAll(); } }, 0); }, true);
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && view === "outfit" && slotOpen && !document.querySelector("dialog[open]")) { slotOpen = null; renderAll(); } });
 $("swapX").addEventListener("click", function () { slotOpen = null; renderAll(); });
-$("lkGo").addEventListener("click", function () { slotOpen = null; saveOpen = null; badOpen = false; fxDo("deal", function () { deal(false); renderAll(); }); });
+$("lkGo").addEventListener("click", function () { slotOpen = null; saveOpen = null; badOpen = false; if (!fxOff()) $("lkGo").querySelectorAll("span").forEach(function (e, i) { fxGo(e, [{}, { translate: "0 105%", rotate: (i % 2 ? 14 : -14) + "deg", offset: .4 }, { translate: "0 -105%", rotate: "0deg", offset: .401 }, {}], 520, i * 45, "ease-in-out"); }); fxDo("deal", function () { deal(false); renderAll(); }); });
 $("lkBack").addEventListener("click", function () { fxDo("deal", function () { pastStep(-1); }, -1); }); $("lkFwd").addEventListener("click", function () { fxDo("deal", function () { pastStep(1); }); });
 $("lkFree").addEventListener("click", function () { dayFree = bday; slotOpen = null; renderAll(); });
 $("lkSave").addEventListener("click", function () { var h = savedAs(nowIds()); saveOpen = saveOpen ? null : h ? h.occ.slice() : [ctx().occ]; badOpen = false; slotOpen = null; renderAll(); if (saveOpen) bring("saveBox"); });
@@ -2854,8 +2877,12 @@ $("saveGo").addEventListener("click", function () {
   var ids = nowIds(), h = savedAs(ids), to = saveOpen, c = ctx(); saveOpen = null; put("looks", Object.assign(h ? clean(h) : { id: newId(), v: "try", ids: ids, band: c.band, at: Date.now() }, { occ: to }, (draft() || wornOn(bday) || {}).sockU ? { sock: (draft() || wornOn(bday)).sock } : {}));
   toast("Saved under " + listOf(to.map(function (o) { return occName(o); })) + ".");
 });
-$("saveNo").addEventListener("click", function () { var h = savedAs(nowIds()); saveOpen = null; if (h) delMany("looks", [h.id]); renderAll(); toast("Removed from your outfits to try."); });
-$("tryStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"), x = b && looks.find(function (y) { return y.id === b.dataset.id; }); if (x) sugOpen(x.ids, ctx(), x.id); });
+$("saveNo").addEventListener("click", function () { var h = savedAs(nowIds()); saveOpen = null; if (h) tryDrop(h); else renderAll(); });
+["tryStrip", "favStrip"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-id], [data-x]"), x = b && looks.find(function (y) { return y.id === (b.dataset.id || b.dataset.x); }); if (x) { if (b.dataset.x) tryDrop(x); else sugOpen(x.ids, ctx(), x.id); } }); });
+$("likeBox").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-l]"), x = b && looks.find(function (y) { return y.id === $("likeBox").dataset.id; }); if (!x) return;
+  if (b.dataset.l === "yes") { tryFav(x, true); toast("Saved in My outfits."); } else if (b.dataset.l === "no") tryDrop(x); else { x = clean(x); x.asked = triedOn(x); put("looks", x); renderAll(); toast("Fitbox asks again after you wear it again."); }
+});
 $("lkBad").addEventListener("click", function () { badOpen = !badOpen; saveOpen = null; slotOpen = null; renderAll(); bring("badBox"); });
 $("badBox").addEventListener("click", function (e) {
   var q = e.target.closest("[data-s]"); if (q && pairSel) { var at = pairSel.indexOf(q.dataset.s); if (at >= 0) pairSel.splice(at, 1); else pairSel = pairSel.concat(q.dataset.s).slice(-2); renderAll(); bring("badBox"); return; }
@@ -2951,7 +2978,7 @@ function pairSay(i, s, l, used) {
     if (s === "shoes" && z !== "bottom" && me.n === it.n) add(5, "Repeats the " + me.n.toLowerCase() + " of " + n); if (!tone(i).acc.length && tone(o).acc.length) add(3, "Quiet, so " + n + (o.type === "shoes" || o.type === "bottom" && o.kind !== "skirt" ? " stand" : " stands") + " out"); if (tone(i).acc.length && !tone(o).acc.length) add(2.5, "Adds some colour");
     if ((s === "bottom" || z === "bottom") && CORE4.concat("over").indexOf(s) >= 0 && Math.abs(me.l[0] - it.l[0]) > 30) add(3.5, (me.l[0] > it.l[0] ? "Light next to the dark " : "Dark next to the light ") + bare(o)); if (CORE4.concat("over", "scarf").indexOf(s) >= 0 && z !== "shoes" && feelOf(i) && feelOf(o) && feelOf(i) !== feelOf(o) && FEELS[feelOf(i)][0] >= 1.6) add(3.2, "Adds texture next to " + n);
   });
-  add(1, s === "outer" ? "Right for this weather" : s === "watch" ? "You always wear one" : "Goes with everything here"); return W.sort(function (a, b) { return b[0] - a[0]; })[0][1];
+  add(1, s === "outer" ? "Right for this weather" : s === "watch" ? "A watch finishes it" : "Goes with everything here"); return W.sort(function (a, b) { return b[0] - a[0]; })[0][1];
 }
 /* while building: the best pieces for the places that are still empty. One of them is something you rarely wear */
 function mineSug(l, c) {
@@ -3017,7 +3044,7 @@ $("lkWear").addEventListener("click", function () {
   if (lackS) { slotOpen = lackS; badOpen = false; renderAll(); bring("swapBox"); return; }
   if (dayFree) { var was = wornOn(bday); dayFree = ""; if (was && !draft()) { slotOpen = null; renderAll(); return; } }
   var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
-  delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); fxWear(); bring("whereBox");
+  delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); $("toast").classList.add("low"); fxWear(); bring("whereBox");
 });
 $("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); toast("Removed from your wear log."); });
 $("lkKind").addEventListener("click", function () { wdF = "all"; wdRest = false; wdOnly = "nokind"; setView("wardrobe"); });
@@ -3247,7 +3274,7 @@ function tasteOf() {
   };
   wears.forEach(function (w) { if (w.ids) learn(w.ids, 1, 1, 1); });
   looks.forEach(function (x) {
-    if (x.v === "try" && x.ids) learn(x.ids, 1.5, 1, 1);
+    if (x.v === "try" && x.ids) learn(x.ids, x.fav ? 3 : 1.5, 1, 1);
     if (x.v === "bad" && x.ids && x.why !== "weather") learn(x.ids, -1.5, x.why === "style" ? 0 : 1, x.why === "colours" ? 0 : 1);
     if (x.v === "nobuy") { add(T.c, x.type + x.n, -1); add(T.k, x.kind, -1); }
   });
@@ -3261,13 +3288,14 @@ function tastePair(a, b, T) { var A = tone(a).all[0], B = tone(b).all[0]; return
 function me1() { return looks.find(function (x) { return x.id === "me"; }) || { id: "me", v: "me" }; }
 function meSet(k, v) { var x = clean(me1()); if (v == null || v === "") delete x[k]; else x[k] = v; put("looks", x); }
 /* the mannequin follows men / women, unless you chose its body yourself (sexU) */
+function segOn(id, v) { $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
 function bodySex() { var x = me1(); return x.sexU ? x.sex : x.shop === "f" ? "f" : x.sex || "m"; }
 function shopFor() { return me1().shop || "m"; }
 function paintMe() {
-  var x = me1(), on = function (id, v) { $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }; on("shopSeg", shopFor()); on("sexSeg", bodySex());
+  var x = me1(); segOn("shopSeg", shopFor()); segOn("sexSeg", bodySex());
   document.querySelectorAll(".body2 input").forEach(function (i) { if (i !== document.activeElement) i.value = x[i.dataset.k] || ""; }); paintBody();
 }
-$("shopSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.shop = b.dataset.v; if (x.shop !== "mf") { x.sex = x.shop; delete x.sexU; } put("looks", x); paintMe(); });
+["shopSeg", "newSeg"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.shop = b.dataset.v; if (x.shop !== "mf") { x.sex = x.shop; delete x.sexU; } put("looks", x); paintMe(); segOn("newSeg", x.shop); }); });
 $("sexSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.sex = b.dataset.v; x.sexU = 1; put("looks", x); paintMe(); });
 document.querySelectorAll(".body2 input").forEach(function (i) { i.addEventListener("change", function () {
   var ok = i.checkValidity() && !(i.value === "" && i.validity.badInput); $("meMsg").textContent = ok ? ME_SAY : "Between " + i.min + " and " + i.max + " " + i.nextSibling.textContent + ", please. This one isn't saved."; if (ok) { meSet(i.dataset.k, i.value === "" ? null : Number(i.value)); paintBody(); } }); });
@@ -3459,7 +3487,7 @@ function sugOpen(ids, c, tryId, mode, day) { ss = { ids: live(ids), c: c, id: tr
 function paintSug() {
   var l = ss.ids, own = ss.mode !== "buy", buy = ss.mode !== "own", tile = function (o, extra) { return '<button type="button" data-s="' + o.s + '"' + pressed(l[o.s] === o.i.id) + '><img alt="" data-i="' + esc(o.i.id) + '">' + esc(fullName(o.i)) + (extra || "") + "</button>"; };
   setHTML("sLook", '<span class="mini">' + miniLook(l, places(l)) + "</span>"); showPics("sLook");
-  $("sShow").hidden = !onOk(l); $("sTitle").textContent = ss.id ? "Outfit to try" : own ? "From my wardrobe" : "What to buy"; $("sOwnBox").hidden = !own; $("sBuyBox").hidden = !buy;
+  $("sShow").hidden = !onOk(l); var sv = ss.id && looks.find(function (y) { return y.id === ss.id; }); $("sKeep").hidden = !sv; $("sFav").textContent = sv && sv.fav ? "Back to try" : "Save to my outfits"; $("sTitle").textContent = ss.id ? sv && sv.fav ? "My outfit" : "Outfit to try" : own ? "From my wardrobe" : "What to buy"; $("sOwnBox").hidden = !own; $("sBuyBox").hidden = !buy;
   var moved = !sameLook(l, ss.was); $("sGo").hidden = !ss.id && !(own && moved); $("sOpen").hidden = $("sWear").hidden = !ss.id; $("sUse").hidden = !!ss.id;
   if (own) {
     $("sOwnSay").textContent = ss.own.length ? "Tap a piece to add it to this outfit. Tap again to take it off." : "Nothing you own is worth adding. It's complete."; if (setHTML("sOwn", ss.own.map(function (o) { return tile(o); }).join(""))) showPics("sOwn");
@@ -3470,6 +3498,8 @@ function paintSug() {
   setHTML("sGrid", ss.r.map(function (r) { return buyTile(r.x, l[r.s] ? "Instead of your " + calls(itemById(l[r.s])) : r.s === "over" ? "As an extra layer" : "To add"); }).join(""));
 }
 $("sX").addEventListener("click", function () { $("sdlg").close(); });
+$("sFav").addEventListener("click", function () { var x = looks.find(function (y) { return y.id === ss.id; }), to = x && !x.fav; if (!x) return; tryFav(x, to); $("sdlg").close(); toast(to ? "Saved in My outfits." : "Back in Outfits to try."); });
+$("sDel").addEventListener("click", function () { var x = looks.find(function (y) { return y.id === ss.id; }); $("sdlg").close(); if (x) tryDrop(x); });
 $("sOwn").addEventListener("click", function (e) {
   var b = e.target.closest("[data-s]"), o = b && ss.own.find(function (z) { return z.s === b.dataset.s; }), x = looks.find(function (y) { return y.id === ss.id; }); if (!o || ss.id && !x) return;
   ss.ids = Object.assign({}, ss.ids); if (ss.ids[o.s] === o.i.id) delete ss.ids[o.s]; else ss.ids[o.s] = o.i.id; if (!ss.id) { paintSug(); return; } x = clean(x); x.ids = Object.assign({}, ss.ids); put("looks", x); paintSug();
@@ -3671,7 +3701,7 @@ $("oGo").addEventListener("click", function () {
   onBusy[id] = 1; say("");
   onAsk(on.l, on.tuck, on.shut).then(function (b) { return onSave(id, b); }).then(function (r) { delete onBusy[id]; if (on === me && on.id === id) on.rec = r; if (!$("odlg").open) toast("Your outfit is drawn. Tap \u201cSee it on a mannequin\u201d to look at it."); say(""); }, function (e) {
     delete onBusy[id]; var m = e.message;
-    say(m === "limit" ? USEDUP : m === "account" ? "This only works for the account Fitbox was set up with." : m === "signin" ? "Sign in first, in Settings. The drawing is made online." : m === "not found" ? "This needs the new Cloudflare code first. Paste it once and it works." : m === "photo" ? "A photo of these clothes isn't on this device yet. Connect to the internet and try again." : "The drawing didn't work this time. You can try again.");
+    say(m === "limit" ? USEDUP : m === "account" ? NOTON : m === "signin" ? "Sign in first, in Settings. The drawing is made online." : m === "not found" ? "This needs the new Cloudflare code first. Paste it once and it works." : m === "photo" ? "A photo of these clothes isn't on this device yet. Connect to the internet and try again." : "The drawing didn't work this time. You can try again.");
   });
 });
 $("oX").addEventListener("click", function () { $("odlg").close(); });
@@ -3680,7 +3710,7 @@ $("lkShow").addEventListener("click", function () { onOpen(nowIds()); }); $("sSh
 $("lgShow").addEventListener("click", function () { var w = wears.find(function (z) { return z.id === lgCur; }), l = w && live(w.ids); if (!l) return; if (onOk(l)) onOpen(l); else toast("This needs a top, a bottom and shoes with photos."); });
 /* ---------- The AI stylist ----------
    Only when you ask. It gets the list of clothes as text (no photos) and names clothes; Fitbox's own rules check every answer. */
-var STYLIST = `You are the stylist inside Fitbox, a wardrobe app. The user lives in Israel and wears menswear. You choose outfits only from the clothes in their list.
+var STYLIST = `You are the stylist inside Fitbox, a wardrobe app. The user lives in Israel and wears MENSWEAR. You choose outfits only from the clothes in their list.
 
 HARD RULES
 - Use only ids from the list. Every outfit has one bottom, one shoes and one top. You may add ONE second layer worn over the top: a sweater, hoodie, open shirt, cardigan, overshirt or sleeveless jacket. Add at most one each of outer, base, hat, belt, scarf, tie. They always wear a watch, so add one if the list has one, and at most two other accessories of different kinds. Metal matches metal.
@@ -3771,7 +3801,8 @@ function styAsk(sys, usr, schema, max, temp) {
   return user.getIdToken().then(function (t) { return fetch(TIDY_URL + "/ask", { method: "POST", signal: ctl.signal, headers: { Authorization: "Bearer " + t }, body: JSON.stringify({ messages: [{ role: "system", content: sys }, { role: "user", content: usr }], schema: schema, max: max, temperature: temp }) }); })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (r.ok && j.text) return JSON.parse(j.text.replace(/^\s*```(json)?|```\s*$/g, "")); if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); }).finally(function () { clearTimeout(slow); });
 }
-function styWhy(e) { var m = e.message; return m === "limit" ? USEDUP : m === "signin" ? "you need to sign in first, in Settings." : m === "account" ? "it only works for the account Fitbox was set up with." : m === "not found" ? "it needs the new Cloudflare code first. Paste it once and it works." : "it didn't answer this time. You can try again."; }
+function styRules() { return STYLIST.replace("MENSWEAR", { m: "menswear", f: "womenswear", mf: "both menswear and womenswear" }[shopFor()]); }
+function styWhy(e) { var m = e.message; return m === "limit" ? USEDUP : m === "signin" ? "you need to sign in first, in Settings." : m === "account" ? "this Google account isn't on the list of this Fitbox yet. The person who set it up can add it in Cloudflare." : m === "not found" ? "it needs the new Cloudflare code first. Paste it once and it works." : "it didn't answer this time. You can try again."; }
 function styDay(c) { return "Day: " + c.day + ". Weather: " + c.band + (c.sky ? ", feels like " + Math.round(c.sky.f) + " degrees" : "") + (c.wet ? ", rain likely" : "") + "."; }
 
 /* a question: up to five outfits */
@@ -3793,7 +3824,7 @@ $("asGo").addEventListener("click", function () {
   if (ask.busy) return; var txt = $("asTxt").value.trim() || QIDEAS[0], c = Object.assign({}, ask.c, { occ: ask.occ }), L = styUsable(c), k = styList(L), h = history(c.day), low = NEED.find(function (t) { return !L.some(function (i) { return i.type === t; }); });
   if (low) { ask.msg = "Nothing in your wardrobe is tagged for " + occName(c.occ).toLowerCase() + " in this weather for the " + (low === "bottom" ? "bottom" : low) + ". Tag something for it first."; return paintSty(); }
   ask.busy = true; ask.msg = "Looking through " + count(L.length, "piece") + "…"; paintSty();
-  styAsk(STYLIST + STYASK, ["CLOTHES"].concat(L.map(function (i) { return styLine(i, k.to[i.id], h); }), ["", styDay(c), "Occasion: " + c.occ, "Request: " + txt]).join("\n"), QSCH, 1200, .7).then(function (r) {
+  styAsk(styRules() + STYASK, ["CLOTHES"].concat(L.map(function (i) { return styLine(i, k.to[i.id], h); }), ["", styDay(c), "Occasion: " + c.occ, "Request: " + txt]).join("\n"), QSCH, 1200, .7).then(function (r) {
     var had = {}, bad = 0, out = []; (Array.isArray(r.looks) ? r.looks : []).forEach(function (x) { var v = styCheck((x.ids || []).map(function (i) { return k.from[i] || i; }), c), n = v.look && lookKey(v.look); if (v.no.length || had[n]) { bad++; return; } had[n] = 1; out.push({ ids: v.look, why: String(x.why || "").slice(0, 400) }); });
     ask.a = { day: c.day, occ: c.occ, ask: txt, looks: out, note: String(r.note || "").slice(0, 500) }; lsSet("fx-ask", ask.a); ask.msg = out.length ? (bad ? "Fitbox left out " + count(bad, "idea") + " that broke your rules." : "") : bad ? "Its ideas broke your rules this time, so none are shown. Ask again." : "";
   }).catch(function (e) { ask.msg = "The stylist can't help right now: " + styWhy(e); }).then(function () { ask.busy = false; paintSty(); if ($("asdlg").open && ask.a && ask.a.looks.length) $("asSay").scrollIntoView({ block: "start", behavior: "smooth" }); });
@@ -3810,7 +3841,7 @@ function critKey(l, c) { return SLOTS.map(function (s) { return l[s] || ""; }).j
 function critAsk() {
   var l = Object.assign({}, mk.ids), c = mineCtx(), key = critKey(l, c), own; if (!TIDY_URL || !NEED.every(function (s) { return l[s]; }) || crits[key] && !crits[key].err) return;
   own = critiqueOf(l, c); var mine = Object.keys(l).map(function (s) { return itemById(l[s]); }), L = styUsable(c, true).filter(function (i) { return mine.indexOf(i) < 0; }), k = styList(mine.concat(L)), h = history(c.day), T = crits[key] = { busy: true };
-  styAsk(STYLIST + STYCRIT, ["OUTFIT"].concat(Object.keys(l).map(function (s) { return styLine(itemById(l[s]), k.to[l[s]], h) + (s === "over" ? " | WORN OVER THE TOP" : ""); }), ["", "Fitbox found: " + (own.fix.map(function (f) { return f.t; }).join("; ") || "nothing wrong"), "", "CLOTHES"], L.map(function (i) { return styLine(i, k.to[i.id], h); }), ["", styDay(c), "Occasion: " + c.occ]).join("\n"), CSCH, 700, .6).then(function (r) {
+  styAsk(styRules() + STYCRIT, ["OUTFIT"].concat(Object.keys(l).map(function (s) { return styLine(itemById(l[s]), k.to[l[s]], h) + (s === "over" ? " | WORN OVER THE TOP" : ""); }), ["", "Fitbox found: " + (own.fix.map(function (f) { return f.t; }).join("; ") || "nothing wrong"), "", "CLOTHES"], L.map(function (i) { return styLine(i, k.to[i.id], h); }), ["", styDay(c), "Occasion: " + c.occ]).join("\n"), CSCH, 700, .6).then(function (r) {
     if (["works", "almost", "off"].indexOf(r.verdict) < 0 || typeof r.good !== "string") throw new Error("ai"); var ids = Object.keys(l).map(function (s) { return l[s]; }), now = styCheck(ids, c);
     T.r = { verdict: own.verdict === "off" ? "off" : r.verdict, good: r.good.slice(0, 500), fix: String(r.fix || "").slice(0, 500), swaps: (r.swaps || []).map(function (x) {
       var a = k.from[x["in"]], o = k.from[x.out] || "", s = o && Object.keys(l).find(function (z) { return l[z] === o; }), v; if (!a || (o && !s) || ids.indexOf(a) >= 0) return null;

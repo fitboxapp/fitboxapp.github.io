@@ -1,15 +1,16 @@
 // Fitbox AI: a small Cloudflare Worker between Fitbox and Workers AI: tidies up clothes photos, draws an outfit on a mannequin, answers the stylist's questions.
-// Only the owner's signed-in Fitbox account may use it. Nothing is stored.
+// Only the owner's signed-in Fitbox account may use it, and the guests the owner lists. They all share one free allowance. Nothing is stored.
 //
 // Set up in Cloudflare (Settings of this Worker):
 //   Bindings:  AI     type "Workers AI"
 //   Variables: OWNER  type "Secret": the Google email that may use it
+//              GUESTS type "Secret", optional: more Google emails that may use it, with a comma between them
 //
 // POST /tidy  multipart form: image, detail (optional close-up), type (top, bottom, ...), seed
 //             header Authorization: Bearer <Firebase ID token>. Answers with the picture, or {error}.
 // POST /show  multipart form: prompt, image0 to image2, width, height, seed. Same sign-in. Answers with the picture, or {error}.
 // POST /ask   JSON: messages, schema (optional), max, temperature. Same sign-in. Answers with {text}, or {error}.
-const VERSION = "2026.12.23.1";
+const VERSION = "2026.12.23.2";
 const PROJECT = "fitbox-618ef";
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const TEXT = "@cf/google/gemma-4-26b-a4b-it";
@@ -60,7 +61,8 @@ async function allowed(req, env) {
   let head, c; try { head = json(p[0]); c = json(p[1]); } catch (e) { return false; }
   const now = Date.now() / 1000;
   if (head.alg !== "RS256" || c.aud !== PROJECT || c.iss !== "https://securetoken.google.com/" + PROJECT || !c.sub || !(c.exp > now) || !(c.iat < now + 60)) return false;
-  if (c.email_verified !== true || String(c.email).toLowerCase() !== env.OWNER.trim().toLowerCase()) return false;
+  const may = (env.OWNER + "," + (env.GUESTS || "")).toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  if (c.email_verified !== true || !may.includes(String(c.email).toLowerCase())) return false;
   const key = await keyFor(head.kid); if (!key) return false;
   try { return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytes(p[2]), new TextEncoder().encode(p[0] + "." + p[1])); } catch (e) { return false; }
 }
