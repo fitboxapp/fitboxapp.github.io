@@ -295,7 +295,8 @@ main { overflow-x: clip; }
 .pc { transition: filter .18s; } .board:has(.pc.on) .pc:not(.on) { filter: saturate(.45) contrast(.55) brightness(1.2); } [data-theme=dark] .board:has(.pc.on) .pc:not(.on) { filter: saturate(.5) brightness(.5); } .pc:focus:not(:focus-visible) { outline: none; }
 .dcheck { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin: 0 0 22px; padding: 15px 16px; border: 0; background: var(--ink); color: var(--bg); text-align: left; } .dcheck b { display: block; font-size: 17px; } .dcheck small { font-size: 14px; } .dcheck svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dtabs { gap: 20px !important; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 8px 0; } .dtabs::-webkit-scrollbar { display: none; } .dtabs button { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; } .dtabs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; }
-[data-v="discover"] .wh, .sheet .wh { color: var(--ink); } #dList { margin-top: 26px; }
+[data-v="discover"] .wh, .sheet .wh { color: var(--ink); } .toptabs { display: flex; gap: 22px; margin: 0 0 12px; padding-top: 4px; } .toptabs button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; } .toptabs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; } .toptabs i { margin-left: 5px; font-style: normal; font-weight: 500; }
+.want { display: grid; grid-template-columns: 124px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1.5px solid var(--ink); } .want .btile { width: 124px; min-height: 0; height: 132px; align-self: start; } .want h3 { margin: 0; font: 700 17px/1.25 var(--body); } .want p { margin: 4px 0 0; } .want .bshops { grid-column: 1 / -1; margin: 14px 0 0; } .want .lkmore { margin: 6px 0 0; } #dList { margin-top: 18px; }
 .bgrid { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -20px 16px; } .btile { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 16px 16px 15px; border: 0; border-radius: 0; background: var(--k); color: var(--ink); text-align: left; } .btile b { margin-top: 10px; font-size: 16px; line-height: 1.25; } .btile small { margin-top: 3px; font-size: 13.5px; line-height: 1.35; } .btile em { position: absolute; left: 0; top: 0; padding: 3px 8px; background: var(--ink); color: var(--bg); font: 600 11.5px/1.5 var(--body); }
 .bart { display: block; width: 100%; height: 100%; filter: var(--lift-s); } .btile .bart { height: 132px; margin-top: 14px; }
 .bhero { display: flex; align-items: center; gap: 12px; margin: 0 -20px; padding: 14px 20px; background: var(--k); } .bhero .bart { flex: 0 0 46%; height: 180px; } .bhero b { font: 400 34px/1.2 var(--poster); text-transform: uppercase; color: var(--word); overflow-wrap: anywhere; }
@@ -426,11 +427,12 @@ main { overflow-x: clip; }
 </section>
 
 <section id="view-discover" hidden>
+  <div id="dTabs" class="toptabs" role="group" aria-label="Discover"></div>
   <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it against your clothes before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
   <div id="dOn" hidden><b class="wh">Goes with your clothes</b><div id="dOcc" class="chips dtabs" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
-  <div id="dList" hidden><b class="wh">Shopping list</b><div id="dWant" class="bgrid"></div></div>
-  <p class="msg cred">Based on what you own, the styling rules behind Shuffle, and what you wear, save and mark as a bad match. For an idea for one outfit, open it and tap "What to buy for it".</p>
+  <div id="dList" hidden><div id="dWant" class="wants"></div><div id="dNoWant" class="empty"><h2>Your list is empty</h2><p>Tap a piece under Ideas and choose "Save to my list". It waits here with links to the shops.</p></div></div>
+  <p id="dCred" class="msg cred">Based on what you own, the styling rules behind Shuffle, and what you wear, save and mark as a bad match. For an idea for one outfit, open it and tap "What to buy for it".</p>
 </section>
 
 <section id="view-log" hidden>
@@ -3111,13 +3113,18 @@ function shopLinks(x) {
 /* the tab */
 var dOcc = "", dRank = [], bs = null, ss = null;
 function buyTile(x, line, tag) { return '<button type="button" class="btile" data-t="' + x.type + '" data-k="' + x.kind + '" data-n="' + esc(x.cols[0].n) + '">' + buyArt(x) + "<b>" + esc(buyName(x)) + "</b><small>" + esc(line) + "</small>" + (tag ? "<em>" + esc(tag) + "</em>" : "") + "</button>"; }
+var dTab = ""; /* "" = ideas, "shop" = the shopping list */
 function renderDiscover() {
   var ready = NEED.every(function (t) { return items.some(function (i) { return i.type === t && i.pv; }); }), w = wanted(), T = tasteOf(); $("dOff").hidden = ready; $("dOn").hidden = !ready;
   setHTML("dOcc", [["", "Anything"]].concat(tagVals("occ")).map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === dOcc) + ">" + v[1] + "</button>"; }).join(""));
   if (ready) { dRank = buyRank(dOcc); setHTML("dGrid", dRank.map(function (r) { return buyTile(r.x, buyLine(r.f), r.new ? "You don't own one" : ""); }).join("")); $("dNone").hidden = dRank.length > 0; var ex = buyExtras(dOcc); $("dExBox").hidden = !ex.length; setHTML("dEx", ex.map(function (r) { return buyTile(r.x, EXTRAWHY[r.s]); }).join("")); }
-  $("dList").hidden = !w.length; setHTML("dWant", w.map(function (z) { var x = buyItem(z.kind, z.n); return buyTile(x, buyLine(buyFit(x, T, ""))); }).join(""));
+  var shop = dTab === "shop"; setHTML("dTabs", [["", "Ideas", ""], ["shop", "Shopping", w.length]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === dTab) + ">" + x[1] + (x[2] ? "<i>" + x[2] + "</i>" : "") + "</button>"; }).join(""));
+  $("dList").hidden = !shop; $("dNoWant").hidden = w.length > 0; $("dCred").hidden = shop; if (shop) $("dOff").hidden = $("dOn").hidden = true;
+  setHTML("dWant", w.map(function (z) { var x = buyItem(z.kind, z.n); return '<div class="want" data-w="' + esc(z.id) + '"><button type="button" class="btile" data-t="' + x.type + '" data-k="' + x.kind + '" data-n="' + esc(z.n) + '" aria-label="' + esc(buyName(x)) + ', outfits with it">' + buyArt(x) + "</button><div><h3>" + esc(buyName(x)) + "</h3><p>" + esc(buyLine(buyFit(x, T, ""))) + '</p><div class="lkmore"><button type="button" class="link" data-a="got">Bought it</button><button type="button" class="link" data-a="off">Take it off</button></div></div><div class="bshops">' + shopLinks(x) + "</div></div>"; }).join(""));
 }
 $("dOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (b) { dOcc = b.dataset.o; renderAll(); } });
+$("dTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === dTab) return; dTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
+$("dWant").addEventListener("click", function (e) { var b = e.target.closest("[data-a]"), id = b && b.closest("[data-w]").dataset.w; if (!id) return; delMany("looks", [id]); if (b.dataset.a === "off") { toast("Taken off the list."); return; } setView("wardrobe"); toast("Nice. Add a photo of it, and it joins your outfits."); openItem(null); });
 ["dGrid", "dEx", "dWant"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) buyOpen(b.dataset.k, b.dataset.n); }); });
 $("dCheck").addEventListener("click", function () { buyOpen(bs && bs.kind || "sweater", bs && bs.n || "Navy", null, true); });
 
@@ -3152,7 +3159,7 @@ $("bKind").addEventListener("change", function () { bs.kind = this.value; paintB
 $("bCols").addEventListener("click", function (e) { var b = e.target.closest("[data-n]"); if (b) { bs.n = b.dataset.n; paintBuy(); } });
 function buyMark(v) { var x = buyItem(bs.kind, bs.n), id = v + "-" + x.id.slice(4); put("looks", { id: id, v: v, kind: x.kind, type: x.type, n: x.cols[0].n, at: Date.now() }); }
 function buyHad() { return wanted().find(function (z) { return z.kind === bs.kind && z.n === bs.n; }); }
-$("bSave").addEventListener("click", function () { var h = buyHad(); if (h) { delMany("looks", [h.id]); $("bdlg").close(); if ($("sdlg").open) $("sdlg").close(); setView("wardrobe"); toast("Nice. Add a photo of it, and it joins your outfits."); openItem(null); } else { buyMark("want"); toast("Saved in Discover, under Shopping list."); $("bdlg").close(); } });
+$("bSave").addEventListener("click", function () { var h = buyHad(); if (h) { delMany("looks", [h.id]); $("bdlg").close(); if ($("sdlg").open) $("sdlg").close(); setView("wardrobe"); toast("Nice. Add a photo of it, and it joins your outfits."); openItem(null); } else { buyMark("want"); toast("Saved in Discover, under Shopping."); $("bdlg").close(); } });
 $("bNo").addEventListener("click", function () { var h = buyHad(); if (h) { delMany("looks", [h.id]); toast("Taken off the list."); } else { buyMark("nobuy"); toast("Got it. You'll see less like this."); } $("bdlg").close(); if ($("sdlg").open) paintSug(); });
 
 /* Two questions about an outfit: "Add from my wardrobe" (mode own) and "What to buy for it" (mode buy). An outfit to try shows both. */
