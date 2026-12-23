@@ -438,6 +438,7 @@ main { overflow-x: clip; }
 /* small things stay inside their box, only clothes stick out */
 #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft:is([data-t="hat"], [data-t="belt"], [data-t="scarf"], [data-t="tie"], [data-t="acc"]) > #cv { left: 18%; bottom: 18%; width: 64%; height: 64%; object-position: 50% 50%; }
 #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft[data-t="shoes"] > #cv { left: 2%; bottom: 3%; width: 96%; height: 104%; }
+#tFlip { display: block; margin: 12px auto 0; } #edFlip { margin-top: 12px; } #tFlip[hidden], #edFlip[hidden] { display: none; } .tnote { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; margin: 16px 0 4px; } .tnote label { grid-column: 1 / -1; font-size: 14px; font-weight: 700; } .tnote .txt { margin: 0; min-width: 0; } .tnote .btn { white-space: nowrap; margin: 0; }
 </style>
 </head>
 <body>
@@ -587,7 +588,7 @@ main { overflow-x: clip; }
     <div id="cmp" class="cmp" role="group" aria-label="Which picture to use" hidden><button type="button" data-use="0"><canvas id="cvA"></canvas><span>Original</span></button><button type="button" data-use="1"><canvas id="cvB"></canvas><span>Tidied up</span></button></div>
     <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick" id="pickLbl">Choose photos</label><p id="pickNote" class="msg">Choose as many as you like. Fitbox cuts them out one after the other.</p></div>
     <div id="busy" class="busy" role="status" hidden><span id="busyMsg"></span><div id="busyBar" class="bar"><i></i></div></div>
-  </div><div id="cmpFit" class="cmpfit" hidden><b>Colours of the tidied picture</b><div id="cmpSeg" class="chips" role="group" aria-label="Colours of the tidied picture"></div></div><div id="tiles" class="tiles"></div></div>
+  </div><div id="cmpFit" class="cmpfit" hidden><b>Colours of the tidied picture</b><div id="cmpSeg" class="chips" role="group" aria-label="Colours of the tidied picture"></div><button id="edFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="edNote">What's wrong with it?</label><input id="edNote" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="edNoteGo" class="btn" type="button">Try again</button></div></div><div id="tiles" class="tiles"></div></div>
   <input id="fCam" class="sr" type="file" accept="image/*" capture="environment" tabindex="-1"><input id="fPick" class="sr" type="file" accept="image/*" tabindex="-1">
   <p id="cutMsg" class="msg bad" role="status" style="margin-top:10px"></p>
   <div id="picTools" class="mks five" hidden><button id="tidyBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/></svg><span id="tidyT">Tidy up</span></button><button id="loopBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.500c5 0 8 2.500 8 5.500s-4 6-9.500 6S3 14.500 3 11.500 7 5.500 13 5.500zM8 17.500c-.5 2-1.500 3-3 3"/></svg><span>Circle it</span></button><button id="tintBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500s6 6.200 6 10.500a6 6 0 0 1-12 0c0-4.300 6-10.500 6-10.500z"/></svg><span>Fix colours</span></button><button id="edOpen" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.500 4 14.500 14.500 4l5.500 5.500L10 19.500zM9 19.500h11M9.500 9l5.500 5.500"/></svg><span>Fix edges</span></button><button id="retake" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h4l1.500-2.500h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Other photo</span></button><button id="cutAgain" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8.200 8.300 20 17M8.200 15.700 20 7"/></svg><span id="cutT">Try again</span></button><button id="keepBg" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 2.500-2.500L20 16"/></svg><span>Keep background</span></button></div>
@@ -669,7 +670,7 @@ main { overflow-x: clip; }
   <p id="tFit" class="msg cmpfit" hidden><span id="tFitTxt"></span> <button id="tFitBtn" class="link" type="button"></button></p>
   <p class="msg" style="margin:12px 0">Check that the colour, pattern, collar and buttons are still right. Your original is kept either way, and you can change the colours later when you edit the item.</p>
   <div class="two2"><button id="tKeep" class="btn" type="button">Keep original</button><button id="tUse" class="btn pri" type="button">Use tidied up</button></div>
-  <button id="tAgain" class="link" type="button" style="width:100%;text-align:center;margin-top:6px">Tidy it up again</button>
+  <button id="tFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="tNoteIn">What's wrong with it?</label><input id="tNoteIn" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="tAgain" class="btn" type="button">Try again</button></div>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 
@@ -1421,7 +1422,7 @@ function edMove(d) {
 function openItem(it, q, list) {
   edList = it && list || [];
   if (!it) cutWarm();
-  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false, worn: !!(it && it.worn) }; $("tidyPick").hidden = true;
+  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false, worn: !!(it && it.worn) }; $("tidyPick").hidden = true; $("edNote").value = "";
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it; $("pickLbl").textContent = it ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.brand || "" : ""; ed.name = it && it.name || "";
   $("delItem").hidden = !it; $("delItem").textContent = "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
@@ -1693,7 +1694,7 @@ function paintCmp() {
   var off = offColours(ed.tidy0, ed), how = ed.tidyHow || ""; $("cmpFit").hidden = false;
   setHTML("cmpSeg", [["", "As tidied"], ["photo", "From the photo"]].concat(off.length ? [["pick", offNames(off).replace(/^./, function (x) { return x.toUpperCase(); }) + ", as I picked"]] : []).map(function (x) { return '<button type="button" data-h="' + x[0] + '" aria-pressed="' + (x[0] === how) + '">' + x[1] + "</button>"; }).join(""));
   fit($("cvA"), edLit()); fit($("cvB"), ed.tidy);
-  $("cvB").nextElementSibling.textContent = ed.worn ? "Worn" : "Tidied up";
+  $("edFlip").hidden = ed.type !== "shoes"; $("cvB").nextElementSibling.textContent = ed.worn ? "Worn" : "Tidied up";
   $("cmp").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.use === "1") === ed.useTidy)); });
 }
 $("cmp").addEventListener("click", function (e) { var b = e.target.closest("[data-use]"); if (b) { ed.useTidy = b.dataset.use === "1"; paintCmp(); } });
@@ -1748,24 +1749,53 @@ function wornText(it) {
   return "The " + c + (ONPAT[it.pat] && it.pat !== "plain" ? ONPAT[it.pat] + " " : "") + n + " from the picture, with the same " + (low ? (it.pleat === "yes" ? "pleats, " : "") + "waistband and hem. A belt only if the picture has one: it keeps its own colour and leather and is neatly closed. The inside of the waistband at the back is visible." : "neckline, front, sleeves, body length and hem. The inside of the back of the neck is visible where it is open.") +
     " Studio product photo for a clothing shop: the garment looks worn by an invisible person (ghost mannequin), filled out with natural volume, symmetrical, straight from the front, softly steamed so the creases are gone, even soft studio light, plain " + (white ? "medium" : "light") + " grey background. No hanger, no hands, no person, no body, no skin. Keep exactly the same garment: same colour, same pattern, same buttons, same labels, same length. Do not add anything.";
 }
-/* The AI part. pic = a finished cut-out. Answers with the AI's raw picture. */
-function askTidy(pic, it, worn, signal) {
-  /* Cloudflare's safety check sometimes trips over plain clothes. Then once more, without the close-up of the fabric */
-  return askTidy1(pic, it, worn, signal).catch(function (e) { if (e.message !== "ai" || signal && signal.aborted) throw e; return askTidy1(pic, it, worn, signal, true); });
+/* Shoes always look the same way: seen from the side and a little from above, toes to the right */
+var SHOEN = { sneakers: "sneakers", sport: "running shoes", loafers: "loafers", laceups: "lace-up dress shoes", boots: "boots", moccasins: "moccasins", mules: "mules, open at the heel", espadrilles: "espadrilles with a rope sole", othershoes: "shoes" };
+var OPEN = { sandals: "They are open sandals: a flat footbed with straps over it, open at the toes, at the sides and at the heel. Nothing goes around the heel unless the picture shows a strap there. ", heelsandals: "They are open, with only straps over the foot. ", mules: "They are open at the heel. " };
+function shoeText(it) {
+  var c = it.cols && it.cols.length ? colText(it).toLowerCase() + " " : "", n = SHOEN[it.kind] || ONKIND[it.kind] || (kindOf(it) || [])[2] || "shoes";
+  return "The pair of " + c + (ONPAT[it.pat] && it.pat !== "plain" ? ONPAT[it.pat] + " " : "") + n.toLowerCase() + " from the picture, turned so that both toes point to the right edge of the picture and both heels to the left edge, side by side, seen from the side and slightly from above, so the inside is still a little visible. " + (OPEN[it.kind] || "") +
+    "Professional online-shop product photo, clean, soft even light, plain " + (/w$/.test(lightHow(it)) ? "medium" : "light") + " grey background, no person, no feet, no box. Keep exactly the same shoes: same colours, same pattern, same material, same sole and the same flat or raised heel, same straps, laces or fastening, same proportions. No text and no logo unless the picture has one. Do not add anything.";
 }
-function askTidy1(pic, it, worn, signal, plain) {
+function flatText(it) {
+  var c = it.cols && it.cols.length ? colText(it).toLowerCase() + " " : "", n = ONKIND[it.kind] || (kindOf(it) && !/^other/.test(it.kind) ? kindOf(it)[2].toLowerCase() : ONTYPE[it.type] || "garment"), small = ["hat", "belt", "scarf", "tie"].indexOf(it.type) >= 0;
+  return "The " + c + (ONPAT[it.pat] && it.pat !== "plain" ? ONPAT[it.pat] + " " : "") + n + " from the picture as a professional online-shop product photo: " + (small ? "clean, in good shape, seen from the same angle" : "ironed smooth, laid flat, symmetrical, front view") + ", soft even light, plain light grey background, no hanger, no person. Keep it identical: same exact colour, same pattern, same shape and length, same buttons, pockets, seams and logos, only where the picture has them. Do not add anything.";
+}
+/* You said what is wrong with the last try. The picture AI follows "long sleeves down to the wrists", but not "the sleeves are too short", so the text AI
+   turns the words around first. If that fails, your own words go along */
+function noteText(it, worn, want) { return want + " " + (it.type === "shoes" ? shoeText(it) : worn ? wornText(it) : flatText(it)); }
+function noteWant(it, note, token, signal) {
+  var own = "It has to be like this: " + note.slice(0, 300).replace(/[.\s]*$/, "."), n = it.type === "shoes" ? "pair of shoes" : ONTYPE[it.type] || "garment";
+  return fetch(TIDY_URL + "/ask", { method: "POST", signal: signal, headers: { Authorization: "Bearer " + token }, body: JSON.stringify({ max: 120, temperature: .2, messages: [
+    { role: "system", content: "An image AI made a product photo of a " + n + ". The owner says what is wrong with it. Write one or two short English sentences that describe how the " + n + " looks when it is right, for the image AI. Say what is there, not what is wrong. Only what the owner talks about, nothing else. Example: \"sleeves are too short, weird collar\" becomes \"The sleeves are long and reach down to the wrists. The collar is neat and symmetrical.\" Example: \"there is writing on the heel\" becomes \"The heels are plain and smooth, without any text.\" Answer with the sentences only." },
+    { role: "user", content: note.slice(0, 300) }] }) }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { var t = String(j && j.text || "").trim(); return t.length > 8 && t.length < 500 ? t : own; }).catch(function (e) { if (signal && signal.aborted) throw e; return own; });
+}
+/* The AI part. pic = a finished cut-out. Answers with the AI's raw picture. */
+function askTidy(pic, it, worn, signal, note) {
+  /* Cloudflare's safety check sometimes trips over plain clothes. Then once more, without the close-up of the fabric */
+  return askTidy1(pic, it, worn, signal, note).catch(function (e) { if (e.message !== "ai" || signal && signal.aborted) throw e; return askTidy1(pic, it, worn, signal, note, true); });
+}
+function askTidy1(pic, it, worn, signal, note, plain) {
+  var say = it.type === "shoes" ? shoeText(it) : worn ? wornText(it) : "";
   var user = fbAuth && fbAuth.currentUser, b = maskBox(pic, .01), near = b && !plain && closeUp(pic, b); if (!user) return Promise.reject(new Error("signin")); if (!b) return Promise.reject(new Error("empty"));
-  return Promise.all([user.getIdToken(), toBlob(onGrey(pic, b, 510, .1), "image/png"), near ? toBlob(onGrey(pic, near, 510, 0), "image/png") : null]).then(function (r) {
-    var f = new FormData(); if (worn) { f.append("prompt", wornText(it)); f.append("image0", r[1], "a.png"); f.append("width", "768"); f.append("height", "1024"); }
+  return Promise.all([user.getIdToken(), toBlob(onGrey(pic, b, 510, .1), "image/png"), near ? toBlob(onGrey(pic, near, 510, 0), "image/png") : null]).then(function (r) { return note ? noteWant(it, note, r[0], signal).then(function (w) { say = noteText(it, worn, w); return r; }) : r; }).then(function (r) {
+    var f = new FormData(); if (say) { f.append("prompt", say); f.append("image0", r[1], "a.png"); f.append("width", worn ? "768" : "1024"); f.append("height", "1024"); }
     else { f.append("image", r[1], "a.png"); if (r[2]) f.append("detail", r[2], "b.png"); f.append("type", it.type); } f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
-    return fetch(TIDY_URL + (worn ? "/show" : "/tidy"), { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: signal });
+    return fetch(TIDY_URL + (say ? "/show" : "/tidy"), { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: signal });
   }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); });
 }
+/* seen from the side, shoes are higher at the heel than at the toes */
+function toesLeft(c) {
+  var b = maskBox(c, .02); if (!b) return false; var w = 80, h = Math.max(8, Math.round(80 * b[3] / b[2])), t = newCanvas(w, h), x = t.getContext("2d", { willReadFrequently: true }); x.drawImage(c, b[0], b[1], b[2], b[3], 0, 0, w, h);
+  var d = x.getImageData(0, 0, w, h).data, top = function (i) { for (var y = 0; y < h; y++) if (d[(y * w + i) * 4 + 3] > 120) return y; return h; }, l = 0, r = 0; for (var i = 4; i < 20; i++) { l += top(i); r += top(w - 1 - i); }
+  return (l - r) / 16 / h > .07;
+}
+function mirror(c) { var m = newCanvas(c.width, c.height), x = m.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return m; }
 /* cuts the garment out of the AI's picture and gives it the original's colour */
-function cutTidy(raw, was, worn) {
+function cutTidy(raw, was, worn, shoes) {
   return readPhoto(raw).then(function (pic) {
     return cutOut(pic, function () {}).catch(function () { throw new Error("cut"); }).then(function (m) {
-      var x = pic.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, pic.width, pic.height); x.globalCompositeOperation = "source-over"; matchColour(pic, middle(was), worn); return pic;
+      var x = pic.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, pic.width, pic.height); x.globalCompositeOperation = "source-over"; matchColour(pic, middle(was), worn); return shoes && toesLeft(pic) ? mirror(pic) : pic;
     });
   });
 }
@@ -1817,8 +1847,8 @@ $("cmpSeg").addEventListener("click", function (e) { var b = e.target.closest("[
    a tap always tries, only the list of many photos rests half an hour before it tries by itself again */
 var REST = 18e5, USEDUP = "Cloudflare's free AI use is used up for now. It can take up to a day to come back, so try again later.";
 function nextFree() { return Date.now() + REST; }
-function runTidy(worn) {
-  $("tidyPick").hidden = true; worn = worn === true;
+function runTidy(worn, note) {
+  $("tidyPick").hidden = true; worn = worn === true; note = typeof note === "string" ? note.trim() : "";
   var me = ed, user = fbAuth && fbAuth.currentUser; $("cutMsg").textContent = "";
   if (!me.type) { $("cutMsg").textContent = "Pick a type first, so the AI knows what it's looking at."; return; }
   if (!user) { $("cutMsg").textContent = "Sign in first (in Settings). Tidying up only works with your account."; return; }
@@ -1826,9 +1856,9 @@ function runTidy(worn) {
   if (!maskBox(me.mask, .01)) return; var whole = edLit();
   var seq = ++me.seq, stale = function () { return ed !== me || me.seq !== seq; }, ctl = me.ctl = new AbortController(), slow = setTimeout(function () { ctl.abort(); }, 120000);
   me.job = me.steam = seq; busyBar("Tidying up with Cloudflare's AI…", null); paintEd();
-  askTidy(whole, me.tags, worn, ctl.signal).then(function (raw) {
+  askTidy(whole, me.tags, worn, ctl.signal, note).then(function (raw) {
     if (stale()) return; busyBar("Cutting out the result…", null);
-    return cutTidy(raw, whole, worn).then(function (pic) { if (stale()) return; me.worn = worn; me.tidy = me.tidy0 = pic; me.tidyFit = me.tidyHow = ""; me.based = false; me.noFit = false; me.tidyNew = true; me.useTidy = true; me.shine = true; });
+    return cutTidy(raw, whole, worn, me.type === "shoes").then(function (pic) { if (stale()) return; me.worn = worn; me.tidy = me.tidy0 = pic; me.tidyFit = me.tidyHow = ""; me.based = false; me.noFit = false; me.tidyNew = true; me.useTidy = true; me.shine = true; $("edNote").value = ""; });
   }).catch(function (e) {
     if (stale()) return;
     $("cutMsg").textContent = e.message === "limit" ? USEDUP : e.message === "not found" ? NOWORN :
@@ -1837,8 +1867,12 @@ function runTidy(worn) {
   }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); if (me.shine) { me.shine = false; if (!fxOff()) fxGo($("cv"), [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], 650, 0, "ease-in-out"); } });
 }
 $("tidyBtn").addEventListener("click", function () { if (!canWear({ type: ed.type })) return runTidy(false); var p = $("tidyPick"); p.hidden = !p.hidden; if (!p.hidden) p.querySelector("button").focus({ preventScroll: true }); });
+$("edFlip").addEventListener("click", function () { var same = ed.tidy === ed.tidy0; ed.tidy0 = mirror(ed.tidy0); ed.tidy = same ? ed.tidy0 : mirror(ed.tidy); ed.tidyNew = ed.useTidy = true; if (!ed.tidyHow) ed.noFit = true; paintCmp(); });
+$("tFlip").addEventListener("click", function () { var r = tNow; if (!r) return; tNow = null; phGet(tNew(r)).then(function (x) { return readPhoto(x.blob).then(function (c) { return toBlob(mirror(c), "image/webp", .9); }).then(function (b) { return phSet({ id: x.id, pv: x.pv, blob: b, up: true }); }); }).catch(function () {}).then(function () { tSeen[r.id] = 0; tNext(); }); });
+$("edNoteGo").addEventListener("click", function () { var t = $("edNote").value.trim(); if (!t) { $("edNote").focus(); return; } runTidy(ed.worn && canWear({ type: ed.type }), t); });
+$("edNote").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("edNoteGo").click(); } });
 $("tidyPick").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"); if (b) runTidy(b.dataset.w === "1"); });
-var NOWORN = "\u201cWorn\u201d needs the newest worker code in Cloudflare. \u201cFlat\u201d already works.";
+var NOWORN = "This needs the newest code in Cloudflare (Worn, shoes to the right, and your notes). Tidy up to Flat already works.";
 
 /* ---------- Tidy up many ----------
    tList (on this device) = [{id: item, pv, st, tries}]. st: wait -> cut (the AI's picture is in, still to be cut out) -> check (ready to compare) or fail.
@@ -1857,6 +1891,13 @@ function tPick(id, worn) { if ((itemById(id) || {}).type === "acc") return false
 function tAdd(ids, worn) {
   worn = worn === true; var go = ids.filter(function (id) { return tPick(id, worn); }); tList = tList.filter(function (r) { return go.indexOf(r.id) < 0; }).concat(go.map(function (id) { return { id: id, pv: itemById(id).pv, st: "wait", tries: 0, worn: worn }; })); tNote = ""; tSave(); tPump(); return go.length;
 }
+$("tNoteIn").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("tAgain").click(); } });
+/* Shoes tidied before they all looked to the right are done once more, from the original. You compare, and nothing changes until you choose. toe = already asked for, so another device doesn't do it too */
+function turnShoes() {
+  if (!cloud || !serverOk || !TIDY_URL || syncErr || navigator.onLine === false) return; var l = items.filter(function (i) { return i.type === "shoes" && i.tv && i.pv && !i.toe && !tList.some(function (r) { return r.id === i.id; }); }); if (!l.length) return;
+  tList = tList.concat(l.map(function (i) { return { id: i.id, pv: i.pv, st: "wait", tries: 0, worn: false }; })); tSave(); putMany("items", l.map(function (i) { return Object.assign(clean(i), { toe: 1 }); })); tPump();
+}
+[12e3, 9e4].forEach(function (t) { setTimeout(turnShoes, t); });
 /* the cut-out tool does one picture at a time, and the photo you have open goes first */
 function tFree() { return new Promise(function (res) { (function look() { if (cutJob || (ed && ed.job)) setTimeout(look, 400); else res(); })(); }); }
 function tPump() {
@@ -1870,8 +1911,8 @@ function tPump() {
   phLoad(phLit(it)).then(function (b) { if (!b) throw new Error("photo"); return readPhoto(b); }).then(function (c) {
     was = c; here(); if (r.st === "cut") return phGet(tNew(r)).then(function (x) { if (!x) { r.st = "wait"; throw new Error("stopped"); } return x.blob; });
     r.pv = it.pv; r.tries++; tSave(); slow = setTimeout(function () { ctl.abort(); }, 120000);
-    return askTidy(c, it, !!r.worn, ctl.signal).then(function (raw) { clearTimeout(slow); here(); return phSet({ id: tNew(r), pv: r.pv, blob: raw, up: true }).then(function () { r.st = "cut"; r.tries = 0; tSave(); return raw; }); });
-  }).then(function (raw) { return tFree().then(function () { here(); return cutTidy(raw, was, !!r.worn); }); }).then(function (pic) { return shrink(900, pic); }).then(function (b) {
+    return askTidy(c, it, !!r.worn, ctl.signal, r.note || "").then(function (raw) { clearTimeout(slow); here(); return phSet({ id: tNew(r), pv: r.pv, blob: raw, up: true }).then(function () { r.st = "cut"; r.tries = 0; tSave(); return raw; }); });
+  }).then(function (raw) { return tFree().then(function () { here(); return cutTidy(raw, was, !!r.worn, it.type === "shoes"); }); }).then(function (pic) { return shrink(900, pic); }).then(function (b) {
     here(); return phSet({ id: tNew(r), pv: r.pv, blob: b, up: true }).then(function () { r.st = "check"; tSave(); });
   }).catch(function (e) {
     var m = e.message; if (m === "gone") return;
@@ -1911,7 +1952,7 @@ function paintAsk() {
 }
 /* before and after, one by one */
 function tNext() {
-  var r = tReady().find(function (x) { return !tSeen[x.id]; }); if (!r) { tClose(); return; } tSeen[r.id] = 1; tNow = r; tFitNow = null; $("tFit").hidden = true; var it = itemById(r.id);
+  var r = tReady().find(function (x) { return !tSeen[x.id]; }); if (!r) { tClose(); return; } tSeen[r.id] = 1; tNow = r; $("tNoteIn").value = ""; $("tFlip").hidden = (itemById(r.id) || {}).type !== "shoes"; tFitNow = null; $("tFit").hidden = true; var it = itemById(r.id);
   var left = tReady().filter(function (x) { return !tSeen[x.id]; }).length; $("tTitle").textContent = left ? left + " more after this" : "Last one"; $("tName").textContent = calls(it).replace(/^./, function (c) { return c.toUpperCase(); });
   ["tA", "tB"].forEach(function (k) { $(k).removeAttribute("src"); }); if (!$("tdlg").open) $("tdlg").showModal();
   $("tA").nextElementSibling.textContent = it.tidy && it.tv ? "Now" : "Original"; $("tB").nextElementSibling.textContent = r.worn ? "Worn" : "Tidied up"; $("tKeep").textContent = it.tidy && it.tv ? "Keep as it is" : "Keep original"; $("tUse").textContent = r.worn ? "Use worn" : "Use tidied up";
@@ -1933,12 +1974,12 @@ function tUse() {
   phGet(tNew(r)).then(function (x) {
     var now = Date.now(), o = clean(itemById(r.id)); if (!x || o.pv !== r.pv) return tDrop(r);
     if (pic) { o.bv = now; o.how = "pick"; } else { delete o.bv; delete o.how; }
-    return (pic ? phSet({ id: o.id + "-b", pv: now, blob: x.blob, up: false }) : Promise.resolve()).then(function () { return phSet({ id: o.id + "-t", pv: now, blob: pic || x.blob, up: false }); }).then(function () { o.tv = now; o.tidy = true; if (r.worn) o.worn = true; else delete o.worn; put("items", o); tDrop(r); });
+    return (pic ? phSet({ id: o.id + "-b", pv: now, blob: x.blob, up: false }) : Promise.resolve()).then(function () { return phSet({ id: o.id + "-t", pv: now, blob: pic || x.blob, up: false }); }).then(function () { o.tv = now; o.tidy = true; if (r.worn) o.worn = true; else delete o.worn; if (o.type === "shoes") o.toe = 1; put("items", o); tDrop(r); });
   }).then(tNext, function () { toast("Couldn't save it. This device may be out of space."); tClose(); });
 }
 $("tUse").addEventListener("click", tUse); $("tPicB").addEventListener("click", tUse);
 ["tKeep", "tPicA"].forEach(function (k) { $(k).addEventListener("click", function () { var r = tNow; if (!r) return; tNow = null; tDrop(r); tNext(); }); });
-$("tAgain").addEventListener("click", function () { var r = tNow; if (!r) return; tNow = null; r.st = "wait"; r.tries = r.miss = 0; tList = tList.filter(function (x) { return x !== r; }).concat(r); tSave(); phDrop([tNew(r)]); tPump(); tNext(); });
+$("tAgain").addEventListener("click", function () { var r = tNow; if (!r) return; tNow = null; r.note = $("tNoteIn").value.trim(); $("tNoteIn").value = ""; r.st = "wait"; r.tries = r.miss = 0; tList = tList.filter(function (x) { return x !== r; }).concat(r); tSave(); phDrop([tNew(r)]); tPump(); tNext(); });
 $("tLater").addEventListener("click", function () { if (tNow) tNext(); }); $("tX").addEventListener("click", tClose); $("tdlg").addEventListener("cancel", function (e) { e.preventDefault(); tClose(); });
 
 /* Brush */
@@ -2009,7 +2050,7 @@ $("saveItem").addEventListener("click", function () {
   if (me.dirty && me.mask) job = shrink(900).then(function (b) { it.pv = now; return phSet({ id: it.id, pv: now, blob: b, up: false }); });
   job.then(function () {
     if (!me.tidy) { if (me.dirty && oldTidy) { delete it.tv; delete it.tidy; delete it.bv; delete it.how; delete it.worn; return phDrop([it.id + "-t", it.id + "-b"]); } return; }
-    it.tidy = me.useTidy; if (!me.tidyNew) return; if (me.worn) it.worn = true; else delete it.worn;
+    it.tidy = me.useTidy; if (!me.tidyNew) return; if (me.worn) it.worn = true; else delete it.worn; if (it.type === "shoes") it.toe = 1;
     var base = Promise.resolve(); if (!me.tidyHow) { delete it.bv; delete it.how; base = phDrop([it.id + "-b"]); } else { it.how = me.tidyHow; if (!me.based) base = shrink(900, me.tidy0).then(function (b) { it.bv = now; return phSet({ id: it.id + "-b", pv: now, blob: b, up: false }); }); }
     return Promise.resolve(base).then(function () { return shrink(900, me.tidy); }).then(function (b) { it.tv = now; return phSet({ id: it.id + "-t", pv: now, blob: b, up: false }); });
   }).then(function () {
@@ -3053,7 +3094,8 @@ var HELP = {
     ["Add clothes", "Take a photo or choose many at once. Fitbox cuts the clothes out one after the other."],
     ["Tap a piece", "Change its colours, material, warmth, how it fits or its brand. The arrows at the top go to the next piece."],
     ["Studio light", "Every photo gets even light, clean white and crisper fabric by itself, right after the cut-out."],
-    ["Tidy up", "On a piece's page. The AI makes the photo look neat: Flat is ironed and laid out, Worn is filled out as if somebody invisible wears it. You compare and choose."],
+    ["Tidy up", "On a piece's page. The AI makes the photo look neat: Flat is ironed and laid out, Worn is filled out as if somebody invisible wears it. You compare and choose. Shoes always turn with the toes to the right."],
+    ["What's wrong with it?", "Under a tidied picture. Write what isn't right, such as \u201cthe sleeves are too short\u201d, and the AI tries again with that in mind."],
     ["The icons at the top", "Show one type. Below them you can narrow it further, for example to shirts."],
     ["Not worn lately", "Shows only the clothes you've been leaving in the wardrobe."],
     ["Needs tags, No kind yet", "Shows clothes that miss something. The more Fitbox knows, the better the outfits."],
