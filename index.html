@@ -106,7 +106,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .strip em { bottom: 0; width: 100%; padding: 2px 3px; white-space: normal; text-align: center; line-height: 1.2; }
 .lknote { margin: 0; } .lknote p { margin: 0 0 11px; line-height: 1.5; } .lknote p b:first-child { display: block; }
 .two { position: sticky; z-index: 3; bottom: calc(var(--nav) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 -20px; padding: 8px 20px; background: var(--bg); } .two .btn { min-height: 50px; font-size: 15px; gap: 8px; } .two svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.lkmore { display: flex; flex-wrap: wrap; gap: 0 22px; margin: -6px 0; } .link.todo { color: var(--wait); margin: -6px 0; } .cred a { color: inherit; }
+.sugs { margin: 4px 0 0 !important; } .lkmore { display: flex; flex-wrap: wrap; gap: 0 22px; margin: -6px 0; } .link.todo { color: var(--wait); margin: -6px 0; } .cred a { color: inherit; }
 .th { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .th i { width: 48px; height: 52px; padding: 4px; border-radius: var(--r); background: var(--stage); border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; color: var(--muted); } .th img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .addday { position: relative; margin-top: 16px; } .addday input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .addday input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .rack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -320,7 +320,7 @@ main { overflow-x: clip; }
 .msug { margin-top: 18px; } .msug[hidden] { display: none; } .msugs.mswaps { display: flex; margin: 6px -20px 0; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; } .msugs::-webkit-scrollbar { display: none; } .msugs.mswaps button { flex: none; width: 236px; }
 .mswaps { display: grid; gap: 8px; } .mswaps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 12px 8px 8px; border: 1.5px solid var(--ink); border-radius: 0; background: none; color: var(--ink); text-align: left; } .mswaps img { flex: none; width: 66px; height: 72px; object-fit: contain; filter: drop-shadow(1px 2px 2px var(--sh2)); } .mswaps b { display: block; font-size: 15px; } .mswaps small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
 .pairrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; } .pairrow button, .ownrow button { position: relative; height: 92px; padding: 6px; border: 0; border-radius: 0; background: var(--stage); } .pairrow img, .ownrow img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(1px 2px 2px var(--sh2)); } .pairrow button[aria-pressed="true"], .ownrow button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #pairGo { display: grid; gap: 8px; margin-top: 12px; } #pairGo[hidden] { display: none; } #pairGo .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 12px; white-space: normal; line-height: 1.25; }
-.ownrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; margin: 8px 0 22px; } .ownrow button { height: auto; padding: 8px 6px 9px; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.2; } .ownrow img { height: 92px; margin-bottom: 7px; } .pairs { list-style: none; margin: 6px 0 0; padding: 0; } .pairs li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 44px; border-top: 1px solid var(--line); }
+.ownrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; margin: 8px 0 22px; } .ownrow button { height: auto; padding: 8px 6px 9px; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.2; } .ownrow small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); } .ownrow img { height: 92px; margin-bottom: 7px; } .pairs { list-style: none; margin: 6px 0 0; padding: 0; } .pairs li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 44px; border-top: 1px solid var(--line); }
 .trybox { margin-top: 22px; } .trybox[hidden] { display: none; } .trystrip { display: flex; gap: 10px; margin: 8px -20px 0; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; } .trystrip::-webkit-scrollbar { display: none; }
 .trystrip button { flex: none; width: 132px; padding: 0 0 8px; border: 0; border-radius: 0; background: var(--stage); color: var(--ink); font-size: 12.5px; font-weight: 600; } .trystrip button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--ink); }
 .mini { position: relative; display: block; height: 142px; margin: 8px 12px 6px; } .mini img { position: absolute; object-fit: contain; filter: drop-shadow(1px 2px 2px var(--sh2)); }
@@ -399,7 +399,7 @@ main { overflow-x: clip; }
     <div id="saveBox" class="news" hidden><p>Where does this outfit fit?</p><div id="saveOcc" class="chips" role="group" aria-label="Occasions"></div><div class="savego"><button id="saveGo" class="btn pri sm" type="button">Save</button><button id="saveNo" class="link" type="button" hidden>Remove it</button></div></div>
     <div id="badBox" class="news" hidden><p id="badQ">What's wrong with it?</p><div id="badWhy" class="chips"><button type="button" data-w="pair">Two pieces don't go together</button><button type="button" data-w="colours">Colours</button><button type="button" data-w="style">Style</button><button type="button" data-w="weather">Too warm or cold</button><button type="button" data-w="taste">Just not me</button></div><div id="pairBox" hidden><div id="pairRow" class="pairrow" role="group" aria-label="Pieces in this outfit"></div><div id="pairGo" hidden><button id="pairOne" class="btn sm" type="button"></button><button id="pairAll" class="btn sm" type="button"></button></div></div></div>
     <div id="sockBox" class="sockbox" hidden><b class="wh">Socks</b><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div><button id="sockMore" class="link" type="button" aria-expanded="false">Choose another colour</button><div id="sockAll" class="bcols" role="group" aria-label="All sock colours" hidden></div></div>
-    <div class="whybox"><b class="wh" id="lkWhy">Why this works</b><div id="lkCrit" class="mcrit lkcrit" hidden></div><div id="lkNote" class="lknote"></div><button id="lkAsk" class="link" type="button">What do you suggest?</button></div>
+    <div class="whybox"><b class="wh" id="lkWhy">Why this works</b><div id="lkCrit" class="mcrit lkcrit" hidden></div><div id="lkNote" class="lknote"></div><div class="lkmore sugs"><button id="lkOwn" class="link" type="button">Add from my wardrobe</button><button id="lkAsk" class="link" type="button">What to buy for it</button></div></div>
     <div id="tryBox" class="trybox" hidden><b class="wh">Outfits to try</b><div id="tryStrip" class="trystrip"></div></div>
     <button id="lkTodo" class="link todo" type="button" hidden></button><button id="lkKind" class="link todo" type="button" hidden></button>
     <p class="msg cred">Tap a piece to swap it, edit it, or keep it when you shuffle. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
@@ -428,7 +428,7 @@ main { overflow-x: clip; }
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
   <div id="dOn" hidden><b class="wh">Goes with your clothes</b><div id="dOcc" class="chips dtabs" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
   <div id="dList" hidden><b class="wh">Shopping list</b><div id="dWant" class="bgrid"></div></div>
-  <p class="msg cred">Based on what you own, the styling rules behind Shuffle, and what you wear, save and mark as a bad match. For an idea for one outfit, open it and tap "What do you suggest?".</p>
+  <p class="msg cred">Based on what you own, the styling rules behind Shuffle, and what you wear, save and mark as a bad match. For an idea for one outfit, open it and tap "What to buy for it".</p>
 </section>
 
 <section id="view-log" hidden>
@@ -439,7 +439,7 @@ main { overflow-x: clip; }
   </div>
   <div class="empty"><h2>Nothing worn yet</h2><p>Tap "Wear this" on a look, and it shows up here by day.</p></div>
   </div>
-  <div id="lgOn" hidden><div class="lgwrap"><div id="lgBig" class="lgbig" tabindex="0" role="group" aria-label="Outfits by day"></div><button id="lgPrev" class="lgar" type="button" aria-label="Newer day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lgNext" class="lgar" type="button" aria-label="Older day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div><div id="lgDays" class="lgstrip" role="group" aria-label="Days"></div><div class="lgday"><label for="lgDate">Worn on</label><input id="lgDate" type="date"><select id="lgOcc" aria-label="Where"></select></div><div class="lgmv"><p id="lgHint" class="msg" role="status" hidden></p><button id="lgMove" class="btn pri sm" type="button" hidden>Move here</button></div><div class="lgline"><span id="stMost"></span><button id="stRest" class="link" type="button"></button></div><div class="lkmore" style="margin:0"><button id="lgAsk" class="link" type="button">What do you suggest?</button><button id="lgShow" class="link" type="button">Show it on a mannequin</button></div><p class="msg">Tap the big outfit to open it.</p></div>
+  <div id="lgOn" hidden><div class="lgwrap"><div id="lgBig" class="lgbig" tabindex="0" role="group" aria-label="Outfits by day"></div><button id="lgPrev" class="lgar" type="button" aria-label="Newer day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lgNext" class="lgar" type="button" aria-label="Older day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div><div id="lgDays" class="lgstrip" role="group" aria-label="Days"></div><div class="lgday"><label for="lgDate">Worn on</label><input id="lgDate" type="date"><select id="lgOcc" aria-label="Where"></select></div><div class="lgmv"><p id="lgHint" class="msg" role="status" hidden></p><button id="lgMove" class="btn pri sm" type="button" hidden>Move here</button></div><div class="lgline"><span id="stMost"></span><button id="stRest" class="link" type="button"></button></div><div class="lkmore" style="margin:0"><button id="lgOwn" class="link" type="button">Add from my wardrobe</button><button id="lgAsk" class="link" type="button">What to buy for it</button><button id="lgShow" class="link" type="button">Show it on a mannequin</button></div><p class="msg">Tap the big outfit to open it.</p></div>
   <label class="btn addday">Add an earlier day<input id="lgAdd" type="date"></label>
 </section>
 
@@ -511,8 +511,8 @@ main { overflow-x: clip; }
 </dialog>
 <dialog id="sdlg" class="sheet" aria-labelledby="sTitle">
   <div class="shead"><button id="sX" class="link" type="button">Close</button><h2 id="sTitle">What to add</h2><span></span></div>
-  <div id="sLook" class="slook"></div><button id="sShow" class="link" type="button">Show it on a mannequin</button><div id="sOwnBox"><b class="wh">Add from your wardrobe</b><p id="sOwnSay" class="msg"></p><div id="sOwn" class="ownrow"></div></div><b class="wh">Worth buying for it</b><p id="sSay" class="bline"></p><div id="sGrid" class="bgrid"></div>
-  <div id="sGo" class="two2 bgo" hidden><button id="sOpen" class="btn" type="button">Change it</button><button id="sWear" class="btn pri" type="button">Wear this</button></div>
+  <div id="sLook" class="slook"></div><button id="sShow" class="link" type="button">Show it on a mannequin</button><div id="sOwnBox"><b class="wh">Add from your wardrobe</b><p id="sOwnSay" class="msg"></p><div id="sOwn" class="ownrow"></div><div id="sSwapBox"><b class="wh">Or swap one</b><p class="msg">Pieces you own that would work better than what is there now.</p><div id="sSwap" class="ownrow"></div></div></div><div id="sBuyBox"><b class="wh">Worth buying for it</b><p id="sSay" class="bline"></p><div id="sGrid" class="bgrid"></div></div>
+  <div id="sGo" class="two2 bgo" hidden><button id="sOpen" class="btn" type="button">Change it</button><button id="sWear" class="btn pri" type="button">Wear this</button><button id="sUse" class="btn pri" type="button">Use this outfit</button></div>
 </dialog>
 <dialog id="mdlg" class="sheet" aria-labelledby="mTitle">
   <div class="shead"><button id="mX" class="link" type="button">Close</button><h2 id="mTitle">Your outfit</h2><button id="mClear" class="link end" type="button">Start over</button></div>
@@ -3098,7 +3098,7 @@ function buyHad() { return wanted().find(function (z) { return z.kind === bs.kin
 $("bSave").addEventListener("click", function () { var h = buyHad(); if (h) { delMany("looks", [h.id]); $("bdlg").close(); if ($("sdlg").open) $("sdlg").close(); setView("wardrobe"); toast("Nice. Add a photo of it, and it joins your outfits."); openItem(null); } else { buyMark("want"); toast("Saved in Discover, under Shopping list."); $("bdlg").close(); } });
 $("bNo").addEventListener("click", function () { var h = buyHad(); if (h) { delMany("looks", [h.id]); toast("Taken off the list."); } else { buyMark("nobuy"); toast("Got it. You'll see less like this."); } $("bdlg").close(); if ($("sdlg").open) paintSug(); });
 
-/* "What do you suggest?" on an outfit */
+/* Two questions about an outfit: "Add from my wardrobe" (mode own) and "What to buy for it" (mode buy). An outfit to try shows both. */
 /* pieces you own that would make this outfit better, one per free place */
 function ownFor(l, c) {
   var m = matcher(c), now = scoreLook(l, c, m), out = []; m.habit = false; now = scoreLook(l, c, m);
@@ -3107,24 +3107,43 @@ function ownFor(l, c) {
     choices(s, c).forEach(function (i) { if (Object.keys(l).some(function (z) { return l[z] === i.id; })) return; var t = Object.assign({}, l); t[s] = i.id; if (clashIn(t, m) || misfit(t, m.by)) return; var g = scoreLook(t, c, m) - now; if (g > .5 && (!best || g > best.g)) best = { s: s, i: i, g: g }; }); if (best) out.push(best);
   }); return out.sort(function (a, b) { return b.g - a.g; }).slice(0, 5);
 }
-function sugOpen(ids, c, tryId) { ss = { ids: live(ids), c: c, id: tryId || "", add: {} }; if (tryId) ss.own = ownFor(ss.ids, c); paintSug(); if (!$("sdlg").open) $("sdlg").showModal(); $("sdlg").scrollTop = 0; }
+/* pieces you own that would do better than one already in the outfit */
+function swapFor(l, c) {
+  var m = matcher(c), out = [], now; m.habit = false; now = scoreLook(l, c, m);
+  Object.keys(l).forEach(function (s) {
+    if (s === "base" || !m.by[l[s]]) return; var best = null;
+    choices(s, c).forEach(function (i) { if (Object.keys(l).some(function (z) { return l[z] === i.id; })) return; var t = Object.assign({}, l); t[s] = i.id; if (clashIn(t, m) || misfit(t, m.by)) return; var g = scoreLook(t, c, m) - now; if (g > 2 && (!best || g > best.g)) best = { s: s, i: i, g: g }; }); if (best) out.push(best);
+  }); return out.sort(function (a, b) { return b.g - a.g; }).slice(0, 3);
+}
+function sugOpen(ids, c, tryId, mode, day) { ss = { ids: live(ids), c: c, id: tryId || "", mode: tryId ? "" : mode, day: day || "", was: live(ids), own: [], swap: [] }; if (ss.mode !== "buy") ss.own = ownFor(ss.ids, c); if (ss.mode === "own") ss.swap = swapFor(ss.ids, c); paintSug(); if (!$("sdlg").open) $("sdlg").showModal(); $("sdlg").scrollTop = 0; }
 function paintSug() {
-  var l = ss.ids; ss.r = buyFor(l, ss.c); setHTML("sLook", '<span class="mini">' + miniLook(l, places(l)) + "</span>"); showPics("sLook");
-  $("sShow").hidden = !onOk(l); $("sTitle").textContent = ss.id ? "Outfit to try" : "What to add"; $("sGo").hidden = !ss.id; $("sOwnBox").hidden = !ss.id;
-  if (ss.id) { $("sOwnSay").textContent = ss.own.length ? "Tap a piece to add it to this outfit. Tap again to take it off." : "Nothing you own would improve it. It's complete."; if (setHTML("sOwn", ss.own.map(function (o) { return '<button type="button" data-s="' + o.s + '"' + pressed(l[o.s] === o.i.id) + '><img alt="" data-i="' + esc(o.i.id) + '">' + esc(calls(o.i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</button>"; }).join(""))) showPics("sOwn"); }
-  $("sSay").textContent = ss.r.length ? "Each of these would lift this outfit more than anything you own." : "This outfit is good as it is. Nothing to buy for it.";
+  var l = ss.ids, own = ss.mode !== "buy", buy = ss.mode !== "own", tile = function (o, extra) { return '<button type="button" data-s="' + o.s + '"' + pressed(l[o.s] === o.i.id) + '><img alt="" data-i="' + esc(o.i.id) + '">' + esc(calls(o.i).replace(/^./, function (z) { return z.toUpperCase(); })) + (extra || "") + "</button>"; };
+  setHTML("sLook", '<span class="mini">' + miniLook(l, places(l)) + "</span>"); showPics("sLook");
+  $("sShow").hidden = !onOk(l); $("sTitle").textContent = ss.id ? "Outfit to try" : own ? "From my wardrobe" : "What to buy"; $("sOwnBox").hidden = !own; $("sBuyBox").hidden = !buy;
+  var moved = !sameLook(l, ss.was); $("sGo").hidden = !ss.id && !(own && moved); $("sOpen").hidden = $("sWear").hidden = !ss.id; $("sUse").hidden = !!ss.id;
+  if (own) {
+    $("sOwnSay").textContent = ss.own.length ? "Tap a piece to add it to this outfit. Tap again to take it off." : "Nothing you own is worth adding. It's complete."; if (setHTML("sOwn", ss.own.map(function (o) { return tile(o); }).join(""))) showPics("sOwn");
+    $("sSwapBox").hidden = !ss.swap.length; if (setHTML("sSwap", ss.swap.map(function (o) { return tile(o, "<small>Instead of your " + esc(calls(itemById(ss.was[o.s]))) + "</small>"); }).join(""))) showPics("sSwap");
+  }
+  if (!buy) return;
+  ss.r = buyFor(l, ss.c); $("sSay").textContent = ss.r.length ? "Each of these would lift this outfit more than anything you own." : "This outfit is good as it is. Nothing to buy for it.";
   setHTML("sGrid", ss.r.map(function (r) { return buyTile(r.x, l[r.s] ? "Instead of your " + calls(itemById(l[r.s])) : r.s === "over" ? "As an extra layer" : "To add"); }).join(""));
 }
 $("sX").addEventListener("click", function () { $("sdlg").close(); });
 $("sOwn").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-s]"), o = b && ss.own.find(function (z) { return z.s === b.dataset.s; }), x = looks.find(function (y) { return y.id === ss.id; }); if (!o || !x) return;
-  ss.ids = Object.assign({}, ss.ids); if (ss.ids[o.s] === o.i.id) delete ss.ids[o.s]; else ss.ids[o.s] = o.i.id; x = clean(x); x.ids = Object.assign({}, ss.ids); put("looks", x); paintSug();
+  var b = e.target.closest("[data-s]"), o = b && ss.own.find(function (z) { return z.s === b.dataset.s; }), x = looks.find(function (y) { return y.id === ss.id; }); if (!o || ss.id && !x) return;
+  ss.ids = Object.assign({}, ss.ids); if (ss.ids[o.s] === o.i.id) delete ss.ids[o.s]; else ss.ids[o.s] = o.i.id; if (!ss.id) { paintSug(); return; } x = clean(x); x.ids = Object.assign({}, ss.ids); put("looks", x); paintSug();
 });
+$("sSwap").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"), o = b && ss.swap.find(function (z) { return z.s === b.dataset.s; }); if (!o) return; ss.ids = Object.assign({}, ss.ids); ss.ids[o.s] = ss.ids[o.s] === o.i.id ? ss.was[o.s] : o.i.id; paintSug(); });
+$("sUse").addEventListener("click", function () { var ids = ss.ids; $("sdlg").close(); if (ss.day) openDay(ss.day); remember(); slotOpen = null; badOpen = false; saveOpen = null; handEdit(function (o) { o.ids = live(ids); }); window.scrollTo({ top: 0, behavior: "smooth" }); });
 function sugUse(go) { remember(); slotOpen = null; badOpen = false; saveOpen = null; $("sdlg").close(); change(function (o) { o.ids = live(ss.ids); o.lock = {}; delete o.sock; delete o.sockU; var x = looks.find(function (y) { return y.id === ss.id; }); if (x && x.sock) { o.sock = x.sock; o.sockU = 1; } }); if (go) window.scrollTo({ top: 0, behavior: "smooth" }); }
 $("sOpen").addEventListener("click", function () { sugUse(true); }); $("sWear").addEventListener("click", function () { sugUse(false); $("lkWear").click(); });
 $("sGrid").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"), r = b && ss.r.find(function (z) { return z.x.kind === b.dataset.k && z.x.cols[0].n === b.dataset.n; }); if (r) buyOpen(b.dataset.k, b.dataset.n, { ids: ss.ids, c: ss.c, s: r.s }); });
-$("lkAsk").addEventListener("click", function () { sugOpen(nowIds(), ctx()); });
-$("lgAsk").addEventListener("click", function () { var w = wears.find(function (z) { return z.id === lgCur; }); if (w) sugOpen(w.ids, { day: w.id, occ: w.occ || "everyday", band: w.band || SEASON[Number(w.id.slice(5, 7)) - 1], wet: false, chill: false }); });
+["Own", "Ask"].forEach(function (k) {
+  var mode = k === "Own" ? "own" : "buy";
+  $("lk" + k).addEventListener("click", function () { sugOpen(nowIds(), ctx(), "", mode); });
+  $("lg" + k).addEventListener("click", function () { var w = wears.find(function (z) { return z.id === lgCur; }); if (w) sugOpen(w.ids, { day: w.id, occ: w.occ || "everyday", band: w.band || SEASON[Number(w.id.slice(5, 7)) - 1], wet: false, chill: false }, "", mode, w.id); });
+});
 
 /* ---------- Show it on: the AI draws an outfit on our white mannequin (worker/, /show) ----------
    Only when you ask for it. Picture 1 is the mannequin with flat colour shapes that mark how far every piece reaches: the AI keeps to those,
