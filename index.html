@@ -982,8 +982,10 @@ var MATS = [["cotton", "Cotton"], ["denim", "Denim"], ["corduroy", "Corduroy"], 
 function kindOf(it) { return KINDS.find(function (k) { return k[0] === it.kind && k[1] === it.type; }); }
 /* "Shorts" when the kind is known, otherwise "Bottom" */
 function whatIs(it) { var k = kindOf(it); return k ? k[2] : typeName(it.type); }
+/* tags that say nothing about some things: a watch isn't warm, and glasses or jewellery have no pattern */
+function uses(o, k) { return k === "warm" ? ["belt", "tie", "acc"].indexOf(o.type) < 0 : k !== "pat" || o.type !== "acc" || !o.kind || ["bag", undefined].indexOf(ACCOF[o.kind]) >= 0; }
 /* the warmth you set, or the usual one for its kind */
-function warmOf(it) { var k = kindOf(it); return it.warm || (k && k[3]) || 0; }
+function warmOf(it) { if (!uses(it, "warm")) return 0; var k = kindOf(it); return it.warm || (k && k[3]) || 0; }
 /* Tags: what the outfit rules will need. k = field on the item, many = several allowed */
 var TAGS = [
   { k: "type", name: "Type", v: TYPES },
@@ -1099,19 +1101,21 @@ function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset cla
 function tagVals(k) { return TAGS.find(function (t) { return t.k === k; }).v; }
 function hasTag(o, t, v) { return t.many ? (o[t.k] || []).indexOf(v) >= 0 : o[t.k] === v; }
 function tagOf(b) { var t = TAGS.find(function (x) { return x.k === b.dataset.k; }); return { t: t, v: t.v[b.dataset.i][0] }; }
-function paintTags(root, objs) { var type = objs.length && objs.every(function (o) { return o.type === objs[0].type; }) && objs[0].type; root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), n = objs.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", !n ? "false" : n === objs.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2]; else if (g.t.on || g.t.k === "mat") b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
-  TAGS.forEach(function (t) { if (t.on) root.querySelector("[data-set=" + t.k + "]").hidden = !objs.length || !objs.every(t.on); });
+function paintTags(root, objs) { var type = objs.length && objs.every(function (o) { return o.type === objs[0].type; }) && objs[0].type; root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), can = objs.filter(function (o) { return uses(o, g.t.k); }), n = can.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", !n ? "false" : n === can.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2]; else if (g.t.on || g.t.k === "mat") b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
+  TAGS.forEach(function (t) { if (t.on) root.querySelector("[data-set=" + t.k + "]").hidden = !objs.length || !objs.every(t.on); else if (t.k === "warm" || t.k === "pat") root.querySelector("[data-set=" + t.k + "]").hidden = objs.length > 0 && !objs.some(function (o) { return uses(o, t.k); }); });
   root.querySelector("[data-set=kind]").hidden = !type; }
 /* one tap sets the tag on all of them; a second tap takes it off again (a type can only be changed) */
 function setTag(objs, t, v) {
+  objs = objs.filter(function (o) { return uses(o, t.k); }); if (!objs.length) return; /* with several selected, only the ones it means something for */
   var all = objs.every(function (o) { return hasTag(o, t, v); }); if (all && t.k === "type") return;
   objs.forEach(function (o) {
     if (t.many) { var l = (o[t.k] || []).filter(function (x) { return x !== v; }); if (!all) l.push(v); if (l.length) o[t.k] = l; else delete o[t.k]; }
     else if (all) delete o[t.k]; else o[t.k] = v;
     if (t.k === "type" && o.kind && !kindOf(o)) delete o.kind; if ((t.k === "type" || t.k === "kind") && o.mat && !matOk(o, o.mat)) delete o.mat;
+    if (t.k === "type" || t.k === "kind") ["warm", "pat"].forEach(function (k) { if (!uses(o, k)) delete o[k]; });
   });
 }
-function missing(it) { return ["type", "occ", "warm"].filter(function (k) { return k === "warm" ? !warmOf(it) && ["belt", "tie", "acc"].indexOf(it.type) < 0 : k === "type" ? !it.type : !(it[k] || []).length; }); }
+function missing(it) { return ["type", "occ", "warm"].filter(function (k) { return k === "warm" ? !warmOf(it) && uses(it, "warm") : k === "type" ? !it.type : !(it[k] || []).length; }); }
 
 /* Filter and select */
 var wdF = "all", wdRest = false, wdOnly = "", sel = null, filterHTML = "";
@@ -1746,7 +1750,7 @@ $("edTags").addEventListener("click", function (e) {
 var LASTK = ["occ", "sty", "warm"];
 function fillLast() {
   var a = lsGet("fx-last", {}), l = a[ed.type + "/" + ed.tags.kind] || a[ed.type], own = !!a[ed.type + "/" + ed.tags.kind];
-  LASTK.forEach(function (k) { if (l && l[k] != null && (k !== "warm" || own || !warmOf({ type: ed.type, kind: ed.tags.kind }))) ed.tags[k] = clean(l[k]); else delete ed.tags[k]; });
+  LASTK.forEach(function (k) { if (l && l[k] != null && uses(ed.tags, k) && (k !== "warm" || own || !warmOf({ type: ed.type, kind: ed.tags.kind }))) ed.tags[k] = clean(l[k]); else delete ed.tags[k]; });
   ed.filled = !!l && LASTK.some(function (k) { return l[k] != null; }) && (own && kindOf(ed.tags) ? kindOf(ed.tags)[4] || kindOf(ed.tags)[2] : true);
 }
 /* what the kind already says: shorts are light, jeans are denim */
@@ -1758,7 +1762,7 @@ function keepLast(it) { var a = lsGet("fx-last", {}), o = {}; LASTK.forEach(func
 $("saveItem").addEventListener("click", function () {
   var me = ed, it = me.it ? clean(itemById(me.it.id) || me.it) : { id: newId(), addedAt: Date.now() }; $("saveItem").disabled = true;
   it.type = me.type; var br = brandIn(); if (br) it.brand = br; else delete it.brand; if (me.name) it.name = me.name; else delete it.name; if (me.sig && !me.it) it.sig = me.sig;
-  ["kind", "occ", "sty", "warm", "mat", "pat"].concat(ONSETS, "often").forEach(function (k) { if (me.tags[k] == null) delete it[k]; else it[k] = me.tags[k]; });
+  ["kind", "occ", "sty", "warm", "mat", "pat"].concat(ONSETS, "often").forEach(function (k) { if (me.tags[k] == null || !uses(me.tags, k)) delete it[k]; else it[k] = me.tags[k]; });
   if (me.cols) it.cols = me.cols; if (me.colFix) it.colFix = true; else delete it.colFix;
   var now = Date.now(), oldTidy = !!it.tv, job = Promise.resolve();
   if (me.dirty && me.mask) job = shrink(900).then(function (b) { it.pv = now; return phSet({ id: it.id, pv: now, blob: b, up: false }); });
@@ -1868,7 +1872,7 @@ $("colFld").addEventListener("click", function (e) {
 var ASK = { kind: "What is it?", col: "Which colours are in it?", mat: "What is it made of?", pat: "Does it have a pattern?", occ: "Where do you wear it?", warm: "How warm is it?", sty: "What style is it?", shape: "How does it fit?" };
 function names(k, v) { return tagVals(k).filter(function (x) { return v.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }); }
 function andList(a) { return a.map(function (x, i) { return i ? x.toLowerCase() : x; }).join(", ").replace(/, ([^,]*)$/, " and $1"); }
-function needs() { var t = ed.tags; return { kind: !ed.type, occ: !(t.occ || []).length, warm: !warmOf(t) && ["belt", "tie", "acc"].indexOf(ed.type) < 0 }; }
+function needs() { var t = ed.tags; return { kind: !ed.type, occ: !(t.occ || []).length, warm: !warmOf(t) && uses(ed.tags, "warm") }; }
 /* behind the photo: the soft colour its type has in the wardrobe */
 function paintBack() { var st = document.querySelector(".stage"), t = ed && ed.src && ed.mask && ed.type; st.classList.toggle("soft", !!t); if (t) st.dataset.t = t; else delete st.dataset.t; }
 function paintTiles() {
@@ -1879,8 +1883,8 @@ function paintTiles() {
   var many = function (k) { return (t[k] || []).map(function (v) { return tagArt(k, v); }).join(""); };
   setHTML("tiles", tile("kind", "What is it", ed.type && (kindOf(t) ? tagArt("kind", t.kind) : tagArt("type", ed.type)), ed.type && whatIs(t)) +
     tile("col", "Colours", cols.length && '<i class="cmix" style="background:linear-gradient(90deg,' + strip + ')"></i>', colText({ cols: cols })) +
-    tile("mat", "Material", t.mat && tagArt("mat", t.mat), names("mat", [t.mat])[0] || "") + tile("pat", "Pattern", t.pat && tagArt("pat", t.pat), names("pat", [t.pat])[0] || "") + tile("occ", "Good for", many("occ"), andList(names("occ", t.occ || []))) +
-    tile("warm", "Warmth", w && tagArt("warm", w), names("warm", [w])[0] || "") + tile("sty", "Style", many("sty"), andList(names("sty", t.sty || []))) +
+    tile("mat", "Material", t.mat && tagArt("mat", t.mat), names("mat", [t.mat])[0] || "") + (uses(t, "pat") ? tile("pat", "Pattern", t.pat && tagArt("pat", t.pat), names("pat", [t.pat])[0] || "") : "") + tile("occ", "Good for", many("occ"), andList(names("occ", t.occ || []))) +
+    (uses(t, "warm") ? tile("warm", "Warmth", w && tagArt("warm", w), names("warm", [w])[0] || "") : "") + tile("sty", "Style", many("sty"), andList(names("sty", t.sty || []))) +
     (function (l) { if (!l.length) return ""; var set = l.filter(function (y) { return t[y.k]; }); return tile("shape", "How it fits", set.length && tagArt(set[0].k, t[set[0].k]) + (set[1] ? tagArt(set[1].k, t[set[1].k]) : ""), andList(set.map(function (y) { return names(y.k, [t[y.k]])[0]; }))); })(TAGS.filter(function (y) { return y.on && y.on(t); })) +
     '<button type="button" class="tile2 star" data-often="1" aria-pressed="' + !!t.often + '">' + iconSVG("star") + "<b>" + (t.often ? "You wear this a lot" : "I wear this a lot") + "</b></button>");
 }
