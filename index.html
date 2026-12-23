@@ -408,6 +408,10 @@ main { overflow-x: clip; }
 .steam::after, .opic.busy::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); pointer-events: none; animation: steam 1.9s ease-in-out infinite; } [data-theme=dark] .steam::after { opacity: .45; }
 @keyframes steam { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
 @media (prefers-reduced-motion: reduce) { .steam::after, .opic.busy::after { display: none; } .sdot svg { transition: none; } }
+.logo { display: block; background: #F2C9C4; } .logo .th, #g-logo .th { fill: none; stroke: #E4574B; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; } .nd path { fill: #1F2028; } .nd rect { fill: #FBF3E6; }
+.mark { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 34px 0 14px; } .mark svg { width: 68px; height: 68px; border-radius: 16px; } .mark b { font: 400 46px/1 var(--poster); letter-spacing: -.3px; text-transform: uppercase; }
+#hello { display: none; } #hello.on { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #F2C9C4; animation: helloOut .3s 1.15s ease-in both; } #hello svg { width: min(70vw, 300px); }
+#hello .th { stroke-dasharray: 1 2; animation: sew .55s ease-in-out both; } #hello .t2 { animation: sew .4s .5s ease-out both; } #hello .nd { animation: helloIn .15s .8s both; } @keyframes sew { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } } @keyframes helloIn { from { opacity: 0; } } @keyframes helloOut { to { opacity: 0; visibility: hidden; } }
 @media (max-width: 370px) { .head h1 { font-size: 70px; } .chips.occ4 button { font-size: 14.5px; } .tabs button { font-size: 19px; } }
 .sec .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .sec .row .btn { min-height: 48px; padding: 0 8px; } .setl { margin-bottom: 0; } .body2 label > span { display: grid; grid-template-columns: 1fr 22px; }
 .addday { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; } .bshops { display: grid; grid-template-columns: repeat(3, 1fr); } .bshops b { grid-column: 1 / -1; } .bshops a { justify-content: center; padding: 0 4px; font-size: 14.5px; text-align: center; line-height: 1.15; }
@@ -434,7 +438,14 @@ main { overflow-x: clip; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<div id="hello" aria-hidden="true"><svg class="logo" viewBox="0 0 1024 1024"><g transform="translate(480 505) scale(.93) translate(-512 -512)"><path class="th" pathLength="1" d="M700 250C660 130 500 150 492 330L476 760C466 900 330 910 300 800"/><path class="th t2" pathLength="1" d="M330 480C450 520 560 440 650 480C720 510 740 560 770 610"/><g class="nd" transform="translate(770 610) rotate(-30)"><path d="M-24 0A24 24 0 0 1 24 0L8 290L0 330L-8 290Z"/><rect x="-8" y="-6" width="16" height="70" rx="8"/></g></g></svg></div>
+<script>
+/* the logo sews itself while the app loads: once per window, not after a reload, not with reduced motion; a tap skips it */
+(function () { var h = document.getElementById("hello"), seen; try { seen = sessionStorage.getItem("fx-hello"); sessionStorage.setItem("fx-hello", "1"); } catch (e) { seen = 1; }
+  if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) { h.remove(); return; }
+  var end = function () { h.remove(); }; h.className = "on"; h.addEventListener("pointerdown", end); setTimeout(end, 1500); })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g-logo" viewBox="0 0 1024 1024"><g transform="translate(480 505) scale(.93) translate(-512 -512)"><path class="th" pathLength="1" d="M700 250C660 130 500 150 492 330L476 760C466 900 330 910 300 800"/><path class="th t2" pathLength="1" d="M330 480C450 520 560 440 650 480C720 510 740 560 770 610"/><g class="nd" transform="translate(770 610) rotate(-30)"><path d="M-24 0A24 24 0 0 1 24 0L8 290L0 330L-8 290Z"/><rect x="-8" y="-6" width="16" height="70" rx="8"/></g></g></symbol>
   <symbol id="g-shirt" viewBox="0 0 100 100"><path d="M30 14 L42 8 L50 18 L58 8 L70 14 L90 44 L80 50 L70 34 L70 92 L30 92 L30 34 L20 50 L10 44 Z"/></symbol>
   <symbol id="g-tee" viewBox="0 0 100 100"><path d="M30 14 L42 10 Q50 17 58 10 L70 14 L88 30 L78 41 L70 35 L70 90 L30 90 L30 35 L22 41 L12 30 Z"/></symbol>
   <symbol id="g-jacket" viewBox="0 0 100 100"><path d="M28 12 L42 8 L50 30 L58 8 L72 12 L90 30 L92 86 L80 86 L76 40 L74 94 L26 94 L24 40 L20 86 L8 86 L10 30 Z"/></symbol>
@@ -557,6 +568,7 @@ main { overflow-x: clip; }
     <div class="row"><button id="bkDown" class="btn" type="button">Download backup</button><input id="bkFile" type="file" accept=".json,application/json" class="sr"><label class="btn" for="bkFile">Restore a backup</label></div>
     <p id="bkMsg" class="msg" role="status"></p>
   </div></details>
+  <div class="mark" role="img" aria-label="Fitbox"><svg class="logo" viewBox="0 0 1024 1024"><use href="#g-logo"/></svg><b aria-hidden="true">Fitbox</b></div>
 </section>
 </main>
 
