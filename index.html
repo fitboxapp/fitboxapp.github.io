@@ -449,6 +449,11 @@ main { overflow-x: clip; }
 #sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } .mks.wone { grid-template-columns: auto; justify-content: start; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
 .osay { margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--muted); } .osay[hidden] { display: none; } #saveBox .savew { margin: 14px 0 6px; } #saveGo { margin: 0; } #mBar[hidden], #mWhere[hidden] { display: none; } #swapBox, #badBox, #saveBox, #whereBox, #addPc { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 70px); } #lkOn:has(#saveBox:not([hidden]), #badBox:not([hidden])) .shuf { margin-bottom: 0 !important; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
+/* weather behind the clothes */
+#lkOn { isolation: isolate; } .skyw { position: relative; z-index: -1; height: 0; margin: -10px -20px 0; } #sky { position: absolute; inset: 0 0 auto; top: -56px; height: calc(min(var(--fit, calc(100svh - 318px)), 106vw) + 40px); overflow: hidden; pointer-events: none; container-type: size; -webkit-mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); }
+#sky .dr { position: absolute; top: -40px; width: 9px; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: var(--w-top); opacity: .7; animation: drip 1.6s cubic-bezier(.35,.1,.8,.75) 6 both; will-change: transform; } @keyframes drip { to { transform: translateY(calc(100cqh + 80px)); } }
+#sky .lf { position: absolute; left: -40px; width: 30px; height: 30px; opacity: .85; animation: blow 4s cubic-bezier(.35,.1,.6,.9) 3 both; will-change: transform; } #sky .lf svg { width: 100%; height: 100%; fill: var(--w-bottom); animation: flap 1.2s ease-in-out infinite alternate; } @keyframes blow { 35% { transform: translate(38cqw, 34px); } 65% { transform: translate(70cqw, -26px); } to { transform: translate(calc(100cqw + 80px), 22px); } } @keyframes flap { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
+@media (prefers-reduced-motion: reduce) { #sky { display: none; } }
 </style>
 </head>
 <body>
@@ -489,6 +494,7 @@ main { overflow-x: clip; }
     <div id="daySeg" class="toptabs tline" role="group" aria-label="Day"></div>
     <div class="hero"><span id="dayWord" aria-hidden="true"></span><div class="side"><span id="dayDate"></span><button id="wxPill" class="pill" type="button" aria-expanded="false" aria-controls="wxBands"></button><div id="wxBands" role="group" aria-label="Dress for" hidden></div><div class="mkday"><button id="lkWear" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><span id="lkWearT">Wear this</span></button><button id="lkSave" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span id="lkSaveT">Save</span></button><button id="lkBad" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></svg><span>Not this</span></button></div></div></div>
     <div id="wxNews" class="news" role="status" hidden><p id="wxNewsTxt"></p><button id="wxFix" class="btn sm" type="button">Swap what doesn't fit</button></div>
+    <div class="skyw" aria-hidden="true"><div id="sky" hidden></div></div>
     <div id="board" class="board"></div>
     <div class="shuf"><div class="wrow"><button id="lkBack" class="btn arr" type="button" aria-label="Previous look" title="Previous look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lkGo" class="word" type="button" aria-label="Shuffle"><span>S</span><span>h</span><span>u</span><span>f</span><span>f</span><span>l</span><span>e</span></button><button id="lkFree" class="word" type="button" aria-label="Change today's outfit" hidden><span>C</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span></button><button id="lkFwd" class="btn arr" type="button" aria-label="Next look" title="Next look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div></div>
     <div id="saveBox" class="news" hidden><p>Where does this outfit fit?</p><div id="saveOcc" class="chips even" role="group" aria-label="Occasions"></div><p class="savew">Save it in</p><div id="saveGo" class="two2 wfl" role="group" aria-label="Where to save it"><button type="button" class="btn" data-w="fav"><b>My outfits</b><small>I like it</small></button><button type="button" class="btn" data-w="try"><b>To try</b><small>Not sure yet</small></button></div><button id="saveNo" class="link" type="button" hidden>Remove it</button></div>
@@ -2589,7 +2595,7 @@ function rankFor(slot, l, c) {
 }
 
 /* ---------- Weather: Holon, from Open-Meteo (free, no key). Kept on the device so it works offline ---------- */
-var FC_URL = "https://api.open-meteo.com/v1/forecast?latitude=32.01&longitude=34.78&hourly=temperature_2m,apparent_temperature,precipitation_probability&timezone=Asia%2FJerusalem&forecast_days=3";
+var FC_URL = "https://api.open-meteo.com/v1/forecast?latitude=32.01&longitude=34.78&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m,wind_gusts_10m&timezone=Asia%2FJerusalem&forecast_days=3";
 var fc = lsGet("fx-fc", null), fcBusy = false, fcTried = 0;
 var SEASON = ["cold", "cold", "cool", "warm", "warm", "hot", "hot", "hot", "hot", "warm", "cool", "cool"];
 /* cold goes by the real temperature in the colder half of the day (morning and evening), the rest by how it feels on average */
@@ -2597,10 +2603,10 @@ function bandOf(x) { return x.f >= 25 ? "hot" : x.f >= 19 ? "warm" : (x.c == nul
 function readForecast(j) { /* one line a day, from 7 in the morning to 11 at night */
   var h = j.hourly, days = {};
   h.time.forEach(function (t, i) {
-    var d = t.slice(0, 10), hr = Number(t.slice(11, 13)), T = h.temperature_2m[i], F = h.apparent_temperature[i], R = (h.precipitation_probability || [])[i] || 0; if (hr < 7 || hr > 22 || T == null) return;
-    var x = days[d] = days[d] || { lo: 99, hi: -99, f: 0, n: 0, wet: null, t: [] }; x.t.push(T); x.lo = Math.min(x.lo, T); x.hi = Math.max(x.hi, T); x.f += F == null ? T : F; x.n++; if (R >= 50 && x.wet == null) x.wet = hr;
+    var d = t.slice(0, 10), hr = Number(t.slice(11, 13)), T = h.temperature_2m[i], F = h.apparent_temperature[i], R = (h.precipitation_probability || [])[i] || 0, W = Math.max((h.wind_speed_10m || [])[i] || 0, ((h.wind_gusts_10m || [])[i] || 0) / 1.6); if (hr < 7 || hr > 22 || T == null) return;
+    var x = days[d] = days[d] || { lo: 99, hi: -99, f: 0, n: 0, wet: null, w: 0, t: [] }; x.w = Math.max(x.w, W); x.t.push(T); x.lo = Math.min(x.lo, T); x.hi = Math.max(x.hi, T); x.f += F == null ? T : F; x.n++; if (R >= 50 && x.wet == null) x.wet = hr;
   });
-  Object.keys(days).forEach(function (d) { var x = days[d]; if (x.n < 8) { delete days[d]; return; } var half = x.t.sort(function (a, b) { return a - b; }).slice(0, Math.ceil(x.n / 2)); days[d] = { c: Math.round(half.reduce(function (a, b) { return a + b; }, 0) / half.length * 10) / 10, lo: Math.round(x.lo), hi: Math.round(x.hi), f: Math.round(x.f / x.n * 10) / 10, wet: x.wet }; });
+  Object.keys(days).forEach(function (d) { var x = days[d]; if (x.n < 8) { delete days[d]; return; } var half = x.t.sort(function (a, b) { return a - b; }).slice(0, Math.ceil(x.n / 2)); days[d] = { c: Math.round(half.reduce(function (a, b) { return a + b; }, 0) / half.length * 10) / 10, lo: Math.round(x.lo), hi: Math.round(x.hi), f: Math.round(x.f / x.n * 10) / 10, wet: x.wet, wind: Math.round(x.w) }; });
   return days;
 }
 function getForecast() {
@@ -3052,7 +3058,7 @@ function renderOutfit() {
       [['data-m="swap"', "Swap", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"], ['data-l="' + s + '"' + pressed(lock[s]), lock[s] ? "Kept. Tap to let go" : "Keep", "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0" + (lock[s] ? "v3" : "")], ['data-m="edit"', "Edit details", "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"], ['data-m="off"', "Take it off", "M6 6l12 12M18 6L6 18"]].filter(function (x) { return !shut || x[0].indexOf("edit") > 0; }).map(function (x) { return "<button type=\"button\" " + x[0] + ' title="' + x[1] + '" aria-label="' + x[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg></button>'; }).join("") + "</div>" : !lock[s] ? "" : '<button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(slotName(s).toLowerCase()) + '" style="left:' + Math.min(99, p[0] + p[2]) + "%;top:" + Math.max(3, p[1] + 2) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>');
   }).join("");
   var sock = paintSocks(ids, c); if (sock) { var q = pos.socks; html += '<button type="button" class="pc sk" style="left:' + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + "%;z-index:" + q[5] + ";transform:rotate(" + q[4] + 'deg)" aria-label="' + sock.n + (sock.tights ? ' tights' : ' socks') + '. Other colours">' + legSVG(sock.n, sock) + "</button>"; }
-  setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); }); menuUp();
+  setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); }); menuUp(); fxSky(c, ids);
   var add = needOf(ids).concat(EXTRA).filter(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); });
   if (add.indexOf(slotOpen) >= 0) addOpen = true; $("lkAdd").hidden = shut || !add.length; $("lkAdd").setAttribute("aria-expanded", String(addOpen)); $("addPc").hidden = shut || !add.length || !addOpen; $("occChips").hidden = $("lkGo").hidden = $("lkBad").hidden = shut; $("lkFree").hidden = !shut; $("wxPill").disabled = shut; setHTML("addPc", add.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(slotOpen === s) + ">+ " + slotName(s) + "</button>"; }).join(""));
   $("swapBox").hidden = shut || !slotOpen;
@@ -3106,7 +3112,7 @@ $("board").addEventListener("click", function (e) {
       var hit = document.elementsFromPoint(e.clientX, e.clientY).map(function (x) { return x.closest("#board .pc[data-s]"); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).find(function (x) { return clothAt(x, e.clientX, e.clientY); });
       if (hit) b = hit; else if (slotOpen) { slotOpen = null; renderAll(); return; }
     }
-    slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll();
+    slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); if (slotOpen) fxHang(slotOpen);
   }
 });
 var addOpen = false; $("lkAdd").addEventListener("click", function () { addOpen = !addOpen; slotOpen = null; badOpen = false; saveOpen = null; renderAll(); if (addOpen) bring("addPc"); });
@@ -3193,28 +3199,31 @@ $("helpBtn").addEventListener("click", function () { helpOpen(view); }); $("lkSt
 /* ---------- Movement ----------
    Only decoration: the change itself is already done and saved when these start, so they never hold up a tap. Off when the device asks for less motion. */
 var fxNew = [];
+/* five small ones, each with its own switch: 0 turns it off, nothing else has to change */
+var FX = { hang: 1, fold: 1, toss: 1, sky: 1, wave: 1 };
 function fxOff() { return !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches; }
 function fxGo(e, frames, ms, wait, ease) { return e.animate(frames, { duration: ms, delay: wait || 0, easing: ease || "ease-out", fill: "backwards" }); }
 function fxLayer() { var l = $("fxl"); if (!l) { l = document.createElement("div"); l.id = "fxl"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); } return l; }
 function fxPieces() { var o = {}; $("board").querySelectorAll(".pc:not(.none)").forEach(function (e) { var g = e.querySelector("img"); o[e.dataset.s || "socks"] = { e: e, id: g ? g.dataset.i : e.getAttribute("aria-label") }; }); return o; }
 /* does the change, then moves only what is different. how: deal, swing or drop; way -1 = from the left */
 function fxDo(how, change, way) {
-  if (fxOff() || view !== "outfit") return change(); var was = fxPieces(), box = $("board").getBoundingClientRect(); change(); if (view !== "outfit") return;
-  var now = fxPieces(), w = Math.min(box.width * 1.15, 620) * (way || 1), out = Object.keys(was).filter(function (s) { return !now[s] || now[s].id !== was[s].id; }), n = 0;
+  if (fxOff() || view !== "outfit") return change(); var was = fxPieces(), box = $("board").getBoundingClientRect(), toss = how === "toss" && FX.toss; change(); if (view !== "outfit") return; if (how === "toss") how = "deal";
+  var now = fxPieces(), w = Math.min(box.width * 1.15, 620) * (way || 1), out = Object.keys(was).filter(function (s) { return toss ? !was[s].e.isConnected : !now[s] || now[s].id !== was[s].id; }), n = 0; toss = toss && out.length > 0;
   if (out.length) {
     var c = document.createElement("div"), last = 0; c.className = "board"; c.style.cssText = "left:" + box.left + "px;top:" + box.top + "px;width:" + box.width + "px;height:" + box.height + "px"; fxLayer().appendChild(c);
     out.forEach(function (s, i) {
       var e = was[s].e; if (e.isConnected) return; e.classList.remove("on"); c.appendChild(e);
-      if (how === "drop") fxGo(e, [{}, { translate: "8px -16px", rotate: "-6deg", offset: .25, easing: "ease-in" }, { translate: "36px " + (innerHeight - box.top + 40) + "px", rotate: "50deg" }], 560).onfinish = function () { e.remove(); };
+      if (toss) fxGo(e, [{}, fxMid(e, box, .42, i % 2 ? 28 : -34), fxMid(e, box, .3, i % 2 ? 75 : -80)], 330, i * 5, "ease-in").effect.updateTiming({ fill: "both" });
+      else if (how === "drop") fxGo(e, [{}, { translate: "8px -16px", rotate: "-6deg", offset: .25, easing: "ease-in" }, { translate: "36px " + (innerHeight - box.top + 40) + "px", rotate: "50deg" }], 560).onfinish = function () { e.remove(); };
       else if (how === "swing") fxGo(e, [{}, { translate: w * .5 + "px 10px", rotate: "22deg", opacity: 0 }], 230, 0, "ease-in").onfinish = function () { e.remove(); };
       else fxGo(e, [{}, { translate: -w + "px " + (i * 12 - 20) + "px", rotate: -20 * (way || 1) + "deg", opacity: 0 }], 240, i * 25, "ease-in").onfinish = function () { e.remove(); };
     });
-    setTimeout(function () { c.remove(); }, 900);
+    if (toss) fxBall(c); setTimeout(function () { c.remove(); }, toss ? 1500 : 900);
   }
   Object.keys(now).forEach(function (s, i) {
-    var e = now[s].e; if (was[s] && was[s].id === now[s].id) { if (how === "drop") fxGo(e, [{}, { translate: "-5px", rotate: "-2.5deg" }, {}], 360, 120 + i * 40, "ease-in-out"); return; }
+    var e = now[s].e; if (!toss && was[s] && was[s].id === now[s].id) { if (how === "drop") fxGo(e, [{}, { translate: "-5px", rotate: "-2.5deg" }, {}], 360, 120 + i * 40, "ease-in-out"); return; }
     if (how === "swing") { e.style.transformOrigin = "50% 0"; fxGo(e, [{ translate: "0 -120px", rotate: "14deg", opacity: 0 }, { rotate: "-9deg", opacity: 1, offset: .45 }, { rotate: "5deg", offset: .68 }, { rotate: "-2deg", offset: .86 }, {}], 660, 90); }
-    else if (how === "deal") fxGo(e, [{ translate: w + "px -50px", rotate: 24 * (way || 1) + "deg", opacity: 0 }, { opacity: 1, offset: .3 }, {}], 430, 150 + n++ * 55, "cubic-bezier(.3,1.3,.5,1)");
+    else if (how === "deal") fxGo(e, [{ translate: w + "px -50px", rotate: 24 * (way || 1) + "deg", opacity: 0 }, { opacity: 1, offset: .3 }, {}], 430, (toss ? 820 : 150) + n++ * 55, "cubic-bezier(.3,1.3,.5,1)");
   });
 }
 /* the clothes stay where they are: they settle with one bounce and get a tick stamped on them */
@@ -3232,6 +3241,50 @@ function fxLand() {
     [t.previousElementSibling, t.nextElementSibling].forEach(function (o, k) { var q = o && hits.indexOf(o) < 0 && o.querySelector(".pic"); if (!q) return; q.style.transformOrigin = "50% 0"; var a = k ? -6 : 6; fxGo(q, [{}, { rotate: a + "deg" }, { rotate: -a / 2 + "deg" }, {}], 620, 260 + i * 70, "ease-in-out"); });
   });
 }
+/* turns around the top edge, like on a hanger, without moving the piece's own turning point */
+function fxTurn(h, d) { var a = d * Math.PI / 180; return { rotate: d + "deg", translate: -Math.sin(a) * h / 2 + "px " + (Math.cos(a) - 1) * h / 2 + "px" }; }
+function fxAt(o, k) { return Object.assign({ offset: k }, o); }
+/* a tapped piece swings on its hanger */
+function fxHang(s) {
+  var e = FX.hang && !fxOff() && $("board").querySelector('.pc[data-s="' + s + '"]:not(.none)'); if (!e) return; var h = e.offsetHeight, a = Math.min(11, 1500 / (h + 40) + 3);
+  fxGo(e, [{}, fxAt(fxTurn(h, a), .14), fxAt(fxTurn(h, -a * .72), .36), fxAt(fxTurn(h, a * .44), .56), fxAt(fxTurn(h, -a * .22), .74), fxAt(fxTurn(h, a * .09), .88), {}], 1050, 0, "ease-in-out");
+}
+/* a piece on its way to the middle of the outfit */
+function fxMid(e, box, k, turn) { var v = function (p) { return parseFloat(e.style[p]) / 100; }; return { translate: (.5 - v("left") - v("width") / 2) * box.width + "px " + (.46 - v("top") - v("height") / 2) * box.height + "px", scale: String(k), rotate: (turn || 0) + "deg" }; }
+/* saved: the outfit folds up and drops into the Wardrobe tab, which bounces */
+function fxFold() {
+  if (!FX.fold || fxOff() || view !== "outfit") return; var b = $("board"), box = b.getBoundingClientRect(), tab = document.querySelector('.tabs [data-tab="wardrobe"]'), t = tab.getBoundingClientRect(), c = document.createElement("div"), n = 0;
+  c.className = "board"; c.style.cssText = "left:" + box.left + "px;top:" + box.top + "px;width:" + box.width + "px;height:" + box.height + "px;transform-origin:50% 46%";
+  b.querySelectorAll(".pc:not(.none)").forEach(function (e) { var k = e.cloneNode(true); k.classList.remove("on"); k.removeAttribute("data-s"); c.appendChild(k); e.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 900 }); }); fxLayer().appendChild(c);
+  Array.prototype.forEach.call(c.children, function (e) { e.animate([{}, fxMid(e, box, .62, n++ % 2 ? 5 : -5)], { duration: 330, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }); });
+  var dx = t.left + t.width / 2 - box.left - box.width / 2, dy = t.top + t.height / 2 - box.top - box.height * .46;
+  c.animate([{}, { offset: .3 }, { scale: "1 .5", offset: .45 }, { scale: ".56 .5", offset: .58 }, { scale: ".5 .45", translate: "0 -26px", offset: .68, easing: "cubic-bezier(.5,0,.9,.6)" }, { scale: ".12 .11", translate: dx + "px " + dy + "px" }], { duration: 1050, easing: "ease-in-out", fill: "both" }).onfinish = function () {
+    c.remove(); tab.animate([{}, { scale: "1.22 .74", offset: .16 }, { scale: ".9 1.2", translate: "0 -11px", offset: .42 }, { scale: "1.08 .92", translate: "0 0", offset: .68 }, {}], { duration: 520, easing: "ease-in-out" });
+  };
+}
+/* not this: what is crumpled up is tossed off the screen in a curve */
+function fxBall(c) {
+  var w = c.offsetWidth; c.style.transformOrigin = "50% 46%";
+  c.animate([{}, { offset: .31 }, { scale: ".8 .68", offset: .38 }, { scale: ".7 .8", rotate: "-14deg", offset: .46 }, { scale: ".72", rotate: "-20deg", translate: "-22px 12px", offset: .54, easing: "cubic-bezier(.2,.5,.6,1)" }, { scale: ".66", rotate: "150deg", translate: w * .42 + "px -150px", offset: .76, easing: "cubic-bezier(.4,0,.8,.5)" }, { scale: ".6", rotate: "330deg", translate: innerWidth * .5 + w * .5 + "px 60px" }], { duration: 1150, fill: "both" });
+}
+/* the day's weather behind the clothes: a few drops, or leaves in the wind. A scarf sways along. It plays when the page opens or the day changes, then rests */
+var skyFor = "", WINDY = 30;
+function fxSky(c, ids) {
+  var S = $("sky"), k = c.sky || {}, wet = k.wet != null, wind = (k.wind || 0) >= WINDY, on = FX.sky && !fxOff() && bday >= todayKey() && (wet || wind) && Object.keys(ids).length > 0, key = on ? bday + (wet ? "r" : "") + (wind ? "w" : "") : "", h = "", i;
+  var e = on && wind && $("board").querySelector('.pc[data-s="scarf"]'); if (e && !e._sw) { e._sw = 1; var H = e.offsetHeight; e.animate([{}, fxAt(fxTurn(H, 7), .25), fxAt(fxTurn(H, -3), .55), fxAt(fxTurn(H, 5), .8), {}], { duration: 2600, delay: 900, iterations: 5, easing: "ease-in-out" }); }
+  if (key === skyFor) return; skyFor = key; S.hidden = !on; if (!on) { S.innerHTML = ""; return; }
+  if (wet) for (i = 0; i < 18; i++) h += '<i class="dr" style="left:' + (3 + i * 37 % 95) + "%;height:" + (22 + i * 5 % 14) + "px;animation-duration:" + (1.9 + i * 7 % 5 * .2) + "s;animation-delay:" + (.2 + i * 5 % 18 * .13).toFixed(2) + 's"></i>';
+  if (wind) for (i = 0; i < 9; i++) h += '<i class="lf" style="top:' + (4 + i * 47 % 84) + "%;animation-duration:" + (3 + i * 3 % 4 * .4) + "s;animation-delay:" + (.3 + i * .55).toFixed(1) + 's"><svg viewBox="0 0 24 24" style="animation-duration:' + (1.1 + i % 3 * .25) + 's"><path d="M3 21 Q4 6 21 3 Q20 19 6 18.500Z"/></svg></i>';
+  S.innerHTML = h;
+}
+/* seven days logged in a row: the week's outfits wave. Once for each week and each new day, until Fitbox is opened again */
+var waved = {};
+function fxWave() {
+  if (!FX.wave || fxOff() || view !== "log" || lgHold || document.querySelector("dialog[open]")) return; var t = todayKey(), on = function (d) { var w = wornOn(d); return !!(w && w.ids); }, n = 0, d = on(t) ? t : plusDays(t, -1);
+  while (on(d)) { n++; d = plusDays(d, -1); } var now = n >= 7 && lgWeek === sunOf(t), k = lgWeek + (now ? "/" + n : ""); if (waved[k] || !(now || days7(lgWeek).every(on))) return; waved[k] = 1;
+  var p = $("lgDays").children[lgWeeks.indexOf(lgWeek)]; if (!p) return; p.querySelectorAll(".ot").forEach(function (e, i) { fxGo(e, [{}, { translate: "0 -17px", rotate: "-7deg", opacity: 1, offset: .3 }, { translate: "0 3px", rotate: "5deg", opacity: 1, offset: .6 }, { translate: "0 -4px", rotate: "-2deg", offset: .82 }, {}], 720, i * 95, "ease-in-out"); });
+  if (now && n % 7 === 0 && lsGet("fx-streak", "") !== t) { lsSet("fx-streak", t); toast(n + " days in a row!"); }
+}
 /* a click anywhere else lets go of the piece, so the outfit is in full colour again */
 document.addEventListener("click", function (e) { var was = slotOpen; if (view !== "outfit" || !was || !e.target.closest || e.target.closest(".pc[data-s], .pmenu, .lk, #swapBox, #addPc, #lkAdd, dialog, .tabs")) return; setTimeout(function () { if (slotOpen === was) { slotOpen = null; renderAll(); } }, 0); }, true);
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && view === "outfit" && slotOpen && !document.querySelector("dialog[open]")) { slotOpen = null; renderAll(); } });
@@ -3246,7 +3299,7 @@ function savedMsg(fav) { return fav ? "Saved in My outfits, in your wardrobe." :
 $("saveGo").addEventListener("click", function (e) {
   var b = e.target.closest("[data-w]"); if (!b) return; var ids = nowIds(), h = savedAs(ids), to = saveOpen, c = ctx(), fav = b.dataset.w === "fav", o; saveOpen = null;
   o = Object.assign(h ? clean(h) : { id: newId(), v: "try", ids: ids, band: c.band, at: Date.now() }, { occ: to }, (draft() || wornOn(bday) || {}).sockU ? { sock: (draft() || wornOn(bday)).sock } : {}); if (!fav) { delete o.fav; delete o.liked; } else if (!o.fav) o.fav = Date.now();
-  put("looks", o); lsSet("fx-otab", oTab = b.dataset.w); toast(savedMsg(fav)); renderAll();
+  put("looks", o); lsSet("fx-otab", oTab = b.dataset.w); toast(savedMsg(fav)); renderAll(); fxFold();
 });
 $("saveNo").addEventListener("click", function () { var h = savedAs(nowIds()); saveOpen = null; if (h) tryDrop(h); else renderAll(); });
 ["tryStrip", "favStrip"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-id], [data-x], [data-f]"), x = b && looks.find(function (y) { return y.id === (b.dataset.id || b.dataset.x || b.dataset.f); }); if (x) { if (b.dataset.f) { tryFav(x, true); toast("Moved to My outfits.", function () { tryFav(x, false); }); } else if (b.dataset.x) tryDrop(x); else { if (bday < todayKey()) { goDay(eveningDay()); bdayKeep = false; } sugOpen(x.ids, ctx(), x.id); } } }); });
@@ -3260,12 +3313,12 @@ $("badBox").addEventListener("click", function (e) {
   var b = e.target.closest("[data-w]"); if (!b) return; if (b.dataset.w === "pair") { pairSel = []; renderAll(); bring("badBox"); return; } var c = ctx(); badOpen = false;
   if (view === "log") { lgBad(b.dataset.w); return; }
   put("looks", { id: newId(), v: "bad", why: b.dataset.w, ids: nowIds(), occ: c.occ, band: c.band, at: Date.now() });
-  var d = draft(); if (d) { d = clean(d); d.lock = {}; saveDraft(d); } if (deal(true)) toast("Noted. That look won't come back."); renderAll();
+  var d = draft(); if (d) { d = clean(d); d.lock = {}; saveDraft(d); } fxDo("toss", function () { if (deal(true)) toast("Noted. That look won't come back."); renderAll(); });
 });
 function pairSave(kinds) {
   var ids = view === "log" ? live(wornOn(lgCur).ids) : nowIds(), l = (pairSel || []).map(function (s) { return itemById(ids[s]); }); if (l.length !== 2) return; badOpen = false; pairSel = null;
   var o = { id: newId(), v: "pair", pair: [l[0].id, l[1].id], at: Date.now() }; if (kinds) o.kinds = [l[0].kind, l[1].kind]; put("looks", o); if (view === "log") { lgBad("pair"); toast("Got it. Never together again."); return; }
-  var d = draft(); if (d) { d = clean(d); d.lock = {}; saveDraft(d); } if (deal(true)) toast("Got it. Never together again."); renderAll();
+  var d = draft(); if (d) { d = clean(d); d.lock = {}; saveDraft(d); } fxDo("toss", function () { if (deal(true)) toast("Got it. Never together again."); renderAll(); });
 }
 $("pairOne").addEventListener("click", function () { pairSave(false); }); $("pairAll").addEventListener("click", function () { pairSave(true); });
 /* Settings: take a ruled-out pair back */
@@ -3464,7 +3517,7 @@ function weekShort(k) { var a = new Date(k + "T12:00:00"), e = plusDays(k, 6), b
 function days7(k) { return [0, 1, 2, 3, 4, 5, 6].map(function (n) { return plusDays(k, n); }); }
 /* of a week: the outfit on the same weekday, or the one closest to it */
 function lgSame(L) { var dow = new Date(lgCur + "T12:00:00").getDay(), far = function (w) { return Math.abs(new Date(w.id + "T12:00:00").getDay() - dow); }; return L.sort(function (a, b) { return far(a) - far(b); })[0]; }
-var lgS = null, lgRaf = 0; function lgSoon() { clearTimeout(lgS); lgS = setTimeout(function () { if (lgHold) { lgSoon(); return; } if (view === "log" && lgList.length) lgFill(); }, 520); }
+var lgS = null, lgRaf = 0; function lgSoon() { clearTimeout(lgS); lgS = setTimeout(function () { if (lgHold) { lgSoon(); return; } if (view === "log" && lgList.length) { lgFill(); fxWave(); } }, 520); }
 function lgAt() { return lgList.findIndex(function (w) { return w.id === lgCur; }); }
 function lgIn(k) { var e = plusDays(k, 6); return lgList.filter(function (w) { return w.id >= k && w.id <= e; }); }
 /* pictures and words only for the days near the one you look at, a year of outfits would be thousands */
