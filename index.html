@@ -957,10 +957,15 @@ var TAGS = [
   { k: "tlen", name: "Trouser length", on: function (o) { return o.type === "bottom" && o.kind !== "skirt" && o.kind !== "shorts"; }, v: [["ankle", "Stops at the ankle"], ["shoe", "Touches the shoe"], ["fold", "Folds over the shoe"]] },
   { k: "pleat", name: "Pleats", on: function (o) { return o.type === "bottom" && ["skirt", "shorts", "jeans", "joggers"].indexOf(o.kind) < 0; }, v: [["yes", "Pleats"], ["no", "Flat front"]] },
   { k: "fit", name: "Fit", on: function (o) { return o.type === "top" || o.type === "outer"; }, v: [["slim", "Slim"], ["regular", "Regular"], ["over", "Oversized"]] },
-  { k: "slv", name: "Sleeves", on: function (o) { return (o.type === "top" || o.type === "outer") && ["tshirt", "polo", "sshirt", "tank", "gilet"].indexOf(o.kind) < 0; }, v: [["down", "Down"], ["rolled", "Rolled up"]] },
+  { k: "slv", name: "Sleeves", on: function (o) { return o.type === "top" ? ["tshirt", "polo", "sshirt", "tank"].indexOf(o.kind) < 0 : o.kind === "overshirt"; /* jackets stay down */ }, v: [["down", "Down"], ["rolled", "Rolled up"]] },
   { k: "front", name: "Closing", on: function (o) { return o.type === "outer"; }, v: [["zip", "Zip"], ["buttons", "Buttons"], ["open", "Open, no closing"]] },
   { k: "often", name: "Habit", v: [[true, "I wear this a lot"]] }
 ];
+/* choices that make no sense for this piece: a skirt to the waist, a zip on a blazer */
+function noSense(o, k, v) {
+  if (k === "len") return (o.kind === "skirt" ? ["waist", "hip"] : o.type === "top" || ["bomber", "denimjacket", "gilet", "overshirt", "blazer"].indexOf(o.kind) >= 0 ? ["knee", "calf"] : o.kind === "coat" ? ["waist"] : []).indexOf(v) >= 0;
+  return k === "front" && v === "zip" && o.kind === "blazer";
+}
 var ONSETS = ["len", "cut", "tlen", "pleat", "fit", "slv", "front"];
 /* small drawings: [shape, lines on it] per kind */
 var KART = {
@@ -1047,7 +1052,7 @@ function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset cla
 function tagVals(k) { return TAGS.find(function (t) { return t.k === k; }).v; }
 function hasTag(o, t, v) { return t.many ? (o[t.k] || []).indexOf(v) >= 0 : o[t.k] === v; }
 function tagOf(b) { var t = TAGS.find(function (x) { return x.k === b.dataset.k; }); return { t: t, v: t.v[b.dataset.i][0] }; }
-function paintTags(root, objs) { var type = objs.length && objs.every(function (o) { return o.type === objs[0].type; }) && objs[0].type; root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), n = objs.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", !n ? "false" : n === objs.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2]; });
+function paintTags(root, objs) { var type = objs.length && objs.every(function (o) { return o.type === objs[0].type; }) && objs[0].type; root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), n = objs.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", !n ? "false" : n === objs.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2]; else if (g.t.on) b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
   TAGS.forEach(function (t) { if (t.on) root.querySelector("[data-set=" + t.k + "]").hidden = !objs.length || !objs.every(t.on); });
   root.querySelector("[data-set=kind]").hidden = !type; }
 /* one tap sets the tag on all of them; a second tap takes it off again (a type can only be changed) */
@@ -3183,7 +3188,7 @@ function onShapes(l, tuck, shut) {
   if (b.kind === "skirt") { y = ONHEM[onLen(b)]; out.push([hex(b), [[207, 215], [303, 215], [318, y], [192, y]]]); }
   else { w = b.kind === "shorts" ? 30 : ONWID[b.cut] || 27; y = b.kind === "shorts" ? 345 : { ankle: 456, fold: 490 }[b.tlen] || 480; out.push([hex(b), [[207, 215], [303, 215], [310, 300], [284 + w, y], [296 - w, y], [256, 275], [214 + w, y], [226 - w, y], [200, 300]]]); if (b.pleat === "yes") [[222, 226], [234, 236], [276, 274], [288, 284]].forEach(function (x) { out.push(["rgba(0,0,0,.5)", [[x[0] - 1.5, 224], [x[0] + 1.5, 224], [x[1], 285]]]); }); }
   var body = function (i, y, open, under) {
-    var a = under || i.kind === "tank" || i.kind === "gilet" ? 0 : ["tshirt", "polo", "sshirt"].indexOf(i.kind) >= 0 ? 175 : i.slv === "rolled" ? 196 : 250, c = hex(i), w = { slim: 5, over: -12 }[i.fit] || 0;
+    var a = under || i.kind === "tank" || i.kind === "gilet" ? 0 : ["tshirt", "polo", "sshirt"].indexOf(i.kind) >= 0 ? 175 : hasSlv(i) && i.slv === "rolled" ? 196 : 250, c = hex(i), w = { slim: 5, over: -12 }[i.fit] || 0;
     var L = [[196 + w * .6, 100]].concat(a ? [[178 + w, 130], [(a === 250 ? 172 : 174) + w, a], [(a === 250 ? 192 : 196) + (w > 0 ? 0 : w * .5), a + 2], [198 + w, 150]] : [[198 + w, 130]], [[196 + w, y]]), R = L.map(function (p) { return [511 - p[0], p[1]]; }).reverse();
     if (open) out.push([c, [[236, 86]].concat(L, [[236, y]])], [c, [[274, y]].concat(R, [[274, 86]])]); else out.push([c, [[236, 86]].concat(L, R, [[274, 86]])]);
   };
@@ -3249,7 +3254,7 @@ function paintOn() {
   setHTML("oFix", ["outer", "over", "top", "bottom"].map(function (s) {
     var i = l[s] && itemById(l[s]); if (!i || (onShut(l, on.shut) && (s === "top" || s === "over"))) return ""; var T = TAGS.filter(function (t) { return t.on && t.on(i) && !(t.k === "len" && s === "top" && on.tuck) && !(s === "top" && (l.over || l.outer) && (t.k === "slv" || t.k === "fit")); }); if (!T.length) return "";
     var set = T.filter(function (t) { return i[t.k]; }).map(function (t) { return names(t.k, [i[t.k]])[0]; });
-    return '<details data-i="' + esc(i.id) + '"' + (on.open[i.id] ? " open" : "") + '><summary><img alt="" data-i="' + esc(i.id) + '"><span><b>' + esc(calls(i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</b><small>" + (set.length ? esc(andList(set)) : "Nothing set, the AI guesses from the photo") + '</small></span></summary><div class="ogrid">' + T.map(function (t) { return "<label><span>" + t.name + '</span><select data-i="' + esc(i.id) + '" data-k="' + t.k + '"><option value="">Not set</option>' + t.v.map(function (v) { return '<option value="' + v[0] + '"' + (i[t.k] === v[0] ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div></details>";
+    return '<details data-i="' + esc(i.id) + '"' + (on.open[i.id] ? " open" : "") + '><summary><img alt="" data-i="' + esc(i.id) + '"><span><b>' + esc(calls(i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</b><small>" + (set.length ? esc(andList(set)) : "Nothing set, the AI guesses from the photo") + '</small></span></summary><div class="ogrid">' + T.map(function (t) { return "<label><span>" + t.name + '</span><select data-i="' + esc(i.id) + '" data-k="' + t.k + '"><option value="">Not set</option>' + t.v.filter(function (v) { return i[t.k] === v[0] || !noSense(i, t.k, v[0]); }).map(function (v) { return '<option value="' + v[0] + '"' + (i[t.k] === v[0] ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div></details>";
   }).join("")) && showPics("oFix");
 }
 $("oFix").addEventListener("click", function (e) { var h = e.target.closest("summary"); if (on && h) on.open[h.parentNode.dataset.i] = !h.parentNode.open; });
