@@ -116,6 +116,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .tile { display: flex; flex-direction: column; min-width: 0; padding: 0 0 8px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); overflow: hidden; text-align: center; }
 .tile .pic { position: relative; aspect-ratio: 1 / 1.1; margin-bottom: 7px; background: var(--stage); display: grid; place-items: center; }
 .pic img { position: absolute; left: 7%; top: 7%; width: 86%; height: 86%; object-fit: contain; filter: var(--lift-s); min-height: 0; }
+.brands { margin-top: 8px; } .brands[hidden] { display: none; } .brands button { min-height: 40px; } #nameSay { margin: 10px 0 0; } #oldName { margin: 0; } #oldName[hidden] { display: none; }
 .tile b, .tile small { padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile b { font-size: 12.5px; font-weight: 600; } .tile small { font-size: 11.5px; color: var(--muted); }
 .tile small.todo { color: var(--wait); font-weight: 600; }
@@ -335,7 +336,7 @@ main { overflow-x: clip; }
 .wrapx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 4px; margin-top: -34px; padding: 0 12px 14px; }
 .tile, .tile .pic { background: none; border: 0; border-radius: 0; overflow: visible; } .tile { position: relative; padding: 0 0 6px; } .tile .pic { aspect-ratio: 1 / 1.18; margin-bottom: 6px; } .pic img { left: 3%; top: 3%; width: 94%; height: 94%; object-position: bottom; }
 .rowx .tile { flex: none; width: 124px; padding-bottom: 26px; } .rowx .tile .pic { aspect-ratio: auto; height: 158px; margin: 0; } .rowx .tile b, .rowx .tile small:not(.todo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.tile b { font-size: 13.5px; font-weight: 700; color: var(--ink); } .tile small { font-size: 12.5px; color: var(--ink); } .tile small.todo { align-self: center; padding: 1px 7px; background: var(--ink); color: var(--bg); } .rowx .tile small.todo { position: absolute; bottom: 5px; font-size: 11.5px; }
+.wrapx .tile b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; } .tile b { font-size: 13.5px; font-weight: 700; color: var(--ink); } .tile small { font-size: 12.5px; color: var(--ink); } .tile small.todo { align-self: center; padding: 1px 7px; background: var(--ink); color: var(--bg); } .rowx .tile small.todo { position: absolute; bottom: 5px; font-size: 11.5px; }
 .tile[aria-pressed="true"] { box-shadow: none; } .tile[aria-pressed="true"] .pic { box-shadow: 0 0 0 2.5px var(--ink); } .tile[aria-pressed="true"] .pic::after { right: 0; top: 0; width: 30px; height: 30px; border-radius: 0; background-color: #1F2028; background-size: 17px; }
 .selecting .grid { padding-bottom: 56dvh; } .grid { padding-bottom: 0; }
 #grid:not([hidden]) ~ .fab { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } .fab { right: max(0px, calc(50vw - 280px)); min-height: 56px; padding: 0 22px; border-radius: 0; font-size: 16.5px; box-shadow: none; }
@@ -498,7 +499,7 @@ main { overflow-x: clip; }
   </div>
   <div id="form">
     <p id="lastTip" class="msg" style="margin-top:12px" hidden></p>
-    <div class="fld" id="nameFld"><label for="fName">Name (optional)</label><input id="fName" class="txt" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></div>
+    <div class="fld" id="nameFld"><label for="fName">Brand (optional)</label><input id="fName" class="txt" type="text" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="done"><div id="brands" class="chips brands" role="group" aria-label="Brands you used before" hidden></div><p id="nameSay" class="msg" role="status"></p><div id="oldName" class="lkmore" hidden><button id="nameBrand" class="link" type="button">It's the brand</button><button id="nameDrop" class="link" type="button">Remove this name</button></div></div>
     <button id="saveItem" class="btn pri wide" type="button" disabled>Save to wardrobe</button>
     <button id="useItem" class="btn wide" type="button" style="margin-top:10px" hidden>Make a look with this</button>
     <p id="wornMsg" class="msg" style="margin-top:12px;text-align:center"></p>
@@ -1122,7 +1123,7 @@ function renderWardrobe() {
   var all = wdF === "all", bands = all ? TYPES.map(function (t) { return [t[0], PLURAL[t[0]], list.filter(function (i) { return i.type === t[0]; })]; }).filter(function (b) { return b[2].length; }) : list.length ? [["", bandName(), list]] : [];
   list = bands.reduce(function (o, b) { return o.concat(b[2]); }, []);
   $("fNone").hidden = !has || list.length > 0;
-  var tile = function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"' + (sel ? ' aria-pressed="' + !!sel[it.id] + '"' : "") + '><span class="pic"><img alt=""></span><b>' + esc(it.name || whatIs(it)) + "</b>" + (missing(it).length ? '<small class="todo">Needs tags</small>' : "<small>" + (it.name ? whatIs(it) : esc(colText(it)) || "&nbsp;") + "</small>") + "</button>"; };
+  var tile = function (it) { return '<button class="tile" type="button" data-id="' + esc(it.id) + '"' + (sel ? ' aria-pressed="' + !!sel[it.id] + '"' : "") + '><span class="pic"><img alt=""></span><b>' + esc(fullName(it)) + "</b>" + (missing(it).length ? '<small class="todo">Needs tags</small>' : "<small>" + (it.name ? whatIs(it) : colsOf(it).length > 1 && !metal(it) ? esc(colText(it)) : names("mat", [it.mat])[0] || "&nbsp;") + "</small>") + "</button>"; };
   var html = bands.map(function (b) { var w = b[1] + " " + b[2].length, on = all && !sel; return '<section class="band" data-t="' + (b[0] || wdF.split("/")[0]) + '" style="--n:' + Math.max(w.length, 9) + '"><h2>' + (on ? '<button type="button" data-f="' + b[0] + '">' + w + "</button>" : "<span>" + w + "</span>") + '</h2><div class="' + (on ? "rowx" : "wrapx") + '">' + b[2].map(tile).join("") + "</div></section>"; }).join("");
   if (html !== gridHTML) $("grid").innerHTML = gridHTML = html; /* leave the tiles alone when nothing changed, or a tap during sync gets lost */
   $("grid").querySelectorAll(".tile").forEach(function (el, i) { if (list[i].pv) phShow(el.querySelector("img"), phShown(list[i])); });
@@ -1196,7 +1197,7 @@ $("edTags").innerHTML = tagsHTML("types");
 /* the items the arrows walk through: what the wardrobe shows, or the pieces of the outfit */
 var edList = [];
 function edAt(d) { /* the next one that still exists */ if (!ed || !ed.it) return null; var n = edList.indexOf(ed.it.id); if (n < 0) return null; for (n += d; n >= 0 && n < edList.length; n += d) if (itemById(edList[n])) return itemById(edList[n]); return null; }
-function edState(e) { return JSON.stringify([e.tags, e.cols, !!e.colFix, e.type, $("fName").value.trim(), e.useTidy, e.dirty, e.tidyNew]); }
+function edState(e) { return JSON.stringify([e.tags, e.cols, !!e.colFix, e.type, $("fName").value.trim(), e.name, e.useTidy, e.dirty, e.tidyNew]); }
 function edMove(d) {
   var to = edAt(d), me = ed; if (!to || me.job || me.moving) return;
   if (edState(me) === me.was) { openItem(to, null, edList); return; }
@@ -1207,7 +1208,7 @@ function openItem(it, q, list) {
   if (!it) cutWarm();
   ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false };
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it; $("pickLbl").textContent = it ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("dlgCancel").textContent = q ? "Close" : "Cancel";
-  $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.name || "" : "";
+  $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.brand || "" : ""; ed.name = it && it.name || "";
   $("delItem").hidden = !it; $("delItem").textContent = "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
   ed.tags.type = ed.type; ed.was = edState(ed); if (it && edList.length > 1) $("dlgTitle").innerHTML = "Edit item<small>" + (edList.indexOf(it.id) + 1) + " of " + edList.length + "</small>";
   panOpen(""); paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
@@ -1230,7 +1231,7 @@ function paintEd() {
   ed.tags.type = ed.type; paintTags($("edTags"), [ed.tags]);
   $("lastTip").hidden = !ed.filled; $("lastTip").textContent = ed.filled ? "Filled in from your last " + (typeof ed.filled === "string" ? ed.filled.replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "";
   var solo = hand || $("form").hidden; $("edGrid").className = "edgrid" + (solo ? " solo" : !$("cmp").hidden ? " both" : ""); $("tiles").hidden = solo; if (solo && ed.pan) panOpen("");
-  paintCols(); paintTiles(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
+  paintBrand(); paintCols(); paintTiles(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
   var on = ed.it ? wears.filter(function (w) { return w.ids && w.id <= todayKey() && Object.keys(w.ids).some(function (s) { return w.ids[s] === ed.it.id; }); }).map(function (w) { return w.id; }).sort() : [];
   $("useItem").hidden = !ed.it || !!ed.q; $("wornMsg").textContent = on.length ? "Worn " + (on.length === 1 ? "once" : on.length + " times") + ", last: " + dayName(on[on.length - 1]) + "." : "";
   $("saveItem").disabled = busy || !ed.type || !(ok || (ed.it && ed.it.pv && !ed.src));
@@ -1711,7 +1712,7 @@ function byKind() {
 function keepLast(it) { var a = lsGet("fx-last", {}), o = {}; LASTK.forEach(function (k) { if (it[k] != null) o[k] = it[k]; }); a[it.type] = o; if (it.kind) a[it.type + "/" + it.kind] = o; lsSet("fx-last", a); }
 $("saveItem").addEventListener("click", function () {
   var me = ed, it = me.it ? clean(itemById(me.it.id) || me.it) : { id: newId(), addedAt: Date.now() }; $("saveItem").disabled = true;
-  it.type = me.type; it.name = $("fName").value.trim(); if (me.sig && !me.it) it.sig = me.sig;
+  it.type = me.type; var br = brandIn(); if (br) it.brand = br; else delete it.brand; if (me.name) it.name = me.name; else delete it.name; if (me.sig && !me.it) it.sig = me.sig;
   ["kind", "occ", "sty", "warm", "mat", "pat"].concat(ONSETS, "often").forEach(function (k) { if (me.tags[k] == null) delete it[k]; else it[k] = me.tags[k]; });
   if (me.cols) it.cols = me.cols; if (me.colFix) it.colFix = true; else delete it.colFix;
   var now = Date.now(), oldTidy = !!it.tv, job = Promise.resolve();
@@ -1734,6 +1735,17 @@ $("delItem").addEventListener("click", function () {
 });
 $("useItem").addEventListener("click", function () { var it = ed && ed.it && itemById(ed.it.id); if (!it) return; closeItem(); lookWith(it); });
 $("addBtn").addEventListener("click", function () { openItem(null); });
+/* the same spelling as before: "gant" becomes "Gant" */
+function brandIn() { var v = $("fName").value.trim().replace(/\s+/g, " "); return brandsOf().find(function (b) { return b.toLowerCase() === v.toLowerCase(); }) || v; }
+function paintBrand() {
+  if (!ed) return; var v = $("fName").value.trim().toLowerCase(), l = brandsOf().filter(function (b) { return b.toLowerCase() !== v && (!v || b.toLowerCase().indexOf(v) >= 0); }).slice(0, 6), t = Object.assign({}, ed.tags, { type: ed.type, cols: ed.cols, name: "" }), b = brandIn(); t.brand = b;
+  $("brands").hidden = !l.length; setHTML("brands", l.map(function (x) { return '<button type="button" data-b="' + esc(x) + '">' + esc(x) + "</button>"; }).join(""));
+  $("oldName").hidden = !ed.name; $("nameSay").textContent = !ed.type ? "" : ed.name ? "Shown as \u201c" + ed.name + "\u201d, the name you typed before." : "Shown as \u201c" + fullName(t) + "\u201d.";
+}
+$("fName").addEventListener("input", paintBrand);
+$("brands").addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (!b || !ed) return; $("fName").value = b.dataset.b; paintBrand(); });
+$("nameBrand").addEventListener("click", function () { $("fName").value = ed.name; ed.name = ""; paintBrand(); });
+$("nameDrop").addEventListener("click", function () { ed.name = ""; paintBrand(); });
 $("dlgCancel").addEventListener("click", closeItem);
 $("edPrev").addEventListener("click", function () { edMove(-1); }); $("edNext").addEventListener("click", function () { edMove(1); });
 $("dlg").addEventListener("keydown", function (e) { if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || !ed || $("edNav").hidden || ed.pan || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; e.preventDefault(); edMove(e.key === "ArrowLeft" ? -1 : 1); });
@@ -2250,7 +2262,10 @@ function places(l) {
 }
 function metal(it) { return it.type === "acc" && (it.mat === "silver" || it.mat === "gold") ? it.mat : ""; }
 var PATW = { stripes: "striped", checks: "checked", print: "patterned", graphic: "printed", floral: "floral", dots: "dotted", camo: "camo", nordic: "patterned", animal: "animal print", otherpat: "patterned" };
-function calls(it) { return it.name || (metal(it) && it.cols ? metal(it) + " " : (it.cols && it.cols[0] ? it.cols[0].n.toLowerCase() + " " : "") + (PATW[it.pat] ? PATW[it.pat] + " " : "") + (kindOf(it) ? kindOf(it)[4] || kindOf(it)[2].replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "jacket", base: "base layer", bottom: "bottoms" }[it.type] || typeName(it.type).toLowerCase())); }
+/* how an item is called on its own: colour, brand, type. A name typed before brands existed stays until it is changed */
+function fullName(it) { return (it.name || calls(it, it.brand)).replace(/^./, function (z) { return z.toUpperCase(); }); }
+function brandsOf() { var n = {}; items.forEach(function (i) { if (i.brand) n[i.brand] = (n[i.brand] || 0) + 1; }); return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || a.localeCompare(b); }); }
+function calls(it, brand) { return it.name || (metal(it) && it.cols ? metal(it) + " " : (it.cols && it.cols[0] ? it.cols[0].n.toLowerCase() + " " : "") + (PATW[it.pat] ? PATW[it.pat] + " " : "") + (brand ? brand + " " : "") + (kindOf(it) ? kindOf(it)[4] || kindOf(it)[2].replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "jacket", base: "base layer", bottom: "bottoms" }[it.type] || typeName(it.type).toLowerCase())); }
 function listOf(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 /* ---------- Why this works ----------
    A lesson per outfit: what you see first and why, then colour, texture, shape, layers, how smart it is, the small things, and one idea to reuse.
@@ -2703,9 +2718,9 @@ function paintMine() {
   setHTML("mSlots", S.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(s === mk.slot) + ">" + (l[s] || (s === "socks" && mk.sock) ? '<i aria-hidden="true">✓</i> ' : "") + (s === "socks" ? "Socks" : slotName(s)) + "</button>"; }).join(""));
   $("mSockSay").hidden = mk.slot !== "socks"; if (mk.slot === "socks") { $("mSockSay").textContent = sp.why; setHTML("mPick", K.list.map(function (x) { return x.n; }).concat(sockNames().filter(function (n) { return !K.list.some(function (x) { return x.n === n; }); })).map(function (n) { return '<button type="button" data-k="' + n + '"' + pressed(n === sp.n) + ">" + sockSVG(n, K.long) + n + "</button>"; }).join("")); }
   var R = mk.slot === "socks" ? [] : rankFor(mk.slot, l, c); if (!any) R.sort(function (a, b) { return (b.it.addedAt || 0) - (a.it.addedAt || 0); });
-  if (mk.slot !== "socks" && setHTML("mPick", R.map(function (x) { var i = x.it; return '<button type="button" data-id="' + esc(i.id) + '"' + pressed(l[mk.slot] === i.id) + '><img alt="" data-i="' + esc(i.id) + '">' + esc(calls(i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</button>"; }).join(""))) showPics("mPick");
+  if (mk.slot !== "socks" && setHTML("mPick", R.map(function (x) { var i = x.it; return '<button type="button" data-id="' + esc(i.id) + '"' + pressed(l[mk.slot] === i.id) + '><img alt="" data-i="' + esc(i.id) + '">' + esc(fullName(i)) + "</button>"; }).join(""))) showPics("mPick");
   mk.sug = any && !mk.crit ? mineSug(l, c) : []; $("mSugBox").hidden = !mk.sug.length;
-  if (setHTML("mSug", mk.sug.map(function (o, n) { return '<button type="button" data-n="' + n + '"><img alt="" data-i="' + esc(o.i.id) + '"><span><b>' + esc(calls(o.i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</b><small>" + esc(o.why) + "." + (o.old ? " You rarely wear it." : "") + "</small></span></button>"; }).join(""))) { showPics("mSug"); $("mSug").scrollLeft = 0; }
+  if (setHTML("mSug", mk.sug.map(function (o, n) { return '<button type="button" data-n="' + n + '"><img alt="" data-i="' + esc(o.i.id) + '"><span><b>' + esc(fullName(o.i)) + "</b><small>" + esc(o.why) + "." + (o.old ? " You rarely wear it." : "") + "</small></span></button>"; }).join(""))) { showPics("mSug"); $("mSug").scrollLeft = 0; }
   $("mShow").hidden = !onOk(l); $("mClear").hidden = !any; $("mCrit").hidden = !mk.crit || !any; $("mGo").textContent = mk.crit ? "Wear this" : "Critique it"; $("mGo").disabled = !any || (mk.crit && !NEED.every(function (s) { return l[s]; })); $("mSave").disabled = !NEED.every(function (s) { return l[s]; }) || !!savedAs(l); $("mSave").textContent = savedAs(l) ? "Saved" : "Save outfit";
   if (mk.crit && any) paintCrit(l, c);
 }
@@ -2759,7 +2774,7 @@ function resting() { var n = wornTimes(60); return items.filter(function (i) { r
 function renderLog() {
   var list = wears.filter(function (w) { return w.ids; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; }); $("lgOff").hidden = list.length > 0; $("lgOn").hidden = !list.length; if (!list.length) return;
   var n = wornTimes(30), best = items.filter(function (i) { return n[i.id]; }).sort(function (a, b) { return n[b.id] - n[a.id]; })[0], r = resting().length;
-  $("stMost").hidden = !best; if (best) setHTML("stMost", "Most worn in 30 days: " + esc(calls(best)) + ", " + n[best.id] + "×"); setHTML("stRest", r + " not worn lately"); $("stRest").hidden = !r;
+  $("stMost").hidden = !best; if (best) setHTML("stMost", "Most worn in 30 days: " + esc(fullName(best)) + ", " + n[best.id] + "×"); setHTML("stRest", r + " not worn lately"); $("stRest").hidden = !r;
   lgList = list.slice(0, 200); if (!lgList.some(function (w) { return w.id === lgCur; })) lgCur = (lgList.find(function (w) { return w.id <= todayKey(); }) || lgList[0]).id;
   var day = function (w) { return new Date(w.id + "T12:00:00"); }, wd = function (w) { return day(w).toLocaleDateString("en-GB", { weekday: "short" }); };
   var a = setHTML("lgBig", lgList.map(function (w) { return '<button type="button" data-d="' + esc(w.id) + '" data-t="' + DAYCOL[day(w).getDay()] + '" aria-label="' + esc("Open " + dayName(w.id)) + '"><span class="dw" aria-hidden="true">' + wd(w) + '</span><span class="dt"><b>' + (w.id > todayKey() ? "Planned" : w.id === todayKey() ? "Today" : w.id === dayPlus(-1) ? "Yesterday" : day(w).toLocaleDateString("en-GB", { day: "numeric", month: "long" })) + "</b><small>" + occName(w.occ) + (w.sky ? "<br>" + skyText(w.sky) : "") + (SLOTS.some(function (s) { return w.ids[s] && !itemById(w.ids[s]); }) ? "<br>Some of it is deleted" : "") + "</small></span></button>"; }).join(""));
@@ -2889,7 +2904,7 @@ function qLeft() { return qList.filter(function (x) { return x.st !== "wait" && 
 function qOpen(r) {
   qSeen[r.id] = 1; if (qBusy === r) cutStop();
   openItem(null, r); var me = ed; me.from = r; me.sig = r.sig; me.loop = r.loop; me.wb = r.wb || null; me.dirty = true;
-  if (r.said) { me.tags = clean(r.said.tags); me.type = me.tags.type || ""; me.tagged = r.said.tagged; me.filled = r.said.filled; $("fName").value = r.said.name; if (r.said.cols) { me.cols = r.said.cols; me.colFix = true; } }
+  if (r.said) { me.tags = clean(r.said.tags); me.type = me.tags.type || ""; me.tagged = r.said.tagged; me.filled = r.said.filled; if (r.said.brand == null) me.name = r.said.name || ""; else { me.name = r.said.old || ""; $("fName").value = r.said.brand; } if (r.said.cols) { me.cols = r.said.cols; me.colFix = true; } }
   paintEd(); $("dlg").scrollTop = 0; var left = qLeft(); $("dlgTitle").textContent = left ? left + " more after this" : "Last one";
   readPhoto(r.src).then(function (c) { return (r.mask ? readPhoto(r.mask) : Promise.resolve(null)).then(function (m) {
     if (ed !== me) return; me.src0 = c; me.src = tinted(c, gains(me.wb));
@@ -2900,7 +2915,7 @@ function qOpen(r) {
 /* leaving a photo for later keeps what you did to it */
 function qKeep(me) {
   var r = me.q; if (qList.indexOf(r) < 0 || !me.src) return;
-  r.said = { tags: clean(me.tags), tagged: !!me.tagged, filled: !!me.filled, name: $("fName").value, cols: me.colFix ? me.cols : null };
+  r.said = { tags: clean(me.tags), tagged: !!me.tagged, filled: !!me.filled, brand: $("fName").value, old: me.name || "", cols: me.colFix ? me.cols : null };
   r.loop = me.loop; r.wb = me.wb; r.hand = me.touched; if (!me.mask) { if (me.job) { r.st = "wait"; r.tries = 0; } qPut(r).catch(function () {}); qPump(); return; }
   if (me.mask === me.changed && !me.touched && !me.wbNew) { qPut(r).catch(function () {}); return; }
   qStore(r, me.src, me.mask).then(function () { return qPut(r); }).catch(function () {}).then(function () { paintQ(); qPump(); });
@@ -3145,7 +3160,7 @@ function swapFor(l, c) {
 }
 function sugOpen(ids, c, tryId, mode, day) { ss = { ids: live(ids), c: c, id: tryId || "", mode: tryId ? "" : mode, day: day || "", was: live(ids), own: [], swap: [] }; if (ss.mode !== "buy") ss.own = ownFor(ss.ids, c); if (ss.mode === "own") ss.swap = swapFor(ss.ids, c); paintSug(); if (!$("sdlg").open) $("sdlg").showModal(); $("sdlg").scrollTop = 0; }
 function paintSug() {
-  var l = ss.ids, own = ss.mode !== "buy", buy = ss.mode !== "own", tile = function (o, extra) { return '<button type="button" data-s="' + o.s + '"' + pressed(l[o.s] === o.i.id) + '><img alt="" data-i="' + esc(o.i.id) + '">' + esc(calls(o.i).replace(/^./, function (z) { return z.toUpperCase(); })) + (extra || "") + "</button>"; };
+  var l = ss.ids, own = ss.mode !== "buy", buy = ss.mode !== "own", tile = function (o, extra) { return '<button type="button" data-s="' + o.s + '"' + pressed(l[o.s] === o.i.id) + '><img alt="" data-i="' + esc(o.i.id) + '">' + esc(fullName(o.i)) + (extra || "") + "</button>"; };
   setHTML("sLook", '<span class="mini">' + miniLook(l, places(l)) + "</span>"); showPics("sLook");
   $("sShow").hidden = !onOk(l); $("sTitle").textContent = ss.id ? "Outfit to try" : own ? "From my wardrobe" : "What to buy"; $("sOwnBox").hidden = !own; $("sBuyBox").hidden = !buy;
   var moved = !sameLook(l, ss.was); $("sGo").hidden = !ss.id && !(own && moved); $("sOpen").hidden = $("sWear").hidden = !ss.id; $("sUse").hidden = !!ss.id;
@@ -3277,7 +3292,7 @@ function paintOn() {
   setHTML("oFix", ["outer", "over", "top", "bottom"].map(function (s) {
     var i = l[s] && itemById(l[s]); if (!i || (onShut(l, on.shut) && (s === "top" || s === "over"))) return ""; var T = TAGS.filter(function (t) { return t.on && t.on(i) && !(t.k === "len" && s === "top" && on.tuck) && !(s === "top" && (l.over || l.outer) && (t.k === "slv" || t.k === "fit")); }); if (!T.length) return "";
     var set = T.filter(function (t) { return i[t.k]; }).map(function (t) { return names(t.k, [i[t.k]])[0]; });
-    return '<details data-i="' + esc(i.id) + '"' + (on.open[i.id] ? " open" : "") + '><summary><img alt="" data-i="' + esc(i.id) + '"><span><b>' + esc(calls(i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</b><small>" + (set.length ? esc(andList(set)) : "Nothing set, the AI guesses from the photo") + '</small></span></summary><div class="ogrid">' + T.map(function (t) { return "<label><span>" + t.name + '</span><select data-i="' + esc(i.id) + '" data-k="' + t.k + '"><option value="">Not set</option>' + t.v.filter(function (v) { return i[t.k] === v[0] || !noSense(i, t.k, v[0]); }).map(function (v) { return '<option value="' + v[0] + '"' + (i[t.k] === v[0] ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div></details>";
+    return '<details data-i="' + esc(i.id) + '"' + (on.open[i.id] ? " open" : "") + '><summary><img alt="" data-i="' + esc(i.id) + '"><span><b>' + esc(fullName(i)) + "</b><small>" + (set.length ? esc(andList(set)) : "Nothing set, the AI guesses from the photo") + '</small></span></summary><div class="ogrid">' + T.map(function (t) { return "<label><span>" + t.name + '</span><select data-i="' + esc(i.id) + '" data-k="' + t.k + '"><option value="">Not set</option>' + t.v.filter(function (v) { return i[t.k] === v[0] || !noSense(i, t.k, v[0]); }).map(function (v) { return '<option value="' + v[0] + '"' + (i[t.k] === v[0] ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div></details>";
   }).join("")) && showPics("oFix");
 }
 $("oFix").addEventListener("click", function (e) { var h = e.target.closest("summary"); if (on && h) on.open[h.parentNode.dataset.i] = !h.parentNode.open; });
