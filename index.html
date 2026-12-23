@@ -310,6 +310,7 @@ main { overflow-x: clip; }
 .minebtn { width: 100%; margin: 4px 0 6px; } #mdlg { background: var(--card); } #mdlg .slook { margin-bottom: 0; } #mLook .mini { position: relative; } #mLook .gh { position: absolute; fill: color-mix(in srgb, var(--ink) 11%, transparent); }
 .mocc, .mslots { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 14px -20px 0 !important; padding: 0 20px !important; } .mocc::-webkit-scrollbar, .mslots::-webkit-scrollbar { display: none; } .mocc button, .mslots button { flex: none; } .mslots i { font-style: normal; }
 .mpick { margin: 14px 0 18px; } .mcrit { margin: 18px 0 6px; scroll-margin-top: 12px; } .mcrit h3 { margin: 0; font: 400 38px/1.1 var(--poster); text-transform: uppercase; } .mcrit h4 { margin: 16px 0 6px; font-size: 16px; } .mcrit h4[hidden] { display: none; } .mcrit ul { margin: 0; padding: 0; list-style: none; } .mcrit li { padding: 8px 0; border-top: 1px solid var(--line); line-height: 1.45; } .mcrit details { margin-top: 14px; } .mcrit summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.msug { margin-top: 18px; } .msug[hidden] { display: none; } .msugs.mswaps { display: flex; margin: 6px -20px 0; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; } .msugs::-webkit-scrollbar { display: none; } .msugs.mswaps button { flex: none; width: 236px; }
 .mswaps { display: grid; gap: 8px; } .mswaps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 12px 8px 8px; border: 1.5px solid var(--ink); border-radius: 0; background: none; color: var(--ink); text-align: left; } .mswaps img { flex: none; width: 66px; height: 72px; object-fit: contain; filter: drop-shadow(1px 2px 2px var(--sh2)); } .mswaps b { display: block; font-size: 15px; } .mswaps small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
 .pairrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; } .pairrow button, .ownrow button { position: relative; height: 92px; padding: 6px; border: 0; border-radius: 0; background: var(--stage); } .pairrow img, .ownrow img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(1px 2px 2px var(--sh2)); } .pairrow button[aria-pressed="true"], .ownrow button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #pairGo { display: grid; gap: 8px; margin-top: 12px; } #pairGo[hidden] { display: none; } #pairGo .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 12px; white-space: normal; line-height: 1.25; }
 .ownrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; margin: 8px 0 22px; } .ownrow button { height: auto; padding: 8px 6px 9px; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.2; } .ownrow img { height: 92px; margin-bottom: 7px; } .pairs { list-style: none; margin: 6px 0 0; padding: 0; } .pairs li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 44px; border-top: 1px solid var(--line); }
@@ -510,6 +511,7 @@ main { overflow-x: clip; }
   <div id="mLook" class="slook"></div>
   <div id="mOcc" class="chips mocc" role="group" aria-label="Occasion"></div>
   <div id="mCrit" class="mcrit" aria-live="polite" hidden><h3 id="mVer"></h3><div id="mTxt"></div><h4 id="mSwapH">Try this instead</h4><div id="mSwaps" class="mswaps"></div><details id="mMore"><summary>Look closer</summary><div id="mWhy" class="lknote"></div></details></div>
+  <div id="mSugBox" class="msug" hidden><b class="wh">Goes well with this</b><div id="mSug" class="mswaps msugs"></div></div>
   <div id="mSlots" class="chips mslots" role="group" aria-label="Part of the outfit"></div><div id="mPick" class="ownrow mpick" role="group" aria-label="Your clothes"></div>
   <div class="two2 bgo"><button id="mSave" class="btn" type="button">Save outfit</button><button id="mGo" class="btn pri" type="button">Critique it</button></div>
 </dialog>
@@ -2560,6 +2562,31 @@ function critiqueOf(l, c) {
   }
   return { verdict: F.some(function (f) { return f.sev > 2; }) ? "off" : F.some(function (f) { return f.sev > 1; }) || F.length > 1 ? "almost" : "works", good: good, fix: F, swaps: swaps };
 }
+/* one short reason why a piece goes with what is already there. Strongest first, and not the same one twice in a row of suggestions */
+function pairSay(i, s, l, used) {
+  var W = [], add = function (p, t) { W.push([p + (used[t] ? -20 : 0), t]); }, me = tone(i).all[0], bare = function (x) { return kindOf(x) ? calls({ type: x.type, kind: x.kind }) : { outer: "jacket", bottom: "trousers" }[x.type] || typeName(x.type).toLowerCase(); };
+  Object.keys(l).forEach(function (z) {
+    if (z === "base" || z === s) return; var o = itemById(l[z]), it = tone(o).all[0], n = "the " + bare(o), under = ["top", "over", "outer"], a = under.indexOf(s), b = under.indexOf(z), pt = a >= 0 && b >= 0 ? a > b ? wearsOn(i, o) : wearsOn(o, i) : s === "bottom" ? (SUITS[o.kind] || {})[i.kind] || 0 : z === "bottom" ? (SUITS[i.kind] || {})[o.kind] || 0 : 0;
+    if (pt >= 4) add(pt, a >= 0 && b >= 0 ? a > b ? "Goes well over " + n : "Fits well under " + n : "A classic with " + n); if (!me || !it) return;
+    if (picks(i, o) >= 1 && (tone(i).pat || tone(o).pat)) add(6.5, tone(o).pat ? "Picks up a colour from " + n : "Its pattern has the " + it.n.toLowerCase() + " of " + n);
+    if ((s === "belt" || s === "shoes" || s === "watch" || s === "bag") && (z === "belt" || z === "shoes" || z === "watch") && LEATHER[me.n] && LEATHER[me.n] === LEATHER[it.n] && !metal(i) && !metal(o)) add(6, "Same " + LEATHER[me.n] + " as " + n); if (metal(i) && metal(i) === metal(o)) add(6, "Both are " + metal(i));
+    if (s === "shoes" && z !== "bottom" && me.n === it.n) add(5, "Repeats the " + me.n.toLowerCase() + " of " + n); if (!tone(i).acc.length && tone(o).acc.length) add(3, "Quiet, so " + n + (o.type === "shoes" || o.type === "bottom" && o.kind !== "skirt" ? " stand" : " stands") + " out"); if (tone(i).acc.length && !tone(o).acc.length) add(2.5, "Adds some colour");
+    if ((s === "bottom" || z === "bottom") && CORE4.concat("over").indexOf(s) >= 0 && Math.abs(me.l[0] - it.l[0]) > 30) add(3.5, (me.l[0] > it.l[0] ? "Light next to the dark " : "Dark next to the light ") + bare(o)); if (CORE4.concat("over", "scarf").indexOf(s) >= 0 && z !== "shoes" && feelOf(i) && feelOf(o) && feelOf(i) !== feelOf(o) && FEELS[feelOf(i)][0] >= 1.6) add(3.2, "Adds texture next to " + n);
+  });
+  add(1, s === "outer" ? "Right for this weather" : s === "watch" ? "You always wear one" : "Goes with everything here"); return W.sort(function (a, b) { return b[0] - a[0]; })[0][1];
+}
+/* while building: the best pieces for the places that are still empty. One of them is something you rarely wear */
+function mineSug(l, c) {
+  var h = history(c.day), m = matcher(c), out = [], used = {}, base, regular = items.some(function (i) { return usual(i, h); }), sev = function (x) { return critFix(x, c).reduce(function (n, f) { return n + (f.k === "missing piece" ? 0 : [0, 3, 12, 60][f.sev]); }, 0); }; m.h = {}; m.habit = false; m.pair = {};
+  var need = NEED.filter(function (s) { return !l[s]; }), rest = need.length > 1 ? [] : ["outer", "over", "belt", "watch", "bag", "hat", "scarf"].filter(function (s) { return !l[s] && (s !== "over" || l.top) && (s !== "scarf" || l.outer); }); base = scoreLook(l, c, m) - sev(l);
+  need.concat(rest).forEach(function (s) {
+    var R = choices(s, c).filter(function (i) { return !Object.keys(l).some(function (z) { return l[z] === i.id; }); }).map(function (i) { var x = Object.assign({}, l); x[s] = i.id; return clashIn(x, m) || misfit(x, m.by) ? null : [scoreLook(x, c, m), x, i]; }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 10).map(function (r) { return [r[0] - sev(r[1]) - base, r[1], r[2]]; }).sort(function (a, b) { return b[0] - a[0]; });
+    if (!R.length || (NEED.indexOf(s) < 0 && R[0][0] < 1.5)) return; out.push({ s: s, i: R[0][2], g: R[0][0] });
+    if (NEED.indexOf(s) < 0) return; var other = R.slice(1).filter(function (r) { return r[0] > R[0][0] - 14; }), old = regular && other.find(function (r) { return rare(r[2], h); }), alt = old || other.find(function (r) { return r[2].kind !== R[0][2].kind; }) || other[0]; if (alt) out.push({ s: s, i: alt[2], g: alt[0], old: !!old });
+  });
+  if (regular && !out.some(function (o) { return o.old; })) { var q = out.find(function (o) { return CORE4.concat("over").indexOf(o.s) >= 0 && rare(o.i, h); }); if (q) q.old = true; }
+  out = out.filter(function (o, i) { return out.findIndex(function (q) { return q.i.id === o.i.id; }) === i; }).slice(0, 6); out.forEach(function (o) { o.why = pairSay(o.i, o.s, l, used); used[o.why] = 1; }); return out;
+}
 var MSLOTS = ["top", "bottom", "shoes", "outer", "over", "belt", "watch", "bag", "hat", "scarf", "tie", "eyes", "wrist", "neck", "ring", "extra", "base"];
 function mineCtx() { return Object.assign({}, mk.c, { occ: mk.occ }); }
 function mineOpen() { var c = ctx(); mk = { ids: live(lsGet("fx-mine", {})), c: c, occ: c.occ, slot: "", crit: false }; mk.slot = NEED.find(function (s) { return !mk.ids[s]; }) || "top"; paintMine(); if (!$("mdlg").open) $("mdlg").showModal(); $("mdlg").scrollTop = 0; }
@@ -2572,6 +2599,8 @@ function paintMine() {
   setHTML("mSlots", S.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(s === mk.slot) + ">" + (l[s] ? '<i aria-hidden="true">✓</i> ' : "") + slotName(s) + "</button>"; }).join(""));
   var R = rankFor(mk.slot, l, c); if (!any) R.sort(function (a, b) { return (b.it.addedAt || 0) - (a.it.addedAt || 0); });
   if (setHTML("mPick", R.map(function (x) { var i = x.it; return '<button type="button" data-id="' + esc(i.id) + '"' + pressed(l[mk.slot] === i.id) + '><img alt="" data-i="' + esc(i.id) + '">' + esc(calls(i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</button>"; }).join(""))) showPics("mPick");
+  mk.sug = any && !mk.crit ? mineSug(l, c) : []; $("mSugBox").hidden = !mk.sug.length;
+  if (setHTML("mSug", mk.sug.map(function (o, n) { return '<button type="button" data-n="' + n + '"><img alt="" data-i="' + esc(o.i.id) + '"><span><b>' + esc(calls(o.i).replace(/^./, function (z) { return z.toUpperCase(); })) + "</b><small>" + esc(o.why) + "." + (o.old ? " You rarely wear it." : "") + "</small></span></button>"; }).join(""))) { showPics("mSug"); $("mSug").scrollLeft = 0; }
   $("mClear").hidden = !any; $("mCrit").hidden = !mk.crit || !any; $("mGo").textContent = mk.crit ? "Wear this" : "Critique it"; $("mGo").disabled = !any || (mk.crit && !NEED.every(function (s) { return l[s]; })); $("mSave").disabled = !NEED.every(function (s) { return l[s]; }) || !!savedAs(l); $("mSave").textContent = savedAs(l) ? "Saved" : "Save outfit";
   if (mk.crit && any) paintCrit(l, c);
 }
@@ -2590,6 +2619,7 @@ $("mPick").addEventListener("click", function (e) {
   var b = e.target.closest("[data-id]"); if (!b) return; var l = Object.assign({}, mk.ids), s = mk.slot, was = l[s]; Object.keys(l).forEach(function (z) { if (l[z] === b.dataset.id) delete l[z]; });
   if (was !== b.dataset.id) { l[s] = b.dataset.id; var next = !was && NEED.indexOf(s) >= 0 && NEED.find(function (z) { return !l[z]; }); if (next) { mk.slot = next; $("mPick").scrollLeft = 0; } } mineSet(l);
 });
+$("mSug").addEventListener("click", function (e) { var b = e.target.closest("[data-n]"), o = b && mk.sug[Number(b.dataset.n)]; if (!o) return; var l = Object.assign({}, mk.ids); l[o.s] = o.i.id; mk.slot = NEED.find(function (z) { return !l[z]; }) || o.s; mineSet(l); });
 $("mSwaps").addEventListener("click", function (e) { var b = e.target.closest("[data-n]"), x = b && mk.r.swaps[Number(b.dataset.n)]; if (!x) return; var l = Object.assign({}, mk.ids); l[x.s] = x.in; mk.slot = x.s; mineSet(l); });
 $("mGo").addEventListener("click", function () {
   if (!mk.crit) { mk.crit = true; paintMine(); $("mCrit").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
