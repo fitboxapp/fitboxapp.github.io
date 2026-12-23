@@ -277,11 +277,14 @@ main { overflow-x: clip; }
 #daySeg button, #occChips button, .fbar .chips button { position: relative; } #daySeg button::after, #occChips button::after, .fbar .chips button::after { content: ""; position: absolute; inset: 0 -11px; } @media (hover: hover) { #lkOn #daySeg button:hover, #lkOn #occChips button:hover, .fbar .chips button:hover { color: var(--ink); } } #lkOn #occChips { overflow-x: auto; scrollbar-width: none; margin-right: -20px; }
 #lkOn { gap: 10px; } #lkOn > .news, #lkOn > .swap { border-width: 1.5px; border-color: var(--ink); }
 .hero { position: relative; display: flex; justify-content: space-between; margin: -10px 0 0; } .hero #dayWord { font: 400 clamp(120px, 40vw, 176px)/1.16 var(--poster); letter-spacing: -2px; margin-left: -6px; color: var(--word); text-transform: uppercase; }
-.hero .side { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; padding-top: 20px; text-align: right; font-size: 15px; font-weight: 600; line-height: 1.45; }
+/* the weather choices hang right under the weather line, over the page, so the outfit stays where it is */
+#wxBands { position: absolute; top: calc(100% + 6px); right: 0; width: max-content; min-width: 156px; padding: 5px; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(31,32,40,.22); } #wxBands[hidden] { display: none; }
+#wxBands button { display: block; width: 100%; min-height: 42px; padding: 0 13px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } #wxBands button[aria-pressed="true"] { background: var(--ink); color: var(--bg); } @media (hover: hover) { #wxBands button:not([aria-pressed="true"]):hover { background: var(--bg); } }
+.hero .side { position: relative; z-index: 7; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-end; padding-top: 20px; text-align: right; font-size: 15px; font-weight: 600; line-height: 1.45; }
 .pill { align-self: flex-end; max-width: 150px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; line-height: 1.45; text-align: right; } .pill .cv { display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 6px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg); } .pill::after { display: none; }
 #swapBox .strip button { background: var(--stage); } #board { align-self: stretch; width: auto; max-width: none; margin: -58px -20px 0; overflow: visible; border: 0; background: none; } .board { border: 0; background: var(--stage); }
 @media (min-width: 601px) { #board { align-self: center; width: 100%; max-width: max(320px, calc((100dvh - 480px) * .911)); margin: -58px 0 0; } }
-#wxBands:not([hidden]) ~ #board, #wxNews:not([hidden]) ~ #board { margin-top: 6px; } /* these sit between the big day and the board */
+#wxNews:not([hidden]) ~ #board { margin-top: 6px; } /* these sit between the big day and the board */
 .pc em, .strip em { border-radius: 0; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 11.5px; }
 .board .lk svg { border: 0; background: var(--card); stroke: var(--muted); box-shadow: 0 1px 4px rgba(0,0,0,.22); } .board .lk[aria-pressed="true"] svg { background: var(--ink); stroke: var(--bg); }
 .two { gap: 0; padding: 0; } .two .btn { min-height: 58px; border: 0; border-radius: 0; font-size: 17px; } .two .btn:not(.pri) { background: var(--bg); } .two .btn:disabled { opacity: 1; background: var(--ghost); color: var(--ink); }
@@ -406,8 +409,7 @@ main { overflow-x: clip; }
   </div>
   <div id="lkOn" hidden>
     <div id="daySeg" class="seg" role="group" aria-label="Day"></div>
-    <div class="hero"><span id="dayWord" aria-hidden="true"></span><div class="side"><span id="dayDate"></span><button id="wxPill" class="pill" type="button" aria-expanded="false"></button></div></div>
-    <div id="wxBands" class="chips" role="group" aria-label="Dress for" hidden></div>
+    <div class="hero"><span id="dayWord" aria-hidden="true"></span><div class="side"><span id="dayDate"></span><button id="wxPill" class="pill" type="button" aria-expanded="false" aria-controls="wxBands"></button><div id="wxBands" role="group" aria-label="Dress for" hidden></div></div></div>
     <div id="wxNews" class="news" role="status" hidden><p id="wxNewsTxt"></p><button id="wxFix" class="btn sm" type="button">Swap what doesn't fit</button></div>
     <div id="board" class="board"></div>
     <div class="two four"><button id="lkBack" class="btn arr" type="button" aria-label="Previous look" title="Previous look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lkGo" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>Shuffle</button><button id="lkFwd" class="btn arr" type="button" aria-label="Next look" title="Next look" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button><button id="lkFree" class="btn" type="button" aria-label="Change today's outfit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Change</button><button id="lkSave" class="btn lksave" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></button><button id="lkWear" class="btn pri" type="button">Wear this</button></div>
@@ -2712,6 +2714,8 @@ $("occChips").addEventListener("click", function (e) {
   if (!fine && !deal(true)) toast("No look for " + occName(occ).toLowerCase() + " fits without clashing colours."); renderAll();
 });
 $("wxPill").addEventListener("click", function () { wxOpen = !wxOpen; renderAll(); });
+document.addEventListener("click", function (e) { if (wxOpen && !e.target.closest(".hero .side")) { wxOpen = false; $("wxBands").hidden = true; $("wxPill").setAttribute("aria-expanded", "false"); } });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && wxOpen) { wxOpen = false; renderAll(); $("wxPill").focus(); } });
 $("wxBands").addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (!b) return; remember(); wxOpen = false; change(function (o) { o.feel = b.dataset.b || null; }); deal(true); renderAll(); });
 $("wxFix").addEventListener("click", function () {
   var c = ctx(), w = wornOn(bday); if (!w) return; var off = unfit(w, c), keep = {}, ids = live(w.ids); Object.keys(ids).forEach(function (s) { if (off.indexOf(s) < 0) keep[s] = ids[s]; });
