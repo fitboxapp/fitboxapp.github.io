@@ -275,18 +275,18 @@ body[data-v="outfit"]:not([data-day=""]) { background: var(--k); --muted: var(--
 main { overflow-x: clip; }
 .head { padding: 16px 0 12px; } .head h1 { margin: 0; font: 400 82px/1.12 var(--poster); letter-spacing: -1px; text-transform: uppercase; margin-left: -3px; } .head small { font-size: 14.5px; font-weight: 500; }
 .sdot { align-self: flex-start; margin: -4px -10px 0 0; }
-[data-v="outfit"] .head h1, [data-v="wardrobe"] .head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-[data-v="outfit"] .head { position: absolute; z-index: 4; top: env(safe-area-inset-top); right: max(20px, calc(50vw - 260px)); padding: 0; } [data-v="outfit"] .head small { display: none; }
+[data-v="outfit"] .head h1, [data-v="wardrobe"] .head h1, [data-v="log"] .head h1, [data-v="discover"] .head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-v="outfit"] .head, [data-v="log"] .head, [data-v="discover"] .head { position: absolute; z-index: 6; top: env(safe-area-inset-top); right: max(20px, calc(50vw - 260px)); padding: 0; } [data-v="outfit"] .head small, [data-v="log"] .head small, [data-v="discover"] .head small, [data-v="settings"] .head small { display: none; }
 [data-v="wardrobe"] .head { padding: 8px 0 0; align-items: center; } [data-v="wardrobe"] .sdot { margin-top: 0; }
 .btn { border: 1.5px solid var(--ink); background: none; font-weight: 700; } .btn.pri { background: var(--accent); }
 .link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .link.bad { color: var(--bad); }
 .shead h2, .qcard h2, .swh h2, .empty h2, .phead h3, .sec > summary { font-weight: 700; } .phead h3 { font: 400 34px/1.2 var(--poster); text-transform: uppercase; }
 /* text tabs: day, occasion, type */
-#lkOn #daySeg, .fbar .chips { gap: 22px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; }
-#lkOn #daySeg button, .fbar .chips button { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; box-shadow: none; }
-#lkOn #daySeg button[aria-pressed="true"], .fbar .chips button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; }
-#lkOn #daySeg { position: relative; z-index: 3; align-self: flex-start; padding-top: 4px; } #dayWord { pointer-events: none; } /* the big letters reach over the tabs */
-#daySeg button, #occChips button, .fbar .chips button { position: relative; } #daySeg button::after, #occChips button::after, .fbar .chips button::after { content: ""; position: absolute; inset: 0 -11px; } @media (hover: hover) { #lkOn #daySeg button:hover, #lkOn #occChips button:hover, .fbar .chips button:hover { color: var(--ink); } }
+.fbar .chips { gap: 22px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; }
+.fbar .chips button { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; box-shadow: none; }
+.fbar .chips button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; }
+#dayWord { pointer-events: none; } /* the big letters reach over the tabs */
+#occChips button, .fbar .chips button { position: relative; } #occChips button::after, .fbar .chips button::after { content: ""; position: absolute; inset: 0 -11px; } @media (hover: hover) { #lkOn #occChips button:hover, .fbar .chips button:hover { color: var(--ink); } }
 #lkOn { gap: 10px; } #lkOn > .news, #lkOn > .swap { border-width: 1.5px; border-color: var(--ink); }
 .hero { position: relative; display: flex; justify-content: space-between; margin: -10px 0 0; } .hero #dayWord { font: 400 clamp(120px, 40vw, 176px)/1.16 var(--poster); letter-spacing: -2px; margin-left: -2px; color: var(--word); text-transform: uppercase; }
 /* the weather choices hang right under the weather line, over the page, so the outfit stays where it is */
@@ -319,7 +319,7 @@ main { overflow-x: clip; }
 .lmk, .fsw button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 14.5px/1.2 var(--body); cursor: pointer; } .lmk svg, .fsw button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .fsw { gap: 18px !important; }
 .mks.five { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 12px 0 14px; } .mks[hidden] { display: none; } .mk, .tile span, .btile b, .bhero b, .ownrow button { text-wrap: balance; }
 .sheet { background: var(--card) !important; } .sheet .ibtn { background: none; }
-[data-v="discover"] .wh, .sheet .wh { color: var(--ink); } .toptabs { display: flex; gap: 22px; margin: 0 0 12px; padding-top: 4px; } .toptabs button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; } .toptabs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; } .toptabs i { margin-left: 5px; font-style: normal; font-weight: 500; }
+[data-v="discover"] .wh, .sheet .wh { color: var(--ink); } .toptabs { gap: clamp(11px, 3.4vw, 20px); } .toptabs button { flex: none; display: flex; padding: 4px 0; border: 0; background: none; color: var(--muted); opacity: .5; font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; transition: opacity .2s; } .toptabs button[aria-pressed="true"] { color: var(--ink); opacity: 1; }
 #meBody { display: block; width: 180px; height: 270px; margin: 16px auto 4px; } #meBody[hidden] { display: none; }
 .body2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; } .body2 label { font-size: 14px; font-weight: 600; } .body2 label > span { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-weight: 500; color: var(--muted); } .body2 input { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: 500 17px/1 var(--body); } .body2 input:invalid { border-color: var(--bad); } .more { margin-top: 10px; } .more > summary { min-height: 44px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; } .more > summary::-webkit-details-marker { display: none; }
 .bshops b { flex: 1 0 100%; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
@@ -375,10 +375,10 @@ main { overflow-x: clip; }
 #grid:not([hidden]) ~ .fab { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } .fab { right: max(0px, calc(50vw - 280px)); min-height: 56px; padding: 0 22px; border-radius: 0; font-size: 16.5px; box-shadow: none; }
 #view-wardrobe:has(#grid:not([hidden])) { padding-bottom: 44px; }
 .rack { margin: 0 -20px; gap: 0; } .rack div { border: 0; border-radius: 0; background: var(--k); } .rack svg { fill: var(--word); opacity: .35; }
-.qcard { border: 1.5px solid var(--ink); } .banner { border: 1.5px solid var(--ink); } [data-v="outfit"] .banner, #lkOff { margin-top: 56px; } [data-v="outfit"] .banner:not([hidden]) ~ #view-outfit #lkOff { margin-top: 0; }
+.qcard { border: 1.5px solid var(--ink); } .banner { border: 1.5px solid var(--ink); } [data-v="outfit"] .banner, [data-v="log"] .banner, [data-v="discover"] .banner, #lkOff, #lgOff { margin-top: 56px; } [data-v="outfit"] .banner:not([hidden]) ~ #view-outfit #lkOff, .banner:not([hidden]) ~ #view-log #lgOff { margin-top: 0; }
 .ot { position: relative; display: block; isolation: isolate; } .ot img { position: absolute; object-fit: contain; filter: var(--lift-s); }
 .lgwrap { position: relative; margin: 0 -20px; } .lgbig { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline-offset: -3px; } .lgbig::-webkit-scrollbar { display: none; }
-.lgbig > div { position: relative; flex: none; width: 100%; height: clamp(360px, calc(100dvh - 310px), 660px); overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: var(--k); color: var(--ink); text-align: right; }
+.lgbig > div { position: relative; flex: none; width: 100%; height: clamp(340px, calc(100svh - 262px), 660px); overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: var(--k); color: var(--ink); text-align: right; }
 .lgbig .dw { position: absolute; left: 18px; top: 14px; font: 400 clamp(94px, 30vw, 156px)/1 var(--poster); text-transform: uppercase; color: var(--word); } .lgopen { position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; outline-offset: -4px; }
 .lgbig .dt { position: absolute; z-index: 2; right: 18px; top: 10px; display: flex; flex-direction: column; align-items: flex-end; font-size: 15px; font-weight: 600; line-height: 1.3; } .lgbig .dt small { font-size: 14px; font-weight: 500; white-space: nowrap; } .lgbig .dt .say { max-width: 170px; margin-top: 6px; white-space: normal; }
 .lgbig > div:has(.mv) .dw, .lgbig > div:has(.mv) .ot { opacity: .16; } .lgbig .dt.mv .pk { margin: 0; }
@@ -386,7 +386,12 @@ main { overflow-x: clip; }
 .lgbig .pk input, .lgbig .pk select { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; } .lgbig .mvb { display: flex; align-items: center; gap: 14px; } .lgbig .mvb .link { min-height: 44px; } .lgbig .mvb .btn { min-height: 40px; }
 .lgbig .ot { position: absolute; left: 50%; bottom: 14px; height: calc(100% - 152px); aspect-ratio: .911; transform: translateX(-50%); } .lgbig .ot img { filter: var(--lift); }
 .lgar { position: absolute; z-index: 3; top: 50%; width: 48px; height: 64px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); } .lgar svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; } #lgPrev { left: 4px; } #lgNext { right: 4px; } .lgar:disabled { visibility: hidden; } @media (hover: none) { .lgar { display: none; } }
-.lgstrip { position: relative; display: flex; margin: 0 -20px; overflow-x: auto; scrollbar-width: none; } .lgstrip::-webkit-scrollbar { display: none; } .lgstrip button { position: relative; flex: none; width: 74px; height: 106px; padding: 0; border: 0; border-radius: 0; background: var(--k); color: var(--ink); } .lgstrip b { position: absolute; left: 8px; top: 4px; font-size: 12.5px; font-weight: 700; white-space: nowrap; } .lgstrip .ot { position: absolute; inset: 23px 6px 6px; } .lgstrip button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); }
+.lgstrip { display: flex; margin: 0 -20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .lgstrip::-webkit-scrollbar { display: none; } .wk { flex: none; width: 100%; height: 92px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); scroll-snap-align: start; scroll-snap-stop: always; }
+.lgstrip button { position: relative; min-width: 0; height: 92px; padding: 0; border: 0; border-radius: 0; background: var(--k); color: var(--ink); overflow: hidden; } .lgstrip b { position: absolute; left: 0; right: 0; top: 5px; font-size: clamp(11px, 3.1vw, 12.5px); font-weight: 700; text-align: center; white-space: nowrap; } .lgstrip .ot { position: absolute; inset: 24px 2px 6px; } .lgstrip button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } .lgstrip button.no { background: none; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); } .lgstrip button.no b { color: var(--muted); font-weight: 500; } .lgstrip button.no svg { width: 15px; height: 15px; margin-top: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; opacity: .7; } .lgstrip button.now b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } .lgstrip button:disabled { opacity: 1; }
+.lgwk { position: relative; z-index: 5; } #lgWk { display: flex; align-items: center; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; } #lgWk.long span { font-size: .84em; } #lgWk .cv { width: 14px; height: 14px; margin-left: 9px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.wknav { display: flex; justify-content: space-between; } .wknav button { display: flex; align-items: center; gap: 5px; min-height: 46px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 600; } .wknav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; } .wknav button:first-child { margin-left: -4px; } .wknav button:last-child { margin-right: -4px; } .wknav button:disabled { opacity: .35; }
+#lgCal { position: absolute; left: 0; right: 10px; top: calc(100% + 2px); padding: 6px 8px 10px; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(31,32,40,.22); } #lgCal[hidden] { display: none; } #lgCal .yr { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; } #lgCal .yr b { font: 400 26px/1 var(--poster); } #lgCal button { min-height: 46px; padding: 0; border: 0; background: none; color: inherit; font-size: 15px; font-weight: 700; } #lgCal button:disabled { color: var(--muted); font-weight: 400; opacity: .55; } #lgCal .yr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; vertical-align: middle; } #lgCal .mo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } #lgCal .mo button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+#lgNone { position: absolute; z-index: 4; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 0 40px; background: var(--bg); text-align: center; } #lgNone[hidden] { display: none; } #lgNone b { font: 400 clamp(48px, 15vw, 76px)/1 var(--poster); text-transform: uppercase; color: var(--muted); opacity: .45; } #lgNone span { max-width: 270px; color: var(--muted); }
 .lgline { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 14px 0 10px; font-size: 14.5px; font-weight: 600; } .lgline .link { flex: none; }
 .sec { border: 0; border-top: 1.5px solid var(--ink); background: none; margin: 0; } .sec > summary { padding: 16px 0; font-size: 17px; border-radius: 0; } .sec .in { padding: 0 0 20px; } .seg { background: var(--stage); border: 0; } .seg button { font-weight: 600; } .seg button:not([aria-pressed="true"]) { color: var(--ink); }
 .stage, .ba button, .cmp button { border: 0; border-radius: 0; } .tile2[data-t] { background: var(--k); border-color: var(--k); } .tile2[data-t] small { color: var(--ink); } .tile2[data-t] .ln { stroke: var(--k); } .picks [data-set="type"] button[data-t]:not([aria-pressed="true"]) { background: var(--k); border-color: var(--k); } .picks [data-set="type"] button[data-t]:not([aria-pressed="true"]) .ln { stroke: var(--k); } .tile2.need { border: 1.5px solid var(--ink); background: var(--stage); } .tile2 b { font-size: 14px; font-weight: 700; } .tile2.need small { font-weight: 700; }
@@ -410,6 +415,9 @@ main { overflow-x: clip; }
 @media (min-width: 600px) { .mslots { flex-wrap: wrap; } }
 #view-log .mks { margin-bottom: 14px; }
 @media (max-width: 370px) { #lkOn #board { margin-top: -30px; } .mk { font-size: 12.5px; } .chips.even button { font-size: 13px; } .chips#dOcc button { font-size: 14px; padding: 0; } }
+.tline, [data-v="settings"] .head h1 { min-height: 56px; margin: 6px 0 4px -1px; font: 400 clamp(32px, 10.2vw, 50px)/56px var(--poster); letter-spacing: -.3px; text-transform: uppercase; white-space: nowrap; } .toptabs.tline { display: flex; } .tline button { min-height: 56px; }
+[data-v="settings"] .head { padding: 0; } .hbtns { top: 12px; } [data-v="wardrobe"] .hbtns { top: 8px; } .banner:not([hidden]) ~ section .tline { margin-top: 0; } @media (max-width: 370px) { [data-v="settings"] .head h1 { font-size: clamp(32px, 10.2vw, 50px); } }
+@media (max-width: 350px) { .tline { font-size: 29px; } .toptabs.tline { gap: 9px; } } .hero { margin-top: -8px; } .toptabs button::after { content: none; } @media (hover: hover) { .toptabs button:hover { opacity: .8; } .toptabs button[aria-pressed="true"]:hover { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -440,7 +448,7 @@ main { overflow-x: clip; }
   <div class="empty"><h2>No outfits yet</h2><p>Add at least one top and one bottom, and Fitbox lays out your first look here.</p></div>
   </div>
   <div id="lkOn" hidden>
-    <div id="daySeg" class="seg" role="group" aria-label="Day"></div>
+    <div id="daySeg" class="toptabs tline" role="group" aria-label="Day"></div>
     <div class="hero"><span id="dayWord" aria-hidden="true"></span><div class="side"><span id="dayDate"></span><button id="wxPill" class="pill" type="button" aria-expanded="false" aria-controls="wxBands"></button><div id="wxBands" role="group" aria-label="Dress for" hidden></div><div class="mkday"><button id="lkWear" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><span id="lkWearT">Wear this</span></button><button id="lkSave" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span id="lkSaveT">Save</span></button></div></div></div>
     <div id="wxNews" class="news" role="status" hidden><p id="wxNewsTxt"></p><button id="wxFix" class="btn sm" type="button">Swap what doesn't fit</button></div>
     <div id="board" class="board"></div>
@@ -480,7 +488,7 @@ main { overflow-x: clip; }
 </section>
 
 <section id="view-discover" hidden>
-  <div id="dTabs" class="toptabs" role="group" aria-label="Discover"></div>
+  <div id="dTabs" class="toptabs tline" role="group" aria-label="Discover"></div>
   <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it against your clothes before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
   <div id="dOn" hidden><div class="whrow"><b class="wh">Goes with your clothes</b><button id="dNew" class="lmk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>New ideas</button></div><div id="dOcc" class="chips occ4" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
@@ -496,7 +504,7 @@ main { overflow-x: clip; }
   </div>
   <div class="empty"><h2>Nothing worn yet</h2><p>Tap "Wear this" on a look, and it shows up here by day.</p></div>
   </div>
-  <div id="lgOn" hidden><div class="lgwrap"><div id="lgBig" class="lgbig" tabindex="0" role="group" aria-label="Outfits by day"></div><button id="lgPrev" class="lgar" type="button" aria-label="Newer day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lgNext" class="lgar" type="button" aria-label="Older day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div><div id="lgDays" class="lgstrip" role="group" aria-label="Days"></div><div class="lgline"><span id="stMost"></span><button id="stRest" class="link" type="button"></button></div><div class="mks"><button id="lgOwn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.500V8a2 2 0 1 0-2-2M12 9.500 3 16.500h18z"/></svg><span>From my wardrobe</span></button><button id="lgAsk" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span>What to buy</span></button><button id="lgShow" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M12 5.500v2M8 7.500h8l.8 3-1.800 3.500 1.200 3.500H7.800L9 14l-1.800-3.500zM12 17.500v4M8.500 21.500h7"/></svg><span>On a mannequin</span></button></div><p class="msg">Tap the big outfit to open it.</p></div>
+  <div id="lgOn" hidden><div class="lgwk"><button id="lgWk" class="tline" type="button" aria-expanded="false"><span id="lgWkT"></span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4 L6 9 L11 4"/></svg></button><div id="lgCal" hidden></div></div><div class="lgwrap"><div id="lgBig" class="lgbig" tabindex="0" role="group" aria-label="Outfits by day"></div><button id="lgPrev" class="lgar" type="button" aria-label="Earlier day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="lgNext" class="lgar" type="button" aria-label="Later day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button><div id="lgNone" hidden><b>No outfits</b><span>Nothing logged this week. Tap a day below to add what you wore.</span></div></div><div id="lgDays" class="lgstrip" role="group" aria-label="Days of the week"></div><div class="wknav"><button id="lgWkL" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg>Earlier week</button><button id="lgWkR" type="button">Later week<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div><div class="lgline"><span id="stMost"></span><button id="stRest" class="link" type="button"></button></div><div class="mks"><button id="lgOwn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.500V8a2 2 0 1 0-2-2M12 9.500 3 16.500h18z"/></svg><span>From my wardrobe</span></button><button id="lgAsk" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span>What to buy</span></button><button id="lgShow" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M12 5.500v2M8 7.500h8l.8 3-1.800 3.500 1.200 3.500H7.800L9 14l-1.800-3.500zM12 17.500v4M8.500 21.500h7"/></svg><span>On a mannequin</span></button></div><p class="msg">Tap the big outfit to open it.</p></div>
   <label class="btn addday">Add an earlier day<input id="lgAdd" type="date"></label>
 </section>
 
@@ -993,7 +1001,7 @@ function setView(v) {
   if (sel) selEnd(); view = v; lsSet("fx-tab", v);
   VIEWS.forEach(function (k) { $("view-" + k).hidden = k !== v; });
   document.querySelectorAll("[data-tab]").forEach(function (b) { if (b.dataset.tab === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  tabLine(true); renderAll(); paintSync(); window.scrollTo(0, 0); if (v === "log" && lgList.length) lgGo(lgCur, true);
+  tabLine(true); renderAll(); paintSync(); window.scrollTo(0, 0); if (v === "log" && lgList.length) { if (sunOf(lgCur) === lgWeek) lgGo(lgCur, true); else lgStrip(true); }
 }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.tab === "outfit") { goDay(eveningDay()); bdayKeep = false; } setView(b.dataset.tab); }); });
 /* the edge in front leaves first, so the line stretches and then catches up */
@@ -1008,7 +1016,7 @@ function renderAll() {
   if (view === "outfit") renderOutfit(); if (view === "log") renderLog(); if (view === "discover") renderDiscover();
   $("title").textContent = view === "outfit" ? dayName(bday).replace(/^\w+ (?=\d)/, "") : TITLES[view];
   $("kicker").textContent = view === "outfit" ? new Date(bday + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) :
-    view === "wardrobe" ? count(items.length, "item") : view === "log" ? count(wears.filter(function (w) { return w.ids; }).length, "day") : view === "discover" ? "What to buy next" : "Fitbox";
+    view === "wardrobe" ? count(items.length, "item") : "";
   if (view === "wardrobe") renderWardrobe(); barColour();
   if (view === "settings") { paintPairs(); paintMe(); } if (view === "settings") $("dataState").textContent = count(items.length, "item") + " · " + count(wears.length, "worn day");
 }
@@ -2866,8 +2874,8 @@ function renderOutfit() {
   var shut = dayShut(); if (shut && drafts[bday]) { delete drafts[bday]; lsSet("fx-drafts", drafts); } if (shut) wxOpen = false; $("lkOn").classList.toggle("shut", shut);
   watchAll(); var c = ctx(), w = wornOn(bday), d = draft(); if ((!d && !w) || (d && d.auto && d.band !== c.band)) { deal(true); d = draft(); c = ctx(); }
   var ids = nowIds(), lock = d && d.lock || {}, saved = w && sameLook(live(w.ids), ids), past = bday < todayKey();
-  var days = [dayPlus(1), todayKey()]; if (days.indexOf(bday) < 0) days.push(bday); /* newest first, like the log */
-  setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === bday) + ">" + dayName(x) + "</button>"; }).join(""));
+  var days = [dayPlus(1), todayKey()]; if (days.indexOf(bday) < 0) days = [bday, dayPlus(1)]; /* two fit beside the buttons on a phone */
+  setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === bday) + ">" + (x < todayKey() ? "Earlier" : bday < todayKey() ? "Next" : dayName(x)) + "</button>"; }).join(""));
   setHTML("occChips", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === c.occ) + ">" + v[1] + "</button>"; }).join(""));
   var bn = BANDS.find(function (b) { return b[0] === c.band; })[1].toLowerCase();
   $("wxPill").textContent = c.sky ? "Holon " + skyText(c.sky) + (c.feel ? " · dressed for " + bn : "") : past ? "Dressed for " + bn : "No forecast · " + bn; $("wxPill").insertAdjacentHTML("beforeend", '<i class="cv"></i>'); $("wxPill").setAttribute("aria-expanded", wxOpen);
@@ -2986,7 +2994,9 @@ var HELP = {
     ["Shopping", "Your list. Tap \u201cBought it\u201d when you have it."],
     ["Seen something you like?", "Check a piece against your wardrobe before you buy it."]]],
   log: ["Log", "What you wore, day by day. Fitbox uses it to avoid repeating outfits.", [
-    ["Swipe, or use the arrows", "Goes through the days. The small pictures below jump to one."],
+    ["Swipe, or use the arrows", "Goes through the days, the newest on the right."],
+    ["The week below", "Sunday to Saturday. Swipe it or use its arrows for another week. Tap a day to see it, or a plus to add what you wore."],
+    ["The big dates on top", "Tap them to jump to a month or a year. Months without outfits are pale."],
     ["Tap the big outfit", "Opens that day, so you can change what you wore."],
     ["Date and place", "Tap them beside the big letters to move the outfit to another day or change where you wore it."],
     ["Add an earlier day", "For something you wore but didn't log."],
@@ -3248,21 +3258,37 @@ function renderLog() {
   var list = wears.filter(function (w) { return w.ids; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; }); $("lgOff").hidden = list.length > 0; $("lgOn").hidden = !list.length; if (!list.length) return;
   var n = wornTimes(30), best = items.filter(function (i) { return n[i.id]; }).sort(function (a, b) { return n[b.id] - n[a.id]; })[0], r = resting().length;
   $("stMost").hidden = !best; if (best) setHTML("stMost", "Most worn in 30 days: " + esc(fullName(best)) + ", " + n[best.id] + "×"); setHTML("stRest", r + " not worn lately"); $("stRest").hidden = !r;
-  lgList = list.slice(0, 200); if (!lgList.some(function (w) { return w.id === lgCur; })) lgCur = (lgList.find(function (w) { return w.id <= todayKey(); }) || lgList[0]).id;
+  lgList = list.reverse(); if (!wornOn(lgCur)) { lgCur = (lgList.filter(function (w) { return w.id <= todayKey(); }).pop() || lgList[0]).id; lgWeek = sunOf(lgCur); }
   var day = function (w) { return new Date(w.id + "T12:00:00"); }, wd = function (w) { return day(w).toLocaleDateString("en-GB", { weekday: "short" }); };
-  var a = setHTML("lgBig", lgList.map(function (w) { return '<div data-d="' + esc(w.id) + '" data-t="' + DAYCOL[day(w).getDay()] + '"><button type="button" class="lgopen" aria-label="' + esc("Open " + dayName(w.id)) + '"></button><span class="dw" aria-hidden="true">' + wd(w) + '</span>' + lgMeta(w, w.id) + "</div>"; }).join(""));
-  var b = setHTML("lgDays", lgList.map(function (w) { return '<button type="button" data-d="' + esc(w.id) + '" data-t="' + DAYCOL[day(w).getDay()] + '" aria-pressed="false" aria-label="' + esc(dayName(w.id)) + '"><b>' + wd(w) + " " + day(w).getDate() + "</b></button>"; }).join(""));
-  if (a || b) { lgGo(lgCur, true); requestAnimationFrame(function () { lgGo(lgCur, true); }); } lgFill();
+  var a = setHTML("lgBig", lgList.map(function (w) { return '<div data-d="' + esc(w.id) + '" data-t="' + DAYCOL[day(w).getDay()] + '"><button type="button" class="lgopen" aria-label="' + esc("Open " + dayName(w.id)) + '"></button><span class="dw" aria-hidden="true">' + wd(w) + '</span><div class="dt"></div></div>'; }).join(""));
+  var last = sunOf(dayPlus(1)), k = plusDays(sunOf(lgList[0].id), -28), W = []; if (lgList[lgList.length - 1].id > last) last = sunOf(lgList[lgList.length - 1].id); while (k <= last) { W.push(k); k = plusDays(k, 7); } lgWeeks = W; if (W.indexOf(lgWeek) < 0) lgWeek = sunOf(lgCur);
+  var b = setHTML("lgDays", W.map(function (x) { return '<div class="wk" data-w="' + x + '"></div>'; }).join(""));
+  if (a || b) { var stay = lgWeek; lgGo(lgCur, true); if (stay !== lgWeek) lgWeekGo(stay, true); requestAnimationFrame(function () { if (stay === sunOf(lgCur)) lgGo(lgCur, true); else lgWeekGo(stay, true); }); } lgFill();
 }
-var lgList = [], lgCur = "";
+/* weeks run from Sunday to Saturday and are known by their Sunday */
+var lgList = [], lgCur = "", lgWeek = "", lgWeeks = [], lgYear = 0;
+function plusDays(d, n) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return ymd(x); }
+function sunOf(d) { return plusDays(d, -new Date(d + "T12:00:00").getDay()); }
+function weekName(k) {
+  var a = new Date(k + "T12:00:00"), b = new Date(plusDays(k, 6) + "T12:00:00"), m = function (x) { return x.toLocaleDateString("en-GB", { month: "short" }).replace("Sept", "Sep"); }, ya = a.getFullYear(), yb = b.getFullYear();
+  return ya !== yb ? a.getDate() + " " + m(a) + " " + ya + " \u2013 " + b.getDate() + " " + m(b) + " " + yb : a.getMonth() !== b.getMonth() ? a.getDate() + " " + m(a) + " \u2013 " + b.getDate() + " " + m(b) + " " + yb : a.getDate() + " \u2013 " + b.getDate() + " " + b.toLocaleDateString("en-GB", { month: "long" }) + " " + yb;
+}
+function weekShort(k) { var a = new Date(k + "T12:00:00"), e = plusDays(k, 6), b = lgShort(e); return a.getMonth() === new Date(e + "T12:00:00").getMonth() ? a.getDate() + "\u2013" + b : lgShort(k) + " \u2013 " + b; }
 function lgAt() { return lgList.findIndex(function (w) { return w.id === lgCur; }); }
-/* pictures only for the days near the one you look at, a year of outfits would be thousands */
+function lgIn(k) { var e = plusDays(k, 6); return lgList.filter(function (w) { return w.id >= k && w.id <= e; }); }
+/* pictures and words only for the days near the one you look at, a year of outfits would be thousands */
 function lgFill() {
-  var at = lgAt(), S = $("lgDays"), from = Math.floor(S.scrollLeft / 74) - 3, to = from + Math.ceil(S.clientWidth / 74) + 6;
+  var at = lgAt(), S = $("lgDays"), wi = lgWeeks.indexOf(lgWeek), seen = S.clientWidth ? Math.round(S.scrollLeft / S.clientWidth) : wi, empty = !lgIn(lgWeek).length, t = todayKey(), max = dayPlus(1);
   var put = function (el, w) { var h = w.at + "/" + JSON.stringify(w.ids); if (!el || el._w === h) return; el._w = h; var old = el.querySelector(".ot"); if (old) old.remove(); var l = live(w.ids), pos = places(l); el.insertAdjacentHTML("beforeend", '<span class="ot">' + miniLook(l, pos) + "</span>"); };
-  lgList.forEach(function (w, i) { if (Math.abs(i - at) < 3) put($("lgBig").children[i], w); if (i >= from && i <= to) put(S.children[i], w); });
+  lgList.forEach(function (w, i) { if (Math.abs(i - at) > 2) return; var el = $("lgBig").children[i], h = t + JSON.stringify(w) + items.length; if (!el) return; put(el, w); if (el._m !== h) { el._m = h; el.querySelector(".dt").outerHTML = lgMeta(w, w.id); } });
+  lgWeeks.forEach(function (k, i) {
+    if (Math.abs(i - wi) > 1 && Math.abs(i - seen) > 1) return; var p = S.children[i], days = [0, 1, 2, 3, 4, 5, 6].map(function (n) { return plusDays(k, n); }), h; if (!p) return;
+    h = days.map(function (d) { var x = new Date(d + "T12:00:00"), w = wornOn(d), on = w && w.ids; return '<button type="button" data-d="' + d + '"' + (on ? ' data-t="' + DAYCOL[x.getDay()] + '"' : "") + ' class="' + (on ? "" : "no") + (d === t ? " now" : "") + '"' + (!on && d > max ? " disabled" : "") + ' aria-label="' + esc(dayName(d) + (on ? "" : d > max ? "" : ", nothing logged. Add an outfit")) + '"><b>' + x.toLocaleDateString("en-GB", { weekday: "short" }) + " " + x.getDate() + "</b>" + (on || d > max ? "" : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>') + "</button>"; }).join("");
+    if (p._h !== h) { p._h = h; p.innerHTML = h; } days.forEach(function (d, n) { var w = wornOn(d), e = p.children[n]; if (w && w.ids) put(e, w); e.setAttribute("aria-pressed", String(d === lgCur && k === lgWeek)); });
+  });
   ["lgBig", "lgDays"].forEach(function (id) { $(id).querySelectorAll("img").forEach(function (g) { var it = itemById(g.dataset.i); if (it && it.pv) phShow(g, phShown(it)); }); });
-  $("lgPrev").disabled = at < 1; $("lgNext").disabled = at < 0 || at >= lgList.length - 1; Array.from(S.children).forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === at)); });
+  $("lgPrev").disabled = empty || at < 1; $("lgNext").disabled = empty || at < 0 || at >= lgList.length - 1; $("lgNone").hidden = !empty; $("lgOwn").closest(".mks").hidden = empty; $("lgBig").inert = empty;
+  $("lgWkL").disabled = wi < 1; $("lgWkR").disabled = wi >= lgWeeks.length - 1; if (lgWeek) { $("lgWkT").textContent = weekShort(lgWeek) + (plusDays(lgWeek, 6).slice(0, 4) === t.slice(0, 4) ? "" : " ’" + plusDays(lgWeek, 6).slice(2, 4)); $("lgWk").classList.toggle("long", $("lgWkT").textContent.length > 15); $("lgWk").setAttribute("aria-label", weekName(lgWeek) + ". Choose a month"); }
 }
 /* date, place and weather stand in the rectangle beside the big letters. The date and the place open on a tap. Moving to another day is asked first: if that day has an outfit too, they trade places */
 var PICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4 L6 9 L11 4"/></svg>';
@@ -3285,17 +3311,32 @@ function lgMove(from, v) {
   [from, v].forEach(function (d) { delete drafts[d]; delete occLooks[d]; }); lsSet("fx-drafts", drafts); lsSet("fx-occs", occLooks);
   lgCur = v; putMany("wears", list); if (!b) delMany("wears", [from]); lgGo(v, true); toast(b ? "The two outfits traded days." : "Moved to " + new Date(v + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".");
 }
-function lgStrip(now) { var el = $("lgDays").children[lgAt()], S = $("lgDays"); if (el) S.scrollTo({ left: el.offsetLeft - (S.clientWidth - 74) / 2, behavior: now ? "auto" : "smooth" }); }
-function lgGo(d, now) { lgCur = d; var i = lgAt(), B = $("lgBig"); if (i < 0) return; lgFill(); if (Math.abs(B.scrollLeft / (B.clientWidth || 1) - i) > 1.5) now = true; /* a far day at once, without running past all the others */
+function lgStrip(now) { var i = lgWeeks.indexOf(lgWeek), S = $("lgDays"); if (i < 0) return; if (Math.abs(S.scrollLeft / (S.clientWidth || 1) - i) > 1.5) now = true; S.scrollTo({ left: i * S.clientWidth, behavior: now ? "auto" : "smooth" }); }
+function lgGo(d, now) { lgCur = d; var i = lgAt(), B = $("lgBig"); if (i < 0) return; lgWeek = sunOf(d); lgFill(); if (Math.abs(B.scrollLeft / (B.clientWidth || 1) - i) > 1.5) now = true; /* a far day at once, without running past all the others */
   B.scrollTo({ left: i * B.clientWidth, behavior: now ? "auto" : "smooth" }); lgStrip(now); }
-function lgStep(n) { var w = lgList[lgAt() + n]; if (w) lgGo(w.id); }
-var lgT = null;
-$("lgBig").addEventListener("scroll", function () { clearTimeout(lgT); lgT = setTimeout(function () { var B = $("lgBig"), w = B.clientWidth && lgList[Math.round(B.scrollLeft / B.clientWidth)]; if (w && w.id !== lgCur) { lgCur = w.id; lgStrip(); } lgFill(); }, 90); }, { passive: true });
-$("lgDays").addEventListener("scroll", function () { requestAnimationFrame(lgFill); }, { passive: true });
-window.addEventListener("resize", function () { if (view === "log" && lgList.length) lgGo(lgCur, true); });
-$("lgPrev").addEventListener("click", function () { lgStep(-1); }); $("lgNext").addEventListener("click", function () { lgStep(1); });
+function lgStep(n) { var w = lgList[lgAt() + n]; if (w && !$("lgBig").inert) lgGo(w.id); }
+/* another week: the outfit on the same weekday, or the one closest to it. An empty week says so */
+function lgWeekGo(k, now) {
+  if (lgWeeks.indexOf(k) < 0) return; var L = lgIn(k), dow = new Date(lgCur + "T12:00:00").getDay(), far = function (w) { return Math.abs(new Date(w.id + "T12:00:00").getDay() - dow); };
+  if (L.length) { L.sort(function (a, b) { return far(a) - far(b); }); lgGo(L[0].id, now); } else { lgWeek = k; lgFill(); lgStrip(now); }
+}
+function lgWeekStep(n) { var k = lgWeeks[lgWeeks.indexOf(lgWeek) + n]; if (k) lgWeekGo(k); }
+/* months and years */
+function lgCalPaint() {
+  var on = lgWeek.slice(0, 7), mid = plusDays(lgWeek, 3).slice(0, 7), y0 = +lgWeeks[0].slice(0, 4), y1 = +plusDays(lgWeeks[lgWeeks.length - 1], 6).slice(0, 4), has = {}; lgList.forEach(function (w) { has[w.id.slice(0, 7)] = 1; }); on = has[mid] || !has[on] ? mid : on;
+  $("lgCal").innerHTML = '<div class="yr"><button type="button" data-y="-1" aria-label="Earlier year"' + (lgYear <= y0 ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><b>' + lgYear + '</b><button type="button" data-y="1" aria-label="Later year"' + (lgYear >= y1 ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></div><div class="mo">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (m) { var k = lgYear + "-" + String(m + 1).padStart(2, "0"); return '<button type="button" data-m="' + k + '"' + (has[k] ? "" : " disabled") + pressed(k === on) + ' aria-label="' + new Date(lgYear, m, 1).toLocaleDateString("en-GB", { month: "long" }) + '">' + new Date(lgYear, m, 1).toLocaleDateString("en-GB", { month: "short" }).replace("Sept", "Sep") + "</button>"; }).join("") + "</div>";
+}
+function lgCalShow(on) { $("lgCal").hidden = !on; $("lgWk").setAttribute("aria-expanded", String(on)); if (on) { lgYear = +plusDays(lgWeek, 3).slice(0, 4); lgCalPaint(); } }
+$("lgWk").addEventListener("click", function () { lgCalShow($("lgCal").hidden); });
+$("lgCal").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; e.stopPropagation(); if (b.dataset.y) { lgYear += +b.dataset.y; lgCalPaint(); return; } var w = lgList.find(function (x) { return x.id.slice(0, 7) === b.dataset.m; }); lgCalShow(false); if (w) lgGo(w.id); });
+document.addEventListener("click", function (e) { if (!$("lgCal").hidden && !e.target.closest(".lgwk")) lgCalShow(false); }); document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("lgCal").hidden) lgCalShow(false); });
+var lgT = null, lgU = null;
+$("lgBig").addEventListener("scroll", function () { clearTimeout(lgT); lgT = setTimeout(function () { var B = $("lgBig"), w = B.clientWidth && lgList[Math.round(B.scrollLeft / B.clientWidth)]; if (w && w.id !== lgCur && !B.inert) { lgCur = w.id; lgWeek = sunOf(w.id); lgStrip(); } lgFill(); }, 90); }, { passive: true });
+$("lgDays").addEventListener("scroll", function () { requestAnimationFrame(lgFill); clearTimeout(lgU); lgU = setTimeout(function () { var S = $("lgDays"), k = S.clientWidth && lgWeeks[Math.round(S.scrollLeft / S.clientWidth)]; if (k && k !== lgWeek) lgWeekGo(k); }, 110); }, { passive: true });
+window.addEventListener("resize", function () { if (view === "log" && lgList.length) { if (sunOf(lgCur) === lgWeek) lgGo(lgCur, true); else lgStrip(true); } });
+$("lgPrev").addEventListener("click", function () { lgStep(-1); }); $("lgNext").addEventListener("click", function () { lgStep(1); }); $("lgWkL").addEventListener("click", function () { lgWeekStep(-1); }); $("lgWkR").addEventListener("click", function () { lgWeekStep(1); });
 $("lgBig").addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); lgStep(e.key === "ArrowRight" ? 1 : -1); } });
-$("lgDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b) lgGo(b.dataset.d); });
+$("lgDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), w = b && wornOn(b.dataset.d); if (b) if (w && w.ids) lgGo(b.dataset.d); else openDay(b.dataset.d); });
 $("lgBig").addEventListener("click", function (e) { var m = e.target.closest("[data-mv]"), b = e.target.closest("[data-d]"); if (m) { if (m.dataset.mv === "0") m.closest(".dt").outerHTML = lgMeta(wornOn(b.dataset.d), b.dataset.d); else lgMove(b.dataset.d, m.dataset.mv); return; } if (b && !e.target.closest(".dt")) openDay(b.dataset.d); });
 /* the log opens what was worn or planned, not a look you were only trying out for that day */
 function openDay(d) { goDay(d); if (wornOn(d) && drafts[d]) { if (draft()) remember(); delete drafts[d]; lsSet("fx-drafts", drafts); } bdayKeep = d < todayKey(); setView("outfit"); }
@@ -3626,7 +3667,7 @@ function renderDiscover() {
   var ready = canDress(), w = wanted(), T = tasteOf(); $("dOff").hidden = ready; $("dOn").hidden = !ready;
   setHTML("dOcc", [["", "Anything"]].concat(tagVals("occ")).map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === dOcc) + ">" + v[1] + "</button>"; }).join(""));
   if (ready) { dRank = buyRank(dOcc); setHTML("dGrid", dRank.map(function (r) { return buyTile(r.x, buyLine(r.f), r.new ? "You don't own one" : ""); }).join("")); $("dNone").hidden = dRank.length > 0; var ex = buyExtras(dOcc); $("dExBox").hidden = !ex.length; setHTML("dEx", ex.map(function (r) { return buyTile(r.x, EXTRAWHY[r.s]); }).join("")); }
-  var shop = dTab === "shop"; setHTML("dTabs", [["", "Ideas", ""], ["shop", "Shopping", w.length]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === dTab) + ">" + x[1] + (x[2] ? "<i>" + x[2] + "</i>" : "") + "</button>"; }).join(""));
+  var shop = dTab === "shop"; setHTML("dTabs", [["", "Ideas", ""], ["shop", "Shopping"]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === dTab) + ">" + x[1] + "</button>"; }).join(""));
   $("dList").hidden = !shop; $("dNoWant").hidden = w.length > 0; $("dCred").hidden = shop; if (shop) $("dOff").hidden = $("dOn").hidden = true;
   setHTML("dWant", w.map(function (z) { var x = buyItem(z.kind, z.n); return '<div class="want" data-w="' + esc(z.id) + '"><button type="button" class="btile" data-t="' + x.type + '" data-k="' + x.kind + '" data-n="' + esc(z.n) + '" aria-label="' + esc(buyName(x)) + ', outfits with it">' + buyArt(x) + "</button><div><h3>" + esc(buyName(x)) + "</h3><p>" + esc(buyLine(buyFit(x, T, ""))) + '</p><div class="lkmore"><button type="button" class="link" data-a="got">Bought it</button><button type="button" class="link" data-a="off">Take it off</button></div></div><div class="bshops">' + shopLinks(x) + "</div></div>"; }).join(""));
 }
