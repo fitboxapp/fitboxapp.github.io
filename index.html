@@ -445,6 +445,7 @@ main { overflow-x: clip; }
 #dlg:not(.editing):not(.queue) .edgrid.both .stage.soft:is([data-t="shoes"], [data-t="hat"], [data-t="belt"], [data-t="scarf"], [data-t="tie"], [data-t="acc"]) .cmp canvas { left: 6%; width: 88%; top: 10px; height: calc(100% - 58px); object-position: 50% 50%; }
 #cmpHide { float: right; min-height: 40px; margin: -12px 0 0 16px; } .mks.five.open { display: flex; justify-content: flex-start; gap: 24px; }
 #lkOn .mks.five { grid-template-columns: repeat(4, minmax(0, 1fr)); } #lkMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkOn .cred { padding-bottom: 64px; }
+.lkcrit ul { margin-bottom: 10px; } .lkcrit ul:first-child li:first-child, .lkcrit .wh + ul li:first-child { border-top: 0; padding-top: 2px; } .lkcrit { margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -496,7 +497,7 @@ main { overflow-x: clip; }
     <div id="addPc" class="chips add" role="group" aria-label="Add a piece" hidden></div>
     <div id="swapBox" class="swap" hidden><div class="swh"><h2 id="swapHead"></h2><button id="swapX" class="link" type="button">Close</button></div><div id="swapStrip" class="strip"></div><p id="swapNone" class="msg" hidden>Nothing of this type in your wardrobe yet.</p></div>
     <div id="sockBox" class="sockbox" hidden><b class="wh">Socks</b><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div><div class="mks"><button id="sockMore" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7v9l-1 5-6 4H6l-1-3 4-4z"/></svg><span id="sockMoreT">Other colour</span></button></div><div id="sockAll" class="bcols" role="group" aria-label="All sock colours" hidden></div></div>
-    <div class="whybox"><b class="wh" id="lkWhy">Why this works</b><div id="lkCrit" class="mcrit lkcrit" hidden></div><div id="lkNote" class="lknote"></div></div>
+    <div class="whybox"><b class="wh" id="lkWhy">Why this works</b><div id="lkNote" class="lknote"></div><div id="lkCrit" class="mcrit lkcrit" hidden></div></div>
     <button id="lkTodo" class="link todo" type="button" hidden></button><button id="lkKind" class="link todo" type="button" hidden></button>
     <p class="msg cred">Tap a piece to swap it, edit it, or keep it when you shuffle. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
     <button id="lkMine" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make an outfit</button>
@@ -2531,13 +2532,16 @@ function choices(slot, c) {
 /* keep = {slot: id} stays. skip = looks already shown. Returns {ids, why} or null when nothing goes without a clash. */
 /* while it looks for an outfit nothing changes, so every colour is worked out once */
 function makeLook() { toneRun = new Map(); try { return makeLook1.apply(null, arguments); } finally { toneRun = null; } }
+/* does the check on the outfit page have anything real against it? */
+function faulty(l, c) { return critFix(l, c).some(function (f) { return f.sev > 1; }); }
+var noneBetter = {}; /* outfits shown although something is off, because nothing passed: "kept" when that's due to pieces you kept */
 function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experiment, if the clothes allow one */
-  var m = matcher(c), D = DRESS[c.band], pool = {}, best = null, top = -1e9, seen = {}; m.wild = wild ? {} : null; SLOTS.forEach(function (t) { pool[t] = keep[t] ? [m.by[keep[t]]] : choices(t, c); });
+  var m = matcher(c), D = DRESS[c.band], pool = {}, best = null, top = -1e9, seen = {}, all = [], clean1 = false; m.wild = wild ? {} : null; SLOTS.forEach(function (t) { pool[t] = keep[t] ? [m.by[keep[t]]] : choices(t, c); });
   /* dresses take turns with tops, about as often as there are of them, so points don't decide between two different sorts of outfit */
   var dr = keep.top ? [] : pool.top.filter(function (i) { return i.type === "dress"; }), sep = dr.length ? pool.top.filter(function (i) { return i.type !== "dress"; }) : [], both1 = dr.length && sep.length && pool.bottom.length && !keep.bottom;
   if (dr.length) { if (both1 && !turn) turn = Math.random() < Math.max(.25, Math.min(.6, 2.2 * dr.length / (dr.length + sep.length))) ? "dress" : "top"; if (keep.bottom || both1 && turn === "top") pool.top = sep; else if (both1 || !sep.length || !pool.bottom.length) pool.top = dr; if (pool.top === dr && keep.bottom) pool.top = sep; }
   var any = function (a) { return a[Math.floor(Math.random() * a.length)]; };
-  for (var n = 0; n < 1100; n++) {
+  for (var round = 0; round < 3 && !best; round++) { all = []; for (var n = 0; n < 1100; n++) {
     var l = {}; SLOTS.forEach(function (t) { if (keep[t]) l[t] = keep[t]; });
     NEED.forEach(function (s) { if (!l[s] && pool[s].length && !(s === "bottom" && oneP(l))) l[s] = any(pool[s]).id; });
     var one = oneP(l); if (one) delete l.bottom;
@@ -2557,10 +2561,15 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
     if (m.bad[k] || l.over === l.top || (l.over && l.over === l.outer) || clashIn(l, m) || misfit(l, m.by)) continue;
     var s = scoreLook(l, c, m) + Math.random() * 9 - (skip && skip[k] ? 60 : 0);
     if (now) CORE4.concat("over").forEach(function (x) { if (l[x] && l[x] === now[x] && !keep[x]) s -= 7; });
-    if (s > top) { top = s; best = l; }
+    all.push([s, l]);
+    }
+    /* the best one the check has nothing against. Outfits you've seen are at the end, so a new good one goes first */
+    all.sort(function (a, b) { return b[0] - a[0]; }); var hit = all.find(function (x) { return !faulty(x[1], c); }); if (hit) { top = hit[0]; best = hit[1]; clean1 = true; }
   }
-  if (both1 && (!best || skip && skip[lookKey(best)]) && !makeLook.again) { makeLook.again = 1; var alt = makeLook(c, keep, skip, now, wild, turn === "dress" ? "top" : "dress"); makeLook.again = 0; if (alt && !(best && alt.seen)) return alt; }
-  return best && { ids: best, seen: !!(skip && skip[lookKey(best)]), score: top };
+  if (!best && all.length) { var cost = function (x) { return x[0] - critFix(x[1], c).reduce(function (n, f) { return n + [0, 3, 16, 60][f.sev]; }, 0); }; all.slice(0, 80).forEach(function (x) { var v = cost(x); if (v > top) { top = v; best = x[1]; } }); }
+  if (both1 && (!best || !clean1 || skip && skip[lookKey(best)]) && !makeLook.again) { makeLook.again = 1; var alt = makeLook(c, keep, skip, now, wild, turn === "dress" ? "top" : "dress"); makeLook.again = 0; if (alt && !(best && alt.seen) && (alt.clean || !clean1)) return alt; }
+  if (best && !clean1) noneBetter[lookKey(best)] = SLOTS.some(function (t) { return keep[t] && t !== "watch"; }) ? "kept" : "own";
+  return best && { ids: best, clean: clean1, seen: !!(skip && skip[lookKey(best)]), score: top };
 }
 function short(i) { var k = kindOf(i); return k ? { tshirt: "a T-shirt", longtee: "a long tee", sshirt: "this shirt", hoodie: "a hoodie", overshirt: "an overshirt", denimjacket: "this jacket", lightjacket: "this jacket" }[k[0]] || "a " + (k[4] || k[2]).toLowerCase() : "this"; }
 /* every item for one place in the look, best first */
@@ -2660,14 +2669,16 @@ function watchAll() {
   Object.keys(past).forEach(function (k) { if (k.slice(0, 10) >= t) past[k] = past[k].map(function (l) { return withWatch(l, cx(k.slice(0, 10), k.slice(11))); }); }); lsSet("fx-past", past);
   var w = wears.filter(function (x) { return x.ids && x.id >= t && !x.ids.watch; }).map(function (x) { var o = clean(x); o.ids = withWatch(o.ids, cx(o.id, o.occ, o.band)); return o; }); if (w.length) putMany("wears", w);
 }
+var redealt = {};
 /* a new look around the locked pieces */
-function deal(quiet) {
+function deal(quiet, better) {
   var c = ctx(), d = draft(), now = nowIds(), lock = d && d.lock || {}, keep = {}; Object.keys(lock).forEach(function (s) { if (now[s]) keep[s] = now[s]; });
   var had = shown[c.occ] = shown[c.occ] || {}; if (Object.keys(now).length) had[lookKey(now)] = 1;
   var n = quiet ? 0 : lsGet("fx-shuf", 0) + 1, wild = !quiet && n % 4 === 0 && c.occ !== "dressy"; if (!quiet) lsSet("fx-shuf", n); /* every fourth shuffle tries something unusual */
   /* now and then an outfit you saved for this occasion comes up */
-  var h = history(c.day), mine = !quiet && n % 5 === 0 && !Object.keys(keep).length && tries(c.occ).find(function (x) { var l = live(x.ids); return !had[lookKey(l)] && !pairHit(l) && !unfit({ ids: l }, c).length && !["top", "bottom"].some(function (s) { return h[l[s]] && h[l[s]].gap <= 6; }); });
+  var h = history(c.day), mine = !quiet && n % 5 === 0 && !Object.keys(keep).length && tries(c.occ).find(function (x) { var l = live(x.ids); return !had[lookKey(l)] && !pairHit(l) && !unfit({ ids: l }, c).length && !faulty(l, c) && !["top", "bottom"].some(function (s) { return h[l[s]] && h[l[s]].gap <= 6; }); });
   var got = mine ? { ids: withWatch(live(mine.ids), c) } : makeLook(c, keep, had, now, wild);
+  if (better && (!got || !got.clean)) return false;
   if (!got) { if (!quiet) toast(Object.keys(keep).length ? "Nothing goes with the locked pieces without clashing. Unlock one." : "No look fits without clashing colours. Try another occasion."); return false; }
   if (!quiet && sameLook(got.ids, now)) { toast("That's the only look that fits right now."); return false; }
   if (got.seen) { had = shown[c.occ] = {}; if (!quiet) toast("You've seen all the looks that fit, so they start again."); }
@@ -3007,6 +3018,7 @@ function renderOutfit() {
   $("lkOff").hidden = ready; $("lkOn").hidden = !ready; if (!ready) return;
   var shut = dayShut(); if (shut && drafts[bday]) { delete drafts[bday]; lsSet("fx-drafts", drafts); } if (shut) wxOpen = false; $("lkOn").classList.toggle("shut", shut);
   watchAll(); var c = ctx(), w = wornOn(bday), d = draft(); if ((!d && !w) || (d && d.auto && d.band !== c.band)) { deal(true); d = draft(); c = ctx(); }
+  var stale = d && d.auto && Object.keys(nowIds()).length ? [bday, c.occ, c.band, items.length].join() : ""; if (stale && !redealt[stale] && faulty(nowIds(), c)) { redealt[stale] = 1; if (deal(true, true)) c = ctx(); }
   var ids = nowIds(), lock = d && d.lock || {}, saved = w && sameLook(live(w.ids), ids), past = bday < todayKey();
   var days = [dayPlus(1), todayKey()]; if (days.indexOf(bday) < 0) days = [bday, dayPlus(1)]; /* two fit beside the buttons on a phone */
   setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === bday) + ">" + (x < todayKey() ? "Earlier" : bday < todayKey() ? "Next" : dayName(x)) + "</button>"; }).join(""));
@@ -3034,7 +3046,7 @@ function renderOutfit() {
     setHTML("swapStrip", (ids[slotOpen] && EXTRA.indexOf(slotOpen) >= 0 ? '<button type="button" class="out" data-p="">Leave out</button>' : "") + r.map(function (x) { return '<button type="button" data-p="' + esc(x.it.id) + '"' + pressed(ids[slotOpen] === x.it.id) + ' aria-label="' + esc(calls(x.it)) + '"><img alt="" data-i="' + esc(x.it.id) + '">' + (x.clash ? "<em>" + (ruledOut(x.it, x.clash) ? "You said no" : "Clashes") + "</em>" : x.no ? "<em>" + esc(x.no) + "</em>" : x.off ? "<em>Not for " + { everyday: "everyday", work: "work", out: "going out", dressy: "dressy days" }[c.occ] + "</em>" : "") + "</button>"; }).join(""));
     $("swapNone").hidden = r.length > 0; $("swapStrip").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
   }
-  paintHonest(ids, c); $("lkNote").innerHTML = Object.keys(ids).length ? aboutLook(ids, c) : "No look fits without clashing colours. Try another occasion, or add more clothes.";
+  $("lkNote").innerHTML = Object.keys(ids).length ? aboutLook(ids, c) : "No look fits without clashing colours. Try another occasion, or add more clothes."; paintHonest(ids, c);
   var todo = items.filter(function (i) { return missing(i).length; }).length; $("lkTodo").hidden = !todo; $("lkTodo").textContent = count(todo, "item") + (todo === 1 ? " needs" : " need") + " tags, so looks are partly a guess. Tag them"; var nk = items.filter(noKind).length; $("lkKind").hidden = !!todo || !nk; $("lkKind").textContent = count(nk, "item") + (nk === 1 ? " doesn't" : " don't") + " say what " + (nk === 1 ? "it is" : "they are") + ", like T-shirt or shirt. Add it for better looks";
   $("lkWearT").textContent = saved ? (bday > todayKey() ? "Planned" : past ? "Saved" : "Wearing this") : past ? "I wore this" : "Wear this"; $("lkWear").disabled = !!saved || !Object.keys(ids).length; if (saved && bday === todayKey() && !shut) { $("lkWearT").textContent = "Done"; $("lkWear").disabled = false; } lackS = Object.keys(ids).length ? needOf(ids).find(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); }) || "" : ""; if (lackS) { $("lkWear").disabled = false; $("lkWearT").textContent = { top: "Add a top", bottom: "Add bottoms", shoes: "Add shoes" }[lackS]; }
   $("whereBox").hidden = !saved; if (saved) $("occChips").hidden = true; if (saved) { $("whereQ").textContent = past ? "Where did you wear it?" : "Where will you wear it?"; setHTML("whereOcc", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === w.occ) + ">" + v[1] + "</button>"; }).join("")); }
@@ -3053,7 +3065,7 @@ $("occChips").addEventListener("click", function (e) {
   var b = e.target.closest("[data-o]"), c = ctx(); if (!b || b.dataset.o === c.occ) return; var occ = b.dataset.o, d = draft(), w = wornOn(bday), was = d || w || {}; lsSet("fx-occ", occ); slotOpen = null; saveOpen = null; badOpen = false;
   if (Object.keys(nowIds()).length) keepOcc({ ids: nowIds(), lock: was.lock || {}, occ: c.occ, sock: was.sock, sockU: was.sockU, auto: was.auto, band: c.band });
   var old = (occLooks[bday] || {})[occ], o = { ids: old ? live(old.ids) : nowIds(), lock: old && old.lock || {}, occ: occ, feel: c.feel, band: c.band };
-  if (old && old.sock) { o.sock = old.sock; if (old.sockU) o.sockU = 1; } var fine = old && !pairHit(o.ids) && needOf(o.ids).every(function (s) { return o.ids[s]; }) && (old.band === c.band || !unfit({ ids: o.ids }, c).some(function (s) { return o.ids[s]; })); saveDraft(o);
+  if (old && old.sock) { o.sock = old.sock; if (old.sockU) o.sockU = 1; } var fine = old && !pairHit(o.ids) && !(old.auto && faulty(o.ids, c = Object.assign({}, c, { occ: occ }))) && needOf(o.ids).every(function (s) { return o.ids[s]; }) && (old.band === c.band || !unfit({ ids: o.ids }, c).some(function (s) { return o.ids[s]; })); saveDraft(o);
   if (!fine && !deal(true)) toast("No look for " + occName(occ).toLowerCase() + " fits without clashing colours."); renderAll();
 });
 $("wxPill").addEventListener("click", function () { wxOpen = !wxOpen; renderAll(); });
@@ -3091,7 +3103,7 @@ $("swapStrip").addEventListener("click", function (e) { var b = e.target.closest
 var HELP = {
   outfit: ["Wear", "Tomorrow's outfit, made from your own clothes for the weather and the occasion.", [
     ["Get another outfit", [
-      ["Shuffle", "Lays out a new one. The arrows bring back earlier ones."],
+      ["Shuffle", "Only shows outfits Fitbox finds nothing wrong with, if your clothes allow it. The arrows go back."],
       ["Not this", "Asks why, and that outfit won't come back."],
       ["Occasions", "Everyday, Work, Going out and Dressy each have their own."],
       ["Weather", "Tap it to dress warmer or cooler than the forecast."]]],
@@ -3250,7 +3262,7 @@ var mk = null;
 /* what a swap puts right, by the kind of problem */
 var SOLVED = { "missing piece": "Then it's complete.", layers: "Then the layers sit well.", "pair you ruled out": "Then it isn't a pair you ruled out.", "colour clash": "Then nothing clashes.", "two patterns": "Then only one pattern is left.", "pieces that don't suit each other": "It suits the rest better.", "belt and shoes": "Then belt and shoes agree.", metals: "Then the metal matches.", "near match": "Then the colours are clearly different.", "same colour twice": "Then top and bottom differ.", "black with navy": "Then black isn't next to navy.", "too many colours": "Then one colour can stand out.", weather: "It's right for the weather.", occasion: "It fits the occasion.", "smart and casual": "It connects the smart and the relaxed pieces.", accessories: "Then it's less busy." };
 function critFix(l, c) { /* everything the rules would complain about, worst first. sev 3 = this spoils it, 2 = worth changing, 1 = a detail */
-  var by = {}, F = [], done = {}, add = function (sev, k, t, a, b) { var key = a && b ? pk2(a.id, b.id) : ""; if (key && done[key]) return; if (key) done[key] = 1; F.push({ sev: sev, k: k, t: t }); };
+  var by = {}, F = [], done = {}, add = function (sev, k, t, a, b) { var key = a && b ? pk2(a.id, b.id) : ""; if (key && done[key]) return; if (key) done[key] = 1; F.push({ sev: sev, k: k, t: t }); return F[F.length - 1]; };
   Object.keys(l).forEach(function (s) { by[l[s]] = itemById(l[s]); }); var it = function (s) { return by[l[s]] || null; }, t = it("top"), v = it("over"), o = it("outer"), b = it("bottom"), sh = it("shoes"), up = o || v || t, the = function (i) { return "the " + calls(i); }, The = function (i) { return "The " + calls(i); };
   var bare = function (i) { return kindOf(i) ? calls({ type: i.type, kind: i.kind }) : typeName(i.type).toLowerCase(); }, pl = function (i) { return i.type === "bottom" && !isSkirt(i) || i.type === "shoes"; }, low = function (x) { return x.toLowerCase(); };
   var gone = needOf(l).filter(function (s) { return !it(s); }); if (gone.length) add(3, "missing piece", "It isn't finished yet. " + listOf(gone.map(function (s) { return { top: "a top", bottom: "something for the legs", shoes: "shoes" }[s]; })).replace(/^./, function (x) { return x.toUpperCase(); }) + (gone.length > 1 ? " are" : gone[0] === "shoes" ? " are" : " is") + " missing.");
@@ -3274,7 +3286,7 @@ function critFix(l, c) { /* everything the rules would complain about, worst fir
   }); });
   var fam = accents(L), W = fam.reduce(function (s, f) { return s + f.w; }, 0); if (fam.length > 2 || W > 1.9) add(fam.length > 2 ? 2 : 1, "too many colours", "There are " + (fam.length > 2 ? fam.length + " strong colours" : "two strong colours") + ", " + listOf(fam.map(function (f) { return low(f.n); })) + ". The eye doesn't know where to go first. Keep one and calm the rest.");
   var thin = bare12(l, by, c); if (thin) add(2, "weather", "It\u2019s too cold for " + the(t) + " without a sweater or hoodie, also with a coat on." + (matcher(c).snug ? "" : " You have none for " + occName(c.occ).toLowerCase() + " yet, so this is the warmest Fitbox can make it."));
-  Object.keys(l).forEach(function (s) { var i = it(s); if (!i || (v && s === "top") || (s === "top" && thin)) return; var d = anyDay(s) ? 0 : suitsIn(i, l, by, c); if (!anyDay(s) && !DRESS[c.band][s] || d <= -10) { var warm = c.band === "hot" || c.band === "warm"; add(d <= -20 || !DRESS[c.band][s] ? 3 : 2, "weather", The(i) + (pl(i) ? " are" : " is") + (warm ? " too warm" : " not warm enough") + " for " + (c.band === "cool" || c.band === "cold" ? "this " + c.band : "this " + c.band) + " weather."); } });
+  Object.keys(l).forEach(function (s) { var i = it(s); if (!i || (v && s === "top") || (s === "top" && thin)) return; var d = anyDay(s) ? 0 : suitsIn(i, l, by, c); if (!anyDay(s) && !DRESS[c.band][s] || d <= -10) { var warm = c.band === "hot" || c.band === "warm"; add(d <= -20 || !DRESS[c.band][s] ? 3 : 2, "weather", The(i) + (pl(i) ? " are" : " is") + (warm ? " too warm" : " not warm enough") + " for " + (c.band === "cool" || c.band === "cold" ? "this " + c.band : "this " + c.band) + " weather.").s = s; } });
   if (!o && c.band === "cold" && t) add(2, "weather", "It's cold and there's no jacket or coat."); if (c.wet && L.some(function (i) { return i.mat === "suede"; })) add(1, "weather", "Rain is likely, and suede doesn't like water.");
   var G = [o, v || t, b, sh].filter(Boolean).map(smartOf).filter(function (x) { return x != null; }), mean = G.reduce(function (s, x) { return s + x; }, 0) / (G.length || 1), want = { dressy: 2.5, work: 1.8, out: 1.5, everyday: 0 }[c.occ] || 0;
   if (G.length > (t && t.type === "dress" ? 1 : 2)) { if (mean < want - .3) add(mean < want - .9 ? 3 : 2, "occasion", "For " + { dressy: "a dressy day", work: "work", out: "going out" }[c.occ] + " it's a little too relaxed."); if (Math.max.apply(null, G) - Math.min.apply(null, G) > 2.1 && !F.some(function (f) { return f.k === "pieces that don't suit each other"; })) add(1, "smart and casual", "The smartest and the most relaxed piece are far apart. Something in between would connect them."); }
@@ -3302,12 +3314,19 @@ function critiqueOf(l, c) {
   F = F.filter(function (f, i) { return F.findIndex(function (g) { return g.t === f.t; }) === i; });
   return { verdict: F.some(function (f) { return f.sev > 2; }) ? "off" : F.some(function (f) { return f.sev > 1; }) || F.length > 1 ? "almost" : "works", good: good, fix: F, swaps: swaps };
 }
-/* the outfit page: when the rules have something real against an outfit, say that instead of explaining why it works */
+/* what your wardrobe would need so that this can't happen: from what the check found */
+function lacks(F, c) {
+  var w = c.band + " weather", o = c.occ === "everyday" ? "" : " that fits " + { work: "work", out: "going out", dressy: "a dressy day" }[c.occ];
+  return F.map(function (f) { return f.k === "weather" ? f.s ? { shoes: "shoes", bottom: "trousers", outer: "a jacket or coat", over: "a sweater", top: "a top" }[f.s] ? { shoes: "shoes", bottom: "trousers", outer: "a jacket or coat", over: "a sweater", top: "a top" }[f.s] + " for " + w + o : "" : /jacket/.test(f.t) ? "a jacket or coat for " + w + o : "a sweater or hoodie" + o : f.k === "occasion" ? "something neater" + o.replace("that fits", "for") : f.k === "belt and shoes" ? "a belt in the colour of the shoes" : /colour|match|pattern/.test(f.k) ? "a plain piece in a quiet colour" + o : ""; }).filter(function (t, i, a) { return t && a.indexOf(t) === i; }).slice(0, 2);
+}
+/* the outfit page: why it works comes first. When the rules have something real against an outfit, that comes under it, with a swap */
 var honestR = null;
 function paintHonest(l, c) {
-  var F = Object.keys(l).length ? critFix(l, c).filter(function (f) { return f.sev > 1; }) : [], r = honestR = F.length ? critiqueOf(l, c) : null; $("lkCrit").hidden = !r; $("lkNote").hidden = !!r;
-  $("lkWhy").textContent = !r ? "Why this works" : !needOf(l).every(function (s) { return l[s]; }) ? "Not finished yet" : r.verdict === "off" ? "This doesn't work yet" : "Almost there"; if (!r) { setHTML("lkCrit", ""); return; }
-  if (setHTML("lkCrit", "<ul>" + r.fix.slice(0, 4).map(function (f) { return "<li>" + esc(f.t) + "</li>"; }).join("") + "</ul>" + (r.swaps.length ? '<h4>Try this instead</h4><div class="mswaps">' + swapsHTML(r) + "</div>" : "") + (r.good.length ? "<h4>What does work</h4><ul>" + r.good.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : ""))) showPics("lkCrit");
+  var some = Object.keys(l).length, full = needOf(l).every(function (s) { return l[s]; }), F = some ? critFix(l, c).filter(function (f) { return f.sev > 1; }) : [], r = honestR = F.length ? critiqueOf(l, c) : null, bad = F.some(function (f) { return f.sev > 2; }); if (r) r.swaps = r.swaps.slice(0, 1);
+  $("lkCrit").hidden = !r; $("lkWhy").textContent = some && !full ? "Not finished yet" : "Why this works"; $("lkWhy").hidden = $("lkNote").hidden = false; if (!r) { setHTML("lkCrit", ""); return; }
+  if (!full) $("lkNote").hidden = true; else if (bad) { $("lkNote").innerHTML = "<p>" + r.good.map(esc).join(" ") + "</p>"; $("lkWhy").hidden = $("lkNote").hidden = !r.good.length; }
+  var none = full && !r.swaps.length && noneBetter[lookKey(l)], need = none === "own" ? lacks(F, c) : [];
+  if (setHTML("lkCrit", (full ? '<b class="wh">Could be better</b>' : "") + "<ul>" + F.slice(0, 2).map(function (f) { return "<li>" + esc(f.t) + "</li>"; }).join("") + (none === "kept" ? "<li>Nothing else goes better with the pieces you kept.</li>" : need.length ? "<li>Your wardrobe has nothing better for this yet. Missing: " + esc(listOf(need)) + ".</li>" : "") + "</ul>" + (r.swaps.length ? '<div class="mswaps">' + swapsHTML(r) + "</div>" : ""))) showPics("lkCrit");
 }
 $("lkCrit").addEventListener("click", function (e) { var b = e.target.closest("[data-n]"), x = b && honestR && honestR.swaps[Number(b.dataset.n)]; if (!x) return; remember(); slotOpen = null; handEdit(function (o) { o.ids = Object.assign({}, o.ids); o.ids[x.s] = x.in; }); });
 /* one short reason why a piece goes with what is already there. Strongest first, and not the same one twice in a row of suggestions */
