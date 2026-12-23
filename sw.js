@@ -1,10 +1,10 @@
 /* Fitbox offline support.
    The app shell is cached so it opens without signal; your wardrobe itself is kept offline by Firebase. */
-const VERSION = "fitbox-v80";
+const VERSION = "fitbox-v81";
 const SHELL = `${VERSION}-shell`, ASSETS = `${VERSION}-assets`;
 /* the cut-out model and its engine are 57 MB: their own cache, so app updates don't download them again. Rename it when one of those files changes. */
 const CUT = "fitcut-1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon3-180.png", "./icon3-192.png", "./icon3-512.png", "./favicon3-32.png", "./cut/frame.html", "./cut/worker.js", "./bodies/bodies.json"];
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon4-180.png", "./icon4-192.png", "./icon4-512.png", "./favicon4-32.png", "./cut/frame.html", "./cut/worker.js", "./bodies/bodies.json"];
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/"; /* same version as FB_VER in index.html */
 const LIBS = ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"].map(f => FB + f);
 
