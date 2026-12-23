@@ -977,8 +977,13 @@ var TAGS = [
   { k: "front", name: "Closing", on: function (o) { return o.type === "outer"; }, v: [["zip", "Zip"], ["buttons", "Buttons"], ["open", "Open, no closing"]] },
   { k: "often", name: "Habit", v: [[true, "I wear this a lot"]] }
 ];
+/* the materials each type, or kind of accessory, comes in */
+var MATOF = { top: "cotton linen knit fleece plush denim corduroy silk synthetic", bottom: "cotton linen knit fleece denim corduroy leather suede canvas synthetic silk", outer: "cotton linen knit fleece plush denim corduroy leather suede canvas synthetic silk", base: "cotton linen knit synthetic silk", shoes: "leather suede canvas knit synthetic denim", hat: "cotton linen knit fleece plush denim corduroy leather suede canvas synthetic", belt: "leather suede canvas synthetic", scarf: "cotton linen knit fleece silk synthetic", tie: "silk knit cotton linen synthetic",
+  watch: "silver gold leather suede canvas synthetic", eyes: "synthetic silver gold", wrist: "silver gold leather suede canvas synthetic", neck: "silver gold leather synthetic", ring: "silver gold synthetic", bag: "leather suede canvas cotton denim corduroy synthetic" };
+function matOk(o, v) { var l = MATOF[o.type === "acc" ? ACCOF[o.kind] : o.type]; return !l || l.split(" ").indexOf(v) >= 0; }
 /* choices that make no sense for this piece: a skirt to the waist, a zip on a blazer */
 function noSense(o, k, v) {
+  if (k === "mat") return !matOk(o, v);
   if (k === "len") return (o.kind === "skirt" ? ["waist", "hip"] : o.type === "top" || ["bomber", "denimjacket", "gilet", "overshirt", "blazer"].indexOf(o.kind) >= 0 ? ["knee", "calf"] : o.kind === "coat" ? ["waist"] : []).indexOf(v) >= 0;
   return k === "front" && v === "zip" && o.kind === "blazer";
 }
@@ -1068,7 +1073,7 @@ function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset cla
 function tagVals(k) { return TAGS.find(function (t) { return t.k === k; }).v; }
 function hasTag(o, t, v) { return t.many ? (o[t.k] || []).indexOf(v) >= 0 : o[t.k] === v; }
 function tagOf(b) { var t = TAGS.find(function (x) { return x.k === b.dataset.k; }); return { t: t, v: t.v[b.dataset.i][0] }; }
-function paintTags(root, objs) { var type = objs.length && objs.every(function (o) { return o.type === objs[0].type; }) && objs[0].type; root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), n = objs.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", !n ? "false" : n === objs.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2]; else if (g.t.on) b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
+function paintTags(root, objs) { var type = objs.length && objs.every(function (o) { return o.type === objs[0].type; }) && objs[0].type; root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), n = objs.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", !n ? "false" : n === objs.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2]; else if (g.t.on || g.t.k === "mat") b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
   TAGS.forEach(function (t) { if (t.on) root.querySelector("[data-set=" + t.k + "]").hidden = !objs.length || !objs.every(t.on); });
   root.querySelector("[data-set=kind]").hidden = !type; }
 /* one tap sets the tag on all of them; a second tap takes it off again (a type can only be changed) */
@@ -1077,7 +1082,7 @@ function setTag(objs, t, v) {
   objs.forEach(function (o) {
     if (t.many) { var l = (o[t.k] || []).filter(function (x) { return x !== v; }); if (!all) l.push(v); if (l.length) o[t.k] = l; else delete o[t.k]; }
     else if (all) delete o[t.k]; else o[t.k] = v;
-    if (t.k === "type" && o.kind && !kindOf(o)) delete o.kind;
+    if (t.k === "type" && o.kind && !kindOf(o)) delete o.kind; if ((t.k === "type" || t.k === "kind") && o.mat && !matOk(o, o.mat)) delete o.mat;
   });
 }
 function missing(it) { return ["type", "occ", "warm"].filter(function (k) { return k === "warm" ? !warmOf(it) && ["belt", "tie", "acc"].indexOf(it.type) < 0 : k === "type" ? !it.type : !(it[k] || []).length; }); }
@@ -1324,7 +1329,7 @@ function recropSaved() {
     });
   }, Promise.resolve()).then(function () { if (items.length) lsSet("fx-recrop", 1); }).catch(function () {});
 }
-setTimeout(function () { Promise.resolve(recropSaved()).then(fillCols); }, 3000);
+setTimeout(function () { Promise.resolve(recropSaved()).then(fillCols).then(noMetal); }, 3000);
 function readPhoto(file) {
   return new Promise(function (res, rej) {
     var u = URL.createObjectURL(file), i = new Image();
@@ -1869,6 +1874,8 @@ $("tiles").addEventListener("click", function (e) {
 });
 $("panDone").addEventListener("click", panNext); $("panX").addEventListener("click", function () { panOpen(""); });
 /* items saved before Fitbox read colours, or restored without them */
+/* silver and gold are for watches and jewellery. On clothes they were offered by mistake, so there the material is open again */
+function noMetal() { putMany("items", items.filter(function (i) { return i.type && i.type !== "acc" && (i.mat === "silver" || i.mat === "gold"); }).map(function (i) { var x = clean(i); delete x.mat; return x; })); }
 function fillCols() {
   return items.filter(function (i) { return i.pv && !i.cols; }).reduce(function (job, it) {
     return job.then(function () { return phGet(it.id); }).then(function (r) { return r && r.pv === it.pv ? readPhoto(r.blob) : null; }).then(function (c) {
