@@ -405,7 +405,7 @@ main { overflow-x: clip; }
 .ilist ul { margin: 0; padding: 0 0 12px; list-style: none; } .ilist li { padding: 7px 0; font-size: 15.5px; line-height: 1.4; } .ilist b { display: block; }
 /* movement */
 .stage .busy { z-index: 2; } #fxl { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; } #fxl .board { position: absolute; margin: 0; background: none; border: 0; overflow: visible; aspect-ratio: auto; } #fxl .fly { position: absolute; object-fit: contain; filter: var(--lift-s); }
-#board .tick { position: absolute; z-index: 10; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--ink); pointer-events: none; display: grid; place-items: center; } #board .tick svg { width: 56px; height: 56px; fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } [data-theme=dark] #fxl .tick svg { stroke: #141415; }
+#dayBig { position: absolute; left: 0; top: 0; font: 400 100px/1.16 var(--poster); letter-spacing: -.0165em; color: var(--word); text-transform: uppercase; white-space: nowrap; transform-origin: 0 0; pointer-events: none; will-change: transform; } #wearWave { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; } #wearWave i { position: absolute; border-radius: 50%; will-change: transform; }
 .steam::after, .opic.busy::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, transparent 38%, rgba(255,255,255,.8) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat; pointer-events: none; animation: steam 1.9s ease-in-out infinite; } [data-theme=dark] .steam::after { opacity: .45; }
 @keyframes steam { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .steam::after, .opic.busy::after { display: none; } .sdot svg { transition: none; } }
@@ -1063,7 +1063,7 @@ $("signOutBtn").addEventListener("click", function () {
 /* ---------- Views ---------- */
 var VIEWS = ["outfit", "wardrobe", "discover", "log", "settings"];
 var TITLES = { outfit: "Today", wardrobe: "Wardrobe", discover: "Discover", log: "Log", settings: "Settings" };
-function setView(v) {
+function setView(v) { if (fxWearEnd && v !== view) fxWearEnd();
   badOpen = false; pairSel = null;  if (sel) selEnd(); view = v; lsSet("fx-tab", v);
   VIEWS.forEach(function (k) { $("view-" + k).hidden = k !== v; });
   document.querySelectorAll("[data-tab]").forEach(function (b) { if (b.dataset.tab === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -3046,7 +3046,7 @@ function renderOutfit() {
   setHTML("occChips", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === c.occ) + ">" + v[1] + "</button>"; }).join(""));
   var bn = BANDS.find(function (b) { return b[0] === c.band; })[1].toLowerCase();
   $("wxPill").textContent = c.sky ? "Holon " + skyText(c.sky) + (c.feel ? " · dressed for " + bn : "") : past ? "Dressed for " + bn : "No forecast · " + bn; $("wxPill").insertAdjacentHTML("beforeend", '<i class="cv"></i>'); $("wxPill").setAttribute("aria-expanded", wxOpen);
-  var noon = new Date(bday + "T12:00:00"); document.body.dataset.t = DAYCOL[noon.getDay()]; document.body.dataset.day = bday; $("dayWord").textContent = noon.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 3); $("dayDate").textContent = noon.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  var noon = new Date(bday + "T12:00:00"); document.body.dataset.t = DAYCOL[noon.getDay()]; if (fxWearEnd && fxWearEnd.day !== bday) fxWearEnd(); document.body.dataset.day = bday; $("dayWord").textContent = noon.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 3); $("dayDate").textContent = noon.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   $("wxBands").hidden = !wxOpen; setHTML("wxBands", '<button type="button" data-b=""' + pressed(!c.feel) + ">By the forecast</button>" + BANDS.map(function (b) { return '<button type="button" data-b="' + b[0] + '"' + pressed(c.feel === b[0]) + ">" + b[1] + "</button>"; }).join(""));
   /* the forecast moved since this was planned */
   var off = saved && !past && !c.feel && w.auto && w.auto !== c.band ? unfit(w, c) : [];
@@ -3226,12 +3226,34 @@ function fxDo(how, change, way) {
     else if (how === "deal") fxGo(e, [{ translate: w + "px -50px", rotate: 24 * (way || 1) + "deg", opacity: 0 }, { opacity: 1, offset: .3 }, {}], 430, (toss ? 820 : 150) + n++ * 55, "cubic-bezier(.3,1.3,.5,1)");
   });
 }
-/* the clothes stay where they are: they settle with one bounce and get a tick stamped on them */
+/* "Wear this": the day grows behind the clothes until it is as wide as the page, on one or two colours of the outfit
+   that roll in from the button, then both go back. The page waits with scrolling to "Where will you wear it?" until that is over. The letters are drawn big and only ever shrunk, so they stay sharp. */
+var fxWearEnd = null;
+function hslOf(r, g, b) { r /= 255; g /= 255; b /= 255; var hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l = (hi + lo) / 2; return { h: !d ? 0 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4), s: !d ? 0 : d / (1 - Math.abs(2 * l - 1)), l: l, c: d }; }
+/* the one or two most colourful big pieces, as soft as the ground they roll over; a black or grey outfit gives one deeper shade of the ground */
+function wearCols(ids) {
+  var g = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number), G = hslOf(g[0], g[1], g[2]), dark = G.l < .6, far = function (a, b) { var d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+  var l = ["dress", "top", "outer", "bottom", "shoes"].map(function (s) { var it = ids[s] && itemById(ids[s]), c = it && colsOf(it)[0]; if (!c) return null; var n = parseInt(c.c.slice(1), 16); return hslOf(n >> 16, n >> 8 & 255, n & 255); }).filter(Boolean).sort(function (a, b) { return b.c - a.c; });
+  var out = l.filter(function (c) { return c.c > .045; }); out = out.filter(function (c, i) { return !i || far(c.h, out[0].h) > 28; }).slice(0, 2); if (!out.length) out = [{ h: G.h, s: G.s, l: .2, c: .1 }];
+  return out.map(function (c) { var L = dark ? G.l - .13 + .1 * c.l : .74 + .1 * c.l, S = Math.min(dark ? .3 : .55, Math.max(.26, c.s)); if (Math.abs(L - G.l) < .06 && far(c.h, G.h) < 30) L = G.l - .09; return "hsl(" + Math.round(c.h) + " " + Math.round(S * 100) + "% " + Math.round(L * 100) + "%)"; });
+}
 function fxWear() {
-  if (fxOff() || view !== "outfit") return; var b = $("board"), n = 0, k = document.createElement("i");
-  b.querySelectorAll(".pc[data-s]").forEach(function (e) { fxGo(e, [{}, { translate: "0 -14px", scale: 1.05, offset: .3 }, { translate: "0 5px", scale: .975, offset: .6 }, { translate: "0 -2px", scale: 1.006, offset: .82 }, {}], 520, n++ * 28, "ease-in-out"); });
-  k.className = "tick"; k.setAttribute("aria-hidden", "true"); k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; b.appendChild(k);
-  fxGo(k, [{ scale: 2.4, rotate: "-24deg", opacity: 0, easing: "ease-in" }, { scale: .9, rotate: "-8deg", opacity: 1, offset: .13 }, { scale: 1.04, rotate: "-8deg", offset: .19 }, { scale: 1, rotate: "-8deg", opacity: 1, offset: .24 }, { scale: 1, rotate: "-8deg", opacity: 1, offset: .85 }, { scale: 1, rotate: "-8deg", opacity: 0 }], 1700, 330).onfinish = function () { k.remove(); };
+  if (fxWearEnd) fxWearEnd(); if (fxOff() || view !== "outfit") return;
+  var b = $("board"), d = $("dayWord"), hero = d.parentNode, T = 1900, n = 0, w = document.createElement("div"), h = document.createElement("span"), t = d.firstChild, r = document.createRange(), run = [];
+  b.querySelectorAll(".pc[data-s]").forEach(function (e) { fxGo(e, [{}, { translate: "0 -14px", scale: 1.05, offset: .3 }, { translate: "0 5px", scale: .975, offset: .6 }, { translate: "0 -2px", scale: 1.006, offset: .82 }, {}], 520, 120 + n++ * 28, "ease-in-out"); });
+  if (!t) return; r.selectNodeContents(d);
+  var o = r.getBoundingClientRect(), H = hero.getBoundingClientRect(), B = b.getBoundingClientRect(), M = document.querySelector("main").getBoundingClientRect(), wear = $("lkWear").getBoundingClientRect();
+  h.id = "dayBig"; h.setAttribute("aria-hidden", "true"); h.textContent = d.textContent; hero.appendChild(h);
+  var size = parseFloat(getComputedStyle(d).fontSize), k = Math.min(M.width / h.offsetWidth, B.height * .82 / (h.offsetHeight / 1.16)); h.style.fontSize = 100 * k + "px";
+  var bw = h.offsetWidth, bh = h.offsetHeight, s = size / (100 * k), from = "translate(" + (o.left - H.left) + "px," + (o.top - H.top + (o.height - bh * s) / 2) + "px) scale(" + s + ")", to = "translate(" + (M.left + (M.width - bw) / 2 - H.left) + "px," + (B.top - H.top + B.height * .47 - bh / 2) + "px)";
+  run.push(fxGo(d, [{ opacity: 0 }, { opacity: 0 }], T), fxGo(h, [{ transform: from, easing: "cubic-bezier(.3,1.35,.5,1)" }, { transform: to, offset: .27 }, { transform: to, offset: .68, easing: "cubic-bezier(.5,0,.2,1)" }, { transform: from }], T));
+  w.id = "wearWave"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w);
+  var x = wear.left + wear.width / 2, y = Math.max(0, wear.top + 18), R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 10, cols = wearCols(nowIds()), last = cols.length;
+  cols.concat("var(--k)").forEach(function (c, i) {
+    var e = document.createElement("i"), a; e.style.cssText = "left:" + (x - R) + "px;top:" + (y - R) + "px;width:" + 2 * R + "px;height:" + 2 * R + "px;background:" + c; w.appendChild(e);
+    a = e.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], { duration: 760, delay: i === last ? 1180 : i * 260, easing: "cubic-bezier(.4,.1,.4,1)", fill: "both" }); run.push(a);
+  });
+  var end = fxWearEnd = function (done) { if (fxWearEnd === end) fxWearEnd = null; clearTimeout(end.t); run.forEach(function (a) { a.cancel(); }); h.remove(); w.remove(); if (done === true && end.scroll !== undefined && Math.abs(scrollY - end.scroll) < 4 && view === "outfit" && bday === end.day) bring("whereBox"); }; end.day = bday; end.t = setTimeout(function () { end(true); }, 1980);
 }
 /* clothes that are new in the wardrobe swing on their hanger, their neighbours sway */
 function fxLand() {
@@ -3478,7 +3500,7 @@ $("lkWear").addEventListener("click", function () {
   if (lackS) { slotOpen = lackS; badOpen = false; renderAll(); bring("swapBox"); return; }
   if (dayFree) { var was = wornOn(bday); dayFree = ""; if (was && !draft()) { slotOpen = null; renderAll(); return; } }
   var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
-  delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); $("toast").classList.add("low"); fxWear(); bring("whereBox");
+  delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); $("toast").classList.add("low"); fxWear(); if (fxWearEnd) fxWearEnd.scroll = scrollY; else bring("whereBox");
 });
 $("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); toast("Removed from your wear log."); });
 $("lkKind").addEventListener("click", function () { wTab = ""; wdF = "all"; wdRest = false; wdOnly = "nokind"; setView("wardrobe"); });
