@@ -1882,11 +1882,20 @@ var DRESS = {
   hot: { top: [2, -12, -40], bottom: [2, -3, -20], shoes: [0, 0, -15], hat: [2, -10, -40], how: { hat: .3 } },
   warm: { top: [1, 0, -16], bottom: [0, 0, -10], shoes: [0, 0, -6], outer: [2, -4, -40], hat: [1, 0, -20], scarf: [-5, -30, -40], base: [0, -8, -30], over: [1, -6, -30], how: { over: .15, outer: .4, hat: .25, base: .1 } },
   cool: { top: [-4, 1, 1], bottom: [-5, 1, 1], shoes: [-2, 0, 1], outer: [0, 3, -5], hat: [0, 0, -2], scarf: [1, 1, -6], base: [1, 0, -8], over: [1, 1, 0], how: { over: .5, outer: .9, hat: .25, scarf: .2, base: .35 } },
-  cold: { top: [-10, 1, 4], bottom: [-12, 1, 3], shoes: [-6, 0, 3], outer: [-14, 0, 6], hat: [-3, 1, 3], scarf: [-4, 1, 3], base: [0, 1, 3], over: [-2, 2, 4], how: { over: .7, outer: 1, hat: .35, scarf: .6, base: .8 } }
+  cold: { top: [-10, 1, 4], bottom: [-12, 1, 3], shoes: [-6, 0, 3], outer: [-8, 0, 6], hat: [-3, 1, 3], scarf: [-4, 1, 3], base: [0, 1, 3], over: [-2, 2, 4], how: { over: .7, outer: 1, hat: .35, scarf: .6, base: .8 } }
 };
 /* extra points for the kind and the material: hot, warm, cool, cold */
 var KINDW = { shorts: [5, 2, -9, -24], skirt: [3, 2, -3, -10], tank: [3, 0, -8, -14], tshirt: [2, 1, 0, 0], sweater: [-6, -2, 1, 3], sandals: [4, 1, -10, -22], moccasins: [2, 2, -2, -9], boots: [-7, -2, 1, 3], beanie: [-10, -8, 0, 3], puffer: [-20, -10, -2, 4], blazer: [-8, 0, 1, 0], joggers: [-3, 0, 0, 0] };
 var MATW = { linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], plush: [-12, -7, 1, 4], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1] };
+/* Max feels the cold: from 12 degrees down an outfit needs a sweater, a hoodie or something as warm, as the top or over it. A coat on a shirt isn't enough. */
+var SNUG = ["sweater", "hoodie", "cardigan", "fleecejacket", "plushjacket"];
+function snug(i) { return !!i && i.kind !== "gilet" && (SNUG.indexOf(i.kind) >= 0 || (i.type === "top" && warmOf(i) >= 3)); }
+function bare12(l, by, c) { return c.band === "cold" && !!l.top && !snug(by[l.top]) && !snug(by[l.over]); }
+/* how well it fits the weather in this outfit: under a layer a thin top is fine, and when it's cool a jacket makes up for most of it */
+function suitsIn(it, l, by, c) {
+  var f = suits(it, c.band), o = by[l.outer]; if (it.id !== l.top || f >= 0 || c.band === "hot") return f;
+  return l.over ? 0 : c.band === "cool" && o && warmOf(o) >= 2 ? f / 4 : f;
+}
 function suits(it, band) { /* how well an item fits the weather */
   var b = BANDS.findIndex(function (x) { return x[0] === band; }), d = DRESS[band][it.type], w = warmOf(it), k = kindOf(it), thing = it.type === "belt" || it.type === "shoes" || it.type === "acc";
   return (d && w ? d[w - 1] : 0) + (k && KINDW[k[0]] ? KINDW[k[0]][b] : 0) + (MATW[it.mat] && !thing ? MATW[it.mat][b] : 0);
@@ -2064,13 +2073,14 @@ function lookKey(l) { return CORE4.map(function (s) { return l[s] || "-"; }).joi
 function scoreLook(l, c, m) {
   var list = Object.keys(l).map(function (s) { return m.by[l[s]]; }).filter(Boolean), s = 0, pick = 0, i, j, D = DRESS[c.band];
   for (i = 0; i < list.length; i++) {
-    var it = list[i], fit = suits(it, c.band); s += l.over && it.id === l.top && fit < 0 && c.band !== "hot" ? 0 : fit; /* a thin T-shirt is right under a sweater */ if (c.wet) s += it.kind === "raincoat" ? 7 : it.mat === "suede" ? -7 : it.kind === "sandals" || it.kind === "moccasins" || it.mat === "canvas" ? -3 : 0; s -= again(it, m.h); if (!(it.occ || []).length) s -= 3; if ((m.bad1[it.id] || 0) > 2) s -= 3;
+    var it = list[i], fit = suitsIn(it, l, m.by, c); s += fit; if (c.wet) s += it.kind === "raincoat" ? 7 : it.mat === "suede" ? -7 : it.kind === "sandals" || it.kind === "moccasins" || it.mat === "canvas" ? -3 : 0; s -= again(it, m.h); if (!(it.occ || []).length) s -= 3; if ((m.bad1[it.id] || 0) > 2) s -= 3;
     for (j = i + 1; j < list.length; j++) { var k = it.id < list[j].id ? it.id + "|" + list[j].id : list[j].id + "|" + it.id; if (m.duo[k] == null) { m.duo[k] = duo(it, list[j]) - 9 * Math.min(2, m.bad2[k] || 0); m.pick[k] = picks(it, list[j]); } s += m.duo[k]; pick += m.pick[k]; }
   }
   if (m.taste) { var ts = 0, tl = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean); for (i = 0; i < tl.length; i++) for (j = i + 1; j < tl.length; j++) ts += tastePair(tl[i], tl[j], m.taste); s += Math.max(-9, Math.min(4, ts)); } /* your likes and dislikes. Dislikes weigh more, so it doesn't always end at the same outfit */
   s += 8 * Math.min(1.5, pick); /* picking up a pattern colour once looks planned, everywhere looks like a uniform */
   var w = accents(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
   var core = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
+  if (m.snug && bare12(l, m.by, c)) s -= 150; if (c.sky && c.sky.c <= 7) s += 3 * ["over", "top", "outer", "scarf"].filter(function (x) { return m.by[l[x]] && warmOf(m.by[l[x]]) >= 3; }).length; /* near 5 degrees the warmest things count for more */
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
   var tw = twistOf(l, m.by); if (tw && m.wild) { var tk = tw.slice(0, 12); if (m.wild[tk] == null) m.wild[tk] = (tk === "pale trouser" ? 8 : 16) + Math.random() * 30; s += m.wild[tk]; } else if (tw) s -= 5; /* luck decides which experiment, so they differ */ s += together(l, c, m.by).s * .8;
   if (m.habit && !rareOn()) s += 5 * core.filter(function (x) { return usual(x, m.h); }).length; else if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
@@ -2091,7 +2101,7 @@ function clashIn(l, m) { var a = Object.keys(l).filter(function (s) { return s !
 /* everything the scoring looks up, collected once per question */
 function matcher(c) {
   var m = { by: {}, duo: {}, pick: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, habit: false, taste: tasteOf() };
-  items.forEach(function (i) { m.by[i.id] = i; }); m.outer = c.band !== "hot" && choices("outer", c).length > 0;
+  items.forEach(function (i) { m.by[i.id] = i; }); m.outer = c.band !== "hot" && choices("outer", c).length > 0; m.snug = c.band === "cold" && items.some(function (i) { return i.pv && snug(i) && fitsOcc(i, c.occ) && (inSlot(i, "top") || inSlot(i, "over")); });
   m.habit = items.filter(function (i) { return CORE4.indexOf(i.type) >= 0 && usual(i, m.h); }).length > 1;
   wears.forEach(function (w) { if (w.ids && w.id !== c.day && Math.abs(dayDiff(c.day, w.id)) <= 14) m.pair[(w.ids.top || "") + "|" + (w.ids.bottom || "")] = 1; });
   looks.forEach(function (b) {
@@ -2122,7 +2132,7 @@ function makeLook(c, keep, skip, now, wild) { /* wild = make it an experiment, i
     EXTRA.forEach(function (s) {
       if (l[s] || !pool[s].length) return;
       if (s === "over") { /* only over something it can be worn over */
-        if (!t || !kindOf(t) || t.kind === "othertop" || Math.random() > (D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
+        if (!t || !kindOf(t) || t.kind === "othertop" || Math.random() > (m.snug && !snug(t) ? 1 : D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (!m.snug || snug(t) || snug(i)) && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
       }
       var p = s === "belt" ? (gym || (b && b.kind === "joggers") ? 0 : .95) : s === "tie" ? (t && !gym && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : ACCS.indexOf(s) >= 0 ? { watch: 1, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? 0 : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
       if (Math.random() < p) l[s] = any(pool[s]).id;
@@ -2149,14 +2159,15 @@ function rankFor(slot, l, c) {
 var FC_URL = "https://api.open-meteo.com/v1/forecast?latitude=32.01&longitude=34.78&hourly=temperature_2m,apparent_temperature,precipitation_probability&timezone=Asia%2FJerusalem&forecast_days=3";
 var fc = lsGet("fx-fc", null), fcBusy = false, fcTried = 0;
 var SEASON = ["cold", "cold", "cool", "warm", "warm", "hot", "hot", "hot", "hot", "warm", "cool", "cool"];
-function bandOf(feels) { return feels >= 25 ? "hot" : feels >= 19 ? "warm" : feels >= 13.5 ? "cool" : "cold"; }
+/* cold goes by the real temperature in the colder half of the day (morning and evening), the rest by how it feels on average */
+function bandOf(x) { return x.f >= 25 ? "hot" : x.f >= 19 ? "warm" : (x.c == null ? x.f : x.c) < 12.5 ? "cold" : "cool"; }
 function readForecast(j) { /* one line a day, from 7 in the morning to 11 at night */
   var h = j.hourly, days = {};
   h.time.forEach(function (t, i) {
     var d = t.slice(0, 10), hr = Number(t.slice(11, 13)), T = h.temperature_2m[i], F = h.apparent_temperature[i], R = (h.precipitation_probability || [])[i] || 0; if (hr < 7 || hr > 22 || T == null) return;
-    var x = days[d] = days[d] || { lo: 99, hi: -99, f: 0, n: 0, wet: null }; x.lo = Math.min(x.lo, T); x.hi = Math.max(x.hi, T); x.f += F == null ? T : F; x.n++; if (R >= 50 && x.wet == null) x.wet = hr;
+    var x = days[d] = days[d] || { lo: 99, hi: -99, f: 0, n: 0, wet: null, t: [] }; x.t.push(T); x.lo = Math.min(x.lo, T); x.hi = Math.max(x.hi, T); x.f += F == null ? T : F; x.n++; if (R >= 50 && x.wet == null) x.wet = hr;
   });
-  Object.keys(days).forEach(function (d) { var x = days[d]; if (x.n < 8) { delete days[d]; return; } days[d] = { lo: Math.round(x.lo), hi: Math.round(x.hi), f: Math.round(x.f / x.n * 10) / 10, wet: x.wet }; });
+  Object.keys(days).forEach(function (d) { var x = days[d]; if (x.n < 8) { delete days[d]; return; } var half = x.t.sort(function (a, b) { return a - b; }).slice(0, Math.ceil(x.n / 2)); days[d] = { c: Math.round(half.reduce(function (a, b) { return a + b; }, 0) / half.length * 10) / 10, lo: Math.round(x.lo), hi: Math.round(x.hi), f: Math.round(x.f / x.n * 10) / 10, wet: x.wet }; });
   return days;
 }
 function getForecast() {
@@ -2180,7 +2191,7 @@ function saveDraft(o) { var t = dayPlus(-1), all = {}; Object.keys(drafts).forEa
 var occLooks = lsGet("fx-occs", {});
 function keepOcc(o) { var t = dayPlus(-1), all = {}; Object.keys(occLooks).forEach(function (d) { if (d >= t || d === bday) all[d] = occLooks[d]; }); all[bday] = Object.assign({}, all[bday]); all[bday][o.occ] = { ids: o.ids, lock: o.lock, sock: o.sock, sockU: o.sock && o.sockU, auto: o.auto, band: o.band }; occLooks = all; lsSet("fx-occs", all); }
 function ctx() {
-  var d = draft() || {}, w = wornOn(bday), sky = skyOf(bday), auto = sky ? bandOf(sky.f) : w && w.band || SEASON[Number(bday.slice(5, 7)) - 1];
+  var d = draft() || {}, w = wornOn(bday), sky = skyOf(bday), auto = sky ? bandOf(sky) : w && w.band || SEASON[Number(bday.slice(5, 7)) - 1];
   return { day: bday, occ: d.occ || w && w.occ || lsGet("fx-occ", "everyday"), band: d.feel || w && !draft() && w.feel || auto, auto: auto, feel: d.feel || w && !draft() && w.feel || null, sky: sky, wet: !!(sky && sky.wet != null), chill: !!(sky && sky.lo < 17) };
 }
 function live(ids) { var o = {}; Object.keys(ids || {}).forEach(function (s) { var i = itemById(ids[s]); if (i && inSlot(i, s) && i.pv) o[s] = ids[s]; }); return o; }
@@ -2238,6 +2249,8 @@ function deal(quiet) {
 /* a plan that no longer suits the forecast: which pieces are wrong now? */
 function unfit(w, c) {
   var D = DRESS[c.band], ids = live(w.ids), out = Object.keys(ids).filter(function (s) { var i = itemById(ids[s]); return !anyDay(s) && (!D[s] || suits(i, c.band) <= -10); });
+  var by = {}; Object.keys(ids).forEach(function (s) { by[ids[s]] = itemById(ids[s]); }); out = out.filter(function (s) { return s !== "top" || suitsIn(by[ids.top], ids, by, c) <= -10; });
+  if (out.indexOf("top") < 0 && bare12(ids, by, c) && matcher(c).snug) out.push("top");
   if (!ids.outer && (c.band === "cold" || c.band === "cool" || (c.wet && c.band !== "hot")) && choices("outer", c).length) out.push("outer"); return out;
 }
 var ART = { top: "g-shirt", bottom: "g-trousers", shoes: "g-shoe", outer: "g-jacket", hat: "g-hat", tie: "g-tie" };
@@ -2646,7 +2659,8 @@ function critFix(l, c) { /* everything the rules would complain about, worst fir
     if (((x.n === "Black" && y.n === "Navy") || (x.n === "Navy" && y.n === "Black")) && !/acc/.test(T)) return add(1, "black with navy", "Black next to navy: from a distance it looks like you wanted the same colour and missed.", a, z);
   }); });
   var fam = accents(L), W = fam.reduce(function (s, f) { return s + f.w; }, 0); if (fam.length > 2 || W > 1.9) add(fam.length > 2 ? 2 : 1, "too many colours", "There are " + (fam.length > 2 ? fam.length + " strong colours" : "two strong colours") + ", " + listOf(fam.map(function (f) { return low(f.n); })) + ". The eye doesn't know where to go first. Keep one and calm the rest.");
-  Object.keys(l).forEach(function (s) { var i = it(s); if (!i || (v && s === "top")) return; var d = anyDay(s) ? 0 : suits(i, c.band); if (!anyDay(s) && !DRESS[c.band][s] || d <= -10) { var warm = c.band === "hot" || c.band === "warm"; add(d <= -20 || !DRESS[c.band][s] ? 3 : 2, "weather", The(i) + (pl(i) ? " are" : " is") + (warm ? " too warm" : " not warm enough") + " for " + (c.band === "cool" || c.band === "cold" ? "this " + c.band : "this " + c.band) + " weather."); } });
+  var thin = bare12(l, by, c); if (thin) add(2, "weather", "It\u2019s too cold for " + the(t) + " without a sweater or hoodie, also with a coat on." + (matcher(c).snug ? "" : " You have none for " + occName(c.occ).toLowerCase() + " yet, so this is the warmest Fitbox can make it."));
+  Object.keys(l).forEach(function (s) { var i = it(s); if (!i || (v && s === "top") || (s === "top" && thin)) return; var d = anyDay(s) ? 0 : suitsIn(i, l, by, c); if (!anyDay(s) && !DRESS[c.band][s] || d <= -10) { var warm = c.band === "hot" || c.band === "warm"; add(d <= -20 || !DRESS[c.band][s] ? 3 : 2, "weather", The(i) + (pl(i) ? " are" : " is") + (warm ? " too warm" : " not warm enough") + " for " + (c.band === "cool" || c.band === "cold" ? "this " + c.band : "this " + c.band) + " weather."); } });
   if (!o && c.band === "cold" && t) add(2, "weather", "It's cold and there's no jacket or coat."); if (c.wet && L.some(function (i) { return i.mat === "suede"; })) add(1, "weather", "Rain is likely, and suede doesn't like water.");
   var G = [o, v || t, b, sh].filter(Boolean).map(smartOf).filter(function (x) { return x != null; }), mean = G.reduce(function (s, x) { return s + x; }, 0) / (G.length || 1), want = { dressy: 2.5, work: 1.8, out: 1.5, everyday: 0 }[c.occ] || 0;
   if (G.length > 2) { if (mean < want - .3) add(mean < want - .9 ? 3 : 2, "occasion", "For " + { dressy: "a dressy day", work: "work", out: "going out" }[c.occ] + " it's a little too relaxed."); if (Math.max.apply(null, G) - Math.min.apply(null, G) > 2.1 && !F.some(function (f) { return f.k === "pieces that don't suit each other"; })) add(1, "smart and casual", "The smartest and the most relaxed piece are far apart. Something in between would connect them."); }
@@ -3320,7 +3334,7 @@ HARD RULES
 - A second layer goes over a T-shirt, or a sweater or cardigan over a shirt. NEVER a hoodie over a shirt, and never a shirt over a shirt or a sweater over a sweater.
 - Never invent clothes, brands, fabrics or details that the list does not give.
 - Colours must not clash. This matters more than anything else.
-- Fit the occasion and the weather. warm 1 = light, 2 = medium, 3 = warm. Hot: only warm 1, no outer. Warm: mostly 1, outer only if light. Cool: 1 or 2 plus an outer. Cold: mostly 2 and 3, with an outer.
+- Fit the occasion and the weather. warm 1 = light, 2 = medium, 3 = warm. Hot: only warm 1, no outer. Warm: mostly 1, outer only if light. Cool: 1 or 2 plus an outer; a light T-shirt is fine under a jacket of warm 2 or 3. Cold (12 degrees or less): ALWAYS a sweater, hoodie or other warm knit, as the top or worn over a shirt or T-shirt, plus an outer. Never only a shirt or T-shirt under a jacket or coat. Near 5 degrees: the warmest pieces.
 
 THEIR TASTE
 - Neutrals plus one accent colour is their favourite. All neutral is fine. Avoid a second accent. Two strong colours that nearly match, such as red with rust or burgundy with bright red, are banned.
@@ -3384,7 +3398,7 @@ function styLine(it, id, h) {
 }
 /* what the stylist may choose from: right for the occasion and the weather, without the tops and bottoms of the last days (unless too few are left) */
 function styUsable(c, all) {
-  var h = history(c.day), ok = items.filter(function (i) { return i.pv && i.type && fitsOcc(i, c.occ) && suits(i, c.band) > -10; });
+  var h = history(c.day), ok = items.filter(function (i) { return i.pv && i.type && fitsOcc(i, c.occ) && (suits(i, c.band) > -10 || (i.type === "top" && c.band === "cold")); });
   var some = all ? ok : ok.filter(function (i) { return !((i.type === "top" || i.type === "bottom") && h[i.id] && h[i.id].gap <= 3); }); return ["top", "bottom"].every(function (t) { return some.filter(function (i) { return i.type === t; }).length >= 3; }) ? some : ok;
 }
 /* finds the place of every piece the AI named, in the arrangement Fitbox scores best, and what the rules have against it */
@@ -3396,8 +3410,8 @@ function styCheck(ids, c) {
   });
   if (its.some(function (i) { return i.type === "top"; })) ls = ls.filter(function (l) { return l.top; }); if (!ls.length) return { no: ["two in one place"], score: null };
   var ok = ls.filter(function (l) { return !misfit(l, m.by); }); if (!ok.length) no.push("layers"); var best = (ok.length ? ok : ls).map(function (l) { return [scoreLook(l, c, m), l]; }).sort(function (a, b) { return b[0] - a[0]; })[0], l = best[1];
-  NEED.forEach(function (s) { if (!l[s]) no.push("no " + s); }); its.forEach(function (i) { if (!(l.over && i.id === l.top) && suits(i, c.band) <= -10) no.push("weather"); if (!fitsOcc(i, c.occ)) no.push("occasion"); });
-  if (clashIn(l, m)) no.push("clash"); if (pairHit(l)) no.push("ruled out"); if (!no.length && best[0] < -8) no.push("weak"); return { no: no, score: best[0], look: l };
+  NEED.forEach(function (s) { if (!l[s]) no.push("no " + s); }); its.forEach(function (i) { if (suitsIn(i, l, m.by, c) <= -10) no.push("weather"); if (!fitsOcc(i, c.occ)) no.push("occasion"); });
+  if (m.snug && bare12(l, m.by, c) && no.indexOf("weather") < 0) no.push("weather"); if (clashIn(l, m)) no.push("clash"); if (pairHit(l)) no.push("ruled out"); if (!no.length && best[0] < -8) no.push("weak"); return { no: no, score: best[0], look: l };
 }
 function styAsk(sys, usr, schema, max, temp) {
   var user = fbAuth && fbAuth.currentUser, ctl = new AbortController(), slow = setTimeout(function () { ctl.abort(); }, 90000); if (!user) return Promise.reject(new Error("signin"));
