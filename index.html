@@ -3104,7 +3104,7 @@ function hebrew(x) {
   var c = x.kind === "denimjacket" && n === "Denim" ? "" : HEC[n].split(" ").map(function (w) { if (w === "כהה") return k[1] === 2 ? "כהים" : w; if (bend.indexOf(w) < 0 || !k[1]) return w; var e = w.slice(-1); return w.slice(0, -1) + (open[e] || e) + (k[1] === 1 ? "ה" : "ים"); }).join(" ");
   if (x.mat === "silver" || x.mat === "gold") c = x.mat === "gold" ? "זהב" : "כסף"; return (k[0] + " " + c).trim();
 }
-var SHOPS = [["Terminal X", "https://www.terminalx.com/catalogsearch/result/?q=", 1], ["Zara Israel", "https://www.zara.com/il/en/search?section=MAN&searchTerm=", 0], ["Next Israel", "https://www.next.co.il/en/search?w=", 0, "men "], ["ASOS", "https://www.asos.com/men/search/?q=", 0], ["Google Shopping", "https://www.google.com/search?udm=28&gl=il&q=", 1, "", " גברים"]];
+var SHOPS = [["Terminal X", "https://www.terminalx.com/catalogsearch/result/?q=", 1], ["Zara Israel", "https://www.zara.com/il/en/search?section=MAN&searchTerm=", 0], ["Next Israel", "https://www.next.co.il/en/search?w=", 0, "men "], ["ASOS", "https://www.asos.com/search/?q=", 0, "mens "], ["Google Shopping", "https://www.google.com/search?udm=28&gl=il&q=", 1, "", " גברים"]];
 function shopLinks(x) {
   var en = buyName(x).toLowerCase().replace("smart ", "").replace("dress shoes", "derby shoes").replace("trousers", "tailored trousers").replace("casual belt", "leather belt");
   return SHOPS.map(function (s) { return '<a href="' + esc(s[1] + encodeURIComponent((s[3] || "") + (s[2] ? hebrew(x) : en) + (s[4] || ""))) + '" target="_blank" rel="noopener noreferrer">' + s[0] + "</a>"; }).join("");
