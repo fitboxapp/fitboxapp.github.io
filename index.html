@@ -63,8 +63,8 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .head h1 { margin: 2px 0 0; font: 700 28px/1.2 var(--display); letter-spacing: -.5px; }
 
 /* sync light: green = up to date, orange = still sending, red = not working, grey = this device only or offline */
-.sdot { width: 44px; height: 44px; margin: 0 -14px -6px 0; border: 0; background: none; display: grid; place-items: center; border-radius: 50%; }
-.sdot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); }
+.sdot { position: relative; flex: none; width: 44px; height: 44px; margin: 0 -10px -6px 0; border: 0; background: none; color: var(--ink); display: grid; place-items: center; border-radius: 50%; } .sdot svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; transition: rotate .4s cubic-bezier(.3,1.35,.5,1); } .sdot:active svg { rotate: 90deg; } .sdot[aria-current] { background: var(--ink); color: var(--bg); }
+.sdot::before { content: ""; position: absolute; box-sizing: border-box; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); }
 .sdot[data-s="ok"]::before { background: var(--ok); border-color: var(--ok); }
 .sdot[data-s="pend"]::before { background: var(--wait); border-color: var(--wait); }
 .sdot[data-s="err"]::before { background: var(--bad); border-color: var(--bad); }
@@ -262,7 +262,7 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
 body[data-v="outfit"]:not([data-day=""]) { background: var(--k); --muted: var(--onpast); --bg: var(--k); }
 main { overflow-x: clip; }
 .head { padding: 16px 0 12px; } .head h1 { margin: 0; font: 400 82px/1.12 var(--poster); letter-spacing: -1px; text-transform: uppercase; margin-left: -3px; } .head small { font-size: 14.5px; font-weight: 500; }
-.sdot { align-self: flex-start; margin: -4px -14px 0 0; }
+.sdot { align-self: flex-start; margin: -4px -10px 0 0; }
 [data-v="outfit"] .head h1, [data-v="wardrobe"] .head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 [data-v="outfit"] .head { position: absolute; z-index: 4; right: max(20px, calc(50vw - 260px)); padding: 0; } [data-v="outfit"] .head small { display: none; } [data-v="outfit"] .sdot { margin-top: 4px; }
 [data-v="wardrobe"] .head { padding: 8px 0 0; align-items: center; } [data-v="wardrobe"] .sdot { margin-top: 0; }
@@ -359,6 +359,12 @@ main { overflow-x: clip; }
 .sec { border: 0; border-top: 1.5px solid var(--ink); background: none; margin: 0; } .sec > summary { padding: 16px 0; font-size: 17px; border-radius: 0; } .sec .in { padding: 0 0 20px; } .seg { background: var(--stage); border: 0; } .seg button { font-weight: 600; } .seg button:not([aria-pressed="true"]) { color: var(--ink); }
 .stage, .ba button, .cmp button { border: 0; border-radius: 0; } .tile2[data-t] { background: var(--k); border-color: var(--k); } .tile2[data-t] small { color: var(--ink); } .tile2[data-t] .ln { stroke: var(--k); } .picks [data-set="type"] button[data-t]:not([aria-pressed="true"]) { background: var(--k); border-color: var(--k); } .picks [data-set="type"] button[data-t]:not([aria-pressed="true"]) .ln { stroke: var(--k); } .tile2.need { border: 1.5px solid var(--ink); background: var(--stage); } .tile2 b { font-size: 14px; font-weight: 700; } .tile2.need small { font-weight: 700; }
 .tabs { border-top: 1px solid var(--line); padding: 0 0 env(safe-area-inset-bottom); } .tabs button { max-width: 160px; font-size: 15px; font-weight: 600; } .tabs button svg { display: none; } .tabs button[aria-current] { font-weight: 700; } .tabs button[aria-current]::after { content: ""; width: 22px; height: 2.5px; background: var(--ink); } .tabs button { gap: 5px; }
+/* movement */
+.stage .busy { z-index: 2; } #fxl { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; } #fxl .board { position: absolute; margin: 0; background: none; border: 0; overflow: visible; aspect-ratio: auto; } #fxl .fly { position: absolute; object-fit: contain; filter: var(--lift-s); }
+#fxl .tick { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; } #fxl .tick svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } [data-theme=dark] #fxl .tick svg { stroke: #141415; }
+.steam::after, .opic.busy::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); pointer-events: none; animation: steam 1.9s ease-in-out infinite; } [data-theme=dark] .steam::after { opacity: .45; }
+@keyframes steam { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
+@media (prefers-reduced-motion: reduce) { .steam::after, .opic.busy::after { display: none; } .sdot svg { transition: none; } }
 @media (max-width: 370px) { .head h1 { font-size: 70px; } #lkOn #occChips { gap: 17px; } .tabs button { font-size: 13.5px; } }
 </style>
 </head>
@@ -374,7 +380,7 @@ main { overflow-x: clip; }
 </svg>
 
 <main>
-<header class="head"><div><small id="kicker"></small><h1 id="title"></h1></div><button id="syncDot" class="sdot" type="button"></button></header>
+<header class="head"><div><small id="kicker"></small><h1 id="title"></h1></div><button id="syncDot" class="sdot" type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
 <div id="banner" class="banner" hidden><p>Sign in to keep your wardrobe on your phone and computer.</p><button id="bannerSignIn" class="btn pri" type="button">Sign in with Google</button><button id="bannerLater" class="btn" type="button">Later</button><p id="bannerMsg" class="msg"></p></div>
 
 <section id="view-outfit" hidden>
@@ -491,7 +497,6 @@ main { overflow-x: clip; }
   <button type="button" data-tab="wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6v.7L3 17.5h18L12 11"/></svg>Wardrobe</button>
   <button type="button" data-tab="discover">Discover</button>
   <button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Log</button>
-  <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
 </nav>
 <dialog id="dlg" class="sheet" aria-labelledby="dlgTitle">
   <div class="shead"><button id="dlgCancel" class="link" type="button">Cancel</button><h2 id="dlgTitle">New item</h2><button id="edDone" class="link end" type="button" hidden>Done</button><button id="qLater" class="link end" type="button" hidden>Later</button><span id="edNav" class="ednav" hidden><button id="edPrev" type="button" aria-label="Previous item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="edNext" type="button" aria-label="Next item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></span></div>
@@ -854,7 +859,7 @@ function paintSync() {
   else if (n) { s = "pend"; t = "Saving…"; }
   else if (!serverOk) { s = "pend"; t = "Checking your account…"; }
   else { s = "ok"; t = "Up to date" + (fbPersist ? " · works offline" : ""); }
-  $("syncDot").dataset.s = s; $("syncDot").title = "Sync: " + t; $("syncDot").setAttribute("aria-label", "Sync: " + t + ". Open settings");
+  $("syncDot").dataset.s = s; $("syncDot").title = "Settings. Sync: " + t; $("syncDot").setAttribute("aria-label", "Settings. Sync: " + t);
   $("syncState").textContent = t;
   $("acct").textContent = cloud ? cloud.email || cloud.name || "Signed in" : authKnown || !lsRaw("fx-owner") ? "Not signed in" : "Connecting…";
   $("signInBtn").hidden = !!cloud || !authKnown; $("signOutBtn").hidden = !cloud;
@@ -922,7 +927,7 @@ var TITLES = { outfit: "Today", wardrobe: "Wardrobe", discover: "Discover", log:
 function setView(v) {
   if (sel) selEnd(); view = v; lsSet("fx-tab", v);
   VIEWS.forEach(function (k) { $("view-" + k).hidden = k !== v; });
-  document.querySelectorAll(".tabs button").forEach(function (b) { if (b.dataset.tab === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-tab]").forEach(function (b) { if (b.dataset.tab === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   renderAll(); paintSync(); window.scrollTo(0, 0); if (v === "log" && lgList.length) lgGo(lgCur, true);
 }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.tab === "outfit") { goDay(eveningDay()); bdayKeep = false; } setView(b.dataset.tab); }); });
@@ -1244,7 +1249,7 @@ function paintEd() {
   $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
   $("pick").hidden = !!ed.src || !!ed.q || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
   $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("edOpen").hidden = !ok; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok && !ed.loop && !ed.touched); $("cutAgain").textContent = ok ? "Cut out again" : "Cut it out";
-  $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyBtn").textContent = ed.tidy ? "Tidy up again" : "Tidy up";
+  $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyBtn").textContent = ed.tidy ? "Tidy up again" : "Tidy up";
   $("cmp").hidden = !(ok && ed.tidy) || hand || busy; $("cmpFit").hidden = true; if (!$("cmp").hidden) paintCmp();
   $("edTools").hidden = !ed.brush; $("edDone").hidden = !hand; $("form").hidden = hand || (!ed.src && !ed.it); $("dlgCancel").style.visibility = hand ? "hidden" : ""; $("edUndo").disabled = !ed.undo.length;
   /* a saved cut-out has no background left to bring back */
@@ -1561,15 +1566,15 @@ function runTidy() {
   var b = maskBox(me.mask, .01); if (!b) return;
   var k = Math.min(1, 1600 / Math.max(b[2], b[3])), whole = cutTo(b, b[2] * k, b[3] * k);
   var seq = ++me.seq, stale = function () { return ed !== me || me.seq !== seq; }, ctl = me.ctl = new AbortController(), slow = setTimeout(function () { ctl.abort(); }, 120000);
-  me.job = seq; busyBar("Tidying up with Cloudflare's AI…", null); paintEd();
+  me.job = me.steam = seq; busyBar("Tidying up with Cloudflare's AI…", null); paintEd();
   askTidy(whole, me.type, ctl.signal).then(function (raw) {
     if (stale()) return; busyBar("Cutting out the result…", null);
-    return cutTidy(raw, whole).then(function (pic) { if (stale()) return; me.tidy = me.tidy0 = pic; me.tidyFit = me.tidyHow = ""; me.based = false; me.noFit = false; me.tidyNew = true; me.useTidy = true; });
+    return cutTidy(raw, whole).then(function (pic) { if (stale()) return; me.tidy = me.tidy0 = pic; me.tidyFit = me.tidyHow = ""; me.based = false; me.noFit = false; me.tidyNew = true; me.useTidy = true; me.shine = true; });
   }).catch(function (e) {
     if (stale()) return;
     $("cutMsg").textContent = e.message === "limit" ? USEDUP :
       e.message === "account" ? "Tidying up only works for the account Fitbox was set up with." : "Tidying up didn't work this time. Your photo is unchanged, so you can try again.";
-  }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); });
+  }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); if (me.shine) { me.shine = false; if (!fxOff()) fxGo($("cv"), [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], 650, 0, "ease-in-out"); } });
 }
 $("tidyBtn").addEventListener("click", runTidy);
 
@@ -1744,8 +1749,8 @@ $("saveItem").addEventListener("click", function () {
     var base = Promise.resolve(); if (!me.tidyHow) { delete it.bv; delete it.how; base = phDrop([it.id + "-b"]); } else { it.how = me.tidyHow; if (!me.based) base = shrink(900, me.tidy0).then(function (b) { it.bv = now; return phSet({ id: it.id + "-b", pv: now, blob: b, up: false }); }); }
     return Promise.resolve(base).then(function () { return shrink(900, me.tidy); }).then(function (b) { it.tv = now; return phSet({ id: it.id + "-t", pv: now, blob: b, up: false }); });
   }).then(function () {
-    if (ed !== me) return; if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
-    phTries = 0; if (me.moving) { put("items", it); toast("Saved."); if (itemById(me.moving)) return openItem(itemById(me.moving), null, edList); } closeItem(); if (!me.moving) { put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe."); }
+    if (ed !== me) return; if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
+    phTries = 0; if (me.moving) { put("items", it); toast("Saved."); if (itemById(me.moving)) return openItem(itemById(me.moving), null, edList); } closeItem(); if (!me.moving) { put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe."); if (!me.it) { fxNew.push(it.id); setTimeout(fxLand, 60); } }
   }).catch(function (e) { if (ed !== me) return; me.moving = ""; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
 });
 function itemById(id) { return items.find(function (i) { return i.id === id; }); }
@@ -1772,7 +1777,7 @@ $("edPrev").addEventListener("click", function () { edMove(-1); }); $("edNext").
 $("dlg").addEventListener("keydown", function (e) { if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || !ed || $("edNav").hidden || ed.pan || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; e.preventDefault(); edMove(e.key === "ArrowLeft" ? -1 : 1); });
 /* the phone's back button: leave the brush first, then the page */
 $("dlg").addEventListener("cancel", function (e) { e.preventDefault(); if (ed && ed.pan) panOpen(""); else if (ed && ed.lasso) loopDone(null); else if (ed && ed.tint) tintDone(); else if (ed && ed.brush) brushDone(); else closeItem(); });
-$("dlg").addEventListener("close", function () { if (ed) { if (cutJob && ed.job) cutStop(); if (ed.q) qKeep(ed); ed = null; } });
+$("dlg").addEventListener("close", function () { if (ed) { if (cutJob && ed.job) cutStop(); if (ed.q) qKeep(ed); ed = null; } setTimeout(fxLand, 60); });
 $("grid").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"), it = b && itemById(b.dataset.id); if (!it) return; if (!sel) { openItem(it, null, [].map.call($("grid").querySelectorAll("[data-id]"), function (x) { return x.dataset.id; })); return; } if (sel[it.id]) delete sel[it.id]; else sel[it.id] = 1; renderWardrobe(); });
 
 /* ---------- Colours ----------
@@ -2557,11 +2562,11 @@ function renderOutfit() {
   var pos = places(ids), html = SLOTS.map(function (s) {
     var it = ids[s] && itemById(ids[s]), p = pos[s], at = p && "left:" + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (p[4] ? ";transform:rotate(" + p[4] + "deg)" : ""); if (!p) return "";
     if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>' + (choices(s, c).length ? "+ " + slotName(s) : "No " + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet")) + "</span></button>";
-    return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(slotName(s) + ": " + calls(it) + ". Swap, keep, edit or take off") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button>' + (slotOpen === s ? '<div class="pmenu" role="group" aria-label="' + esc(calls(it)) + '" style="left:' + Math.max(8, Math.min(93, p[0] + p[2])) + "%;top:" + Math.max(1, Math.min(65, p[1])) + '%">' +
+    return '<button type="button" class="pc' + (slotOpen === s ? " on" : "") + '" data-s="' + s + '" style="' + at + '" aria-label="' + esc(slotName(s) + ": " + calls(it) + ". Swap, keep, edit or take off") + '"><img alt="" data-i="' + esc(it.id) + '">' + (s === "base" ? "<em>Under</em>" : "") + '</button>' + (slotOpen === s ? '<div class="pmenu" role="group" aria-label="' + esc(calls(it)) + '" style="left:' + Math.max(8, Math.min(93, p[0] + p[2])) + "%;top:min(" + Math.max(1, p[1]) + '%,calc(100% - 156px))">' +
       [['data-m="swap"', "Swap", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"], ['data-l="' + s + '"' + pressed(lock[s]), lock[s] ? "Kept. Tap to let go" : "Keep", "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0" + (lock[s] ? "v3" : "")], ['data-m="edit"', "Edit details", "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"], ['data-m="off"', "Take it off", "M6 6l12 12M18 6L6 18"]].map(function (x) { return "<button type=\"button\" " + x[0] + ' title="' + x[1] + '" aria-label="' + x[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg></button>'; }).join("") + "</div>" : !lock[s] ? "" : '<button type="button" class="lk" data-l="' + s + '"' + pressed(lock[s]) + ' aria-label="Keep the ' + esc(slotName(s).toLowerCase()) + '" style="left:' + Math.min(99, p[0] + p[2]) + "%;top:" + Math.max(3, p[1] + 2) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0' + (lock[s] ? "v3" : "") + '"/></svg></button>');
   }).join("");
   var sock = paintSocks(ids, c); if (sock) { var q = pos.socks; html += '<button type="button" class="pc sk" style="left:' + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + "%;z-index:" + q[5] + ";transform:rotate(" + q[4] + 'deg)" aria-label="' + sock.n + ' socks. Other colours">' + sockSVG(sock.n, sock.long) + "</button>"; }
-  setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
+  setHTML("board", html); $("board").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); }); menuUp();
   var add = NEED.concat(EXTRA).filter(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); });
   $("addPc").hidden = !add.length; setHTML("addPc", add.map(function (s) { return '<button type="button" data-s="' + s + '"' + pressed(slotOpen === s) + ">+ " + slotName(s) + "</button>"; }).join(""));
   $("swapBox").hidden = !slotOpen;
@@ -2585,6 +2590,8 @@ function renderOutfit() {
   var list = tries(c.occ); $("tryBox").hidden = !list.length; if (setHTML("tryStrip", list.map(function (x) { var l = live(x.ids), pos = places(l); return '<button type="button" data-id="' + esc(x.id) + '"' + pressed(sameLook(l, ids)) + ' aria-label="' + esc("Outfit to try: " + listOf(Object.keys(l).map(function (s) { return calls(itemById(l[s])); }))) + '"><span class="mini">' + miniLook(l, pos) + "</span>" + (wornLook(l) ? "Worn" : unfit({ ids: l }, c).length ? "Not for this weather" : "Not worn yet") + "</button>"; }).join("")) || list.length) $("tryStrip").querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); });
   phRetry();
 }
+/* on a low screen Shuffle and Wear this float over the outfit: keep the small buttons above them */
+function menuUp() { var m = $("board").querySelector(".pmenu"), over; if (!m) return; over = m.getBoundingClientRect().bottom - $("lkGo").getBoundingClientRect().top + 4; if (over > 0 && over < 300) m.style.marginTop = -Math.min(over, m.offsetTop) + "px"; }
 var bdayKeep = false; /* an older day opened from the log */
 $("daySeg").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b && b.dataset.d !== bday) { goDay(b.dataset.d); bdayKeep = bdayKeep && bday < todayKey(); renderAll(); } });
 $("occChips").addEventListener("click", function (e) {
@@ -2603,7 +2610,7 @@ $("wxFix").addEventListener("click", function () {
 /* out of this outfit, not out of the wardrobe. What lay over the top takes its place */
 function takeOff(s) {
   if (!s || !nowIds()[s]) return; remember(); slotOpen = null;
-  handEdit(function (o) { var up = s === "top" && o.ids.over && itemById(o.ids.over); o.ids = Object.assign({}, o.ids); o.lock = Object.assign({}, o.lock); delete o.ids[s]; delete o.lock[s]; if (up && inSlot(up, "top")) { o.ids.top = o.ids.over; delete o.ids.over; delete o.lock.over; } });
+  fxDo("drop", function () { handEdit(function (o) { var up = s === "top" && o.ids.over && itemById(o.ids.over); o.ids = Object.assign({}, o.ids); o.lock = Object.assign({}, o.lock); delete o.ids[s]; delete o.lock[s]; if (up && inSlot(up, "top")) { o.ids.top = o.ids.over; delete o.ids.over; delete o.lock.over; } }); });
 }
 $("board").addEventListener("click", function (e) {
   if (e.target.closest(".sk")) { $("sockBox").scrollIntoView({ block: "end", behavior: "smooth" }); return; }
@@ -2619,13 +2626,58 @@ $("board").addEventListener("click", function (e) {
   }
 });
 $("addPc").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); bring("swapBox"); } });
-$("swapStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; remember(); var s = slotOpen; if (!b.dataset.p) slotOpen = null; handEdit(function (o) { if (b.dataset.p) o.ids[s] = b.dataset.p; else { delete o.ids[s]; delete o.lock[s]; } }); });
+$("swapStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; remember(); var s = slotOpen; if (!b.dataset.p) slotOpen = null; fxDo(b.dataset.p ? "swing" : "drop", function () { handEdit(function (o) { if (b.dataset.p) o.ids[s] = b.dataset.p; else { delete o.ids[s]; delete o.lock[s]; } }); }); });
+/* ---------- Movement ----------
+   Only decoration: the change itself is already done and saved when these start, so they never hold up a tap. Off when the device asks for less motion. */
+var fxNew = [];
+function fxOff() { return !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function fxGo(e, frames, ms, wait, ease) { return e.animate(frames, { duration: ms, delay: wait || 0, easing: ease || "ease-out", fill: "backwards" }); }
+function fxLayer() { var l = $("fxl"); if (!l) { l = document.createElement("div"); l.id = "fxl"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); } return l; }
+function fxPieces() { var o = {}; $("board").querySelectorAll(".pc:not(.none)").forEach(function (e) { var g = e.querySelector("img"); o[e.dataset.s || "socks"] = { e: e, id: g ? g.dataset.i : e.getAttribute("aria-label") }; }); return o; }
+/* does the change, then moves only what is different. how: deal, swing or drop; way -1 = from the left */
+function fxDo(how, change, way) {
+  if (fxOff() || view !== "outfit") return change(); var was = fxPieces(), box = $("board").getBoundingClientRect(); change(); if (view !== "outfit") return;
+  var now = fxPieces(), w = Math.min(box.width * 1.15, 620) * (way || 1), out = Object.keys(was).filter(function (s) { return !now[s] || now[s].id !== was[s].id; }), n = 0;
+  if (out.length) {
+    var c = document.createElement("div"), last = 0; c.className = "board"; c.style.cssText = "left:" + box.left + "px;top:" + box.top + "px;width:" + box.width + "px;height:" + box.height + "px"; fxLayer().appendChild(c);
+    out.forEach(function (s, i) {
+      var e = was[s].e; if (e.isConnected) return; e.classList.remove("on"); c.appendChild(e);
+      if (how === "drop") fxGo(e, [{}, { translate: "8px -16px", rotate: "-6deg", offset: .25, easing: "ease-in" }, { translate: "36px " + (innerHeight - box.top + 40) + "px", rotate: "50deg" }], 560).onfinish = function () { e.remove(); };
+      else if (how === "swing") fxGo(e, [{}, { translate: w * .5 + "px 10px", rotate: "22deg", opacity: 0 }], 230, 0, "ease-in").onfinish = function () { e.remove(); };
+      else fxGo(e, [{}, { translate: -w + "px " + (i * 12 - 20) + "px", rotate: -20 * (way || 1) + "deg", opacity: 0 }], 240, i * 25, "ease-in").onfinish = function () { e.remove(); };
+    });
+    setTimeout(function () { c.remove(); }, 900);
+  }
+  Object.keys(now).forEach(function (s, i) {
+    var e = now[s].e; if (was[s] && was[s].id === now[s].id) { if (how === "drop") fxGo(e, [{}, { translate: "-5px", rotate: "-2.5deg" }, {}], 360, 120 + i * 40, "ease-in-out"); return; }
+    if (how === "swing") { e.style.transformOrigin = "50% 0"; fxGo(e, [{ translate: "0 -120px", rotate: "14deg", opacity: 0 }, { rotate: "-9deg", opacity: 1, offset: .45 }, { rotate: "5deg", offset: .68 }, { rotate: "-2deg", offset: .86 }, {}], 660, 90); }
+    else if (how === "deal") fxGo(e, [{ translate: w + "px -50px", rotate: 24 * (way || 1) + "deg", opacity: 0 }, { opacity: 1, offset: .3 }, {}], 430, 150 + n++ * 55, "cubic-bezier(.3,1.3,.5,1)");
+  });
+}
+/* the clothes fly into the log, and the log gets a tick */
+function fxWear() {
+  if (fxOff() || view !== "outfit") return; var t = document.querySelector('.tabs [data-tab="log"]'), l = fxLayer(), n = 0; if (!t) return; var r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  $("board").querySelectorAll(".pc[data-s] img[src]").forEach(function (g) {
+    var q = g.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight || !q.width) return; var c = g.cloneNode(), dx = x - q.left - q.width / 2, dy = y - q.top - q.height / 2; c.className = "fly"; c.removeAttribute("data-i"); c.style.cssText = "left:" + q.left + "px;top:" + q.top + "px;width:" + q.width + "px;height:" + q.height + "px"; l.appendChild(c);
+    fxGo(c, [{ opacity: .95 }, { translate: dx * .4 + "px " + (dy * .3 - 60) + "px", scale: .7, rotate: "8deg", offset: .42 }, { translate: dx + "px " + dy + "px", scale: .06, rotate: "26deg", opacity: .7 }], 540, n++ * 45, "ease-in-out").onfinish = function () { c.remove(); };
+  });
+  var k = document.createElement("i"); k.className = "tick"; k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'; k.style.left = x + "px"; k.style.top = y - 26 + "px"; l.appendChild(k);
+  fxGo(k, [{ scale: 0, rotate: "-40deg" }, { scale: 1.3, rotate: "8deg", offset: .22 }, { scale: 1, offset: .36 }, { scale: 1, opacity: 1, offset: .85 }, { scale: .6, opacity: 0 }], 1300, 480).onfinish = function () { k.remove(); };
+}
+/* clothes that are new in the wardrobe swing on their hanger, their neighbours sway */
+function fxLand() {
+  var l = fxNew.splice(0); if (!l.length || fxOff() || view !== "wardrobe" || $("dlg").open) return; var all = Array.prototype.slice.call($("grid").querySelectorAll(".tile")), hits = all.filter(function (t) { return l.indexOf(t.dataset.id) >= 0; }); if (!hits.length) return; hits[0].scrollIntoView({ block: "center", inline: "center" });
+  hits.slice(0, 8).forEach(function (t, i) {
+    var p = t.querySelector(".pic"); p.style.transformOrigin = "50% 0"; fxGo(p, [{ translate: "0 -70px", rotate: "15deg", opacity: 0 }, { translate: "0", rotate: "-10deg", opacity: 1, offset: .42 }, { rotate: "6deg", offset: .67 }, { rotate: "-2deg", offset: .86 }, {}], 780, 80 + i * 70);
+    [t.previousElementSibling, t.nextElementSibling].forEach(function (o, k) { var q = o && hits.indexOf(o) < 0 && o.querySelector(".pic"); if (!q) return; q.style.transformOrigin = "50% 0"; var a = k ? -6 : 6; fxGo(q, [{}, { rotate: a + "deg" }, { rotate: -a / 2 + "deg" }, {}], 620, 260 + i * 70, "ease-in-out"); });
+  });
+}
 /* a click anywhere else lets go of the piece, so the outfit is in full colour again */
 document.addEventListener("click", function (e) { var was = slotOpen; if (view !== "outfit" || !was || !e.target.closest || e.target.closest(".pc[data-s], .pmenu, .lk, #swapBox, #addPc, dialog, .tabs")) return; setTimeout(function () { if (slotOpen === was) { slotOpen = null; renderAll(); } }, 0); }, true);
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && view === "outfit" && slotOpen && !document.querySelector("dialog[open]")) { slotOpen = null; renderAll(); } });
 $("swapX").addEventListener("click", function () { slotOpen = null; renderAll(); });
-$("lkGo").addEventListener("click", function () { slotOpen = null; saveOpen = null; badOpen = false; deal(false); renderAll(); });
-$("lkBack").addEventListener("click", function () { pastStep(-1); }); $("lkFwd").addEventListener("click", function () { pastStep(1); });
+$("lkGo").addEventListener("click", function () { slotOpen = null; saveOpen = null; badOpen = false; fxDo("deal", function () { deal(false); renderAll(); }); });
+$("lkBack").addEventListener("click", function () { fxDo("deal", function () { pastStep(-1); }, -1); }); $("lkFwd").addEventListener("click", function () { fxDo("deal", function () { pastStep(1); }); });
 $("lkSave").addEventListener("click", function () { var h = savedAs(nowIds()); saveOpen = saveOpen ? null : h ? h.occ.slice() : [ctx().occ]; badOpen = false; slotOpen = null; renderAll(); if (saveOpen) bring("saveBox"); });
 $("saveOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (!b) return; var i = saveOpen.indexOf(b.dataset.o); if (i < 0) saveOpen.push(b.dataset.o); else saveOpen.splice(i, 1); renderAll(); });
 $("saveGo").addEventListener("click", function () {
@@ -2794,7 +2846,7 @@ var lackS = "";
 $("lkWear").addEventListener("click", function () {
   if (lackS) { slotOpen = lackS; badOpen = false; renderAll(); bring("swapBox"); return; }
   var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
-  delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); bring("whereBox");
+  delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w); toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); fxWear(); bring("whereBox");
 });
 $("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); toast("Removed from your wear log."); });
 $("lkKind").addEventListener("click", function () { wdF = "all"; wdRest = false; wdOnly = "nokind"; setView("wardrobe"); });
