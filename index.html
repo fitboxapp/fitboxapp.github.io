@@ -327,7 +327,9 @@ main { overflow-x: clip; }
 .mrow { display: grid; grid-template-columns: 1fr 116px; gap: 16px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); } .mrow b { display: block; font-size: 15px; } .mrow small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.38; color: var(--muted); } .mbox { display: grid; grid-template-columns: 1fr 22px; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; } .mbox input { width: 100%; min-width: 0; min-height: 48px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: 500 17px/1 var(--body); } .mbox input:invalid { border-color: var(--bad); } .mbox input::placeholder { color: var(--muted); opacity: .55; } #fSeg[hidden] { display: none; }
 .fk { grid-template-columns: repeat(3, 1fr) !important; margin: 4px 0 18px; } .fsize { margin: 0 0 20px; } .fsize > span { font-size: 14px; font-weight: 600; } .fsize > b { display: block; font: 400 clamp(40px, 13vw, 58px)/1.08 var(--poster); letter-spacing: -.5px; } .fsize > p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); } #fMiss { margin: 0 0 24px; } #fdlg .seg { margin: 10px 0 0; } #fSay { margin: 10px 0 0; }
 .fout:empty { display: none; } .fout { margin: 18px 0 8px; padding: 16px; background: var(--g-base); } .fout[data-v="no"] { background: var(--g-bottom); } .fout[data-v="hm"] { background: var(--g-outer); } .fout h3 { margin: 0 0 10px; font-size: 20px; } .fout ul { margin: 0; padding: 0; list-style: none; } .fout li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); font-size: 15px; } .fout small { display: block; margin-top: 2px; font-size: 13.5px; opacity: .8; }
-.bsize { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0 20px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .bsize[hidden] { display: none; } .bsize p { margin: 0; font-size: 15.5px; } .bsize small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); } .bsize .link { flex: none; } #meFit { width: 100%; min-height: 48px; margin: 12px 0 6px; } .more .setl { display: block; margin-top: 16px; }
+.bsize { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0 20px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .bsize[hidden] { display: none; } .bsize p { margin: 0; font-size: 15.5px; } .bsize small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); } .bsize .link { flex: none; } #meFit { width: 100%; min-height: 48px; margin: 12px 0 6px; } #meMeas .setl { display: block; margin-top: 16px; }
+/* Settings: a short list, each line shows what is set and opens on a tap */
+#view-settings .sec { border-top: 1px solid var(--line); } #view-settings .sec.first { border-top: 1.5px solid var(--ink); } #view-settings .sec.first:not(:first-child) { margin-top: 30px; } #view-settings .sec > summary { min-height: 56px; padding: 8px 0; justify-content: flex-start; gap: 12px; } .sec > summary b { flex: none; font-weight: 600; font-size: 16.5px; } .sec > summary span { flex: 1; min-width: 0; text-align: right; font-size: 14.5px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sec > summary::after { flex: none; margin-right: 3px; } #view-settings .sec .in { padding: 6px 0 24px; } #view-settings .sec .kv:first-child { border-top: 0; padding-top: 0; } #view-settings .chips.even { margin: 0; } #wideBox .msg { margin-top: 10px; } #verSay { text-align: center; }
 .body2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; } .body2 label { font-size: 14px; font-weight: 600; } .body2 label > span { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-weight: 500; color: var(--muted); } .body2 input { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: 500 17px/1 var(--body); } .body2 input:invalid { border-color: var(--bad); } .more { margin-top: 10px; } .more > summary { min-height: 44px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; } .more > summary::-webkit-details-marker { display: none; }
 .bshops b { flex: 1 0 100%; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
 .want { display: grid; grid-template-columns: 124px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1.5px solid var(--ink); } .want .btile { width: 124px; min-height: 0; height: 132px; align-self: start; } .want h3 { margin: 0; font: 700 17px/1.25 var(--body); } .want p { margin: 4px 0 0; } .want .bshops { grid-column: 1 / -1; margin: 14px 0 0; } .want .lkmore { margin: 6px 0 0; } #dList { margin-top: 18px; }
@@ -564,43 +566,48 @@ main { overflow-x: clip; }
 </section>
 
 <section id="view-settings" hidden>
-  <details class="sec" open><summary>Account</summary><div class="in">
+  <details class="sec first" id="set-body" name="set"><summary><b>Mannequin</b><span id="set-body-v"></span></summary><div class="in">
+    <div class="seg" id="sexSeg" role="group" aria-label="Body of the mannequin"><button type="button" data-v="m">Man</button><button type="button" data-v="f">Woman</button></div>
+    <div class="body2"><label>Height<span><input id="meH" type="number" inputmode="numeric" min="130" max="215" data-k="h">cm</span></label><label>Weight<span><input id="meKg" type="number" inputmode="decimal" step="0.5" min="35" max="180" data-k="kg">kg</span></label></div>
+    <p id="meMsg" class="msg" role="status"></p>
+    <canvas id="meBody" width="340" height="510" hidden role="img" aria-label="Your mannequin"></canvas>
+    <div id="wideBox" hidden><div class="chips even two" role="group" aria-label="Width of the mannequin"><button id="wideLess" type="button">Slimmer</button><button id="wideMore" type="button">Broader</button></div><p class="msg"><span id="wideSay" role="status"></span> <button id="wideBack" class="link" type="button" hidden>Back to your measurements</button></p></div>
+  </div></details>
+  <details class="sec" id="set-meas" name="set"><summary><b>Your sizes</b><span id="set-meas-v"></span></summary><div class="in">
+    <button id="meFit" class="btn" type="button">See my sizes</button><p id="meOld" class="msg" hidden>Grey numbers are what you typed before, measured another way. Please measure those once more as it says here.</p><div id="meMeas"></div><p id="meHow" class="msg" role="status"></p>
+  </div></details>
+  <details class="sec" id="set-shop" name="set"><summary><b>Shops</b><span id="set-shop-v"></span></summary><div class="in">
+    <div class="seg" id="shopSeg" role="group" aria-label="Search shops for"><button type="button" data-v="m">Men</button><button type="button" data-v="f">Women</button><button type="button" data-v="mf">Both</button></div>
+    <p class="msg">What the shop links in Discover search for.</p>
+  </div></details>
+  <details class="sec first" id="set-feel" name="set"><summary><b>Hot and cold</b><span id="set-feel-v"></span></summary><div class="in">
+    <div id="feelSet" class="feels" role="group" aria-label="What you call hot and cold"></div>
+    <p class="msg">Outfits follow this. Hot and warm go by how it feels, cold by the real temperature. <button id="feelBack" class="link" type="button" hidden>Back to 25, 19 and 12</button></p>
+  </div></details>
+  <details class="sec" id="set-rare" name="set"><summary><b>Bring in rarely worn</b><span id="set-rare-v"></span></summary><div class="in">
+    <div class="seg" id="rareSeg" role="group" aria-label="Bring in clothes I rarely wear"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div>
+    <p class="msg">Off: Shuffle leans towards what you always wear. For this device.</p>
+  </div></details>
+  <details class="sec" id="pairSet" name="set" hidden><summary><b>Never together</b><span id="pairSet-v"></span></summary><div class="in">
+    <ul id="pairList" class="pairs"></ul>
+  </div></details>
+  <details class="sec first" id="set-theme" name="set"><summary><b>Theme</b><span id="set-theme-v"></span></summary><div class="in">
+    <div class="seg" id="themeSeg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+    <p class="msg">For this device. Auto follows its own setting.</p>
+  </div></details>
+  <details class="sec" id="set-acct" name="set"><summary><b>Account</b><span id="set-acct-v"></span></summary><div class="in">
     <div class="kv"><span>Google account</span><span id="acct">Not signed in</span></div>
     <div class="kv"><span>Sync</span><span id="syncState"></span></div>
     <div class="row"><button id="signInBtn" class="btn pri" type="button" hidden>Sign in with Google</button><button id="signOutBtn" class="btn" type="button" hidden>Sign out</button></div>
-    <p id="syncMsg" class="msg" role="status"></p><p id="verSay" class="msg"></p>
+    <p id="syncMsg" class="msg" role="status"></p>
   </div></details>
-  <details class="sec" open><summary>Appearance</summary><div class="in">
-    <div class="seg" id="themeSeg" role="group" aria-label="Theme"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
-    <p class="msg">Auto follows your device. The theme is set separately on each device.</p>
-  </div></details>
-  <details class="sec" open><summary>You</summary><div class="in">
-    <b class="setl">Search shops for</b>
-    <div class="seg" id="shopSeg" role="group" aria-label="Search shops for"><button type="button" data-v="m">Men</button><button type="button" data-v="f">Women</button><button type="button" data-v="mf">Both</button></div>
-    <p class="msg">Used for the shop links in Discover.</p>
-    <b class="setl">Your mannequin</b>
-    <div class="seg" id="sexSeg" role="group" aria-label="Body of the mannequin"><button type="button" data-v="m">Man</button><button type="button" data-v="f">Woman</button></div>
-    <div class="body2"><label>Height<span><input id="meH" type="number" inputmode="numeric" min="130" max="215" data-k="h">cm</span></label><label>Weight<span><input id="meKg" type="number" inputmode="decimal" step="0.5" min="35" max="180" data-k="kg">kg</span></label></div>
-    <details class="more"><summary>More measurements, if you know them</summary><p id="meOld" class="msg" hidden>Grey numbers are what you typed before, measured another way. Please measure those once more as it says here.</p><div id="meMeas"></div><p id="meHow" class="msg" role="status"></p><button id="meFit" class="btn" type="button">See my sizes</button></details>
-    <canvas id="meBody" width="340" height="510" hidden role="img" aria-label="Your mannequin"></canvas>
-    <div id="wideBox" hidden><b class="setl">Doesn't look like you?</b><div class="chips even two" role="group" aria-label="Width of the mannequin"><button id="wideLess" type="button">Slimmer</button><button id="wideMore" type="button">Broader</button></div><p class="msg"><span id="wideSay" role="status"></span> <button id="wideBack" class="link" type="button" hidden>Back to your measurements</button></p></div>
-    <p id="meMsg" class="msg" role="status"></p>
-  </div></details>
-  <details class="sec" open><summary>Outfits</summary><div class="in">
-    <b class="setl">What you call hot and cold</b>
-    <div id="feelSet" class="feels" role="group" aria-label="What you call hot and cold"></div>
-    <p class="msg">Outfits follow this. Hot and warm go by how it feels, cold by the real temperature in the morning and evening. <button id="feelBack" class="link" type="button" hidden>Back to 25, 19 and 12</button></p>
-    <b class="setl">Bring in clothes I rarely wear</b>
-    <div class="seg" id="rareSeg" role="group" aria-label="Bring in clothes I rarely wear"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div>
-    <p class="msg">Off: Shuffle leans towards what you always wear, just not the same piece two days in a row. Set separately on each device.</p>
-    <div id="pairSet" hidden><b class="setl">Never together</b><ul id="pairList" class="pairs"></ul></div>
-  </div></details>
-  <details class="sec" open><summary>Your data</summary><div class="in">
+  <details class="sec" id="set-data" name="set"><summary><b>Backup</b><span id="set-data-v"></span></summary><div class="in">
     <div class="kv"><span>Saved</span><span id="dataState"></span></div>
     <div class="row"><button id="bkDown" class="btn" type="button">Download backup</button><input id="bkFile" type="file" accept=".json,application/json" class="sr"><label class="btn" for="bkFile">Restore a backup</label></div>
     <p id="bkMsg" class="msg" role="status"></p>
   </div></details>
   <div class="mark" role="img" aria-label="Fitbox"><svg class="logo" viewBox="0 0 1024 1024"><use href="#g-logo"/></svg><b aria-hidden="true">Fitbox</b></div>
+  <p id="verSay" class="msg"></p>
 </section>
 </main>
 
@@ -1024,7 +1031,7 @@ function paintSync() {
   $("syncState").textContent = t;
   $("acct").textContent = cloud ? cloud.email || cloud.name || "Signed in" : authKnown || !lsRaw("fx-owner") ? "Not signed in" : "Connecting…";
   $("signInBtn").hidden = !!cloud || !authKnown; $("signOutBtn").hidden = !cloud;
-  $("banner").hidden = !!cloud || !authKnown || bannerLater || view === "settings";
+  $("banner").hidden = !!cloud || !authKnown || bannerLater || view === "settings"; paintSets();
 }
 window.addEventListener("online", paintSync);
 window.addEventListener("offline", paintSync);
@@ -1086,7 +1093,7 @@ $("signOutBtn").addEventListener("click", function () {
 var VIEWS = ["outfit", "wardrobe", "discover", "log", "settings"];
 var TITLES = { outfit: "Today", wardrobe: "Wardrobe", discover: "Discover", log: "Log", settings: "Settings" };
 function setView(v) { if (fxWearEnd && v !== view) fxWearEnd();
-  badOpen = false; pairSel = null;  if (sel) selEnd(); if (fromLog && v !== "outfit") { goDay(eveningDay()); bdayKeep = false; } view = v; lsSet("fx-tab", v);
+  badOpen = false; pairSel = null; if (v === "settings" && view !== v) $("view-settings").querySelectorAll("details[open]").forEach(function (d) { d.open = false; }); if (sel) selEnd(); if (fromLog && v !== "outfit") { goDay(eveningDay()); bdayKeep = false; } view = v; lsSet("fx-tab", v);
   VIEWS.forEach(function (k) { $("view-" + k).hidden = k !== v; });
   document.querySelectorAll("[data-tab]").forEach(function (b) { if (b.dataset.tab === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   tabLine(true); renderAll(); paintSync(); window.scrollTo(0, 0); if (v === "log" && lgList.length) { if (sunOf(lgCur) === lgWeek) lgGo(lgCur, true); else lgStrip(true); }
@@ -1106,7 +1113,7 @@ function renderAll() {
   $("kicker").textContent = view === "outfit" ? new Date(bday + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) :
     view === "wardrobe" ? count(items.length, "item") : "";
   if (view === "wardrobe") renderWardrobe(); barColour();
-  if (view === "settings") { paintPairs(); paintMe(); } if (view === "settings") $("dataState").textContent = count(items.length, "item") + " · " + count(wears.length, "worn day");
+  if (view === "settings") { paintPairs(); paintMe(); } if (view === "settings") $("dataState").textContent = count(items.length, "item") + " · " + count(wears.length, "worn day"); paintSets();
 }
 
 /* ---------- Wardrobe ---------- */
@@ -3325,13 +3332,19 @@ var HELP = {
       ["Didn't work", "Asks why, so it isn't suggested again."],
       ["Improve it", "Saves a better version for next time. The log stays."],
       ["On a mannequin", "Draws that day's outfit."]]]]],
-  settings: ["Settings", "Your account, your measurements and how outfits are picked.", [
-    ["Account and data", [
+  settings: ["Settings", "Tap a line to change it. On the right you see what's set now.", [
+    ["You", [
+      ["Mannequin", "Gets your build from height, weight and measurements. Only you see them."],
+      ["Your sizes", "Shows your size for each kind of clothes, to buy the right one."],
+      ["Shops", "Men's or women's clothes in Discover."]]],
+    ["Outfits", [
+      ["Hot and cold", "From how many degrees something is hot or cold to you."],
+      ["Bring in rarely worn", "Shuffle also uses clothes you seldom wear."],
+      ["Never together", "Pairs you ruled out. Shows once you have one."]]],
+    ["App", [
+      ["Theme", "Light or dark, for this device."],
       ["Account", "Keeps phone and computer the same. A green dot means all is saved."],
-      ["Your data", "A backup of everything, photos too."]]],
-    ["You and your outfits", [
-      ["You", "Decides the shops, the mannequin and your sizes. Only you see your measurements."],
-      ["Outfits", "What you call hot and cold, whether Shuffle uses clothes you rarely wear, and pairs you ruled out."]]]]],
+      ["Backup", "A file with everything, photos too."]]]]],
   stylist: ["The stylist", "Describe where you're going. You get up to five outfits from your own clothes, each with a reason.", [
     ["", [
       ["What it sees", "Only your clothes in words, never your photos."],
@@ -3946,6 +3959,16 @@ function qKeep(me) {
   qStore(r, me.src, me.mask).then(function () { return qPut(r); }).catch(function () {}).then(function () { paintQ(); qPump(); });
 }
 
+/* ---------- Settings: what is set, on the right of each line ---------- */
+function paintSets() {
+  if (view !== "settings") return; var x = me1(), t = feels(), say = function (k, v) { var e = $(k + "-v"); if (e.textContent !== v) e.textContent = v; }, z = ["tee", "pants", "shoes"].map(function (k) { return fitSize(k).big; }).filter(Boolean).join(" · "), n = $("pairList").children.length;
+  say("set-body", [x.h && x.h + " cm", x.kg && x.kg + " kg"].filter(Boolean).join(", ") || "Height and weight"); say("set-meas", !$("meOld").hidden ? "Some to redo" : z || "Not filled in"); say("set-shop", { m: "Men", f: "Women", mf: "Both" }[shopFor()]);
+  say("set-feel", t.cold + "° to " + t.hot + "°"); say("set-rare", rareOn() ? "On" : "Off"); say("pairSet", count(n, "pair")); say("set-theme", { light: "Light", dark: "Dark" }[document.documentElement.getAttribute("data-theme")] || "Auto");
+  say("set-acct", cloud ? { ok: "Up to date", pend: "Saving…", err: "Not working" }[$("syncDot").dataset.s] || "Offline" : $("acct").textContent); say("set-data", count(items.length, "item"));
+}
+["click", "change"].forEach(function (n) { $("view-settings").addEventListener(n, function () { setTimeout(paintSets, 0); }); });
+/* the line above closes when another one opens, so keep the tapped one in sight */
+$("view-settings").addEventListener("toggle", function (e) { var d = e.target; if (d.open && d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: "start" }); }, true);
 /* ---------- Theme ---------- */
 function barColour() { document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(document.body).backgroundColor); }
 (function () {
@@ -4314,7 +4337,7 @@ function onPrompt(l, tuck, shut) {
   if (!d) p.push(n("bottom") + (b.kind === "shorts" ? ", ending above the knee" : isSkirt(b) ? far(b) : (ONCUT[b.cut] ? ", " + ONCUT[b.cut] : "") + (ONTLEN[b.tlen] || "") + ({ yes: ", with two clear pleats below the waistband on each side", no: ", with a flat front without pleats" }[b.pleat] || "")) + (g("belt") ? ", with a thin " + n("belt") : ""));
   p.push(n("shoes")); if (g("scarf")) p.push("a " + n("scarf") + " around the neck"); if (g("hat")) p.push("a " + n("hat") + " on the head");
   if (shut) p.push("the closed front of the " + n("outer") + " covers the whole chest, nothing is visible under it");
-  return "Image 1 shows a white egg-head mannequin with flat colour shapes painted on it. The shapes mark exactly how far down and how wide each garment reaches. Turn it into a real photo: the same mannequin, same pose, with every hem at the same height as in image 1, wearing exactly the clothes from the other images: " + p.join("; ").replace(/\ba (?=[aeiou])/g, "an ") + ". Copy the shape, length, cut, colour, pockets and seams of each garment from its picture. Real fabric with natural folds and weight. Ignore hangers. Keep a print or logo that a garment has in its picture, add none. No extra clothes. Full body from head to shoes, front view, plain light grey background, soft studio light, product photo.";
+  return "Image 1 shows a white plastic shop-window mannequin with a smooth blank egg-shaped head and flat colour shapes painted on it. The shapes mark exactly how far down and how wide each garment reaches. Turn it into a real photo: the same white plastic mannequin, same pose, its head a blank white egg without face, ears or hair, its neck, hands and any bare arms or legs hard white plastic, with every hem at the same height as in image 1, wearing exactly the clothes from the other images: " + p.join("; ").replace(/\ba (?=[aeiou])/g, "an ") + ". Copy the shape, length, cut, colour, pockets and seams of each garment from its picture. These are somebody's own clothes, worn and washed many times, not new and not ironed: soft creases at the elbows, the waist and behind the knees, slightly uneven hems, a little faded along the seams, visible weave, fabric hanging with its own weight. Ignore hangers. Keep a print or logo that a garment has in its picture, add none. No extra clothes. Full body from head to shoes, front view, bare white wall close behind the mannequin. Shot with direct on-camera flash: hard small shadow on the wall behind, bright raw light that shows every crease and the texture of the cloth, slightly grainy, like a snapshot from a compact camera.";
 }
 /* the shapes, back to front, on a 510 x 510 canvas with the mannequin 340 wide in the middle */
 function onShapes(l, tuck, shut) {
@@ -4400,7 +4423,7 @@ var BODY_SAY = {
 function bodyWords(b) { var m = b.bmi * b.lean * b.lean, w = BODY_SAY[b.kind].find(function (x) { return m <= x[0]; }); return [w[1] + (b.sex === "f" ? " female" : " male"), (b.sex === "f" ? "a bust, hips wider than the waist, " : "") + "a " + w[2]]; }
 /* p = the text of onPrompt */
 function bodyPrompt(p, b) {
-  var w = bodyWords(b); return p.replace("Image 1 shows a white egg-head mannequin", "Image 1 shows a white egg-head mannequin with the build of a " + w[0].replace(/ (fe)?male$/, "") + (b.sex === "f" ? " woman" : " man") + " (" + w[1] + ")").replace("the same mannequin, same pose,", "the same " + w[0] + " mannequin, exactly as wide as in image 1, with " + w[1] + " visible under the clothes, same pose,");
+  var w = bodyWords(b); return p.replace("egg-shaped head and flat", "egg-shaped head, its " + (b.sex === "f" ? "female " : "") + "body " + w[0].replace(/ (fe)?male$/, "") + " with " + w[1] + ", and flat").replace("the same white plastic mannequin, same pose,", "the same white plastic mannequin, exactly as wide as in image 1, with " + w[1] + " under the clothes, same pose,");
 }
 /* after the shapes are painted: lets the light and shade of the body show through them. img = the body picture */
 function bodyShade(x, img, b) { x.save(); x.globalCompositeOperation = "multiply"; bodyDraw(x, img, b); x.restore(); }
@@ -4531,7 +4554,7 @@ function paintFitOut() {
 }
 function fitOpen(k) { if (k) fk1 = k; paintFit(); if (!$("fdlg").open) $("fdlg").showModal(); $("fdlg").scrollTop = 0; }
 $("dFit").addEventListener("click", function () { fitOpen(); }); $("bFit").addEventListener("click", function () { fitOpen(fitKindOf(buyItem(bs.kind, bs.n))); }); $("fX").addEventListener("click", function () { $("fdlg").close(); });
-$("fdlg").addEventListener("close", function () { paintMe(); if ($("bdlg").open) paintBuy(); });
+$("fdlg").addEventListener("close", function () { paintMe(); paintSets(); if ($("bdlg").open) paintBuy(); });
 $("fKinds").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) { fk1 = b.dataset.k; paintFit(); } });
 $("fSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { fHow = b.dataset.v; paintFit(); } });
 $("fIn").addEventListener("input", function (e) { var k = fk1 + fHow; (fNum[k] = fNum[k] || {})[e.target.dataset.n] = e.target.value; paintFitOut(); });
@@ -4563,7 +4586,7 @@ function onSheets(l, tuck, shut) {
   return Promise.all([onGuide(l, tuck, shut), onSheet(up.map(function (s) { return l[s]; }), up.map(function (s, i) { return [i % cols * 510 / cols, Math.floor(i / cols) * 510 / rows, 510 / cols, 510 / rows]; })),
     onSheet(low.map(function (s) { return l[s]; }), [[0, 0, 280, 510], l.belt ? [280, 0, 230, 330] : [280, 0, 230, 510], [280, 330, 230, 180]])]);
 }
-function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); return "on-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : ""); }
+function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); return "on-f-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : ""); }
 /* the drawing on this device, then a newer one from your other device */
 function onLoad(id, show) {
   return phGet(id).then(function (r) {
