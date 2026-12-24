@@ -1107,6 +1107,7 @@ function tabLine(move) {
 window.addEventListener("resize", function () { tabLine(); }); if (document.fonts) document.fonts.ready.then(function () { tabLine(); }); if (window.ResizeObserver) new ResizeObserver(function () { if (!document.querySelector(".tabs [aria-current]")) return; tabLine(true); }).observe(document.querySelector(".tabs button"));
 $("syncDot").addEventListener("click", function () { setView("settings"); });
 function renderAll() {
+  if (!bday) goDay(eveningDay());
   document.body.dataset.v = view; document.body.dataset.day = ""; delete document.body.dataset.t;
   if (view === "outfit") renderOutfit(); if (view === "log") renderLog(); if (view === "discover") renderDiscover();
   $("title").textContent = view === "outfit" ? dayName(bday).replace(/^\w+ (?=\d)/, "") : TITLES[view];
@@ -1368,7 +1369,7 @@ var wTab = "";
 function paintLooks() {
   setHTML("wTabs", [["", "Clothes"], ["looks", "Outfits"]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === wTab) + ">" + x[1] + "</button>"; }).join(""));
   $("wClothes").hidden = !!wTab; $("wLooks").hidden = !wTab; if (!wTab) return;
-  var c = ctx(), all = tries(), fav = all.filter(function (x) { return x.fav; }).sort(function (a, b) { return b.fav - a.fav; }), list = all.filter(function (x) { return !x.fav; }), can = items.some(function (i) { return i.pv; });
+  getForecast(); var c = ctx(), all = tries(), fav = all.filter(function (x) { return x.fav; }).sort(function (a, b) { return b.fav - a.fav; }), list = all.filter(function (x) { return !x.fav; }), can = items.some(function (i) { return i.pv; });
   var tab = oTab || lsGet("fx-otab", "") || (fav.length || !list.length ? "fav" : "try"), none = !(tab === "fav" ? fav : list).length;
   setHTML("oTabs", [["fav", "My outfits"], ["try", "To try"]].map(function (x) { return '<button type="button" data-o="' + x[0] + '"' + pressed(x[0] === tab) + ">" + x[1] + "</button>"; }).join(""));
   [["try", list], ["fav", fav]].forEach(function (z) { $(z[0] + "Box").hidden = z[0] !== tab || !z[1].length; setHTML(z[0] + "Strip", z[1].map(function (x, i) { return tryCard(x, {}, c).replace('class="tcard"', 'class="tcard" data-t="' + DAYCOL[(i + (z[0] === "try" ? 3 : 0)) % 7] + '"'); }).join("")); if (z[1].length) showPics(z[0] + "Strip"); });
@@ -2760,7 +2761,7 @@ function readForecast(j) { /* one line a day, from 7 in the morning to 11 at nig
 }
 function getForecast() {
   if (fcBusy || (fc && Date.now() - fc.at < 36e5) || Date.now() - fcTried < 6e4) return; fcBusy = true; fcTried = Date.now();
-  fetch(FC_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fc = { at: Date.now(), days: readForecast(j) }; lsSet("fx-fc", fc); }).catch(function () {}).then(function () { fcBusy = false; if (view === "outfit") renderAll(); });
+  fetch(FC_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fc = { at: Date.now(), days: readForecast(j) }; lsSet("fx-fc", fc); }).catch(function () {}).then(function () { fcBusy = false; if (view === "outfit" || view === "wardrobe" && wTab) renderAll(); });
 }
 function skyOf(day) { return fc && fc.days[day] && Date.now() - fc.at < 48 * 36e5 ? fc.days[day] : null; }
 
