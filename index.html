@@ -446,7 +446,7 @@ main { overflow-x: clip; }
 #cmpHide { float: right; min-height: 40px; margin: -12px 0 0 16px; } .mks.five.open { display: flex; justify-content: flex-start; gap: 24px; }
 #lkOn .mks.five { grid-template-columns: repeat(4, minmax(0, 1fr)); } #lkMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkOn .cred { padding-bottom: 64px; }
 .lkcrit ul { margin-bottom: 10px; } .lkcrit ul:first-child li:first-child, .lkcrit .wh + ul li:first-child { border-top: 0; padding-top: 2px; } .lkcrit { margin-top: 14px; }
-#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } /* always as wide as its longest words, so the buttons beside it never move */ #lgOpenT { display: grid; justify-items: center; } #lgOpenT::after { content: "Wore something else"; height: 0; visibility: hidden; } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
+#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } /* always as wide as its longest words, so the buttons beside it never move */ #lgOpenT { display: grid; justify-items: center; } #lgOpenT::after { content: "Wore something else"; height: 0; visibility: hidden; } .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
 .osay { margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--muted); } .osay[hidden] { display: none; } #saveBox .savew { margin: 14px 0 6px; } #saveGo { margin: 0; } #mBar[hidden], #mWhere[hidden] { display: none; } #swapBox, #badBox, #saveBox, #whereBox, #addPc { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 70px); } #lkOn:has(#saveBox:not([hidden]), #badBox:not([hidden])) .shuf { margin-bottom: 0 !important; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
 /* weather behind the clothes */
@@ -1468,7 +1468,7 @@ function paintEd() {
   /* a saved cut-out has no background left to bring back */
   $("edMode").hidden = !!ed.saved;
   ed.tags.type = ed.type; paintTags($("edTags"), [ed.tags]);
-  $("lastTip").hidden = !ed.filled; $("lastTip").textContent = ed.filled ? "Filled in from your last " + (typeof ed.filled === "string" ? ed.filled.replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "";
+  var gs = !ed.it && ed.g ? Object.keys(ed.g).length : 0; $("lastTip").hidden = !ed.filled && !gs; $("lastTip").textContent = (gs ? "Guess means the AI read it from your photo. Tap it if it’s wrong. " : "") + (ed.filled ? (gs ? "The rest is from your last " : "Filled in from your last ") + (typeof ed.filled === "string" ? ed.filled.replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "");
   var solo = hand || $("form").hidden; $("edGrid").className = "edgrid" + (solo ? " solo" : !$("cmp").hidden ? " both" : ""); $("tiles").hidden = solo; if (solo && ed.pan) panOpen("");
   paintBrand(); paintCols(); paintTiles(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
   var on = ed.it ? wears.filter(function (w) { return w.ids && w.id <= todayKey() && Object.keys(w.ids).some(function (s) { return w.ids[s] === ed.it.id; }); }).map(function (w) { return w.id; }).sort() : [];
@@ -1630,7 +1630,7 @@ function runCut() {
   }).then(function (m) {
     if (ed !== me || me.seq !== seq) return;
     me.mask = m; if (!me.loop) me.raw = m; me.dirty = true; seeCols(me);
-    me.box = maskBox(me.mask, .06) || [0, 0, me.src.width, me.src.height]; me.job = 0; paintEd();
+    me.box = maskBox(me.mask, .06) || [0, 0, me.src.width, me.src.height]; me.job = 0; paintEd(); gNow(me);
   }, function (e) {
     if (ed !== me || me.seq !== seq) return; me.job = 0; paintEd();
     $("cutMsg").textContent = e.message === "empty" ? "No clear piece of clothing found. Try a photo where it stands out from the background." :
@@ -2051,7 +2051,7 @@ function shrink(side, pic) { /* pic: a finished cut-out, else the one being edit
 }
 $("edTags").addEventListener("click", function (e) {
   var b = e.target.closest("[data-k]"); if (!b || !ed) return; var g = tagOf(b);
-  setTag([ed.tags], g.t, g.v); ed.type = ed.tags.type || "";
+  setTag([ed.tags], g.t, g.v); ed.type = ed.tags.type || ""; if (ed.g) delete ed.g[g.t.k === "type" ? "kind" : g.t.k]; if (g.t.k === "type" || g.t.k === "kind") ed.gWait = false;
   if (g.t.k === "type" || g.t.k === "kind") { if (!ed.it) { if (!ed.tagged) fillLast(); byKind(); } } else if (g.t.k === "mat") ed.autoMat = false; else if (g.t.k === "pat" || g.t.on) { /* its own thing, no other tag follows from it */ } else { ed.tagged = true; ed.filled = false; if (g.t.k === "warm") ed.autoWarm = 0; }
   paintEd(); if ((g.t.k === "kind" || g.t.k === "warm" || g.t.k === "mat" || g.t.k === "pat") && ed.tags[g.t.k] === g.v) panNext();
 });
@@ -2188,7 +2188,7 @@ function paintTiles() {
   paintBack();
   var t = ed.tags, n = needs(), w = warmOf(t), cols = ed.cols ? colsOf(ed) : [], at = 0, lead = cols.length > 1 && !even(cols), all = cols.length + (lead ? cols.length - 1 : 0);
   var strip = cols.map(function (c, i) { var a = at; at += (lead && !i ? cols.length : 1) / all * 100; return hexOf(c) + " " + a + "% " + at + "%"; }).join(",");
-  var tile = function (k, label, art, text) { return '<button type="button" class="tile2 ' + (art ? "" : n[k] ? "need" : "opt") + (k === "kind" && ed.type ? '" data-t="' + ed.type : "") + '" data-p="' + k + '" aria-haspopup="true"><small>' + label + '</small><span class="row">' + (art || '<svg class="add" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>') + "</span><b>" + (art ? esc(text) : n[k] ? "Choose" : "Optional") + "</b></button>"; };
+  var tile = function (k, label, art, text) { return '<button type="button" class="tile2 ' + (art ? "" : n[k] ? "need" : "opt") + (k === "kind" && ed.type ? '" data-t="' + ed.type : "") + '" data-p="' + k + '" aria-haspopup="true"><small>' + label + '</small>' + (art && ed.g && ed.g[k] ? '<i class="gs">Guess</i>' : "") + '<span class="row">' + (art || '<svg class="add" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>') + "</span><b>" + (art ? esc(text) : ed.gWait && ["kind", "mat", "pat"].indexOf(k) >= 0 ? "Looking…" : n[k] ? "Choose" : "Optional") + "</b></button>"; };
   var many = function (k) { return (t[k] || []).map(function (v) { return tagArt(k, v); }).join(""); };
   setHTML("tiles", tile("kind", "What is it", ed.type && (kindOf(t) ? tagArt("kind", t.kind) : tagArt("type", ed.type)), ed.type && whatIs(t)) +
     tile("col", "Colours", cols.length && '<i class="cmix" style="background:linear-gradient(90deg,' + strip + ')"></i>', colText({ cols: cols })) +
@@ -2209,6 +2209,7 @@ function panNext() {
 }
 $("tiles").addEventListener("click", function (e) {
   var b = e.target.closest("button"); if (!b || !ed) return; if (b.dataset.often) { setTag([ed.tags], TAGS.find(function (t) { return t.k === "often"; }), true); ed.tagged = true; paintEd(); return; }
+  if (ed.g && ed.g[b.dataset.p]) { delete ed.g[b.dataset.p]; paintEd(); } /* looked at: no longer a guess */
   panOpen(b.dataset.p); $("panDone").focus({ preventScroll: true });
 });
 $("panDone").addEventListener("click", panNext); $("panX").addEventListener("click", function () { panOpen(""); });
@@ -3147,7 +3148,7 @@ var HELP = {
       ["On a mannequin", "Draws the outfit on your build, in about a minute."]]]]],
   wardrobe: ["Wardrobe", "Everything you own, what you wear most first, and the outfits you saved.", [
     ["Add and find clothes", [
-      ["Add clothes", "One photo or many at once. Fitbox cuts them out."],
+      ["Add clothes", "One photo or many at once. Fitbox cuts them out and guesses what they are."],
       ["Icons at the top", "Show one type, then narrow it down."],
       ["Needs tags", "Pieces that miss something. More tags, better outfits."],
       ["Select", "Tag or tidy up many at once."]]],
@@ -3665,6 +3666,48 @@ function backToLog(d) { goDay(eveningDay()); bdayKeep = false; lgCur = d; lgWeek
 $("stRest").addEventListener("click", function () { wTab = ""; wdF = "all"; wdOnly = ""; wdRest = true; setView("wardrobe"); });
 $("lgAdd").addEventListener("change", function () { var v = $("lgAdd").value; $("lgAdd").value = ""; if (/^\d{4}-\d\d-\d\d$/.test(v)) { if (v > dayPlus(1)) toast("Choose today or an earlier day."); else openDay(v); } });
 
+/* ---------- What is it? The AI's guess for a new photo ----------
+   After the cut-out a new photo is shown to the AI once: kind, material and pattern are filled in where nothing was chosen, and marked as a guess until you look at them.
+   ed.g = the boxes that are still a guess. No connection, no allowance left or an old worker: the boxes simply stay empty. */
+var gBusy = null, gT = null, gNo = false;
+function gCan() { return !!TIDY_URL && !!(fbAuth && fbAuth.currentUser) && navigator.onLine !== false && !tOff() && !gNo; }
+function gAsk(pic) {
+  var b = maskBox(pic, .01); if (!b) return Promise.reject(new Error("empty")); var near = closeUp(pic, b), ks = KINDS.filter(function (k) { return !/^other/.test(k[0]) && !forHer(k[0]); }), ms = MATS.filter(function (m) { return !forHer(m[0]); }), ps = TAGS.find(function (t) { return t.k === "pat"; }).v.filter(function (p) { return p[0] !== "otherpat"; });
+  var ids = function (l) { return l.map(function (x) { return x[0]; }); }, all = function (l, n) { return l.map(function (x) { return x[0] + " (" + x[n] + ")"; }).join(", "); };
+  var say = "Picture 1 is one piece of clothing or one accessory, cut out on grey." + (near ? " Picture 2 is a close-up of its fabric." : "") + " Say which kind it is, what it is made of, and its pattern. Look for ridges, weave, stitches and thin lines before deciding.\nkind, one of:\n" +
+    TYPES.map(function (t) { var l = ks.filter(function (k) { return k[1] === t[0]; }); return l.length ? t[1] + ": " + all(l, 2) : ""; }).filter(Boolean).join("\n") +
+    "\nA jacket without sleeves is a gilet. A shirt with buttons and short sleeves is sshirt.\nmat, one of: " + all(ms, 1) + ". T-shirts, sweatshirts and shorts of smooth jersey are cotton; knit is only for visible stitches or wool. Shiny sports shirts are synthetic.\npat, one of: " + all(ps, 1) + ". Lines in one direction are stripes, lines that cross are checks, even when they are very thin. Big parts in different colours are blocks.";
+  return Promise.all([fbAuth.currentUser.getIdToken(), toDataUrlOf(onGrey(pic, b, 640, .04)), near ? toDataUrlOf(onGrey(pic, near, 448, 0)) : null]).then(function (r) {
+    var c = [{ type: "text", text: say }, { type: "image_url", image_url: { url: r[1] } }], e = function (l) { return { type: "string", enum: ids(l) }; }; if (r[2]) c.push({ type: "image_url", image_url: { url: r[2] } });
+    return fetch(TIDY_URL + "/ask", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: JSON.stringify({ messages: [{ role: "user", content: c }], schema: { type: "object", properties: { kind: e(ks), mat: e(ms), pat: e(ps) }, required: ["kind", "mat", "pat"] }, max: 120, temperature: 0 }) });
+  }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+    if (!r.ok || !j.text) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); if (r.status === 404 || r.status === 403) gNo = true; throw new Error(j.error || "ai"); }
+    var o = JSON.parse(j.text.replace(/^\s*```(json)?|```\s*$/g, "")), k = ks.find(function (x) { return x[0] === o.kind; }); if (!k) throw new Error("ai");
+    return { type: k[1], kind: k[0], mat: ids(ms).indexOf(o.mat) >= 0 ? o.mat : "", pat: ids(ps).indexOf(o.pat) >= 0 ? o.pat : "" };
+  }); });
+}
+function toDataUrlOf(c) { return Promise.resolve(c.toDataURL("image/jpeg", .88)); }
+/* fills in only what you have not chosen yourself */
+function gUse(me, g) {
+  me.gWait = false; if (ed !== me) return; if (g) {
+    var t = me.tags, m = me.g = me.g || {};
+    if (!me.type || m.kind || (me.type === g.type && !t.kind)) { me.type = t.type = g.type; t.kind = g.kind; m.kind = 1; if (!me.tagged) fillLast(); byKind(); }
+    if ((!t.mat || me.autoMat || m.mat) && g.mat) { if (matOk(t, g.mat)) { t.mat = g.mat; me.autoMat = false; m.mat = 1; } else if (m.mat) { delete t.mat; delete m.mat; } }
+    if (!uses(t, "pat")) { delete t.pat; delete m.pat; } else if ((!t.pat || m.pat) && g.pat) { t.pat = g.pat; m.pat = 1; }
+  } paintEd();
+}
+/* one photo at a time, also while you check another one */
+function gPump() {
+  clearTimeout(gT); if (gBusy || !TIDY_URL || gNo) return; var r = qList.find(function (x) { return x.st === "check" && x.mask && !x.gd; }); if (!r) return; if (!gCan()) { gT = setTimeout(gPump, 30000); return; }
+  gBusy = r; Promise.all([readPhoto(r.src), readPhoto(r.mask)]).then(function (p) { var c = newCanvas(p[0].width, p[0].height), x = c.getContext("2d"); x.drawImage(tinted(p[0], gains(r.wb)), 0, 0); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(p[1], 0, 0, c.width, c.height); return gAsk(c); })
+    .then(function (g) { r.guess = g; r.gd = 1; }, function (e) { r.gn = (r.gn || 0) + (e.message === "limit" ? 0 : 1); if (r.gn > 1) r.gd = 1; })
+    .then(function () { gBusy = null; if (qList.indexOf(r) >= 0) qPut(r).catch(function () {}); if (ed && ed.from === r && ed.q === r && ed.gWait) gUse(ed, r.guess); gT = setTimeout(gPump, 200); });
+}
+function gNow(me) { /* the open photo, just cut out */
+  if (me.it || !gCan() || !me.mask) return; var m = me.mask, c = newCanvas(me.src.width, me.src.height), x = c.getContext("2d"); x.drawImage(me.src, 0, 0); x.globalCompositeOperation = "destination-in"; x.drawImage(m, 0, 0, c.width, c.height);
+  me.gWait = true; if (me.from) me.from.gd = 1; paintEd(); gAsk(c).catch(function () { return null; }).then(function (g) { if (ed === me && me.gWait) gUse(me, g); });
+}
+
 /* ---------- Many photos at once ----------
    Every photo first goes into the "queue" store on this device: {id, at, sig, src, st, mask, thumb, loop, tries, said: tags chosen so far}.
    st: wait (to cut out) -> check (cut out, for you to look at) or fail. Saving it as an item takes it out, so closing the app loses nothing. */
@@ -3682,7 +3725,7 @@ function qStore(r, src, mask) {
 function qLoad() {
   phDo("readonly", function (o) { return o.getAll(); }, "queue").then(function (l) {
     qList = (l || []).sort(function (a, b) { return a.at - b.at; }); qList.forEach(function (r) { if (r.st === "wait" && r.tries > 2) r.st = "fail"; });
-    if (view === "wardrobe") renderWardrobe(); qPump();
+    if (view === "wardrobe") renderWardrobe(); qPump(); gPump();
   }).catch(function () {});
 }
 function addMany(files) {
@@ -3712,9 +3755,9 @@ function qPump() {
     return cutWith(c, r.loop, function (s) { if (s === "run") t0 = Date.now(); if (s !== qStep) { qStep = s; paintQ(); } }).then(function (m) { return qStore(r, c, m); });
   }).then(function () { r.tries = 0; qOff = false; var ms = Date.now() - t0, old = lsGet("fx-cutms", 0); lsSet("fx-cutms", Math.round(old ? old * .7 + ms * .3 : ms)); }, function (e) {
     if (e.message === "stopped") r.tries--; else if (e.message === "download") { r.tries--; off = qOff = true; } else if (e.message !== "empty" && r.tries < 2) cutStop(); /* something technical: once more, with a fresh start */ else { r.st = "fail"; r.tries = 0; }
-  }).then(function () { return qList.indexOf(r) >= 0 ? qPut(r) : null; }).catch(function () {}).then(function () { qBusy = null; paintQ(); qT = setTimeout(qPump, off ? 15000 : 60); });
+  }).then(function () { return qList.indexOf(r) >= 0 ? qPut(r) : null; }).catch(function () {}).then(function () { qBusy = null; paintQ(); gPump(); qT = setTimeout(qPump, off ? 15000 : 60); });
 }
-window.addEventListener("online", qPump);
+window.addEventListener("online", function () { qPump(); gPump(); });
 /* keep the screen on while photos are being cut out: a phone that locks also stops the work */
 function awake(on) {
   if (!("wakeLock" in navigator)) return;
@@ -3743,7 +3786,8 @@ function qLeft() { return qList.filter(function (x) { return x.st !== "wait" && 
 function qOpen(r) {
   qSeen[r.id] = 1; if (qBusy === r) cutStop();
   openItem(null, r); var me = ed; me.from = r; me.sig = r.sig; me.loop = r.loop; me.wb = r.wb || null; me.dirty = true;
-  if (r.said) { me.tags = clean(r.said.tags); me.type = me.tags.type || ""; me.tagged = r.said.tagged; me.filled = r.said.filled; if (r.said.brand == null) me.name = r.said.name || ""; else { me.name = r.said.old || ""; $("fName").value = r.said.brand; } if (r.said.cols) { me.cols = r.said.cols; me.colFix = true; } }
+  if (r.said) { me.tags = clean(r.said.tags); me.type = me.tags.type || ""; me.tagged = r.said.tagged; me.filled = r.said.filled; if (r.said.brand == null) me.name = r.said.name || ""; else { me.name = r.said.old || ""; $("fName").value = r.said.brand; } if (r.said.cols) { me.cols = r.said.cols; me.colFix = true; } me.g = r.said.g || null; }
+  if (!(r.said && r.said.g)) { if (r.guess) gUse(me, r.guess); else if (r.st === "check" && !r.gd && gCan()) { me.gWait = true; gPump(); } }
   paintEd(); $("dlg").scrollTop = 0; var left = qLeft(); $("dlgTitle").textContent = left ? left + " more after this" : "Last one";
   readPhoto(r.src).then(function (c) { return (r.mask ? readPhoto(r.mask) : Promise.resolve(null)).then(function (m) {
     if (ed !== me) return; me.src0 = c; me.src = tinted(c, gains(me.wb));
@@ -3754,7 +3798,7 @@ function qOpen(r) {
 /* leaving a photo for later keeps what you did to it */
 function qKeep(me) {
   var r = me.q; if (qList.indexOf(r) < 0 || !me.src) return;
-  r.said = { tags: clean(me.tags), tagged: !!me.tagged, filled: !!me.filled, brand: $("fName").value, old: me.name || "", cols: me.colFix ? me.cols : null };
+  r.said = { tags: clean(me.tags), tagged: !!me.tagged, filled: !!me.filled, brand: $("fName").value, old: me.name || "", cols: me.colFix ? me.cols : null, g: me.g || (r.guess ? {} : null) };
   r.loop = me.loop; r.wb = me.wb; r.hand = me.touched; if (!me.mask) { if (me.job) { r.st = "wait"; r.tries = 0; } qPut(r).catch(function () {}); qPump(); return; }
   if (me.mask === me.changed && !me.touched && !me.wbNew) { qPut(r).catch(function () {}); return; }
   qStore(r, me.src, me.mask).then(function () { return qPut(r); }).catch(function () {}).then(function () { paintQ(); qPump(); });
