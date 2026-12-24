@@ -449,7 +449,7 @@ main { overflow-x: clip; }
 #cmpHide { float: right; min-height: 40px; margin: -12px 0 0 16px; } .mks.five.open { display: flex; justify-content: flex-start; gap: 24px; }
 #lkOn .mks.five { grid-template-columns: repeat(4, minmax(0, 1fr)); } #lkMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkOn .cred { padding-bottom: 64px; }
 .lkcrit ul { margin-bottom: 10px; } .lkcrit ul:first-child li:first-child, .lkcrit .wh + ul li:first-child { border-top: 0; padding-top: 2px; } .lkcrit { margin-top: 14px; }
-#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } /* always as wide as its longest words, so the buttons beside it never move */ #lgOpenT { display: grid; justify-items: center; } #lgOpenT::after { content: "Wore something else"; height: 0; visibility: hidden; } .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.five.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
+#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } /* always as wide as its longest words, so the buttons beside it never move */ #lgOpenT { display: grid; justify-items: center; } #lgOpenT::after { content: "Wore something else"; height: 0; visibility: hidden; } .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.five.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feels { margin: 0 0 12px; } .feels + .msg { margin-bottom: 22px; } .feels div { display: grid; grid-template-columns: 64px 1fr 48px 48px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .feels b { font-size: 16px; } .feels span { font-variant-numeric: tabular-nums; } .feels button { width: 44px; height: 44px; justify-self: end; padding: 0; border: 0; background: none; color: var(--ink); font: 500 26px/1 var(--body); cursor: pointer; } #feelBack { min-height: 0; } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
 .osay { margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--muted); } .osay[hidden] { display: none; } #saveBox .savew { margin: 14px 0 6px; } #saveGo { margin: 0; } #mBar[hidden], #mWhere[hidden] { display: none; } #swapBox, #badBox, #saveBox, #whereBox, #addPc { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 70px); } #lkOn:has(#saveBox:not([hidden]), #badBox:not([hidden])) .shuf { margin-bottom: 0 !important; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
 /* weather behind the clothes */
@@ -582,6 +582,9 @@ main { overflow-x: clip; }
     <p id="meMsg" class="msg" role="status"></p>
   </div></details>
   <details class="sec" open><summary>Outfits</summary><div class="in">
+    <b class="setl">What you call hot and cold</b>
+    <div id="feelSet" class="feels" role="group" aria-label="What you call hot and cold"></div>
+    <p class="msg">Outfits follow this. Hot and warm go by how it feels, cold by the real temperature in the morning and evening. <button id="feelBack" class="link" type="button" hidden>Back to 25, 19 and 12</button></p>
     <b class="setl">Bring in clothes I rarely wear</b>
     <div class="seg" id="rareSeg" role="group" aria-label="Bring in clothes I rarely wear"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div>
     <p class="msg">Off: Shuffle leans towards what you always wear, just not the same piece two days in a row. Set separately on each device.</p>
@@ -2350,7 +2353,7 @@ var KINDW = { shorts: [5, 2, -9, -24], skirt: [3, 2, -3, -10], tank: [3, 0, -8, 
   leggings: [-2, 0, 1, 1], pencilskirt: [0, 1, 0, -4], pleatskirt: [2, 2, -1, -6], culottes: [3, 2, -4, -10], dungarees: [-3, 1, 1, 0], pinafore: [-1, 1, 1, -2], heels: [1, 1, 0, -5], blockheels: [1, 1, 0, -4], heelsandals: [4, 2, -8, -18], wedges: [4, 2, -7, -16], flats: [2, 2, -1, -8], maryjanes: [1, 2, 0, -4], mules: [3, 2, -4, -12], espadrilles: [4, 2, -7, -16], ankleboots: [-7, -1, 2, 3], kneeboots: [-12, -5, 3, 5],
   croptop: [4, 1, -4, -10], camisole: [4, 1, -3, -8], corset: [2, 1, -2, -7], tunic: [2, 1, 0, -1], daydress: [2, 1, 0, -2], shirtdress: [1, 2, 1, -2], wrapdress: [1, 2, 0, -2], slipdress: [4, 2, -3, -7], playsuit: [5, 2, -8, -20], jumpsuit: [0, 1, 0, -1], knitdress: [-10, -3, 2, 4], beret: [-8, -3, 1, 1], headscarf: [1, 1, 0, 0], cape: [-12, -3, 3, 1], trench: [-10, 0, 4, -1], biker: [-9, 0, 2, 1], cropjacket: [-8, 1, 1, 0], kimono: [2, 2, -2, -8] };
 var MATW = { linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], plush: [-12, -7, 1, 4], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1], velvet: [-8, -3, 2, 3], lace: [2, 1, -1, -3] };
-/* From 12 degrees down an outfit needs a sweater, a hoodie or something as warm, as the top or over it. A coat on a shirt isn't enough. */
+/* When it is cold (from 12 degrees down, or your own limit) an outfit needs a sweater, a hoodie or something as warm, as the top or over it. A coat on a shirt isn't enough. */
 var SNUG = ["sweater", "hoodie", "cardigan", "fleecejacket", "plushjacket"];
 function snug(i) { return !!i && i.kind !== "gilet" && (SNUG.indexOf(i.kind) >= 0 || ((i.type === "top" || i.type === "dress") && warmOf(i) >= 3)); }
 function bare12(l, by, c) { return c.band === "cold" && !!l.top && !snug(by[l.top]) && !snug(by[l.over]); }
@@ -2597,7 +2600,7 @@ function scoreLook(l, c, m) {
   s += 8 * Math.min(1.5, pick); /* picking up a pattern colour once looks planned, everywhere looks like a uniform */
   var w = accents(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
   var core = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
-  if (m.snug && bare12(l, m.by, c)) s -= 150; if (c.sky && c.sky.c <= 7) s += 3 * ["over", "top", "outer", "scarf"].filter(function (x) { return m.by[l[x]] && warmOf(m.by[l[x]]) >= 3; }).length; /* near 5 degrees the warmest things count for more */
+  if (m.snug && bare12(l, m.by, c)) s -= 150; if (c.sky && c.sky.c <= feels().cold - 5) s += 3 * ["over", "top", "outer", "scarf"].filter(function (x) { return m.by[l[x]] && warmOf(m.by[l[x]]) >= 3; }).length; /* well below cold the warmest things count for more */
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
   var tw = twistOf(l, m.by); if (tw && m.wild) { var tk = tw.slice(0, 12); if (m.wild[tk] == null) m.wild[tk] = (tk === "pale trouser" ? 8 : 16) + Math.random() * 30; s += m.wild[tk]; } else if (tw) s -= 5; /* luck decides which experiment, so they differ */ s += together(l, c, m.by).s * .8;
   if (m.habit && !rareOn()) s += 5 * core.filter(function (x) { return usual(x, m.h); }).length; else if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
@@ -2695,7 +2698,10 @@ var FC_URL = "https://api.open-meteo.com/v1/forecast?latitude=32.01&longitude=34
 var fc = lsGet("fx-fc", null), fcBusy = false, fcTried = 0;
 var SEASON = ["cold", "cold", "cool", "warm", "warm", "hot", "hot", "hot", "hot", "warm", "cool", "cool"];
 /* cold goes by the real temperature in the colder half of the day (morning and evening), the rest by how it feels on average */
-function bandOf(x) { return x.f >= 25 ? "hot" : x.f >= 19 ? "warm" : (x.c == null ? x.f : x.c) < 12.5 ? "cold" : "cool"; }
+var HOTCOLD = { hot: 25, warm: 19, cold: 12 };
+/* your own limits, kept in your account with the rest about you: hot and warm start at theirs, cold ends at its */
+function feels() { var t = me1().feels || {}; return { hot: t.hot || HOTCOLD.hot, warm: t.warm || HOTCOLD.warm, cold: t.cold == null ? HOTCOLD.cold : t.cold }; }
+function bandOf(x) { var t = feels(); return x.f >= t.hot ? "hot" : x.f >= t.warm ? "warm" : (x.c == null ? x.f : x.c) < t.cold + .5 ? "cold" : "cool"; }
 function readForecast(j) { /* one line a day, from 7 in the morning to 11 at night */
   var h = j.hourly, days = {};
   h.time.forEach(function (t, i) {
@@ -2733,7 +2739,7 @@ var occLooks = lsGet("fx-occs", {});
 function keepOcc(o) { var t = dayPlus(-1), all = {}; Object.keys(occLooks).forEach(function (d) { if (d >= t || d === bday) all[d] = occLooks[d]; }); all[bday] = Object.assign({}, all[bday]); all[bday][o.occ] = { ids: o.ids, lock: o.lock, sock: o.sock, sockU: o.sock && o.sockU, auto: o.auto, band: o.band }; occLooks = all; lsSet("fx-occs", all); }
 function ctx() {
   var d = draft() || {}, w = wornOn(bday), sky = skyOf(bday), auto = sky ? bandOf(sky) : w && w.band || SEASON[Number(bday.slice(5, 7)) - 1];
-  return { day: bday, occ: d.occ || w && w.occ || lsGet("fx-occ", "everyday"), band: d.feel || w && !draft() && w.feel || auto, auto: auto, feel: d.feel || w && !draft() && w.feel || null, sky: sky, wet: !!(sky && sky.wet != null), chill: !!(sky && sky.lo < 17) };
+  return { day: bday, occ: d.occ || w && w.occ || lsGet("fx-occ", "everyday"), band: d.feel || w && !draft() && w.feel || auto, auto: auto, feel: d.feel || w && !draft() && w.feel || null, sky: sky, wet: !!(sky && sky.wet != null), chill: !!(sky && sky.lo < feels().warm - 2) };
 }
 function live(ids) { var o = {}; Object.keys(ids || {}).forEach(function (s) { var i = itemById(ids[s]); if (i && inSlot(i, s) && i.pv) o[s] = ids[s]; }); if (o.bottom && oneP(o)) delete o.bottom; return o; }
 function nowIds() { var d = draft(), w = wornOn(bday); return live(d && d.ids || w && w.ids); }
@@ -3148,7 +3154,7 @@ function renderOutfit() {
   $("wxBands").hidden = !wxOpen; setHTML("wxBands", '<button type="button" data-b=""' + pressed(!c.feel) + ">By the forecast</button>" + BANDS.map(function (b) { return '<button type="button" data-b="' + b[0] + '"' + pressed(c.feel === b[0]) + ">" + b[1] + "</button>"; }).join(""));
   /* the forecast moved since this was planned */
   var off = saved && !past && !c.feel && w.auto && w.auto !== c.band ? unfit(w, c) : [];
-  $("wxNews").hidden = !off.length; if (off.length) $("wxNewsTxt").textContent = "The forecast changed since you planned this. It's now " + bn + " weather" + (c.sky ? ", " + skyText(c.sky) : "") + ".";
+  $("wxNews").hidden = !off.length; if (off.length) $("wxNewsTxt").textContent = "You planned this for other weather. It's now " + bn + " weather" + (c.sky ? ", " + skyText(c.sky) : "") + ".";
   var pos = places(ids), html = SLOTS.map(function (s) {
     var it = ids[s] && itemById(ids[s]), p = pos[s], at = p && "left:" + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (p[4] ? ";transform:rotate(" + p[4] + "deg)" : ""); if (!p) return "";
     if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>' + (choices(s, c).length ? "+ " + slotName(s) : "No " + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet")) + "</span></button>";
@@ -3284,7 +3290,7 @@ var HELP = {
       ["Your data", "A backup of everything, photos too."]]],
     ["You and your outfits", [
       ["You", "Decides the shops and the mannequin. Only you see your measurements."],
-      ["Outfits", "Whether Shuffle uses clothes you rarely wear, and pairs you ruled out."]]]]],
+      ["Outfits", "What you call hot and cold, whether Shuffle uses clothes you rarely wear, and pairs you ruled out."]]]]],
   stylist: ["The stylist", "Describe where you're going. You get up to five outfits from your own clothes, each with a reason.", [
     ["", [
       ["What it sees", "Only your clothes in words, never your photos."],
@@ -3975,15 +3981,26 @@ function likes(m, k) { var x = m[k]; return x ? x[0] / (x[1] + 2) : 0; } /* -1 t
 function tastePair(a, b, T) { var A = tone(a).all[0], B = tone(b).all[0]; return (A && B ? 5 * likes(T.cc, [A.n, B.n].sort().join("|")) : 0) + (kindOf(a) && kindOf(b) ? 3 * likes(T.kk, [a.kind, b.kind].sort().join("|")) : 0); }
 
 /* kind, usual material, occasions, colours worth buying it in */
-/* About you: one private document in your account, looks {id "me", v "me", shop m/f/mf, sex m/f, h, kg, chest, waist, hips, inseam} */
+/* About you: one private document in your account, looks {id "me", v "me", shop m/f/mf, sex m/f, h, kg, chest, waist, hips, inseam, feels {hot, warm, cold}} */
 function me1() { return looks.find(function (x) { return x.id === "me"; }) || { id: "me", v: "me" }; }
 function meSet(k, v) { var x = clean(me1()); if (v == null || v === "") delete x[k]; else x[k] = v; put("looks", x); }
+/* the limits of hot, warm and cold. One can't pass the other: it pushes it along */
+function paintFeels() {
+  var t = feels(); if (!$("feelSet").firstChild) $("feelSet").innerHTML = [["hot", "Hot"], ["warm", "Warm"], ["cool", "Cool"], ["cold", "Cold"]].map(function (x) { var n = x[0]; return '<div data-r="' + n + '"><b>' + x[1] + '</b><span id="fl-' + n + '" role="status"></span>' + (n === "cool" ? "" : '<button type="button" data-f="' + n + '" data-d="-1" aria-label="' + x[1] + ', one degree lower">−</button><button type="button" data-f="' + n + '" data-d="1" aria-label="' + x[1] + ', one degree higher">+</button>') + "</div>"; }).join("");
+  $("fl-hot").textContent = "from " + t.hot + "°"; $("fl-warm").textContent = "from " + t.warm + "°"; $("fl-cool").textContent = "in between"; $("fl-cold").textContent = t.cold + "° or less"; $("feelBack").hidden = t.hot === HOTCOLD.hot && t.warm === HOTCOLD.warm && t.cold === HOTCOLD.cold;
+}
+$("feelSet").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-f]"); if (!b) return; var t = feels(), k = b.dataset.f, d = Number(b.dataset.d); t[k] = Math.max({ hot: 16, warm: 13, cold: 0 }[k], Math.min({ hot: 38, warm: 35, cold: 25 }[k], t[k] + d));
+  if (k === "hot") { t.warm = Math.min(t.warm, t.hot - 1); t.cold = Math.min(t.cold, t.warm - 2); } else if (k === "warm") { t.hot = Math.max(t.hot, t.warm + 1); t.cold = Math.min(t.cold, t.warm - 2); } else { t.warm = Math.max(t.warm, t.cold + 2); t.hot = Math.max(t.hot, t.warm + 1); }
+  meSet("feels", t); paintFeels();
+});
+$("feelBack").addEventListener("click", function () { meSet("feels", null); paintFeels(); $("feelSet").querySelector("button").focus({ preventScroll: true }); });
 /* the mannequin follows men / women, unless you chose its body yourself (sexU) */
 function segOn(id, v) { $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); }); }
 function bodySex() { var x = me1(); return x.sexU ? x.sex : x.shop === "f" ? "f" : x.sex || "m"; }
 function shopFor() { return me1().shop || "m"; }
 function paintMe() {
-  var x = me1(); segOn("shopSeg", shopFor()); segOn("sexSeg", bodySex());
+  paintFeels(); var x = me1(); segOn("shopSeg", shopFor()); segOn("sexSeg", bodySex());
   document.querySelectorAll(".body2 input").forEach(function (i) { if (i !== document.activeElement) i.value = x[i.dataset.k] || ""; }); paintBody();
 }
 ["shopSeg", "newSeg"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.shop = b.dataset.v; if (x.shop !== "mf") { x.sex = x.shop; delete x.sexU; } put("looks", x); paintMe(); segOn("newSeg", x.shop); }); });
@@ -4428,7 +4445,7 @@ HARD RULES
 - A second layer goes over a T-shirt, or a sweater or cardigan over a shirt. NEVER a hoodie over a shirt, and never a shirt over a shirt or a sweater over a sweater.
 - Never invent clothes, brands, fabrics or details that the list does not give.
 - Colours must not clash. This matters more than anything else.
-- Fit the occasion and the weather. warm 1 = light, 2 = medium, 3 = warm. Hot: only warm 1, no outer. Warm: mostly 1, outer only if light. Cool: 1 or 2 plus an outer; a light T-shirt is fine under a jacket of warm 2 or 3. Cold (12 degrees or less): ALWAYS a sweater, hoodie or other warm knit, as the top or worn over a shirt or T-shirt, plus an outer. Never only a shirt or T-shirt under a jacket or coat. Near 5 degrees: the warmest pieces.
+- Fit the occasion and the weather. warm 1 = light, 2 = medium, 3 = warm. Hot: only warm 1, no outer. Warm: mostly 1, outer only if light. Cool: 1 or 2 plus an outer; a light T-shirt is fine under a jacket of warm 2 or 3. Cold: ALWAYS a sweater, hoodie or other warm knit, as the top or worn over a shirt or T-shirt, plus an outer. Never only a shirt or T-shirt under a jacket or coat. Very cold: the warmest pieces.
 
 THEIR TASTE
 - Neutrals plus one accent colour is their favourite. All neutral is fine. Avoid a second accent. Two strong colours that nearly match, such as red with rust or burgundy with bright red, are banned.
@@ -4527,7 +4544,7 @@ function styRules() {
   t = t.replace("Every outfit has one bottom, one shoes and one top.", "Every outfit has one shoes, and either one top and one bottom, or one dress."); if (g === "f") t = t.replace("They always wear a watch, so add one if the list has one, and at most two other accessories", "Add at most three accessories and one bag,").replace(", of different kinds", " of different kinds").replace("- Wedding guest: smart shirt, smart trousers, leather shoes. In winter dark or deep colours and a smart outer. Tie optional. No sneakers", "- Wedding guest: see DRESSES AND WHAT WOMEN WEAR. In winter deep colours and a smart outer. No sneakers"); return t + STYHER;
 }
 function styWhy(e) { var m = e.message; return m === "limit" ? USEDUP : m === "signin" ? "you need to sign in first, in Settings." : m === "account" ? "this Google account isn't on the list of this Fitbox yet. The person who set it up can add it in Cloudflare." : m === "not found" ? "it needs the new Cloudflare code first. Paste it once and it works." : "it didn't answer this time. You can try again."; }
-function styDay(c) { return "Day: " + c.day + ". Weather: " + c.band + (c.sky ? ", feels like " + Math.round(c.sky.f) + " degrees" : "") + (c.wet ? ", rain likely" : "") + "."; }
+function styDay(c) { return "Day: " + c.day + ". Weather: " + c.band + (c.sky ? ", feels like " + Math.round(c.sky.f) + " degrees" : "") + (c.wet ? ", rain likely" : "") + "." + (c.sky && c.band === "cold" && c.sky.c <= feels().cold - 5 ? " Very cold for this person." : ""); }
 
 /* a question: up to five outfits */
 var QIDEAS = ["Something different from what I always wear", "Use something I rarely wear", "A bit smarter than usual", "Comfortable, but not boring", "Dinner with friends tonight"], ask = { occ: "", busy: false, msg: "" };
