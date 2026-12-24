@@ -336,7 +336,7 @@ main { overflow-x: clip; }
 .blooks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px -20px 20px; } .blooks > div { padding: 8px 0; background: var(--k); overflow: hidden; } .blooks > div:nth-child(2) { background: color-mix(in srgb, var(--k) 70%, var(--bg)); } .blooks .mini { height: auto; aspect-ratio: 350 / 384; margin: 0 8px; } .blooks.one { grid-template-columns: 1fr; } .blooks.one .mini { width: 280px; margin: 0 auto; } .mini .bin { position: absolute; }
 .slook { margin: 0 -20px 14px; padding: 10px 0; background: var(--stage); } .slook .mini { height: auto; width: 250px; aspect-ratio: 350 / 384; margin: 0 auto; }
 .bshops { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .bshops a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1.5px solid var(--ink); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; } .bgo { position: sticky; z-index: 2; bottom: calc(-20px - env(safe-area-inset-bottom)); margin: 18px -20px calc(-20px - env(safe-area-inset-bottom)); padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--card); } #sdlg, #bdlg { background: var(--card); } .blooks .mini, .slook .mini { isolation: isolate; } .bgo .btn:only-child, .bgo .btn[hidden] + .btn { grid-column: 1 / -1; }
-.pc img, .mini img { transition: none; } .pc img.long, .mini img.long, .ot img.long { transform: rotate(90deg); } .pc img.sq, .mini img.sq, .ot img.sq { transform: scale(.72); }
+.pc img, .mini img { transition: none; } .pc img.long, .mini img.long, .ot img.long { transform: rotate(90deg) scale(.82); } .pc img.thin, .mini img.thin, .ot img.thin { transform: scale(.6); } .pc img.sq, .mini img.sq, .ot img.sq { transform: scale(.42); }
 .picks [data-set="type"] button[data-t="dress"] { font-size: 10.5px; line-height: 1.15; } .picks [data-set="type"] button[data-t="acc"] { font-size: 10.5px; }
 #addPc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; } #addPc::-webkit-scrollbar { display: none; } #addPc button { flex: none; }
 .savego { display: flex; align-items: center; gap: 18px; margin-top: 14px; } .savego .btn { min-width: 110px; }
@@ -818,7 +818,7 @@ function phPush(list) {
 }
 
 /* a belt photographed flat is wide and thin: hang it down, so it can be seen */
-document.addEventListener("load", function (e) { var g = e.target; if (g.tagName !== "IMG" || (g.dataset.s || (g.parentNode && g.parentNode.dataset && g.parentNode.dataset.s)) !== "belt" || !g.closest(".pc, .mini, .ot")) return; var r = g.naturalWidth / g.naturalHeight; g.classList.toggle("long", r > 1.6); g.classList.toggle("sq", r <= 1.6 && r > .6); }, true);
+document.addEventListener("load", function (e) { var g = e.target; if (g.tagName !== "IMG" || (g.dataset.s || (g.parentNode && g.parentNode.dataset && g.parentNode.dataset.s)) !== "belt" || !g.closest(".pc, .mini, .ot")) return; var r = g.naturalWidth / g.naturalHeight; g.classList.toggle("long", r > 1.6); g.classList.toggle("sq", r <= 1.6 && r > .6); g.classList.toggle("thin", r <= .6); }, true);
 /* is there cloth at this point of a piece on the board, or only the empty corner of its picture? */
 function clothAt(pc, X, Y) {
   var g = pc.querySelector("img"); if (!g || !g.naturalWidth) return true; var B = $("board").getBoundingClientRect(), w = pc.offsetWidth, h = pc.offsetHeight, x = X - B.left - pc.offsetLeft - w / 2, y = Y - B.top - pc.offsetTop - h / 2;
@@ -1661,7 +1661,25 @@ function onlyIn(mask, loop) { var x = mask.getContext("2d"); x.globalCompositeOp
 function ownCut(src) {
   var t = newCanvas(200, 200), x = t.getContext("2d", { willReadFrequently: true }), d, i, clear = 0, full = 0, rim = 0; x.drawImage(src, 0, 0, 200, 200); d = x.getImageData(0, 0, 200, 200).data;
   for (i = 0; i < 4e4; i++) { var a = d[i * 4 + 3], c = i % 200, r = (i - c) / 200; if (a < 10) { clear++; if (!c || !r || c === 199 || r === 199) rim++; } else if (a > 200) full++; }
-  if (clear < 1200 || full < 800 || rim < 300) return null; var m = newCanvas(src.width, src.height); m.getContext("2d").drawImage(src, 0, 0); return m;
+  if (clear < 1200 || full < 800 || rim < 300) return clear < 40 ? flatCut(src) : null; var m = newCanvas(src.width, src.height); m.getContext("2d").drawImage(src, 0, 0); return m;
+}
+/* A finished picture often loses its clear background on the way and gets pure white or pure black instead. No photo of a room has that,
+   so everything of exactly that colour goes, also inside a buckle. A white piece on white is left to the cut-out tool. Answers a mask, or null */
+function flatCut(src) {
+  var k = Math.min(1, 1400 / Math.max(src.width, src.height)), t = newCanvas(src.width * k, src.height * k), w = t.width, h = t.height, n = w * h, x = t.getContext("2d", { willReadFrequently: true }), i, j, p, q, rim = [];
+  x.drawImage(src, 0, 0, w, h); var im = x.getImageData(0, 0, w, h), d = im.data, off = new Uint8Array(n), out = new Uint8Array(n), st = new Int32Array(n), z = 0, a, b;
+  for (i = 0; i < w; i++) rim.push(i, n - w + i); for (i = 1; i < h - 1; i++) rim.push(i * w, i * w + w - 1);
+  var tone = function (v) { return rim.filter(function (i) { return Math.max(Math.abs(d[i * 4] - v), Math.abs(d[i * 4 + 1] - v), Math.abs(d[i * 4 + 2] - v)) < 4; }).length / rim.length; }, bg = tone(255) > .4 ? 255 : tone(0) > .4 ? 0 : -1; if (bg < 0) return null;
+  for (i = 0; i < n; i++) off[i] = Math.max(Math.abs(d[i * 4] - bg), Math.abs(d[i * 4 + 1] - bg), Math.abs(d[i * 4 + 2] - bg));
+  /* spreads from the pixels in st over everything within `far` of the background, marking them with `as` */
+  var NEAR = bg ? 12 : 5, spread = function (far, from, as) { for (a = 0; a < z; a++) { p = st[a]; for (b = 0; b < 4; b++) { q = b === 0 ? p % w ? p - 1 : -1 : b === 1 ? p % w < w - 1 ? p + 1 : -1 : b === 2 ? p - w : p + w; if (q >= 0 && q < n && out[q] === from && off[q] <= far) { out[q] = as; st[z++] = q; } } } return z; };
+  rim.forEach(function (i) { if (!out[i] && off[i] <= NEAR) { out[i] = 1; st[z++] = i; } }); var gone = spread(NEAR, 0, 1);
+  if (gone < n * .03 || gone > n * .97) return null;
+  if (bg) { var side = 0, pale = 0; for (i = 0; i < n; i++) if (!out[i] && i > w * 3 && i < n - w * 3 && (out[i - 1] || out[i + 1] || out[i - w] || out[i + w])) { side++; j = i + (out[i - 1] ? 3 : out[i + 1] ? -3 : out[i - w] ? 3 * w : -3 * w); if (off[j] < 28) pale++; } if (pale > side * .15) return null; }
+  /* closed gaps, like the inside of a buckle */
+  for (i = 0; i < n; i++) if (!out[i] && off[i] < 3) { z = 0; st[z++] = i; out[i] = 2; var m = spread(2, 0, 2), big = m > n * .003; for (j = 0; j < m; j++) out[st[j]] = big ? 1 : 3; if (big) spread(NEAR, 0, 1); }
+  for (i = 0; i < n; i++) { p = i % w; d[i * 4 + 3] = out[i] === 1 || p && out[i - 1] === 1 || p < w - 1 && out[i + 1] === 1 || i >= w && out[i - w] === 1 || i < n - w && out[i + w] === 1 ? 0 : 255; }
+  x.putImageData(im, 0, 0); var o = newCanvas(src.width, src.height), g = o.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(t, 0, 0, o.width, o.height); dropBits(o); return o;
 }
 function cutWith(src, loop, onStep) {
   var w = src.width, h = src.height, b = [0, 0, w, h], pic = src, own = loop ? null : ownCut(src); if (own) return Promise.resolve(own);
