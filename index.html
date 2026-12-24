@@ -324,6 +324,9 @@ main { overflow-x: clip; }
 .sheet { background: var(--card) !important; } .sheet .ibtn { background: none; }
 [data-v="discover"] .wh, .sheet .wh { color: var(--ink); } .toptabs { gap: clamp(11px, 3.4vw, 20px); } .toptabs button { flex: none; display: flex; padding: 4px 0; border: 0; background: none; color: var(--muted); opacity: .5; font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; transition: opacity .2s; } .toptabs button[aria-pressed="true"] { color: var(--ink); opacity: 1; }
 #meBody { display: block; width: 180px; height: 270px; margin: 16px auto 4px; } #meBody[hidden] { display: none; }
+.fk { grid-template-columns: repeat(3, 1fr) !important; margin: 4px 0 18px; } .fsize { margin: 0 0 20px; } .fsize > span { font-size: 14px; font-weight: 600; } .fsize > b { display: block; font: 400 clamp(40px, 13vw, 58px)/1.08 var(--poster); letter-spacing: -.5px; } .fsize > p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); } #fMiss { margin: 0 0 24px; } #fdlg .seg { margin: 10px 0 0; } #fSay { margin: 10px 0 0; } .body2 > .msg { grid-column: 1 / -1; margin: -4px 0 4px; }
+.fout:empty { display: none; } .fout { margin: 18px 0 8px; padding: 16px; background: var(--g-base); } .fout[data-v="no"] { background: var(--g-bottom); } .fout[data-v="hm"] { background: var(--g-outer); } .fout h3 { margin: 0 0 10px; font-size: 20px; } .fout ul { margin: 0; padding: 0; list-style: none; } .fout li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); font-size: 15px; } .fout small { display: block; margin-top: 2px; font-size: 13.5px; opacity: .8; }
+.bsize { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0 20px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .bsize[hidden] { display: none; } .bsize p { margin: 0; font-size: 15.5px; } .bsize small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); } .bsize .link { flex: none; } #meFit { width: 100%; min-height: 48px; margin: 12px 0 6px; } .more .setl { display: block; margin-top: 16px; }
 .body2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; } .body2 label { font-size: 14px; font-weight: 600; } .body2 label > span { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-weight: 500; color: var(--muted); } .body2 input { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: 500 17px/1 var(--body); } .body2 input:invalid { border-color: var(--bad); } .more { margin-top: 10px; } .more > summary { min-height: 44px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; } .more > summary::-webkit-details-marker { display: none; }
 .bshops b { flex: 1 0 100%; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
 .want { display: grid; grid-template-columns: 124px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1.5px solid var(--ink); } .want .btile { width: 124px; min-height: 0; height: 132px; align-self: start; } .want h3 { margin: 0; font: 700 17px/1.25 var(--body); } .want p { margin: 4px 0 0; } .want .bshops { grid-column: 1 / -1; margin: 14px 0 0; } .want .lkmore { margin: 6px 0 0; } #dList { margin-top: 18px; }
@@ -543,7 +546,7 @@ main { overflow-x: clip; }
   <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it against your clothes before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
   <div id="dOn" hidden><div class="whrow"><b class="wh">Goes with your clothes</b><button id="dNew" class="lmk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>New ideas</button></div><div id="dOcc" class="chips occ4" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
-  <div id="dList" hidden><div id="dWant" class="wants"></div><div id="dNoWant" class="empty"><h2>Your list is empty</h2><p>Tap a piece under Ideas and choose "Save to my list". It waits here with links to the shops.</p></div></div>
+  <div id="dList" hidden><button id="dFit" class="dcheck" type="button"><span><b>Will it fit?</b><small>Your size, and a shop's numbers checked against you.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button><div id="dWant" class="wants"></div><div id="dNoWant" class="empty"><h2>Your list is empty</h2><p>Tap a piece under Ideas and choose "Save to my list". It waits here with links to the shops.</p></div></div>
   <p id="dCred" class="msg cred" style="margin-top:18px">Based on what you own, the styling rules behind Shuffle, and what you wear, save and turn down. For ideas for one outfit, tap "Improve it" under it.</p>
 </section>
 
@@ -577,7 +580,7 @@ main { overflow-x: clip; }
     <b class="setl">Your mannequin</b>
     <div class="seg" id="sexSeg" role="group" aria-label="Body of the mannequin"><button type="button" data-v="m">Man</button><button type="button" data-v="f">Woman</button></div>
     <div class="body2"><label>Height<span><input id="meH" type="number" inputmode="numeric" min="130" max="215" data-k="h">cm</span></label><label>Weight<span><input id="meKg" type="number" inputmode="decimal" step="0.5" min="35" max="180" data-k="kg">kg</span></label></div>
-    <details class="more"><summary>More measurements, if you know them</summary><div class="body2"><label>Chest<span><input id="meChest" type="number" inputmode="numeric" min="60" max="160" data-k="chest">cm</span></label><label>Waist<span><input id="meWaist" type="number" inputmode="numeric" min="50" max="160" data-k="waist">cm</span></label><label>Hips<span><input id="meHips" type="number" inputmode="numeric" min="60" max="170" data-k="hips">cm</span></label><label>Inside leg<span><input id="meInseam" type="number" inputmode="numeric" min="55" max="105" data-k="inseam">cm</span></label></div></details>
+    <details class="more"><summary>More measurements, if you know them</summary><b class="setl">For the mannequin and your sizes</b><div class="body2"><label>Chest<span><input id="meChest" type="number" inputmode="decimal" step="1" min="60" max="160" data-k="chest">cm</span></label><label>Waist<span><input id="meWaist" type="number" inputmode="decimal" step="1" min="50" max="160" data-k="waist">cm</span></label><label>Hips<span><input id="meHips" type="number" inputmode="decimal" step="1" min="60" max="170" data-k="hips">cm</span></label><label>Inside leg<span><input id="meInseam" type="number" inputmode="decimal" step="1" min="55" max="105" data-k="inseam">cm</span></label></div><b class="setl">For buying clothes that fit</b><div class="body2"><label>Trouser waist<span><input id="meTw" type="number" inputmode="decimal" step="0.5" min="50" max="170" data-k="tw">cm</span></label><label>Thigh<span><input id="meThigh" type="number" inputmode="decimal" step="0.5" min="35" max="95" data-k="thigh">cm</span></label><label>Shoulders<span><input id="meShoulder" type="number" inputmode="decimal" step="0.5" min="30" max="65" data-k="shoulder">cm</span></label><label>Arm<span><input id="meArm" type="number" inputmode="decimal" step="0.5" min="40" max="85" data-k="arm">cm</span></label><label>Neck<span><input id="meNeck" type="number" inputmode="decimal" step="0.5" min="28" max="60" data-k="neck">cm</span></label><label>Top length<span><input id="meLen" type="number" inputmode="decimal" step="0.5" min="45" max="100" data-k="toplen">cm</span></label><label>Foot<span><input id="meFoot" type="number" inputmode="decimal" step="0.1" min="18" max="35" data-k="foot">cm</span></label><label>Head<span><input id="meHead" type="number" inputmode="decimal" step="0.5" min="48" max="68" data-k="head">cm</span></label></div><p id="meHow" class="msg" role="status">Tap a box to see how to measure it.</p><button id="meFit" class="btn" type="button">See my sizes</button></details>
     <canvas id="meBody" width="340" height="510" hidden role="img" aria-label="Your mannequin"></canvas>
     <div id="wideBox" hidden><b class="setl">Doesn't look like you?</b><div class="chips even two" role="group" aria-label="Width of the mannequin"><button id="wideLess" type="button">Slimmer</button><button id="wideMore" type="button">Broader</button></div><p class="msg"><span id="wideSay" role="status"></span> <button id="wideBack" class="link" type="button" hidden>Back to your measurements</button></p></div>
     <p id="meMsg" class="msg" role="status"></p>
@@ -689,8 +692,19 @@ main { overflow-x: clip; }
   <div id="bCols" class="bcols" role="group" aria-label="Colour"></div>
   <h3 id="bSay" class="bsay" role="status"></h3><p id="bLine" class="bline"></p><div id="bDup" class="bdup" hidden></div>
   <div id="bWith"><b class="wh">With your clothes</b><div id="bLooks" class="blooks"></div></div>
-  <b class="wh">Look for it</b><div id="bShops" class="bshops"></div><p class="msg">Secondhand shops open on this type of clothes, in all colours. The others open a search for this piece. Prices and stock are on their site.</p>
+  <div id="bSize" class="bsize" hidden><p id="bSizeT"></p><button id="bFit" class="link" type="button">Will it fit?</button></div><b class="wh">Look for it</b><div id="bShops" class="bshops"></div><p class="msg">Secondhand shops open on this type of clothes, in all colours. The others open a search for this piece. Prices and stock are on their site.</p>
   <div class="two2 bgo"><button id="bNo" class="btn" type="button">Not for me</button><button id="bSave" class="btn pri" type="button">Save to my list</button></div>
+</dialog>
+<dialog id="fdlg" class="sheet" aria-labelledby="fTitle">
+  <div class="shead"><button id="fX" class="link" type="button">Close</button><h2 id="fTitle">Will it fit?</h2><span></span></div>
+  <div id="fKinds" class="chips even fk" role="group" aria-label="Kind of clothes"></div>
+  <div class="fsize"><span>Your size</span><b id="fBig"></b><p id="fMore"></p></div>
+  <div id="fMiss" hidden><b class="setl" id="fMissT"></b><div id="fMissB" class="body2"></div><p id="fHow" class="msg" role="status"></p></div>
+  <b class="wh">Check a size from the shop</b>
+  <div id="fSeg" class="seg" role="group" aria-label="What the numbers are"><button type="button" data-v="body">Size table</button><button type="button" data-v="piece">The piece itself</button></div>
+  <p id="fSay" class="msg"></p>
+  <div id="fIn" class="body2"></div>
+  <div id="fOut" class="fout" role="status"></div>
 </dialog>
 <dialog id="tdlg" class="sheet" aria-labelledby="tTitle">
   <div class="shead"><button id="tX" class="link" type="button">Close</button><h2 id="tTitle"></h2><button id="tLater" class="link end" type="button">Later</button></div>
@@ -3295,7 +3309,8 @@ var HELP = {
       ["Not for me", "Won't come back, and Fitbox learns your taste."]]],
     ["Shopping", [
       ["Your list", "What you saved, with secondhand and other shops."],
-      ["Seen something you like?", "Check it against your wardrobe before you buy."]]]]],
+      ["Seen something you like?", "Check it against your wardrobe before you buy."],
+      ["Will it fit?", "Your size for each kind, and a shop's numbers checked against your body."]]]]],
   log: ["Log", "What you wore, so outfits don't repeat.", [
     ["Find a day", [
       ["Swipe", "The outfits go day by day, the row below by week."],
@@ -3314,7 +3329,7 @@ var HELP = {
       ["Account", "Keeps phone and computer the same. A green dot means all is saved."],
       ["Your data", "A backup of everything, photos too."]]],
     ["You and your outfits", [
-      ["You", "Decides the shops and the mannequin. Only you see your measurements."],
+      ["You", "Decides the shops, the mannequin and your sizes. Only you see your measurements."],
       ["Outfits", "What you call hot and cold, whether Shuffle uses clothes you rarely wear, and pairs you ruled out."]]]]],
   stylist: ["The stylist", "Describe where you're going. You get up to five outfits from your own clothes, each with a reason.", [
     ["", [
@@ -4006,7 +4021,7 @@ function likes(m, k) { var x = m[k]; return x ? x[0] / (x[1] + 2) : 0; } /* -1 t
 function tastePair(a, b, T) { var A = tone(a).all[0], B = tone(b).all[0]; return (A && B ? 5 * likes(T.cc, [A.n, B.n].sort().join("|")) : 0) + (kindOf(a) && kindOf(b) ? 3 * likes(T.kk, [a.kind, b.kind].sort().join("|")) : 0); }
 
 /* kind, usual material, occasions, colours worth buying it in */
-/* About you: one private document in your account, looks {id "me", v "me", shop m/f/mf, sex m/f, h, kg, chest, waist, hips, inseam, feels {hot, warm, cold}, wide -5 to 5} */
+/* About you: one private document in your account, looks {id "me", v "me", shop m/f/mf, sex m/f, h, kg, chest, waist, hips, inseam, tw, thigh, shoulder, arm, neck, toplen, foot, head, feels {hot, warm, cold}, wide -5 to 5} */
 function me1() { return looks.find(function (x) { return x.id === "me"; }) || { id: "me", v: "me" }; }
 function meSet(k, v) { var x = clean(me1()); if (v == null || v === "") delete x[k]; else x[k] = v; put("looks", x); }
 /* the limits of hot, warm and cold. One can't pass the other: it pushes it along */
@@ -4030,9 +4045,11 @@ function paintMe() {
 }
 ["shopSeg", "newSeg"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.shop = b.dataset.v; if (x.shop !== "mf") { x.sex = x.shop; delete x.sexU; } put("looks", x); paintMe(); segOn("newSeg", x.shop); }); });
 $("sexSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; var x = clean(me1()); x.sex = b.dataset.v; x.sexU = 1; put("looks", x); paintMe(); });
+document.querySelectorAll(".more .body2 input").forEach(function (i) { i.addEventListener("focus", function () { howAt("meHow", i, i.dataset.k); }); });
+$("meFit").addEventListener("click", function () { fitOpen(); });
 document.querySelectorAll(".body2 input").forEach(function (i) { i.addEventListener("change", function () {
   var ok = i.checkValidity() && !(i.value === "" && i.validity.badInput); $("meMsg").textContent = ok ? ME_SAY : "Between " + i.min + " and " + i.max + " " + i.nextSibling.textContent + ", please. This one isn't saved."; if (ok) { meSet(i.dataset.k, i.value === "" ? null : Number(i.value)); paintBody(); } }); });
-var ME_SAY = "For your mannequin in \u201cOn a mannequin\u201d. Only you can see these numbers.", ME_ODD = "These numbers don't quite fit together, so the mannequin may be off. Could you check them?", HERS = ["skirt", "blouse"].concat(HERK);
+var ME_SAY = "For your mannequin and your sizes. Only you can see these numbers.", ME_ODD = "These numbers don't quite fit together, so the mannequin may be off. Could you check them?", HERS = ["skirt", "blouse"].concat(HERK);
 $("meMsg").textContent = ME_SAY;
 var BUY = [
   ["tshirt", "cotton", "everyday out", "White Black Navy Grey Olive Burgundy Rust,Dark green,Light blue,Cream"], ["longtee", "cotton", "everyday out", "White Black Navy Grey Olive Burgundy Cream"], ["polo", "cotton", "everyday work out", "Navy White Burgundy Black,Dark green,Light blue"],
@@ -4209,6 +4226,7 @@ function paintBuy() {
   $("bDup").hidden = !dup; if (dup) { setHTML("bDup", '<img alt="" data-i="' + esc(dup.id) + '"><span>Your ' + esc(calls(dup)) + "</span>"); showPics("bDup"); }
   setHTML("bCols", (bs.check ? PAL.filter(function (p) { return !p.alias; }).map(function (p) { return p.n; }) : buyCols((BUY.find(function (b) { return b[0] === bs.kind; }) || [0, 0, 0, bs.n])[3])).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + '" title="' + n + '"' + pressed(n === bs.n) + '><i style="background:' + sockCol(n).c + '"></i></button>'; }).join(""));
   $("bWith").hidden = !L.length; tryOn(x, function () { setHTML("bLooks", L.map(function (l) { return '<div data-t="' + x.type + '">' + buyLook(l, x) + "</div>"; }).join("")); }); $("bLooks").classList.toggle("one", L.length === 1); showPics("bLooks");
+  var fk = fitKindOf(x), fz = fk && fitSize(fk); $("bSize").hidden = !fk; if (fk) $("bSizeT").innerHTML = fz.big ? "Your size: <b>" + esc(fz.big) + "</b>" + (fz.more ? "<small>" + esc(fz.more) + "</small>" : "") : "Your size isn't known yet";
   setHTML("bShops", shopLinks(x)); $("bSave").textContent = had ? "Bought it" : "Save to my list"; $("bNo").textContent = had ? "Take it off the list" : "Not for me"; $("bNo").hidden = bs.check && !had;
 }
 $("bKind").addEventListener("change", function () { bs.kind = this.value; paintBuy(); }); $("bX").addEventListener("click", function () { $("bdlg").close(); });
@@ -4402,6 +4420,104 @@ function paintBody() {
     return bodyPic(b).then(function (m) { if (c.dataset.b !== key) return; var x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(1, 0, 0, 1, -85, 0); x.imageSmoothingQuality = "high"; if (b) bodyDraw(x, m, b); else x.drawImage(m, 85, 0, 340, 510); c.hidden = false; }).catch(function () { c.dataset.b = ""; c.hidden = true; });
   });
 }
+/* ---------- Will it fit? ----------
+   Your size per kind, and the numbers of one size from a shop against yours. Sources, looked up 2026-12-24: EN 13402 (letters, how to measure),
+   the ASOS tables (letters, collars, shoes, women's sizes), Decrum (chest ease of jackets: 8-10 cm slim, 10-14 regular, 14-20 relaxed). The other margins are rules of thumb. */
+var HOWM = {
+  chest: "Around the widest part, with the tape under your arms and level at the back. Breathe normally.", waist: "Around the narrowest part of your middle, a little above the navel. Don't pull in your stomach.",
+  hips: "Around the widest part of your bottom, feet together.", inseam: "From the crotch straight down to the floor, without shoes. A book held up between your legs helps.",
+  tw: "Around the place where you wear your trousers, usually lower than your waist. This decides trousers and belts.", thigh: "Around the thickest part of your thigh, just under the crotch.",
+  shoulder: "Across your back, from the bone at the end of one shoulder to the other. Easier with help.", arm: "From that shoulder bone, over a slightly bent elbow, to your wrist bone.",
+  neck: "Around the base of your neck, where a collar sits. Leave room for one finger.", toplen: "On a T-shirt or shirt of yours that has the right length: from the highest point of the shoulder down to the hem.",
+  foot: "Stand with your heel against a wall and measure to your longest toe. Take the longer foot.", head: "Around the widest part, just above your ears and eyebrows."
+};
+var MNAME = { chest: "Chest", waist: "Waist", hips: "Hips", inseam: "Inside leg", tw: "Waist", thigh: "Thigh", shoulder: "Shoulders", arm: "Sleeve", toplen: "Length", neck: "Collar", foot: "Foot length", head: "Head", belt: "Length to the middle hole" };
+/* k: [name, needed for the size, asked from a size table, asked from the piece: {measure: [too tight under, close under, right up to, loose up to]} = piece minus body, in cm] */
+var FITK = {
+  tee: ["T-shirt", ["chest"], ["chest"], { chest: [2, 6, 16, 24], shoulder: [-2, -1, 3, 7], toplen: [-7, -4, 4, 8] }], shirt: ["Shirt", ["chest", "neck"], ["chest", "neck"], { chest: [4, 8, 18, 26], shoulder: [-1.5, -.5, 2.5, 5], arm: [-3, -1.5, 3.5, 7], toplen: [-7, -4, 5, 9], neck: [0, .5, 2.5, 4] }],
+  knit: ["Sweater", ["chest"], ["chest"], { chest: [2, 6, 20, 30], shoulder: [-2, -1, 4, 9], arm: [-3, -1.5, 5, 9], toplen: [-7, -4, 4, 8] }], jacket: ["Jacket", ["chest"], ["chest", "waist"], { chest: [6, 9, 18, 26], shoulder: [-1, 0, 3, 5.5], arm: [-3, -1.5, 3.5, 6] }],
+  coat: ["Coat", ["chest"], ["chest"], { chest: [10, 14, 26, 36], shoulder: [-.5, .5, 4.5, 8], arm: [-2, -.5, 5, 8] }], pants: ["Trousers", ["tw", "inseam"], ["tw", "hips", "inseam"], { tw: [-2, -.5, 4, 8], hips: [1, 4, 14, 24], thigh: [1, 3, 13, 22], inseam: [-9, -6, 0, 6] }],
+  dress: ["Dress", ["chest", "waist", "hips"], ["chest", "waist", "hips"], { chest: [0, 2, 10, 18], waist: [0, 2, 10, 20], hips: [0, 3, 16, 40] }], skirt: ["Skirt", ["waist", "hips"], ["waist", "hips"], { waist: [-1, 0, 4, 8], hips: [1, 3, 16, 50] }], suit: ["Jumpsuit", ["chest", "waist", "hips"], ["chest", "waist", "hips"], { chest: [0, 3, 14, 22], waist: [0, 2, 14, 24], hips: [2, 4, 16, 26] }],
+  shoes: ["Shoes", ["foot"], ["foot"], { foot: [.3, .6, 1.5, 2.2] }], belt: ["Belt", ["tw"], ["tw"], { tw: [-6, -4, 4, 7] }], hat: ["Hat", ["head"], ["head"], { head: [-1, -.4, 1.5, 2.6] }]
+};
+var fk1 = "tee", fHow = "body", fNum = {};
+function fitKindOf(x) {
+  var k = x.kind, t = x.type; if (k === "jumpsuit" || k === "playsuit") return "suit"; if (t === "dress") return "dress"; if (isSkirt(x)) return "skirt"; if (["shirt", "sshirt", "blouse"].indexOf(k) >= 0) return "shirt"; if (["sweater", "hoodie", "cardigan", "fleecejacket", "rollneck"].indexOf(k) >= 0) return "knit"; if (["coat", "trench", "puffer", "raincoat", "plushjacket"].indexOf(k) >= 0) return "coat";
+  return { top: "tee", base: "tee", bottom: "pants", outer: "jacket", shoes: "shoes", belt: "belt", hat: ["cap", "beanie", "headscarf"].indexOf(k) >= 0 ? "" : "hat" }[t] || "";
+}
+function howAt(id, i, k) { /* how to measure it, right under the row of the box you tapped */
+  var l = i.closest("label"), g = l.parentNode, p = $(id), a = [].filter.call(g.children, function (x) { return x !== p; }), n = a.indexOf(l), to = a[Math.min(a.length - 1, n - n % 2 + 1)]; p.innerHTML = "<b>" + esc(l.firstChild.textContent) + ".</b> " + HOWM[k]; if (to.nextSibling !== p) to.after(p);
+}
+function fitHer() { return bodySex() === "f"; }
+function fitMe(k) { var x = me1(); return x[k] || (k === "tw" && fitHer() ? x.waist : 0) || 0; }
+function fitName(k) { return k === "chest" && fitHer() ? "Bust" : MNAME[k]; }
+function half5(v) { return Math.round(v * 2) / 2; }
+/* {big, more, miss: [measures that are missing]} */
+function fitSize(k) {
+  var her = fitHer(), miss = FITK[k][1].filter(function (m) { return !fitMe(m); }), c = fitMe("chest"), w = fitMe("tw"), at = function (v, l) { for (var i = 0; i < l.length && v >= l[i][0]; i++); return i ? l[i - 1][1] : l[0][1]; }, big = "", more = [], a, b;
+  var euro = [[0, "XXS"], [78, "XS"], [86, "S"], [94, "M"], [102, "L"], [110, "XL"], [118, "XXL"], [129, "3XL"]], shop = [[0, "XXS"], [86, "XS"], [91, "S"], [96, "M"], [101, "L"], [106, "XL"], [111, "XXL"], [116, "3XL"]];
+  if (her) {
+    var T = [[32, 78, 60, 83.5], [34, 80.5, 62.5, 86], [36, 83, 65, 88.5], [38, 88, 70, 93.5], [40, 93, 75, 98.5], [42, 98, 80, 103.5], [44, 103, 85, 108.5], [46, 110.5, 92.5, 116]], hw = [[0, "XXS"], [74, "XS"], [82, "S"], [90, "M"], [98, "L"], [107, "XL"], [119, "XXL"]];
+    var need = { tee: ["chest"], shirt: ["chest"], knit: ["chest"], jacket: ["chest"], coat: ["chest"], pants: ["waist", "hips"], skirt: ["waist", "hips"], dress: ["chest", "waist", "hips"], suit: ["chest", "waist", "hips"] }[k];
+    if (need) {
+      miss = need.concat(k === "pants" ? ["inseam"] : []).filter(function (m) { return !me1()[m]; }); var got = need.filter(function (m) { return me1()[m]; }), n = got.map(function (m) { var i = { chest: 1, waist: 2, hips: 3 }[m]; return (T.find(function (r) { return me1()[m] <= r[i] + 1; }) || T[7])[0]; });
+      if (n.length) { a = Math.min.apply(null, n); b = Math.max.apply(null, n); big = "EU " + b; if (a !== b) more.push("Your numbers point to " + a + " up to " + b + ". Take the bigger one, it can be taken in"); if (["tee", "shirt", "knit", "jacket", "coat"].indexOf(k) >= 0) more.push("about " + at(c, hw)); if (k === "pants" && fitMe("inseam")) more.push("length " + Math.round((fitMe("inseam") - 5) / 2.54)); }
+      return { big: big, more: more.join(" · "), miss: miss };
+    }
+  }
+  if (["tee", "shirt", "knit", "jacket", "coat"].indexOf(k) >= 0 && c) {
+    a = at(c, shop); b = at(c, euro); big = a === b ? a : b + " or " + a; if (a !== b) more.push("Shops cut differently, so check the chest in their table"); if (k === "jacket" || k === "coat") more.push("EU " + 2 * Math.round(c / 4)); if (k === "shirt" && fitMe("neck")) more.push("collar " + Math.ceil(fitMe("neck") + .5));
+  } else if (k === "pants" && w) { big = "W" + Math.round(w / 2.54); if (fitMe("inseam")) big += " L" + Math.round((fitMe("inseam") - 5) / 2.54); more.push("EU " + 2 * Math.round((w / 2.54 + 16) / 2)); }
+  else if (k === "shoes" && fitMe("foot")) { var F = [[35.5, 22], [37, 22.9], [38, 23.7], [39, 24.6], [40.5, 25.4], [41, 25.8], [42, 26.2], [42.5, 26.6], [43, 27.1], [44, 27.5], [44.5, 27.9], [45, 28.3], [46, 28.8], [47, 29.6], [48, 30.5], [49.5, 31.4]]; big = "EU " + (F.find(function (r) { return fitMe("foot") <= r[1] + .05; }) || F[15])[0]; more.push("Brands differ, so check the foot length in their table"); }
+  else if (k === "belt" && w) { big = 5 * Math.round(w / 5) + " cm"; more.push("That's the length up to the middle hole"); }
+  else if (k === "hat" && fitMe("head")) { big = Math.round(fitMe("head")) + " cm"; more.push("the number inside most hats"); }
+  return { big: big, more: more.join(" · "), miss: miss };
+}
+function fitAsk(k, how) { return how === "body" ? FITK[k][2] : Object.keys(FITK[k][3]); }
+/* "96-101", "96 to 101" or "98,5" -> [96, 101] or [98.5, 98.5] */
+function fitRead(t) { var n = (String(t || "").replace(/,/g, ".").match(/\d+(\.\d+)?/g) || []).map(Number).filter(function (v) { return v > 0; }); return n.length ? [Math.min(n[0], n[1] || n[0]), Math.max(n[0], n[1] || n[0])] : null; }
+/* one number of the shop against yours: {s: -2 too small, -1 close, 0 right, 1 roomy, 2 too big, t: words} */
+function fitOne(k, m, how, v) {
+  var me = fitMe(m), nm = m === "inseam" ? "legs" : m === "arm" ? "sleeves" : m === "toplen" ? "length" : m === "tw" ? "waist" : fitName(m).toLowerCase(), r = FITK[k][3][m], lo = v[0], hi = v[1], d, note = "", cm = function (x) { return half5(Math.abs(x)) + " cm"; }; if (!me) return null;
+  if (how === "body") {
+    if (m === "inseam") { me -= 5; if (hi < 50) { lo *= 2.54; hi *= 2.54; } } if (m === "tw" && hi < 50) { lo *= 2.54; hi *= 2.54; }
+    if (lo === hi) { d = { foot: .4, neck: .5, head: .5, inseam: 2.5, tw: 1.5 }[m] || 2.5; lo -= d; hi += d; if (m === "foot") lo -= .2; }
+    var e = m === "foot" ? .25 : m === "neck" || m === "head" ? .5 : 1.5;
+    if (me > hi + e) return { s: me > hi + e * 2.5 ? -2 : -1, t: nm, d: "made for " + cm(me - hi) + " less than yours" }; if (me < lo - e) return { s: me < lo - e * 3.5 ? 2 : 1, t: nm, d: "made for " + cm(lo - me) + " more than yours" }; return { s: 0, t: nm, d: "made for your size" };
+  }
+  v = (lo + hi) / 2; if (m === "inseam") { if (v < 50) v *= 2.54; } else if (["chest", "waist", "tw", "hips", "thigh"].indexOf(m) >= 0 && k !== "belt") { if (m === "tw" && v < 48 && v > me / 2 * 1.25 ? false : v < me * .72) { v *= 2; note = " (counted double, it's measured flat)"; } }
+  d = v - me; var room = m === "shoulder" || m === "arm" || m === "inseam" || m === "toplen" || k === "belt" ? d < 0 ? cm(d) + " shorter than yours" : cm(d) + " longer than yours" : d < 0 ? cm(d) + " less than you" : cm(d) + " of room";
+  return { s: d < r[0] ? -2 : d < r[1] ? -1 : d <= r[2] ? 0 : d <= r[3] ? 1 : 2, t: nm, d: room + note };
+}
+function fitWords(m, s) { return { inseam: ["too short", "a bit short", "right", "long, can be hemmed", "very long, can be hemmed"], arm: ["too short", "a bit short", "right", "a bit long", "too long"], toplen: ["too short", "a bit short", "right", "a bit long", "too long"], shoulder: ["too narrow", "a bit narrow", "right", "sits a little off the shoulder", "hangs far off the shoulder"], foot: ["too small", "tight", "right", "a bit big", "too big"] }[m] || ["too tight", "tight", "right", "loose", "very loose"]; }
+function fitAll(k, how, nums) {
+  var l = fitAsk(k, how).map(function (m) { var v = fitRead(nums[m]), r = v && fitOne(k, m, how, v); return r && Object.assign(r, { m: m, w: fitWords(m)[r.s + 2] }); }).filter(Boolean); if (!l.length) return null;
+  var main = l.filter(function (r) { return r.m !== "inseam" || r.s < 0; }), lo = Math.min.apply(null, main.map(function (r) { return r.s; }).concat(0)), hi = Math.max.apply(null, main.map(function (r) { return r.s; }).concat(0));
+  var only = l.length === 1 && fitAsk(k, how).length > 1, shape = l.find(function (r) { return r.s === lo; });
+  return { l: l, v: lo === -2 ? "no" : lo < 0 || hi > 0 ? "hm" : "yes", t: lo === -2 && hi === 2 ? "Not your cut" : lo === -2 ? ["inseam", "arm", "toplen"].indexOf(shape.m) >= 0 ? "Too short for you" : "Too small. Try a size up" : hi === 2 ? "Too big. Try a size down" : lo < 0 ? ["inseam", "arm", "toplen"].indexOf(shape.m) >= 0 ? "Fits, but a bit short" : "Close fit. A size up is safer" : hi > 0 ? "Fits loosely" : only ? "Good so far" : "Should fit you" };
+}
+function paintFit() {
+  var her = fitHer(), ks = her ? ["tee", "shirt", "knit", "jacket", "coat", "dress", "pants", "skirt", "suit", "shoes", "belt", "hat"] : ["tee", "shirt", "knit", "jacket", "coat", "pants", "shoes", "belt", "hat"]; if (ks.indexOf(fk1) < 0) fk1 = "tee";
+  setHTML("fKinds", ks.map(function (k) { return '<button type="button" data-k="' + k + '"' + pressed(k === fk1) + ">" + FITK[k][0] + "</button>"; }).join(""));
+  var z = fitSize(fk1), want = z.miss.concat(fitAsk(fk1, fHow).filter(function (m) { return !fitMe(m); })).filter(function (m, i, l) { return l.indexOf(m) === i; });
+  $("fBig").textContent = z.big || "?"; $("fMore").textContent = z.more ? z.more.charAt(0).toUpperCase() + z.more.slice(1) + "." : z.big ? "" : "Fill in what's missing below."; $("fMiss").hidden = !want.length; $("fMissT").textContent = "Still missing: your own measurements";
+  if ($("fHow").parentNode !== $("fMiss")) $("fMiss").appendChild($("fHow"));
+  if (setHTML("fMissB", want.map(function (m) { var i = document.querySelector('.more input[data-k="' + m + '"]'); return "<label>" + (m === "chest" ? fitName(m) : i.closest("label").firstChild.textContent) + '<span><input type="number" inputmode="decimal" step="' + i.step + '" min="' + i.min + '" max="' + i.max + '" data-me="' + m + '">cm</span></label>'; }).join(""))) $("fHow").textContent = want.length ? "Tap a box to see how to measure it." : "";
+  segOn("fSeg", fHow); $("fSay").textContent = fHow === "body" ? (fk1 === "belt" ? "The waist this size is for." : "Copy the row of the size you want. A range like 96-101 is fine.") : fk1 === "shoes" ? "The length inside the shoe, if they give it." : fk1 === "belt" ? "From the buckle to the middle hole." : fk1 === "hat" ? "Around the inside of the hat." : "Measured on the piece, as secondhand shops often do. Half, laid flat, is fine too.";
+  if (setHTML("fIn", fitAsk(fk1, fHow).map(function (m) { return "<label>" + (fk1 === "belt" && fHow === "piece" ? "Length" : fk1 === "shoes" && fHow === "piece" ? "Inside length" : fitName(m)) + '<span><input type="text" inputmode="text" autocomplete="off" maxlength="14" data-n="' + m + '">cm</span></label>'; }).join("") + "<!--" + fk1 + fHow + "-->")) $("fIn").querySelectorAll("input").forEach(function (i) { i.value = (fNum[fk1 + fHow] || {})[i.dataset.n] || ""; });
+  paintFitOut();
+}
+function paintFitOut() {
+  var r = fitAll(fk1, fHow, fNum[fk1 + fHow] || {}); $("fOut").dataset.v = r ? r.v : ""; $("fOut").innerHTML = r ? "<h3>" + r.t + "</h3><ul>" + r.l.map(function (x) { return "<li><b>" + esc(x.t.charAt(0).toUpperCase() + x.t.slice(1)) + "</b><span>" + esc(x.w) + "<small>" + esc(x.d) + "</small></span></li>"; }).join("") + "</ul>" : "";
+}
+function fitOpen(k) { if (k) fk1 = k; paintFit(); if (!$("fdlg").open) $("fdlg").showModal(); $("fdlg").scrollTop = 0; }
+$("dFit").addEventListener("click", function () { fitOpen(); }); $("bFit").addEventListener("click", function () { fitOpen(fitKindOf(buyItem(bs.kind, bs.n))); }); $("fX").addEventListener("click", function () { $("fdlg").close(); });
+$("fdlg").addEventListener("close", function () { paintMe(); if ($("bdlg").open) paintBuy(); });
+$("fKinds").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) { fk1 = b.dataset.k; paintFit(); } });
+$("fSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { fHow = b.dataset.v; paintFit(); } });
+$("fIn").addEventListener("input", function (e) { var k = fk1 + fHow; (fNum[k] = fNum[k] || {})[e.target.dataset.n] = e.target.value; paintFitOut(); });
+$("fMissB").addEventListener("focusin", function (e) { if (e.target.dataset.me) howAt("fHow", e.target, e.target.dataset.me); });
+$("fMissB").addEventListener("change", function (e) { var i = e.target, k = i.dataset.me; if (!k || i.value === "") return; if (!i.checkValidity()) { $("fHow").textContent = "Between " + i.min + " and " + i.max + " cm, please. This one isn't saved."; return; } meSet(k, Number(i.value)); setTimeout(paintFit, 0); });
 function paintWide() {
   var w = me1().wide || 0; $("wideBox").hidden = !bodyNow(); $("wideLess").disabled = w <= -5; $("wideMore").disabled = w >= 5; $("wideBack").hidden = !w;
   $("wideSay").textContent = w ? Math.abs(w) + (Math.abs(w) > 1 ? " steps " : " step ") + (w < 0 ? "slimmer" : "broader") + " than your measurements." : "Each tap changes it a little.";
