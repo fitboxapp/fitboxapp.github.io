@@ -143,10 +143,13 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .strip button { position: relative; flex: none; width: 62px; height: 74px; padding: 4px; border-radius: var(--r); border: 1px solid var(--line); background: var(--stage); overflow: hidden; }
 .strip img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .strip .wait img { opacity: .35; } .strip .fail { border: 2px solid var(--wait); }
-.tagbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; max-height: 56dvh; overflow-y: auto; padding: 6px 16px calc(env(safe-area-inset-bottom) + 14px); background: var(--bar); border: 1px solid var(--line); border-bottom: 0; border-radius: 0; box-shadow: 0 -8px 24px rgba(20,16,12,.16); }
-.tagbar .shead h2 { font-size: 16px; } .tagbar .fld { margin-top: 8px; } .tagbar .fld > legend { margin-bottom: 5px; }
-.tagbar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .tagbar .chips::-webkit-scrollbar { display: none; } .tagbar .chips button { flex: none; }
-.selecting .tabs, .selecting .fab { display: none; } .selecting .grid { padding-bottom: 56dvh; }
+.tagbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; padding: 0 max(20px, calc(50vw - 260px)) env(safe-area-inset-bottom); background: var(--bar); border-top: 1px solid var(--line); }
+.selrow { display: flex; align-items: center; gap: 18px; padding: 5px 0; } .selnum { flex: 1; min-width: 0; display: grid; justify-items: start; } .selnum b { font-size: 16px; line-height: 1.2; } .selnum b, .selnum .link { white-space: nowrap; } .selnum .link { min-height: 30px; padding: 0; text-align: left; } #tagBar .selrow .mk { flex: none; width: auto; margin: 0; min-height: 54px; min-width: 44px; white-space: nowrap; } .selrow .mk:disabled { opacity: .35; } .selrow .mk[aria-expanded="true"] span { box-shadow: 0 2px 0 currentColor; }
+.selpan { max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain; margin: 0 -20px; padding: 14px 20px 8px; border-bottom: 1px solid var(--line); } .selpan[hidden] { display: none; }
+.trs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; } .trs button { position: relative; width: 58px; height: 66px; padding: 4px 4px 14px; border: 0; border-bottom: 3px solid #0000; background: none; color: var(--ink); cursor: pointer; } .trs img { width: 100%; height: 100%; object-fit: contain; } .trs span { position: absolute; left: 0; right: 0; bottom: 0; font: 600 12px/14px var(--body); text-align: center; } .trs button[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.tagbar .fld { margin-top: 8px; } .tagbar .fld > legend { margin-bottom: 5px; }
+.tagbar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; } .tagbar .chips::-webkit-scrollbar { display: none; } .tagbar .chips button { flex: none; }
+.selecting .tabs, .selecting .fab { display: none; } .selecting .grid { padding-bottom: 90px; } .selecting.selopen .grid { padding-bottom: 56dvh; }
 /* one item: the photo and a tile per tag */
 .edgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(114px, auto); gap: 10px; }
 .edgrid .stage { grid-column: span 2; grid-row: span 2; height: auto; min-height: 0; } .edgrid:not(.solo):not(.both) .stage > canvas { position: absolute; inset: 0; margin: auto; max-width: 92%; max-height: 94%; }
@@ -371,7 +374,7 @@ main { overflow-x: clip; }
 .rowx .tile { flex: none; width: 124px; padding-bottom: 26px; } .rowx .tile .pic { aspect-ratio: auto; height: 158px; margin: 0; } .rowx .tile b, .rowx .tile small:not(.todo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tile { position: relative; } .tile small.todo, .rowx .tile small.todo { position: absolute; z-index: 2; left: auto; right: 6px; top: 6px; bottom: auto; width: 13px; height: 13px; padding: 0; overflow: visible; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2.5px var(--card); } .wrapx .tile b { min-height: 2.5em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; } .tile b { font-size: 13.5px; font-weight: 700; color: var(--ink); } .tile small { font-size: 12.5px; color: var(--ink); } .tile small.todo { align-self: center; padding: 1px 7px; background: var(--ink); color: var(--bg); } .rowx .tile small.todo { position: absolute; bottom: 5px; font-size: 11.5px; }
 .tile[aria-pressed="true"] { box-shadow: none; } .tile[aria-pressed="true"] .pic { box-shadow: 0 0 0 2.5px var(--ink); } .tile[aria-pressed="true"] .pic::after { right: 0; top: 0; width: 30px; height: 30px; border-radius: 0; background-color: #1F2028; background-size: 17px; }
-.selecting .grid { padding-bottom: 56dvh; } .grid { padding-bottom: 0; }
+.selecting .grid { padding-bottom: 90px; } .selecting.selopen .grid { padding-bottom: 56dvh; } .grid { padding-bottom: 0; }
 #grid:not([hidden]) ~ .fab { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } .fab { right: max(0px, calc(50vw - 280px)); min-height: 56px; padding: 0 22px; border-radius: 0; font-size: 16.5px; box-shadow: none; }
 #view-wardrobe:has(#grid:not([hidden])) { padding-bottom: 44px; }
 .rack { margin: 0 -20px; gap: 0; } .rack div { border: 0; border-radius: 0; background: var(--k); } .rack svg { fill: var(--word); opacity: .35; }
@@ -446,7 +449,7 @@ main { overflow-x: clip; }
 #cmpHide { float: right; min-height: 40px; margin: -12px 0 0 16px; } .mks.five.open { display: flex; justify-content: flex-start; gap: 24px; }
 #lkOn .mks.five { grid-template-columns: repeat(4, minmax(0, 1fr)); } #lkMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkOn .cred { padding-bottom: 64px; }
 .lkcrit ul { margin-bottom: 10px; } .lkcrit ul:first-child li:first-child, .lkcrit .wh + ul li:first-child { border-top: 0; padding-top: 2px; } .lkcrit { margin-top: 14px; }
-#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } /* always as wide as its longest words, so the buttons beside it never move */ #lgOpenT { display: grid; justify-items: center; } #lgOpenT::after { content: "Wore something else"; height: 0; visibility: hidden; } .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
+#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; } /* always as wide as its longest words, so the buttons beside it never move */ #lgOpenT { display: grid; justify-items: center; } #lgOpenT::after { content: "Wore something else"; height: 0; visibility: hidden; } .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.five.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
 .osay { margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--muted); } .osay[hidden] { display: none; } #saveBox .savew { margin: 14px 0 6px; } #saveGo { margin: 0; } #mBar[hidden], #mWhere[hidden] { display: none; } #swapBox, #badBox, #saveBox, #whereBox, #addPc { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 70px); } #lkOn:has(#saveBox:not([hidden]), #badBox:not([hidden])) .shuf { margin-bottom: 0 !important; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
 /* weather behind the clothes */
@@ -530,7 +533,7 @@ main { overflow-x: clip; }
     <div data-t="bottom"><svg viewBox="0 0 100 100"><use href="#g-trousers"/></svg></div><div data-t="shoes"><svg viewBox="0 0 100 100"><use href="#g-shoe"/></svg></div><div data-t="hat"><svg viewBox="0 0 100 100"><use href="#g-hat"/></svg></div>
   </div>
   <div id="wdEmpty" class="empty"><h2>Your wardrobe is empty</h2><p>Add your first piece from a photo. Lay it flat or hang it up, against a background that isn't the same colour.</p><b class="wh neww">Which clothes do you wear?</b><div class="seg" id="newSeg" role="group" aria-label="Which clothes do you wear?"><button type="button" data-v="m">Men's</button><button type="button" data-v="f">Women's</button><button type="button" data-v="mf">Both</button></div><p class="msg">For the shops, the stylist and the mannequin. You can change it in Settings.</p></div>
-  <div id="tagBar" class="tagbar" role="region" aria-label="Tags for the selected clothes" hidden><div class="shead"><button id="selAll" class="link" type="button">Select all</button><h2 id="selHead" role="status"></h2><button id="selDone" class="link end" type="button">Done</button></div><button id="selTidy" class="btn sm" type="button">Tidy up these photos</button><div id="tAsk" hidden><p id="tAskTxt" style="margin:4px 0 12px"></p><div class="three3"><button id="tNo" class="btn" type="button">Not now</button><button id="tYes" class="btn pri" type="button">Flat</button><button id="tWorn" class="btn pri" type="button">Worn</button></div></div><div id="tagSets"></div></div>
+  <div id="tagBar" class="tagbar" role="region" aria-label="For the selected clothes" hidden><div id="selPan" class="selpan" hidden><div id="tAsk" hidden><p id="tAskTxt" style="margin:4px 0 12px"></p><div class="three3"><button id="tNo" class="btn" type="button">Not now</button><button id="tYes" class="btn pri" type="button">Flat</button><button id="tWorn" class="btn pri" type="button">Worn</button></div></div><div id="tagSets" hidden></div></div><div class="selrow"><div class="selnum"><b id="selHead" role="status"></b><button id="selAll" class="link" type="button">Select all</button></div><button id="selTidy" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/></svg><span>Tidy up</span></button><button id="selTags" class="mk" type="button" aria-controls="tagSets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12V4.500H11L20.500 14 14 20.500zM7.500 8.500h.01"/></svg><span>Tags</span></button><button id="selDone" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Done</span></button></div></div>
   <button id="addBtn" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add clothes</button>
   </div>
 </section>
@@ -605,7 +608,7 @@ main { overflow-x: clip; }
     <div id="cmp" class="cmp" role="group" aria-label="Which picture to use" hidden><button type="button" data-use="0"><canvas id="cvA"></canvas><span>Original</span></button><button type="button" data-use="1"><canvas id="cvB"></canvas><span>Tidied up</span></button></div>
     <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick" id="pickLbl">Choose photos</label><p id="pickNote" class="msg">Choose as many as you like. Fitbox cuts them out one after the other.</p></div>
     <div id="busy" class="busy" role="status" hidden><span id="busyMsg"></span><div id="busyBar" class="bar"><i></i></div></div>
-  </div><div id="cmpFit" class="cmpfit" hidden><button id="cmpHide" class="link" type="button" aria-label="Hide comparison">Hide</button><b>Colours of the tidied picture</b><div id="cmpSeg" class="chips" role="group" aria-label="Colours of the tidied picture"></div><button id="edFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="edNote">What's wrong with it?</label><input id="edNote" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="edNoteGo" class="btn" type="button">Try again</button></div></div><div id="tiles" class="tiles"></div></div>
+  </div><div id="cmpFit" class="cmpfit" hidden><button id="cmpHide" class="link" type="button" aria-label="Hide comparison">Hide</button><div id="cmpOld" hidden><b>Results so far</b><div id="cmpTry" class="trs" role="group" aria-label="Results so far"></div></div><b>Colours of the tidied picture</b><div id="cmpSeg" class="chips" role="group" aria-label="Colours of the tidied picture"></div><button id="edFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="edNote">Not right? Say why, or just try again</label><input id="edNote" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="edNoteGo" class="btn" type="button">Try again</button></div></div><div id="tiles" class="tiles"></div></div>
   <input id="fCam" class="sr" type="file" accept="image/*" capture="environment" tabindex="-1"><input id="fPick" class="sr" type="file" accept="image/*" tabindex="-1">
   <p id="cutMsg" class="msg bad" role="status" style="margin-top:10px"></p>
   <div id="picTools" class="mks five" hidden><button id="cmpBtn" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h6.500v13H4zM13.500 5.500H20v13h-6.500z"/></svg><span>Compare</span></button><button id="tidyBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/></svg><span id="tidyT">Tidy up</span></button><button id="loopBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.500c5 0 8 2.500 8 5.500s-4 6-9.500 6S3 14.500 3 11.500 7 5.500 13 5.500zM8 17.500c-.5 2-1.500 3-3 3"/></svg><span>Circle it</span></button><button id="tintBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500s6 6.200 6 10.500a6 6 0 0 1-12 0c0-4.300 6-10.500 6-10.500z"/></svg><span>Fix colours</span></button><button id="edOpen" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.500 4 14.500 14.500 4l5.500 5.500L10 19.500zM9 19.500h11M9.500 9l5.500 5.500"/></svg><span>Fix edges</span></button><button id="retake" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h4l1.500-2.500h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Other photo</span></button><button id="cutAgain" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8.200 8.300 20 17M8.200 15.700 20 7"/></svg><span id="cutT">Try again</span></button><button id="keepBg" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 2.500-2.500L20 16"/></svg><span>Keep background</span></button></div>
@@ -690,9 +693,9 @@ main { overflow-x: clip; }
   <p id="tName" style="margin:0 0 10px;text-align:center"></p>
   <div class="ba"><button id="tPicA" type="button"><img id="tA" alt="Your photo"><span>Original</span></button><button id="tPicB" type="button"><img id="tB" alt="Tidied up"><span>Tidied up</span></button></div>
   <p id="tFit" class="msg cmpfit" hidden><span id="tFitTxt"></span> <button id="tFitBtn" class="link" type="button"></button></p>
-  <p class="msg" style="margin:12px 0">Check that the colour, pattern, collar and buttons are still right. Your original is kept either way, and you can change the colours later when you edit the item.</p>
+  <p class="msg" style="margin:12px 0">Check that the colour, pattern, collar and buttons are still right. Your original and every result are kept: they're under Compare when you edit the item.</p>
   <div class="two2"><button id="tKeep" class="btn" type="button">Keep original</button><button id="tUse" class="btn pri" type="button">Use tidied up</button></div>
-  <button id="tFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="tNoteIn">What's wrong with it?</label><input id="tNoteIn" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="tAgain" class="btn" type="button">Try again</button></div>
+  <button id="tFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="tNoteIn">Not right? Say why, or just try again</label><input id="tNoteIn" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="tAgain" class="btn" type="button">Try again</button></div>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 
@@ -1315,11 +1318,11 @@ function paintFilter() {
   setHTML("fSw", sw.map(function (x) { return '<button type="button" role="switch" data-f="' + x[0] + '" aria-pressed="' + x[3] + '" aria-checked="' + x[3] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + x[2] + '"/></svg>' + x[1] + (x[3] ? '<i aria-hidden="true">×</i>' : "") + "</button>"; }).join(""));
   document.body.classList.toggle("selecting", !!sel && view === "wardrobe"); $("tagBar").hidden = !sel; $("selBtn").hidden = !!sel; if (!sel) return;
   var got = items.filter(function (i) { return sel[i.id]; });
-  $("selHead").textContent = got.length ? got.length + " selected" : "Tap clothes to select"; paintTags($("tagSets"), got);
+  $("selHead").textContent = got.length ? got.length + " selected" : "Tap clothes"; paintTags($("tagSets"), got);
   $("tagSets").querySelectorAll("button").forEach(function (b) { b.disabled = !got.length; });
   paintAsk(); $("selAll").textContent = items.filter(inFilter).every(function (i) { return sel[i.id]; }) ? "Clear" : "Select all";
 }
-function selEnd() { sel = null; tAsk = false; document.body.classList.remove("selecting"); }
+function selEnd() { sel = null; tAsk = selTag = false; document.body.classList.remove("selecting", "selopen"); }
 $("tagSets").innerHTML = tagsHTML();
 ["fChips", "fSub", "fSw"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { var v = b.dataset.f; if (v === "rest") wdRest = !wdRest; else if (id === "fSw") wdOnly = wdOnly === v ? "" : v; else wdF = v; if (sel) sel = {}; renderWardrobe(); } }); });
 $("selBtn").addEventListener("click", function () { sel = {}; renderWardrobe(); });
@@ -1443,27 +1446,27 @@ function edMove(d) {
 }
 function openItem(it, q, list) {
   edList = it && list || [];
-  if (!it) cutWarm();
-  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, cmpOpen: false, tidyWait: !!(it && it.tidy && it.tv), tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false, worn: !!(it && it.worn) }; $("tidyPick").hidden = true; $("edNote").value = "";
+  if (!it) cutWarm(); if (ed) trShow(ed, []);
+  ed = { q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, cmpOpen: false, tries: [], tryK: 0, trOwn: false, tidyWait: !!(it && it.tidy && it.tv), tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false, worn: !!(it && it.worn) }; $("tidyPick").hidden = true; $("edNote").value = "";
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it; $("pickLbl").textContent = it ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : "New item"; $("fName").value = it ? it.brand || "" : ""; ed.name = it && it.name || "";
   $("delItem").hidden = !it; $("delItem").textContent = "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
   ed.tags.type = ed.type; ed.was = edState(ed); if (it && edList.length > 1) $("dlgTitle").innerHTML = "Edit item<small>" + (edList.indexOf(it.id) + 1) + " of " + edList.length + "</small>";
   panOpen(""); paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
   if (it && it.pv) { var me = ed; phLoad(it).then(function (b) { return b && ed === me ? readPhoto(b) : null; }).then(function (c) {
-    if (!c || ed !== me || me.src) return; me.src = me.src0 = c; me.saved = true; me.mask = newCanvas(c.width, c.height); me.mask.getContext("2d").drawImage(c, 0, 0); me.box = [0, 0, c.width, c.height]; paintEd(); if (me.tidyWait) setTimeout(function () { if (ed === me && me.tidyWait) { me.tidyWait = false; drawEd(); } }, 2500);
+    if (!c || ed !== me || me.src) return; me.src = me.src0 = c; me.saved = true; me.mask = newCanvas(c.width, c.height); me.mask.getContext("2d").drawImage(c, 0, 0); me.box = [0, 0, c.width, c.height]; paintEd(); trKeep(it).then(function (l) { if (ed !== me || me.trOwn || me.tries.length || !l.length) return; if (!me.tryK) me.tryK = (l.find(function (e) { return e.tv === it.tv; }) || {}).k || 0; trShow(me, l); paintEd(); }); if (me.tidyWait) setTimeout(function () { if (ed === me && me.tidyWait) { me.tidyWait = false; drawEd(); } }, 2500);
     if (it.tv) return phLoad(phTidy(it)).then(function (t) { return t ? readPhoto(t) : null; }).catch(function () { return null; }).then(function (t) { me.tidyWait = false; if (!t && ed === me) drawEd(); if (t && ed === me && !me.dirty && !me.tidy) { me.tidy = me.tidy0 = t; paintEd(); return it.bv && phLoad(phBase(it)).then(function (b) { return b ? readPhoto(b) : null; }).then(function (b) { if (!b || ed !== me || me.tidy !== t) return; me.tidy0 = b; me.based = true; me.tidyHow = it.how || ""; me.tidyFit = it.how === "pick" ? JSON.stringify(it.cols) : ""; paintEd(); }); } });
   }).catch(function () {}); }
 }
-function closeItem() { if (ed && ed.ctl) ed.ctl.abort(); if (cutJob && ed && ed.job) cutStop(); if (ed && ed.q) qKeep(ed); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
+function closeItem() { if (ed && ed.ctl) ed.ctl.abort(); if (cutJob && ed && ed.job) cutStop(); if (ed && ed.q) qKeep(ed); if (ed) trShow(ed, []); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
 function paintEd() {
   var ok = !!(ed.src && ed.mask), busy = !!ed.job, hand = ed.brush || ed.lasso || ed.tint;
   $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
   $("pick").hidden = !!ed.src || !!ed.q || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
   $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("edOpen").hidden = !ok; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok && !ed.loop && !ed.touched); $("cutT").textContent = ok ? "Cut out again" : "Cut it out";
-  $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyT").textContent = ed.tidy ? "Tidy up again" : "Tidy up";
+  $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyT").textContent = ed.tidy || ed.tries.length ? "Tidy up again" : "Tidy up";
   if (hand || busy || !ok || $("tidyBtn").hidden || !canWear({ type: ed.type })) $("tidyPick").hidden = true; $("cmp").hidden = !(ok && ed.tidy && ed.cmpOpen) || hand || busy; $("cmpFit").hidden = true; if (ok && ed.tidy && !hand && !busy) paintCmp();
-  $("cmpBtn").hidden = !(ok && ed.tidy) || ed.cmpOpen; if (!$("cmpBtn").hidden) $("tidyBtn").hidden = $("tidyPick").hidden = true; $("picTools").classList.toggle("open", !$("cmp").hidden); $("edOpen").hidden = !ok || !$("cmp").hidden; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src || !$("cmp").hidden;
+  $("cmpBtn").hidden = !(ok && (ed.tidy || ed.tries.length)) || !!(ed.cmpOpen && ed.tidy); $("picTools").classList.toggle("open", !$("cmp").hidden); $("picTools").classList.toggle("six", !$("cmpBtn").hidden && !$("tidyBtn").hidden); $("edOpen").hidden = !ok || !$("cmp").hidden; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src || !$("cmp").hidden;
   $("edTools").hidden = !ed.brush; $("edDone").hidden = !hand; $("form").hidden = hand || (!ed.src && !ed.it); $("dlgCancel").style.visibility = hand ? "hidden" : ""; $("edUndo").disabled = !ed.undo.length;
   /* a saved cut-out has no background left to bring back */
   $("edMode").hidden = !!ed.saved;
@@ -1638,7 +1641,7 @@ function runCut() {
   });
 }
 ["fCam", "fPick"].forEach(function (id) { $(id).addEventListener("change", function () { var fs = [].slice.call($(id).files), f = fs[0]; $(id).value = ""; if (fs.length > 1 && !ed.it) { closeItem(); addMany(fs); } else if (f && ed) takePhoto(f); }); });
-$("retake").addEventListener("click", function () { $("cutMsg").textContent = ""; ed.src = ed.mask = null; ed.undo = []; ed.seq++; paintEd(); $("pick").hidden = false; });
+$("retake").addEventListener("click", function () { $("cutMsg").textContent = ""; ed.src = ed.mask = null; ed.undo = []; ed.seq++; trShow(ed, []); ed.trOwn = true; ed.tryK = 0; paintEd(); $("pick").hidden = false; });
 /* starts over: forgets the line and the erasing. The first cut-out is still here, unless the app was closed in between */
 $("cutAgain").addEventListener("click", function () {
   ed.loop = null; if (!ed.raw) { runCut(); return; }
@@ -1709,6 +1712,25 @@ function loopDone(pts) {
   else runCut();
 }
 
+/* ---------- Earlier results ----------
+   Every tidied picture stays on this device, so a good one can be brought back after a worse one: "{item id}-h" = { list: [{ k: when it was made, b: blob, w: worn, tv: the version it was saved as }] }, the last six. */
+var trJob = Promise.resolve();
+function trRead(id) { return phGet(id + "-h").then(function (r) { return r && r.list || []; }); }
+function trEdit(id, fn) { return trJob = trJob.then(function () { return trRead(id).then(function (l) { var n = fn(l); return n ? phSet({ id: id + "-h", pv: Date.now(), list: n.slice(-6), up: true }).then(function () { return n.slice(-6); }) : l; }); }).catch(function () { return []; }); }
+function trAdd(id, e) { return trEdit(id, function (l) { return l.concat([{ k: e.k, b: e.b, w: !!e.w, tv: e.tv || 0 }]); }); }
+function trMark(id, k, tv) { return trEdit(id, function (l) { l.forEach(function (e) { if (e.k === k) e.tv = tv; }); return l; }); }
+/* the tidied picture the item has now belongs in the list too */
+function trKeep(it) {
+  if (!it.tv) return trRead(it.id); return Promise.all([it.bv ? phLoad(phBase(it)) : null, phLoad(phTidy(it))]).catch(function () { return []; }).then(function (b) { b = b[0] || b[1]; return trEdit(it.id, function (l) { return !b || l.some(function (e) { return e.tv === it.tv; }) ? null : l.concat([{ k: it.tv, b: b, w: !!it.worn, tv: it.tv }]).sort(function (x, y) { return x.k - y.k; }); }); });
+}
+function trShow(me, l) { l.forEach(function (e) { var o = me.tries.find(function (x) { return x.k === e.k; }); if (o) e.u = o.u; else e.u = URL.createObjectURL(e.b); }); me.tries.forEach(function (o) { if (!l.some(function (e) { return e.k === o.k; })) URL.revokeObjectURL(o.u); }); me.tries = l; }
+function trNew(me, pic) {
+  return shrink(900, pic).then(function (b) { var e = { k: Date.now(), b: b, w: me.worn }; me.tryK = e.k; return me.it && !me.trOwn ? trAdd(me.it.id, e) : me.tries.concat([e]).slice(-6); }).then(function (l) { if (ed === me) { trShow(me, l); paintEd(); } }).catch(function () {});
+}
+function trUse(e, use) { var me = ed; return readPhoto(e.b).then(function (c) { if (ed !== me || me.job) return; me.tryK = e.k; me.tidy = me.tidy0 = c; me.worn = !!e.w; me.tidyHow = me.tidyFit = ""; me.based = me.noFit = false; me.tidyNew = true; me.useTidy = use; paintEd(); }).catch(function () {}); }
+function trPaint() { var l = ed.tries; $("cmpOld").hidden = l.length < 2; setHTML("cmpTry", l.map(function (e, i) { return '<button type="button" data-k="' + e.k + '"' + pressed(e.k === ed.tryK) + ' aria-label="Result ' + (i + 1) + (e.w ? ", worn" : "") + '"><img src="' + e.u + '" alt=""><span>' + (i + 1) + "</span></button>"; }).join("")); }
+$("cmpTry").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"), t = b && ed && ed.tries.find(function (x) { return x.k === Number(b.dataset.k); }); if (t && t.k !== ed.tryK) trUse(t, true); else if (t) { ed.useTidy = true; paintCmp(); } });
+
 /* ---------- Tidy up: a small AI on Cloudflare makes a neat product photo of the cut-out (see worker/) ---------- */
 var TIDY_URL = "https://fitbox-tidy.maximn93.workers.dev";
 function dropTidy() { ed.lit = null; ed.tidy = ed.tidy0 = null; ed.tidyFit = ed.tidyHow = ""; ed.based = false; ed.noFit = false; ed.tidyNew = false; ed.useTidy = false; }
@@ -1718,12 +1740,12 @@ function paintCmp() {
   if (ed.tidyFit ? ed.tidyFit !== JSON.stringify(ed.cols) : ed.tidyNew && !ed.noFit) { fitTidy("pick"); ed.tidyNew = true; }
   var off = offColours(ed.tidy0, ed), how = ed.tidyHow || ""; if ($("cmp").hidden) return; $("cmpFit").hidden = false;
   setHTML("cmpSeg", [["", "As tidied"], ["photo", "From the photo"]].concat(off.length ? [["pick", offNames(off).replace(/^./, function (x) { return x.toUpperCase(); }) + ", as I picked"]] : []).map(function (x) { return '<button type="button" data-h="' + x[0] + '" aria-pressed="' + (x[0] === how) + '">' + x[1] + "</button>"; }).join(""));
-  fit($("cvA"), edLit()); fit($("cvB"), ed.tidy);
+  trPaint(); fit($("cvA"), edLit()); fit($("cvB"), ed.tidy);
   $("edFlip").hidden = ed.type !== "shoes"; $("cvB").nextElementSibling.textContent = ed.worn ? "Worn" : "Tidied up";
   $("cmp").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.use === "1") === ed.useTidy)); });
 }
 function cmpShow(on) { ed.cmpOpen = on; paintEd(); $("dlg").scrollTo({ top: 0, behavior: fxOff() ? "auto" : "smooth" }); (on ? $("cmpHide") : $("cmpBtn")).focus({ preventScroll: true }); }
-$("cmpBtn").addEventListener("click", function () { cmpShow(true); }); $("cmpHide").addEventListener("click", function () { cmpShow(false); });
+$("cmpBtn").addEventListener("click", function () { if (!ed.tidy && ed.tries.length) trUse(ed.tries[ed.tries.length - 1], false).then(function () { if (ed && ed.tidy) cmpShow(true); }); else cmpShow(true); }); $("cmpHide").addEventListener("click", function () { cmpShow(false); });
 $("cmp").addEventListener("click", function (e) { var b = e.target.closest("[data-use]"); if (b) { ed.useTidy = b.dataset.use === "1"; paintCmp(); } });
 /* only the cut-out is sent, on plain grey, never the whole photo. A hand left in the cut-out does go along. */
 function onGrey(pic, box, size, pad) {
@@ -1799,17 +1821,21 @@ function noteWant(it, note, token, signal) {
 }
 /* The AI part. pic = a finished cut-out. Answers with the AI's raw picture. */
 function askTidy(pic, it, worn, signal, note) {
-  /* Cloudflare's safety check sometimes trips over plain clothes. Then once more, without the close-up of the fabric */
-  return askTidy1(pic, it, worn, signal, note).catch(function (e) { if (e.message !== "ai" || signal && signal.aborted) throw e; return askTidy1(pic, it, worn, signal, note, true); });
+  /* Cloudflare's safety check sometimes trips over plain clothes, a red cap for one. Then the same with red and blue swapped, which are swapped back
+     afterwards, and at last in other words. Never the same question twice */
+  var go = function (how) { return function (e) { if (e.message !== "ai" || signal && signal.aborted) throw e; return askTidy1(pic, it, worn, signal, note, how); }; };
+  return askTidy1(pic, it, worn, signal, note, 0).catch(go(1)).catch(go(2));
 }
-function askTidy1(pic, it, worn, signal, note, plain) {
-  var say = it.type === "shoes" ? shoeText(it) : worn ? wornText(it) : "";
+function swapRB(c) { var x = c.getContext("2d", { willReadFrequently: true }), im = x.getImageData(0, 0, c.width, c.height), d = im.data, i, t; for (i = 0; i < d.length; i += 4) { t = d[i]; d[i] = d[i + 2]; d[i + 2] = t; } x.putImageData(im, 0, 0); return c; }
+function askTidy1(pic, it, worn, signal, note, how) {
+  var plain = how > 0, swap = how === 1; if (plain) { it = clean(it); delete it.cols; } /* the words must not name the colour then */
+  var say = it.type === "shoes" ? shoeText(it) : worn ? wornText(it) : how === 2 ? flatText(it) : "";
   var user = fbAuth && fbAuth.currentUser, b = maskBox(pic, .01), near = b && !plain && closeUp(pic, b); if (!user) return Promise.reject(new Error("signin")); if (!b) return Promise.reject(new Error("empty"));
-  return Promise.all([user.getIdToken(), toBlob(onGrey(pic, b, 510, .1), "image/png"), near ? toBlob(onGrey(pic, near, 510, 0), "image/png") : null]).then(function (r) { return note ? noteWant(it, note, r[0], signal).then(function (w) { say = noteText(it, worn, w); return r; }) : r; }).then(function (r) {
+  return Promise.all([user.getIdToken(), toBlob(swap ? swapRB(onGrey(pic, b, 510, .1)) : onGrey(pic, b, 510, .1), "image/png"), near ? toBlob(onGrey(pic, near, 510, 0), "image/png") : null]).then(function (r) { return note ? noteWant(it, note, r[0], signal).then(function (w) { say = noteText(it, worn, w); return r; }) : r; }).then(function (r) {
     var f = new FormData(); if (say) { f.append("prompt", say); f.append("image0", r[1], "a.png"); f.append("width", worn ? "768" : "1024"); f.append("height", "1024"); }
     else { f.append("image", r[1], "a.png"); if (r[2]) f.append("detail", r[2], "b.png"); f.append("type", it.type); } f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
     return fetch(TIDY_URL + (say ? "/show" : "/tidy"), { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: signal });
-  }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); });
+  }).then(function (r) { return r.ok ? !swap ? r.blob() : r.blob().then(readPhoto).then(function (c) { return toBlob(swapRB(c), "image/png"); }) : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); });
 }
 /* seen from the side, shoes are higher at the heel than at the toes */
 function toesLeft(c) {
@@ -1818,11 +1844,75 @@ function toesLeft(c) {
   return (l - r) / 16 / h > .07;
 }
 function mirror(c) { var m = newCanvas(c.width, c.height), x = m.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return m; }
+/* The cut-out tool sometimes takes light checks and stripes for background and cuts through them. The AI's background is one even grey, so what
+   differs from that grey, or lies in between pieces of the garment, belongs to it. Fills the mask, and takes only frayed edges away. */
+function chamfer(on, w, h) { /* distance to the nearest true pixel, times 3 */
+  var d = new Int32Array(w * h), i, x, y, v; for (i = 0; i < d.length; i++) d[i] = on[i] ? 0 : 1e6;
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) { i = y * w + x; v = d[i]; if (x && d[i - 1] + 3 < v) v = d[i - 1] + 3; if (y) { if (d[i - w] + 3 < v) v = d[i - w] + 3; if (x && d[i - w - 1] + 4 < v) v = d[i - w - 1] + 4; if (x < w - 1 && d[i - w + 1] + 4 < v) v = d[i - w + 1] + 4; } d[i] = v; }
+  for (y = h - 1; y >= 0; y--) for (x = w - 1; x >= 0; x--) { i = y * w + x; v = d[i]; if (x < w - 1 && d[i + 1] + 3 < v) v = d[i + 1] + 3; if (y < h - 1) { if (d[i + w] + 3 < v) v = d[i + w] + 3; if (x && d[i + w - 1] + 4 < v) v = d[i + w - 1] + 4; if (x < w - 1 && d[i + w + 1] + 4 < v) v = d[i + w + 1] + 4; } d[i] = v; }
+  return d;
+}
+function blobs(on, w, h) { /* connected pieces: lab per pixel (0 = none), and per piece its size and whether it touches the edge */
+  var n = w * h, lab = new Int32Array(n), size = [0], edge = [false], st = new Int32Array(n), t, i, p, x, y, id;
+  for (i = 0; i < n; i++) { if (!on[i] || lab[i]) continue; id = size.length; size.push(0); edge.push(false); t = 0; st[t++] = i; lab[i] = id;
+    while (t) { p = st[--t]; size[id]++; x = p % w; y = (p - x) / w; if (!x || !y || x === w - 1 || y === h - 1) edge[id] = true; if (x && on[p - 1] && !lab[p - 1]) { lab[p - 1] = id; st[t++] = p - 1; } if (x < w - 1 && on[p + 1] && !lab[p + 1]) { lab[p + 1] = id; st[t++] = p + 1; } if (y && on[p - w] && !lab[p - w]) { lab[p - w] = id; st[t++] = p - w; } if (y < h - 1 && on[p + w] && !lab[p + w]) { lab[p + w] = id; st[t++] = p + w; } } }
+  return { lab: lab, size: size, edge: edge };
+}
+function solid(pic, mask) {
+  var k = 512 / Math.max(pic.width, pic.height), w = Math.round(pic.width * k), h = Math.round(pic.height * k), n = w * h, R = 18, i, j, q, c, x, y;
+  var px = function (s) { var t = newCanvas(w, h), g = t.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(s, 0, 0, w, h); return g.getImageData(0, 0, w, h).data; }, I = px(pic), A = px(mask), some = new Uint8Array(n), own = new Uint8Array(n), not = new Uint8Array(n);
+  for (i = 0; i < n; i++) { some[i] = A[i * 4 + 3] > 13; own[i] = A[i * 4 + 3] > 127; not[i] = 1 - own[i]; }
+  /* a good cut-out has no holes to speak of and is in one piece: leave that alone */
+  var hole = new Uint8Array(n), bl, holes = 0, bits = 0; for (i = 0; i < n; i++) hole[i] = A[i * 4 + 3] < 178 ? 1 : 0;
+  bl = blobs(hole, w, h); for (i = 1; i < bl.size.length; i++) if (!bl.edge[i]) holes++; bl = blobs(own, w, h); for (i = 1; i < bl.size.length; i++) if (bl.size[i] > 20) bits++; if (holes < 20 && bits < 4) return mask;
+  /* the background as a smooth slope of colour, measured well away from the garment */
+  var far = chamfer(some, w, h), ok = new Uint8Array(n), cnt = 0, B = [], pass, T = function (i) { var a = i % w / w - .5, b = (i - i % w) / w / h - .5; return [1, a, b, a * a, b * b, a * b]; }; for (i = 0; i < n; i++) if (far[i] > 30) { ok[i] = 1; cnt++; } if (cnt < n * .04) return mask;
+  var at = function (i, c) { var t = T(i), b = B[c]; return b[0] + b[1] * t[1] + b[2] * t[2] + b[3] * t[3] + b[4] * t[4] + b[5] * t[5]; };
+  for (pass = 0; pass < 2; pass++) {
+    var M = [0, 1, 2, 3, 4, 5].map(function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; }), left = 0;
+    for (i = 0; i < n; i += 3) { if (!ok[i]) continue; if (pass && (Math.abs(I[i * 4] - at(i, 0)) > 12 || Math.abs(I[i * 4 + 1] - at(i, 1)) > 12 || Math.abs(I[i * 4 + 2] - at(i, 2)) > 12)) continue; left++; var t = T(i); for (j = 0; j < 6; j++) { for (q = 0; q < 6; q++) M[j][q] += t[j] * t[q]; for (c = 0; c < 3; c++) M[j][6 + c] += t[j] * I[i * 4 + c]; } }
+    if (pass && left < cnt / 3 * .6) return mask; /* no even background, so nothing can be told from it */
+    for (j = 0; j < 6; j++) { M[j][j] += 1e-3; for (q = 0; q < 6; q++) if (q !== j) { var f = M[q][j] / M[j][j]; for (c = j; c < 9; c++) M[q][c] -= f * M[j][c]; } }
+    B = [0, 1, 2].map(function (c) { return M.map(function (r, j) { return r[6 + c] / r[j]; }); });
+  }
+  var bg = new Uint8Array(n), odd = new Uint8Array(n);
+  for (i = 0; i < n; i++) { var r = I[i * 4] - at(i, 0), g = I[i * 4 + 1] - at(i, 1), b = I[i * 4 + 2] - at(i, 2), l = (r + g + b) / 3, u = Math.max(Math.abs(r - l), Math.abs(g - l), Math.abs(b - l)); bg[i] = Math.max(Math.abs(r), Math.abs(g), Math.abs(b)) < 11 ? 1 : 0; odd[i] = u > 9 || l > 9 || l < -70 ? 1 : 0; /* a soft grey shadow is neither */ }
+  /* outside = where a round brush can get to from the edge of the picture */
+  var brush = function (area) { var inv = new Uint8Array(n), d, z = new Uint8Array(n); for (i = 0; i < n; i++) inv[i] = 1 - area[i]; d = chamfer(inv, w, h); for (i = 0; i < n; i++) z[i] = d[i] > R ? 1 : 0; return z; }, core = brush(not), out = new Uint8Array(n);
+  bl = blobs(core, w, h); for (i = 0; i < n; i++) out[i] = bl.lab[i] && bl.edge[bl.lab[i]] ? 1 : 0; far = chamfer(out, w, h);
+  var rest = new Uint8Array(n), G = own.slice(), wide, near, a, z; for (i = 0; i < n; i++) { out[i] = not[i] && far[i] <= R ? 1 : 0; rest[i] = not[i] && !out[i] ? 1 : 0; }
+  for (i = 0; i < n; i++) if (rest[i] && !bg[i]) G[i] = 1;
+  /* a bigger hole that is nearly all background is a real one, such as between a sleeve and the body */
+  wide = brush(rest); near = chamfer(wide, w, h); for (i = 0; i < n; i++) wide[i] = rest[i] && near[i] <= R ? 1 : 0; bl = blobs(wide, w, h); a = bl.size.map(function () { return 0; }); for (i = 0; i < n; i++) if (bl.lab[i] && bg[i]) a[bl.lab[i]]++; for (i = 0; i < n; i++) if (bl.lab[i]) G[i] = a[bl.lab[i]] / bl.size[bl.lab[i]] < .8 ? 1 : 0;
+  /* outside: only what clearly has another colour than the background and hangs on to the garment */
+  for (i = 0; i < n; i++) odd[i] = odd[i] && not[i] ? 1 : 0; z = new Uint8Array(n); for (i = 0; i < n; i++) z[i] = 1 - odd[i]; z = chamfer(z, w, h); for (i = 0; i < n; i++) z[i] = z[i] > 3 ? 1 : 0; z = chamfer(z, w, h); for (i = 0; i < n; i++) rest[i] = own[i] || (odd[i] && z[i] <= 3) ? 1 : 0;
+  bl = blobs(rest, w, h); a = []; for (i = 0; i < n; i++) if (own[i]) a[bl.lab[i]] = 1; for (i = 0; i < n; i++) if (rest[i] && a[bl.lab[i]]) G[i] = 1;
+  /* loose stripes: the light ones in between can have exactly the background's colour, so only the shape tells. Closes the gaps with the smallest brush that makes it one piece */
+  if (bits > 3) {
+    var x0 = w, x1 = 0, y0 = h, y1 = 0; for (i = 0; i < n; i++) if (own[i]) { x = i % w; y = (i - x) / w; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    bl = blobs(rest, w, h); for (i = 0; i < n; i++) { x = i % w; y = (i - x) / w; if (rest[i] && bl.size[bl.lab[i]] > 60 && x >= x0 - 3 && x <= x1 + 3 && y >= y0 - 3 && y <= y1 + 3) G[i] = 1; }
+    near = chamfer(G, w, h); for (var br = 5, prev = -n; br < 19; br += 2) {
+      for (i = 0; i < n; i++) z[i] = near[i] > br * 3 ? 1 : 0; far = chamfer(z, w, h); for (i = 0; i < n; i++) wide[i] = G[i] || far[i] > br * 3 ? 1 : 0;
+      bl = blobs(wide, w, h); a = 0; q = 0; for (i = 1; i < bl.size.length; i++) if (bl.size[i] > 200) a++; for (i = 0; i < n; i++) if (wide[i] !== G[i]) q++; if (a < 2 && q - prev < n * .006) break; prev = q;
+    }
+    G = wide.slice();
+  }
+  /* slits and pinholes in between */
+  near = chamfer(G, w, h); for (i = 0; i < n; i++) z[i] = near[i] > 9 ? 1 : 0; near = chamfer(z, w, h); for (i = 0; i < n; i++) if (!G[i] && !bg[i] && near[i] > 9) G[i] = 1;
+  for (i = 0; i < n; i++) z[i] = 1 - G[i]; bl = blobs(z, w, h); near = chamfer(G, w, h); a = bl.size.map(function () { return 0; }); for (i = 0; i < n; i++) if (z[i]) a[bl.lab[i]] = Math.max(a[bl.lab[i]], near[i]);
+  for (i = 0; i < n; i++) if (z[i] && (bl.size[bl.lab[i]] < 40 || (!bl.edge[bl.lab[i]] && a[bl.lab[i]] < 12))) G[i] = 1;
+  /* frayed edges: threads that a small brush can't get into go */
+  for (i = 0; i < n; i++) z[i] = 1 - G[i]; near = chamfer(z, w, h); for (i = 0; i < n; i++) z[i] = near[i] > 10 ? 1 : 0; near = chamfer(z, w, h); var cut = newCanvas(w, h), ci = new ImageData(w, h); for (i = 0; i < n; i++) { if (near[i] > 10) G[i] = 0; ci.data[i * 4 + 3] = near[i] > 13 ? 0 : 255; } cut.getContext("2d").putImageData(ci, 0, 0);
+  /* one pixel in from the edge and a little soft, so the edge stays the one the tool found */
+  for (i = 0; i < n; i++) z[i] = 1 - G[i]; near = chamfer(z, w, h); var o = newCanvas(w, h), im = new ImageData(w, h); for (i = 0; i < n; i++) im.data[i * 4 + 3] = near[i] > 3 ? 255 : 0; o.getContext("2d").putImageData(im, 0, 0);
+  var m = newCanvas(mask.width, mask.height); g = m.getContext("2d"); g.drawImage(mask, 0, 0); g.imageSmoothingQuality = "high"; g.drawImage(o, 0, 0, m.width, m.height); g.globalCompositeOperation = "destination-in"; g.drawImage(cut, 0, 0, m.width, m.height); return m;
+}
 /* cuts the garment out of the AI's picture and gives it the original's colour */
-function cutTidy(raw, was, worn, shoes) {
+function cutTidy(raw, was, worn, type) {
   return readPhoto(raw).then(function (pic) {
     return cutOut(pic, function () {}).catch(function () { throw new Error("cut"); }).then(function (m) {
-      var x = pic.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, pic.width, pic.height); x.globalCompositeOperation = "source-over"; matchColour(pic, middle(was), worn); return shoes && toesLeft(pic) ? mirror(pic) : pic;
+      if (["shoes", "belt", "acc"].indexOf(type) < 0) try { m = solid(pic, m); } catch (e) {} /* between straps and laces there is a shadow, and that is no part of a shoe */
+      var x = pic.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, pic.width, pic.height); x.globalCompositeOperation = "source-over"; matchColour(pic, middle(was), worn); return type === "shoes" && toesLeft(pic) ? mirror(pic) : pic;
     });
   });
 }
@@ -1885,18 +1975,18 @@ function runTidy(worn, note) {
   me.job = me.steam = seq; busyBar("Tidying up with Cloudflare's AI…", null); paintEd();
   askTidy(whole, me.tags, worn, ctl.signal, note).then(function (raw) {
     if (stale()) return; busyBar("Cutting out the result…", null);
-    return cutTidy(raw, whole, worn, me.type === "shoes").then(function (pic) { if (stale()) return; me.worn = worn; me.cmpOpen = true; me.tidyWait = false; me.tidy = me.tidy0 = pic; me.tidyFit = me.tidyHow = ""; me.based = false; me.noFit = false; me.tidyNew = true; me.useTidy = true; me.shine = true; $("edNote").value = ""; });
+    return cutTidy(raw, whole, worn, me.type).then(function (pic) { if (stale()) return; me.worn = worn; me.cmpOpen = true; me.tidyWait = false; me.tidy = me.tidy0 = pic; me.tidyFit = me.tidyHow = ""; me.based = false; me.noFit = false; me.tidyNew = true; me.useTidy = true; me.shine = true; $("edNote").value = ""; trNew(me, pic); });
   }).catch(function (e) {
     if (stale()) return;
     $("cutMsg").textContent = e.message === "limit" ? USEDUP : e.message === "not found" ? NOWORN :
-      e.message === "account" ? NOTON : e.message === "ai" ? "Cloudflare's AI refused this picture twice. That happens with some photos for no clear reason. Your photo is unchanged. Trying later can help." :
+      e.message === "account" ? NOTON : e.message === "ai" ? "Cloudflare's AI refused this picture three times, also with other colours and other words. Its safety check gets some plain clothes wrong. Your photo is unchanged. Another photo of it can help." :
       e.message === "cut" ? "The AI made its picture, but Fitbox couldn't cut it out. Your photo is unchanged, so you can try again." : e.name === "AbortError" ? "Cloudflare took longer than two minutes, so Fitbox stopped. Your photo is unchanged, so you can try again." : "Tidying up didn't work this time (" + e.message + "). Your photo is unchanged, so you can try again.";
   }).then(function () { clearTimeout(slow); if (stale()) return; me.job = 0; paintEd(); if (me.shine) { me.shine = false; if (!fxOff()) fxGo($("cv"), [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], 650, 0, "ease-in-out"); } });
 }
 $("tidyBtn").addEventListener("click", function () { if (!canWear({ type: ed.type })) return runTidy(false); var p = $("tidyPick"); p.hidden = !p.hidden; if (!p.hidden) p.querySelector("button").focus({ preventScroll: true }); });
-$("edFlip").addEventListener("click", function () { var same = ed.tidy === ed.tidy0; ed.tidy0 = mirror(ed.tidy0); ed.tidy = same ? ed.tidy0 : mirror(ed.tidy); ed.tidyNew = ed.useTidy = true; if (!ed.tidyHow) ed.noFit = true; paintCmp(); });
+$("edFlip").addEventListener("click", function () { var same = ed.tidy === ed.tidy0; ed.tidy0 = mirror(ed.tidy0); ed.based = false; ed.tidy = same ? ed.tidy0 : mirror(ed.tidy); ed.tidyNew = ed.useTidy = true; if (!ed.tidyHow) ed.noFit = true; paintCmp(); });
 $("tFlip").addEventListener("click", function () { var r = tNow; if (!r) return; tNow = null; phGet(tNew(r)).then(function (x) { return readPhoto(x.blob).then(function (c) { return toBlob(mirror(c), "image/webp", .9); }).then(function (b) { return phSet({ id: x.id, pv: x.pv, blob: b, up: true }); }); }).catch(function () {}).then(function () { tSeen[r.id] = 0; tNext(); }); });
-$("edNoteGo").addEventListener("click", function () { var t = $("edNote").value.trim(); if (!t) { $("edNote").focus(); return; } runTidy(ed.worn && canWear({ type: ed.type }), t); });
+$("edNoteGo").addEventListener("click", function () { var t = $("edNote").value.trim(); runTidy(ed.worn && canWear({ type: ed.type }), t); });
 $("edNote").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("edNoteGo").click(); } });
 $("tidyPick").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"); if (b) runTidy(b.dataset.w === "1"); });
 var NOWORN = "This needs the newest code in Cloudflare (Worn, shoes to the right, and your notes). Tidy up to Flat already works.";
@@ -1904,7 +1994,7 @@ var NOWORN = "This needs the newest code in Cloudflare (Worn, shoes to the right
 /* ---------- Tidy up many ----------
    tList (on this device) = [{id: item, pv, st, tries}]. st: wait -> cut (the AI's picture is in, still to be cut out) -> check (ready to compare) or fail.
    The picture waits in the "photos" store as "{item id}-n" and is not on the item until you pick it, so nothing of yours is replaced and no paid-for picture is lost. */
-var tList = lsGet("fx-tidy", []), tBusy = null, tT = null, tNote = "", tNow = null, tSeen = {}, tAsk = false, tCtl = null, tUrls = [];
+var selTag = false, tList = lsGet("fx-tidy", []), tBusy = null, tT = null, tNote = "", tNow = null, tSeen = {}, tAsk = false, tCtl = null, tUrls = [];
 function tSave() { lsSet("fx-tidy", tList); }
 function tNew(r) { return r.id + "-n"; }
 function tDrop(r) { tList = tList.filter(function (x) { return x !== r; }); tSave(); phDrop([tNew(r)]); if (tBusy === r && tCtl) tCtl.abort(); }
@@ -1939,8 +2029,8 @@ function tPump() {
     was = c; here(); if (r.st === "cut") return phGet(tNew(r)).then(function (x) { if (!x) { r.st = "wait"; throw new Error("stopped"); } return x.blob; });
     r.pv = it.pv; r.tries++; tSave(); slow = setTimeout(function () { ctl.abort(); }, 120000);
     return askTidy(c, it, !!r.worn, ctl.signal, r.note || "").then(function (raw) { clearTimeout(slow); here(); return phSet({ id: tNew(r), pv: r.pv, blob: raw, up: true }).then(function () { r.st = "cut"; r.tries = 0; tSave(); return raw; }); });
-  }).then(function (raw) { return tFree().then(function () { here(); return cutTidy(raw, was, !!r.worn, it.type === "shoes"); }); }).then(function (pic) { return shrink(900, pic); }).then(function (b) {
-    here(); return phSet({ id: tNew(r), pv: r.pv, blob: b, up: true }).then(function () { r.st = "check"; tSave(); });
+  }).then(function (raw) { return tFree().then(function () { here(); return cutTidy(raw, was, !!r.worn, it.type); }); }).then(function (pic) { return shrink(900, pic); }).then(function (b) {
+    here(); return phSet({ id: tNew(r), pv: r.pv, blob: b, up: true }).then(function () { r.st = "check"; r.k = Date.now(); tSave(); return trKeep(it).then(function () { return trAdd(r.id, { k: r.k, b: b, w: r.worn }); }); });
   }).catch(function (e) {
     var m = e.message; if (m === "gone") return;
     if (m === "limit") { r.tries--; return; }
@@ -1968,12 +2058,13 @@ $("tStop").addEventListener("click", function () { tList.filter(function (r) { r
 $("tRetry").addEventListener("click", function () { tList.forEach(function (r) { if (r.st === "fail") { r.st = "wait"; r.tries = r.miss = 0; } }); tSave(); tPump(); });
 $("tGo").addEventListener("click", function () { tSeen = {}; tNext(); });
 /* from the selection */
-$("selTidy").addEventListener("click", function () { tAsk = true; paintFilter(); });
+$("selTidy").addEventListener("click", function () { tAsk = !tAsk; selTag = false; paintFilter(); $("selPan").scrollTop = 0; });
+$("selTags").addEventListener("click", function () { selTag = !selTag; tAsk = false; paintFilter(); $("selPan").scrollTop = 0; });
 $("tNo").addEventListener("click", function () { tAsk = false; paintFilter(); });
 [["tYes", false], ["tWorn", true]].forEach(function (y) { $(y[0]).addEventListener("click", function () { var n = tAdd(Object.keys(sel), y[1]); tAsk = false; selEnd(); renderWardrobe(); window.scrollTo(0, 0); if (n) toast("Tidying up " + count(n, "item") + "."); }); });
 function paintAsk() {
-  var ids = Object.keys(sel || {}), n = ids.filter(function (id) { return tPick(id); }).length, m = ids.filter(function (id) { return tPick(id, true); }).length, most = Math.max(n, m); if (!ids.length) tAsk = false;
-  $("selTidy").hidden = !TIDY_URL || tAsk; $("selTidy").disabled = !ids.length; $("tAsk").hidden = !tAsk; $("tagSets").hidden = tAsk; $("tYes").disabled = !n; $("tYes").textContent = n ? "Flat " + n : "Flat"; $("tWorn").disabled = !m; $("tWorn").textContent = m ? "Worn " + m : "Worn";
+  var ids = Object.keys(sel || {}), n = ids.filter(function (id) { return tPick(id); }).length, m = ids.filter(function (id) { return tPick(id, true); }).length, most = Math.max(n, m); if (!ids.length) tAsk = selTag = false;
+  $("selTidy").hidden = !TIDY_URL; $("selTidy").disabled = $("selTags").disabled = !ids.length; $("tAsk").hidden = !tAsk; $("tagSets").hidden = !selTag; $("selPan").hidden = !tAsk && !selTag; document.body.classList.toggle("selopen", tAsk || selTag); [["selTidy", tAsk], ["selTags", selTag]].forEach(function (x) { $(x[0]).setAttribute("aria-expanded", String(x[1])); }); $("tYes").disabled = !n; $("tYes").textContent = n ? "Flat " + n : "Flat"; $("tWorn").disabled = !m; $("tWorn").textContent = m ? "Worn " + m : "Worn";
   $("tAskTxt").textContent = !most ? "Nothing here to tidy up. Accessories, and clothes that are already done or on the list, are left out." :
     "Flat looks ironed and laid out. Worn looks filled out, as if somebody invisible wears it, and only works for clothes you put on your body. What is already done is left out. Leave out anything with a hand, hanger or chair still in the picture, and fix that first. " + (most > 80 ? "About 85 a day are free, so this takes more than one day." : "About 85 a day are free.");
 }
@@ -2001,7 +2092,7 @@ function tUse() {
   phGet(tNew(r)).then(function (x) {
     var now = Date.now(), o = clean(itemById(r.id)); if (!x || o.pv !== r.pv) return tDrop(r);
     if (pic) { o.bv = now; o.how = "pick"; } else { delete o.bv; delete o.how; }
-    return (pic ? phSet({ id: o.id + "-b", pv: now, blob: x.blob, up: false }) : Promise.resolve()).then(function () { return phSet({ id: o.id + "-t", pv: now, blob: pic || x.blob, up: false }); }).then(function () { o.tv = now; o.tidy = true; if (r.worn) o.worn = true; else delete o.worn; if (o.type === "shoes") o.toe = 1; put("items", o); tDrop(r); });
+    return (pic ? phSet({ id: o.id + "-b", pv: now, blob: x.blob, up: false }) : Promise.resolve()).then(function () { return phSet({ id: o.id + "-t", pv: now, blob: pic || x.blob, up: false }); }).then(function () { o.tv = now; o.tidy = true; if (r.worn) o.worn = true; else delete o.worn; if (o.type === "shoes") o.toe = 1; put("items", o); tDrop(r); return r.k && trMark(r.id, r.k, now); });
   }).then(tNext, function () { toast("Couldn't save it. This device may be out of space."); tClose(); });
 }
 $("tUse").addEventListener("click", tUse); $("tPicB").addEventListener("click", tUse);
@@ -2081,6 +2172,10 @@ $("saveItem").addEventListener("click", function () {
     var base = Promise.resolve(); if (!me.tidyHow) { delete it.bv; delete it.how; base = phDrop([it.id + "-b"]); } else { it.how = me.tidyHow; if (!me.based) base = shrink(900, me.tidy0).then(function (b) { it.bv = now; return phSet({ id: it.id + "-b", pv: now, blob: b, up: false }); }); }
     return Promise.resolve(base).then(function () { return shrink(900, me.tidy); }).then(function (b) { it.tv = now; return phSet({ id: it.id + "-t", pv: now, blob: b, up: false }); });
   }).then(function () {
+    /* this device's list of earlier results: a new photo starts a new one */
+    if (!me.it || me.trOwn) { var l = me.tries.map(function (e) { return { k: e.k, b: e.b, w: !!e.w, tv: me.tidyNew && e.k === me.tryK ? it.tv : 0 }; }); if (l.length || me.it) return trEdit(it.id, function () { return l; }); }
+    else if (me.tidyNew && me.tidy) return trMark(it.id, me.tryK, it.tv);
+  }).then(function () {
     if (ed !== me) return; if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
     phTries = 0; if (me.moving) { put("items", it); toast("Saved."); if (itemById(me.moving)) return openItem(itemById(me.moving), null, edList); } closeItem(); if (!me.moving) { put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe."); if (!me.it) { fxNew.push(it.id); setTimeout(fxLand, 60); } }
   }).catch(function (e) { if (ed !== me) return; me.moving = ""; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
@@ -2089,7 +2184,7 @@ function itemById(id) { return items.find(function (i) { return i.id === id; });
 $("delItem").addEventListener("click", function () {
   if (ed.q) { var r = ed.q; if (cutJob && ed.job) cutStop(); ed.q = null; qDrop(r); qNext(); return; }
   var b = $("delItem"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete it for good"; return; }
-  var id = ed.it.id; closeItem(); delMany("items", [id]); phDrop([id, id + "-t", id + "-b", id + "-l"]); tClean(); toast("Deleted.");
+  var id = ed.it.id; closeItem(); delMany("items", [id]); phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h"]); tClean(); toast("Deleted.");
 });
 $("useItem").addEventListener("click", function () { var it = ed && ed.it && itemById(ed.it.id); if (!it) return; closeItem(); lookWith(it); });
 $("addBtn").addEventListener("click", function () { openItem(null); });
@@ -3151,13 +3246,13 @@ var HELP = {
       ["Add clothes", "One photo or many at once. Fitbox cuts them out and guesses what they are."],
       ["Icons at the top", "Show one type, then narrow it down."],
       ["Needs tags", "Pieces that miss something. More tags, better outfits."],
-      ["Select", "Tag or tidy up many at once."]]],
+      ["Select", "Tap clothes, then Tidy up or Tags for all of them at once."]]],
     ["A piece's page", [
       ["The boxes", "Tap one to change colours, material, warmth and so on."],
       ["Make a look with this", "Builds tomorrow's outfit around it."]]],
     ["Better photos", [
       ["Tidy up", "The AI irons it and lays it flat, or fills it out as if worn. Shoes point right."],
-      ["Compare", "Shows the original beside the tidied picture, so you can choose."],
+      ["Compare", "The original beside the tidied picture, and every earlier result to go back to. Try again makes a new one."],
       ["What's wrong with it?", "Write what isn't right, and the AI tries again."]]],
     ["Outfits", [
       ["My outfits", "The ones you like and wear again."],
