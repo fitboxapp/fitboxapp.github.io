@@ -1657,8 +1657,14 @@ function loopPic(w, h, loop) {
   x.fill(); x.lineJoin = "round"; x.lineWidth = Math.max(w, h) * .012; x.stroke(); return c;
 }
 function onlyIn(mask, loop) { var x = mask.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.drawImage(loopPic(mask.width, mask.height, loop), 0, 0); x.globalCompositeOperation = "source-over"; return mask; }
+/* a picture that comes without a background is cut out already, and cutting it again only spoils it. Answers its own mask, or null */
+function ownCut(src) {
+  var t = newCanvas(200, 200), x = t.getContext("2d", { willReadFrequently: true }), d, i, clear = 0, full = 0, rim = 0; x.drawImage(src, 0, 0, 200, 200); d = x.getImageData(0, 0, 200, 200).data;
+  for (i = 0; i < 4e4; i++) { var a = d[i * 4 + 3], c = i % 200, r = (i - c) / 200; if (a < 10) { clear++; if (!c || !r || c === 199 || r === 199) rim++; } else if (a > 200) full++; }
+  if (clear < 1200 || full < 800 || rim < 300) return null; var m = newCanvas(src.width, src.height); m.getContext("2d").drawImage(src, 0, 0); return m;
+}
 function cutWith(src, loop, onStep) {
-  var w = src.width, h = src.height, b = [0, 0, w, h], pic = src;
+  var w = src.width, h = src.height, b = [0, 0, w, h], pic = src, own = loop ? null : ownCut(src); if (own) return Promise.resolve(own);
   if (loop) {
     b = maskBox(loopPic(w, h, loop), .06) || b; pic = newCanvas(b[2], b[3]); pic.getContext("2d").drawImage(src, b[0], b[1], b[2], b[3], 0, 0, b[2], b[3]);
   }
@@ -3835,7 +3841,7 @@ function addMany(files) {
   files.reduce(function (job, f) {
     return job.then(function () {
       var sig = f.size + "-" + f.lastModified; if (have[sig]) { skip++; return; } have[sig] = 1;
-      return readPhoto(f).then(function (c) { return Promise.all([toBlob(c, "image/jpeg", .9), small(c, 220, "image/jpeg")]); }).then(function (b) {
+      return readPhoto(f).then(function (c) { var t = ownCut(c) ? "image/png" : "image/jpeg"; return Promise.all([toBlob(c, t, .9), small(c, 220, t)]); }).then(function (b) {
         var r = { id: newId(), at: Date.now(), sig: sig, src: b[0], st: "wait", mask: null, thumb: b[1], loop: null, tries: 0 };
         return qPut(r).then(function () { qList.push(r); qPump(); }, function () { full = true; bad++; });
       }, function () { bad++; });
