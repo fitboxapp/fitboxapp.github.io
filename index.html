@@ -332,7 +332,7 @@ main { overflow-x: clip; }
 #view-settings .sec { border-top: 1px solid var(--line); } #view-settings .sec.first { border-top: 1.5px solid var(--ink); } #view-settings .sec.first:not(:first-child) { margin-top: 30px; } #view-settings .sec > summary { min-height: 56px; padding: 8px 0; justify-content: flex-start; gap: 12px; } .sec > summary b { flex: none; font-weight: 600; font-size: 16.5px; } .sec > summary span { flex: 1; min-width: 0; text-align: right; font-size: 14.5px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sec > summary::after { flex: none; margin-right: 3px; } #view-settings .sec .in { padding: 6px 0 24px; } #view-settings .sec .kv:first-child { border-top: 0; padding-top: 0; } #view-settings .chips.even { margin: 0; } #wideBox .msg { margin-top: 10px; } #verSay { text-align: center; }
 .body2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; } .body2 label { font-size: 14px; font-weight: 600; } .body2 label > span { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-weight: 500; color: var(--muted); } .body2 input { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--ink); font: 500 17px/1 var(--body); } .body2 input:invalid { border-color: var(--bad); } .more { margin-top: 10px; } .more > summary { min-height: 44px; display: flex; align-items: center; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; } .more > summary::-webkit-details-marker { display: none; }
 .bshops b { flex: 1 0 100%; margin-top: 4px; font-size: 13.5px; font-weight: 700; }
-.ctile img { display: block; width: 100%; height: 150px; object-fit: contain; filter: var(--lift-s); } .chero img { flex: 0 0 46%; min-width: 0; height: 220px; object-fit: contain; filter: var(--lift-s); } .bhero.chero b { font-size: min(28px, 7vw); } .cshop { display: grid; } #dNoCart { margin-bottom: 26px; } #cPay { margin: 14px 0 0; } #cdlg .mks { margin: 14px 0 6px; } a.btn { justify-content: center; padding: 0 8px; color: var(--ink); text-align: center; text-decoration: none; } a.btn[hidden] { display: none; } .cartfld { display: grid; grid-template-columns: 1fr 108px; gap: 0 12px; } .cartfld[hidden] { display: none; } #cartTip { margin: 10px 0 0; font-size: 15px; } #dCart:empty { display: none; } #dList { padding-bottom: 70px; }
+.ctile img { display: block; width: 100%; height: 150px; object-fit: contain; filter: var(--lift-s); } .chero img { flex: 0 0 46%; min-width: 0; height: 220px; object-fit: contain; filter: var(--lift-s); } .bhero.chero b { font-size: min(28px, 7vw); } .cshop { display: grid; } #dNoCart { margin-bottom: 26px; } #dNoCart h2 { margin: 0 0 14px; font: 400 34px/1.05 var(--poster); text-transform: uppercase; text-wrap: balance; } .chow { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -20px; } .chow img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; } #dList { padding-bottom: 56px; } .csteps { margin: 0; padding: 0; list-style: none; counter-reset: c; } .csteps li { counter-increment: c; display: grid; grid-template-columns: 44px 1fr; padding: 13px 0; border-bottom: 1px solid var(--line); } .csteps li::before { content: counter(c); grid-row: 1 / 3; font: 400 38px/1 var(--poster); align-self: center; } .csteps .link { grid-column: 3; grid-row: 1 / 3; align-self: center; } .csteps li:has(.link) { grid-template-columns: 44px 1fr auto; } .csteps b { font-size: 16px; } .csteps span { color: var(--muted); font-size: 15px; } #cHint { margin: 0 0 18px; } #cHint[hidden], #cDone[hidden] { display: none; } #cPay { margin: 14px 0 0; } #cdlg .mks { margin: 14px 0 6px; } a.btn { justify-content: center; padding: 0 8px; color: var(--ink); text-align: center; text-decoration: none; } a.btn[hidden] { display: none; } .pick.cartp .btn[for=fPick] { order: 1; background: var(--ink); color: var(--bg); } .pick.cartp #pickPaste { order: 2; } .pick.cartp .btn[for=fCam] { order: 3; background: none; color: var(--ink); } .pick.cartp #pickNote { order: 0; font-size: 16px; text-wrap: balance; } @media (pointer: fine) { .pick.cartp .btn[for=fCam] { display: none; } .pick.cartp #pickPaste { order: 1; background: var(--ink); color: var(--bg); } .pick.cartp .btn[for=fPick] { order: 2; background: none; color: var(--ink); } } .cartfld { display: grid; grid-template-columns: 1fr 108px; gap: 0 12px; } .cartfld[hidden] { display: none; } #mCartSay { margin: 0 0 12px; } #mCartSay[hidden] { display: none; } .dcheck[hidden] { display: none; } .ctip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; border-bottom: 1px solid var(--line); } .ctip .link { margin: 0; white-space: nowrap; } .ctip[hidden] { display: none; } #dCart:empty { display: none; } #dList { padding-bottom: 70px; }
 .want { display: grid; grid-template-columns: 124px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1.5px solid var(--ink); } .want .btile { width: 124px; min-height: 0; height: 132px; align-self: start; } .want h3 { margin: 0; font: 700 17px/1.25 var(--body); } .want p { margin: 4px 0 0; } .want .bshops { grid-column: 1 / -1; margin: 14px 0 0; } .want .lkmore { margin: 6px 0 0; } #dList { margin-top: 18px; }
 .bgrid { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -20px 16px; } .btile { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 16px 12px 15px 20px; border: 0; border-radius: 0; background: var(--k); color: var(--ink); text-align: left; } .btile b { margin-top: 10px; font-size: 16px; line-height: 1.25; } .btile small { margin-top: 3px; font-size: 13.5px; line-height: 1.35; } .btile em { position: absolute; left: 0; top: 0; padding: 3px 8px; background: var(--ink); color: var(--bg); font: 600 11.5px/1.5 var(--body); }
 .bart { display: block; width: 100%; height: 100%; filter: var(--lift-s); } .btile .bart { height: 132px; margin-top: 14px; }
@@ -427,7 +427,7 @@ main { overflow-x: clip; }
 @media (max-width: 370px) { .head h1 { font-size: 70px; } .chips.occ4 button { font-size: 14.5px; } .tabs button { font-size: 19px; } }
 .sec .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .sec .row .btn { min-height: 48px; padding: 0 8px; } .setl { margin-bottom: 0; } .body2 label > span { display: grid; grid-template-columns: 1fr 22px; }
 .addday { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; } .bshops { display: grid; grid-template-columns: repeat(3, 1fr); } .bshops b { grid-column: 1 / -1; } .bshops a { justify-content: center; padding: 0 4px; font-size: 14.5px; text-align: center; line-height: 1.15; }
-.picks :is([data-set="len"], [data-set="cut"], [data-set="tlen"], [data-set="pleat"], [data-set="fit"], [data-set="slv"], [data-set="arms"], [data-set="front"]) .chips { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); } .pan { padding-left: 20px; padding-right: 20px; }
+.picks :is([data-set="len"], [data-set="cut"], [data-set="tlen"], [data-set="pleat"], [data-set="hood"], [data-set="fit"], [data-set="slv"], [data-set="arms"], [data-set="front"]) .chips { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); } .pan { padding-left: 20px; padding-right: 20px; }
 @media (min-width: 600px) { .mslots { flex-wrap: wrap; } }
 #view-log .mks { margin-bottom: 14px; }
 @media (max-width: 370px) { #lkOn #board { margin-top: -30px; } .mk { font-size: 12.5px; } .chips.even button { font-size: 13px; } .chips#dOcc button { font-size: 14px; padding: 0; } }
@@ -548,10 +548,10 @@ main { overflow-x: clip; }
 
 <section id="view-discover" hidden>
   <div id="dTabs" class="toptabs tline" role="group" aria-label="Discover"></div>
-  <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it against your clothes before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+  <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it, or try it on, before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
   <div id="dOn" hidden><div class="whrow"><b class="wh">Goes with your clothes</b><button id="dNew" class="lmk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>New ideas</button></div><div id="dOcc" class="chips occ4" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
-  <div id="dList" hidden><div id="dNoCart" class="empty"><h2>Your cart is empty</h2><p>Found something online? Add its picture and the link, and see how it looks with your own clothes.</p></div><div id="dCart" class="bgrid"></div>
+  <div id="dList" hidden><div id="dNoCart"><h2>Try clothes on before you buy them</h2><div class="chow"><img src="./walk/how-1.webp" alt="A cream sweater from a shop" width="600" height="480"><img src="./walk/how-2.webp" alt="The same sweater on the mannequin, with jeans and sneakers" width="600" height="480"></div><ol class="csteps"><li><b>Get its picture</b><span>Save or copy it in the online shop.</span></li><li><b>Put it in your cart</b><span>Fitbox cuts it out for you.</span><button id="cnFit" class="link" type="button">Will it fit?</button></li><li><b>Try it on</b><span>With your own clothes, on the mannequin or on you.</span></li></ol></div><div id="dCart" class="bgrid"></div><p id="cHint" class="msg" hidden>Tap it to try it on with your own clothes.</p>
     <button id="dFit" class="dcheck" type="button"><span><b>Will it fit?</b><small>Your size, and a shop's numbers checked against you.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
     <b id="dWantH" class="wh">Ideas you saved</b><div id="dWant" class="wants"></div>
     <button id="cAdd" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a piece</button></div>
@@ -627,14 +627,14 @@ main { overflow-x: clip; }
 </nav>
 <dialog id="dlg" class="sheet" aria-labelledby="dlgTitle">
   <div class="shead"><button id="dlgCancel" class="link" type="button">Cancel</button><h2 id="dlgTitle">New item</h2><button id="edDone" class="link end" type="button" hidden>Done</button><button id="qLater" class="link end" type="button" hidden>Later</button><span id="edNav" class="ednav" hidden><button id="edPrev" type="button" aria-label="Previous item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="edNext" type="button" aria-label="Next item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></span></div>
+  <div id="cartTip" class="ctip" hidden><span>Somebody wearing it?</span><button id="tipLoop" class="link" type="button">Circle the piece</button></div>
   <div id="edName" class="edname" aria-hidden="true"></div><div id="edGrid" class="edgrid"><div class="stage"><canvas id="cv" hidden></canvas>
     <div id="cmp" class="cmp" role="group" aria-label="Which picture to use" hidden><button type="button" data-use="0"><canvas id="cvA"></canvas><span>Original</span></button><button type="button" data-use="1"><canvas id="cvB"></canvas><span>Tidied up</span></button></div>
-    <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick" id="pickLbl">Choose photos</label><p id="pickNote" class="msg">Choose as many as you like. Fitbox cuts them out one after the other.</p></div>
+    <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick" id="pickLbl">Choose photos</label><button id="pickPaste" class="btn" type="button" hidden>Paste the picture</button><p id="pickNote" class="msg">Choose as many as you like. Fitbox cuts them out one after the other.</p></div>
     <div id="busy" class="busy" role="status" hidden><span id="busyMsg"></span><div id="busyBar" class="bar"><i></i></div></div>
   </div><div id="cmpFit" class="cmpfit" hidden><button id="cmpHide" class="link" type="button" aria-label="Hide comparison">Hide</button><div id="cmpOld" hidden><b>Results so far</b><div id="cmpTry" class="trs" role="group" aria-label="Results so far"></div></div><b>Colours of the tidied picture</b><div id="cmpSeg" class="chips" role="group" aria-label="Colours of the tidied picture"></div><button id="edFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="edNote">Not right? Say why, or just try again</label><input id="edNote" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="edNoteGo" class="btn" type="button">Try again</button></div></div><div id="tiles" class="tiles"></div></div>
   <input id="fCam" class="sr" type="file" accept="image/*" capture="environment" tabindex="-1"><input id="fPick" class="sr" type="file" accept="image/*" tabindex="-1">
   <p id="cutMsg" class="msg bad" role="status" style="margin-top:10px"></p>
-  <p id="cartTip" class="msg" hidden>Is somebody wearing it? Tap “Circle it” and draw around this piece only.</p>
   <div id="picTools" class="mks five" hidden><button id="cmpBtn" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h6.500v13H4zM13.500 5.500H20v13h-6.500z"/></svg><span>Compare</span></button><button id="tidyBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/></svg><span id="tidyT">Tidy up</span></button><button id="loopBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.500c5 0 8 2.500 8 5.500s-4 6-9.500 6S3 14.500 3 11.500 7 5.500 13 5.500zM8 17.500c-.5 2-1.500 3-3 3"/></svg><span>Circle it</span></button><button id="tintBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500s6 6.200 6 10.500a6 6 0 0 1-12 0c0-4.300 6-10.500 6-10.500z"/></svg><span>Fix colours</span></button><button id="edOpen" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.500 4 14.500 14.500 4l5.500 5.500L10 19.500zM9 19.500h11M9.500 9l5.500 5.500"/></svg><span>Fix edges</span></button><button id="retake" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h4l1.500-2.500h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Other photo</span></button><button id="cutAgain" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8.200 8.300 20 17M8.200 15.700 20 7"/></svg><span id="cutT">Try again</span></button><button id="keepBg" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 2.500-2.500L20 16"/></svg><span>Keep background</span></button></div>
   <div id="tidyPick" class="two2 wfl" role="group" aria-label="How to tidy it up" hidden><button type="button" class="btn" data-w="0"><b>Flat</b><small>Ironed and laid out</small></button><button type="button" class="btn" data-w="1"><b>Worn</b><small>Filled out, as if somebody invisible wears it</small></button></div>
   <p id="loopTip" class="msg" style="margin-top:12px;font-size:15px" hidden>Draw a line around the clothes with your finger. Stay close where a hand or hanger should go. Everything outside the line disappears.</p>
@@ -669,6 +669,7 @@ main { overflow-x: clip; }
 </dialog>
 <dialog id="mdlg" class="sheet" aria-labelledby="mTitle">
   <div class="shead"><button id="mX" class="link" type="button">Close</button><h2 id="mTitle">Your outfit</h2><button id="mClear" class="link end" type="button">Start over</button></div>
+  <p id="mCartSay" class="msg" hidden></p>
   <div id="mLook" class="slook"></div>
   <div class="mks"><button id="mShow" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M12 5.500v2M8 7.500h8l.8 3-1.800 3.500 1.200 3.500H7.800L9 14l-1.800-3.500zM12 17.500v4M8.500 21.500h7"/></svg><span>Try it on</span></button></div>
   <div id="mOcc" class="chips occ4" role="group" aria-label="Occasion"></div>
@@ -697,7 +698,7 @@ main { overflow-x: clip; }
 <dialog id="odlg" class="sheet" aria-labelledby="oTitle">
   <div class="shead"><button id="oX" class="link" type="button">Close</button><h2 id="oTitle">Try it on</h2><span></span></div>
   <div class="seg" id="oWho" role="group" aria-label="Who wears it"><button type="button" data-v="doll">Mannequin</button><button type="button" data-v="me">Me</button></div>
-  <div id="oPic" class="opic"></div><p id="oMsg" class="msg" role="status" hidden></p>
+  <div id="oPic" class="opic"></div><div id="cDone" class="mks three" hidden><button id="cdOther" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg><span>Other clothes</span></button><button id="cdShop" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cdShopT"></span></button><button id="cdOff" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span>Remove</span></button></div><p id="oMsg" class="msg" role="status" hidden></p>
   <div id="oTuck" class="chips even two" role="group" aria-label="How the top is worn"><button type="button" data-v="1">Tucked in</button><button type="button" data-v="0">Worn loose</button></div>
   <div id="oShut" class="chips even two" role="group" aria-label="How the jacket is worn" style="margin-top:8px"><button type="button" data-v="0">Jacket open</button><button type="button" data-v="1">Jacket closed</button></div>
   <b class="wh">How it fits</b><p class="msg">A photo doesn't show how a piece really sits on you. Set it here once per piece, for every drawing.</p><div id="oFix" class="ofix"></div>
@@ -716,7 +717,7 @@ main { overflow-x: clip; }
   <div class="bgo"><button id="pDone" class="btn pri" type="button" style="width:100%">Done</button></div>
 </dialog>
 <dialog id="cdlg" class="sheet" aria-labelledby="cTitle">
-  <div class="shead"><button id="cX" class="link" type="button">Close</button><h2 id="cTitle">In my cart</h2><span></span></div>
+  <div class="shead"><button id="cX" class="link" type="button">Close</button><h2 id="cTitle">In your cart</h2><span></span></div>
   <div id="cHero" class="bhero chero"></div>
   <p id="cPay" class="bsay"></p><p id="cSay" class="bline"></p>
   <div class="mks three"><button id="cEdit" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></svg><span>Edit</span></button><button id="cGot" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg><span>Bought it</span></button><button id="cOff" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span>Remove</span></button></div>
@@ -1200,6 +1201,7 @@ var TAGS = [
   { k: "len", name: "Length", on: function (o) { return o.type === "top" || o.type === "outer" || isSkirt(o) || o.type === "dress" && o.kind !== "playsuit"; }, v: [["waist", "To the waist"], ["hip", "To the hips"], ["thigh", "Mid-thigh"], ["knee", "To the knees"], ["calf", "Below the knees"], ["floor", "To the floor"]] },
   { k: "cut", name: "Cut", on: function (o) { return (o.type === "bottom" || o.kind === "jumpsuit") && !isSkirt(o) && ["shorts", "leggings"].indexOf(o.kind) < 0; }, v: [["slim", "Slim"], ["straight", "Straight"], ["wide", "Wide"], ["tapered", "Tapered"]] },
   { k: "tlen", name: "Trouser length", on: function (o) { return (o.type === "bottom" || o.kind === "jumpsuit") && !isSkirt(o) && ["shorts", "leggings"].indexOf(o.kind) < 0; }, v: [["ankle", "Stops at the ankle"], ["shoe", "Touches the shoe"], ["fold", "Folds over the shoe"]] },
+  { k: "hood", name: "Hood", on: function (o) { return o.type === "top" && o.kind === "hoodie"; }, v: [["yes", "With a hood"], ["no", "No hood"]] },
   { k: "pleat", name: "Pleats", on: function (o) { return o.type === "bottom" && ["skirt", "pencilskirt", "pleatskirt", "pinafore", "leggings", "dungarees", "shorts", "jeans", "joggers"].indexOf(o.kind) < 0; }, v: [["yes", "Pleats"], ["no", "Flat front"]] },
   { k: "arms", name: "Sleeves", on: function (o) { return o.type === "dress"; }, v: [["none", "Sleeveless"], ["short", "Short"], ["long", "Long"]] },
   { k: "fit", name: "Fit", on: function (o) { return o.type === "top" || o.type === "outer" || o.type === "dress"; }, v: [["slim", "Slim"], ["regular", "Regular"], ["over", "Oversized"]] },
@@ -1220,7 +1222,7 @@ function noSense(o, k, v) {
   if (k === "len") return (isSkirt(o) ? ["waist", "hip"] : o.type === "top" || ["bomber", "denimjacket", "gilet", "overshirt", "blazer"].indexOf(o.kind) >= 0 ? ["knee", "calf"] : o.kind === "coat" ? ["waist"] : []).indexOf(v) >= 0;
   return k === "front" && v === "zip" && o.kind === "blazer";
 }
-var ONSETS = ["len", "cut", "tlen", "pleat", "arms", "fit", "slv", "front"];
+var ONSETS = ["len", "cut", "tlen", "hood", "pleat", "arms", "fit", "slv", "front"];
 /* small drawings: [shape, lines on it] per kind */
 var KART = {
   len_waist: ["M36 6 H44 Q50 11 56 6 H64 Q74 9 77 20 L83 50 L74 52 L69 30 V42 H31 V30 L26 52 L17 50 L23 20 Q26 9 36 6 Z M36 42 H46 V96 H36 Z M54 42 H64 V96 H54 Z", "M31 42 H69"],
@@ -1327,6 +1329,7 @@ KART.arms_none = KART.slipdress; KART.arms_short = KART.daydress; KART.arms_long
 ["top", "dress", "bottom", "shoes", "outer", "base", "hat", "belt", "scarf", "tie", "acc"].forEach(function (t) { KART["other" + t] = ["M50 14 a36 36 0 1 0 .01 0 Z", "M38 40 Q38 28 50 28 Q63 28 62 40 Q61 48 50 52 V60 M50 70 V72"]; });
 var TART = {"top": "tshirt", "dress": "daydress", "bottom": "trousers", "shoes": "sneakers", "outer": "blazer", "base": "wifebeater", "hat": "cap", "belt": "dressbelt", "scarf": "lightscarf", "tie": "necktie", "acc": "watch"};
 var ICON = {"retro": "M12 9.4 a2.6 2.6 0 1 0 .01 0 Z M12 9.4 C8.6 7.6 9 2.5 12 2.5 C15 2.5 15.4 7.6 12 9.4 M14.5 11.2 C15.1 7.4 20.1 6.4 21 9.2 C21.9 12.1 17.2 14 14.5 11.2 M13.5 14.1 C17.3 13.5 19.8 17.9 17.4 19.7 C14.9 21.4 11.7 17.5 13.5 14.1 M10.5 14.1 C12.3 17.5 9.1 21.4 6.6 19.7 C4.2 17.9 6.7 13.5 10.5 14.1 M9.5 11.2 C6.8 14 2.1 12.1 3 9.2 C3.9 6.4 8.9 7.4 9.5 11.2", "street": "M2 8.5 C3.2 11.5 4.6 12 6.5 12 H17.5 C19.4 12 20.8 11.5 22 8.5 M7.5 12 V14 M16.5 12 V14 M7.5 14 a2 2 0 1 0 .01 0 Z M16.5 14 a2 2 0 1 0 .01 0 Z", "workwear": "M5 4 H14 C17 4 18.6 5.4 19.5 8 H15.5 V9 H5 Z M8.6 9 H12 V20.5 a1.7 1.7 0 0 1 -3.4 0 Z", "1": "M12 7.5 a4.5 4.5 0 1 0 .01 0 Z M12 1.5 V4 M12 20 V22.5 M1.5 12 H4 M20 12 H22.5 M4.6 4.6 L6.3 6.3 M17.7 17.7 L19.4 19.4 M19.4 4.6 L17.7 6.3 M6.3 17.7 L4.6 19.4", "2": "M7 18 H17 a4 4 0 0 0 .6-7.9 A6 6 0 0 0 6.2 11 A3.6 3.6 0 0 0 7 18 Z", "3": "M12 2 V22 M3.3 7 L20.7 17 M3.3 17 L20.7 7 M9.5 3.5 L12 6 L14.5 3.5 M9.5 20.5 L12 18 L14.5 20.5", "everyday": "M4 11 L12 4 L20 11 V20 H4 Z M10 20 V14 H14 V20", "work": "M3 8 H21 V19 H3 Z M9 8 V5 H15 V8 M3 13 H21", "out": "M5 4 H19 L12 12 Z M12 12 V20 M8 20 H16", "dressy": "M12 12 L4 7 V17 Z M12 12 L20 7 V17 Z M10.5 10.5 h3 v3 h-3 Z", "casual": "M4 15 V9 L8 9.5 Q11 13 15 13.5 L20 15 V18 H4 Z", "smart": "M10 3 H14 L15 6 L13.5 8 L16 18 L12 21 L8 18 L10.5 8 L9 6 Z", "sporty": "M13 2 L5 13 H11 L10 22 L19 10 H13 Z", "star": "M12 3 L14.7 9 L21 9.6 L16.2 13.8 L17.7 20.2 L12 16.8 L6.3 20.2 L7.8 13.8 L3 9.6 L9.3 9 Z"};
+KART.hood_yes = KART.hoodie; KART.hood_no = KART.sweater;
 function kindSVG(k) { var a = KART[k] || []; return '<svg class="kg" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="' + a[0] + '"/>' + (a[1] ? '<path class="ln" d="' + a[1] + '"/>' : "") + "</svg>"; }
 function iconSVG(n) { return '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[n] + '"/></svg>'; }
 /* the picture that goes with a choice */
@@ -1507,7 +1510,7 @@ function openItem(it, q, list, toCart) {
   edList = it && list || [];
   if (!it) cutWarm(); if (ed) trShow(ed, []);
   ed = { cart: toCart, q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, cmpOpen: false, tries: [], tryK: 0, trOwn: false, tidyWait: !!(it && it.tidy && it.tv), tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false, worn: !!(it && it.worn) }; $("tidyPick").hidden = true; $("edNote").value = "";
-  $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it && !toCart; $("pickLbl").textContent = it || toCart ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("pickNote").textContent = toCart ? "Save the picture from the shop first, or take a screenshot. On a computer you can also copy it and paste it here." : "Choose as many as you like. Fitbox cuts them out one after the other."; $("cLink").value = toCart && it && it.link || ""; $("cPrice").value = toCart && it && it.price || ""; $("dlgCancel").textContent = q ? "Close" : "Cancel";
+  $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it && !toCart; $("pickLbl").textContent = it || toCart ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("pick").classList.toggle("cartp", toCart); $("pickPaste").hidden = !toCart || !(navigator.clipboard && navigator.clipboard.read); $("pickNote").textContent = toCart ? (matchMedia("(pointer: fine)").matches ? "Right-click the picture in the shop and copy it, then paste it here. A picture without a person in it works best." : "In the shop, press on the picture to copy or save it, or take a screenshot. A picture without a person in it works best.") : "Choose as many as you like. Fitbox cuts them out one after the other."; $("cLink").value = toCart && it && it.link || ""; $("cPrice").value = toCart && it && it.price || ""; $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : toCart ? "Add to my cart" : "New item"; $("fName").value = it ? it.brand || "" : ""; ed.name = it && it.name || "";
   $("delItem").hidden = !it; $("delItem").textContent = toCart ? "Take it out of my cart" : "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
   ed.tags.type = ed.type; ed.was = edState(ed); if (it && edList.length > 1) $("dlgTitle").innerHTML = "Edit item<small>" + (edList.indexOf(it.id) + 1) + " of " + edList.length + "</small>";
@@ -1534,7 +1537,7 @@ function paintEd() {
   var solo = hand || $("form").hidden; $("edGrid").className = "edgrid" + (solo ? " solo" : !$("cmp").hidden ? " both" : ""); $("tiles").hidden = solo; if (solo && ed.pan) panOpen("");
   paintBrand(); paintCols(); paintTiles(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
   var on = ed.it ? wears.filter(function (w) { return w.ids && w.id <= todayKey() && Object.keys(w.ids).some(function (s) { return w.ids[s] === ed.it.id; }); }).map(function (w) { return w.id; }).sort() : [];
-  $("cartFld").hidden = !ed.cart; $("cartTip").hidden = !ed.cart || hand || busy || !!ed.saved || !ed.src;
+  $("cartFld").hidden = !ed.cart; $("cartTip").hidden = !ed.cart || hand || busy || !!ed.saved || !ed.src || !!ed.loop;
   $("useItem").hidden = !ed.it || !!ed.q || ed.cart; $("wornMsg").textContent = on.length ? "Worn " + (on.length === 1 ? "once" : on.length + " times") + ", last: " + dayName(on[on.length - 1]) + "." : "";
   $("saveItem").disabled = busy || !ed.type || !(ok || (ed.it && ed.it.pv && !ed.src));
   $("saveItem").textContent = ok && !ed.type ? "Pick a type to save" : ed.it ? "Save changes" : ed.cart ? "Put in my cart" : ed.q ? (qLeft() ? "Save and next" : "Save") : "Save to wardrobe";
@@ -1702,6 +1705,10 @@ function runCut() {
 }
 ["fCam", "fPick"].forEach(function (id) { $(id).addEventListener("change", function () { var fs = [].slice.call($(id).files), f = fs[0]; $(id).value = ""; if (fs.length > 1 && !ed.it) { closeItem(); addMany(fs); } else if (f && ed) takePhoto(f); }); });
 /* on a computer: copy a picture in the shop, paste it here */
+$("pickPaste").addEventListener("click", function () {
+  var none = function () { $("cutMsg").textContent = "There's no picture to paste. Copy the picture in the shop first, not its link."; }; $("cutMsg").textContent = "";
+  navigator.clipboard.read().then(function (l) { for (var i = 0; i < l.length; i++) { var t = l[i].types.find(function (x) { return !x.indexOf("image/"); }); if (t) return l[i].getType(t); } return null; }).then(function (b) { if (!b) return none(); if (ed && ed.cart && !ed.job && $("dlg").open) takePhoto(b); }).catch(none);
+});
 document.addEventListener("paste", function (e) { var f = ed && !ed.job && !ed.q && $("dlg").open && [].slice.call(e.clipboardData && e.clipboardData.files || []).find(function (x) { return !x.type.indexOf("image/"); }); if (f) { e.preventDefault(); takePhoto(f); } });
 $("retake").addEventListener("click", function () { $("cutMsg").textContent = ""; ed.src = ed.mask = null; ed.undo = []; ed.seq++; trShow(ed, []); ed.trOwn = true; ed.tryK = 0; paintEd(); $("pick").hidden = false; });
 /* starts over: forgets the line and the erasing. The first cut-out is still here, unless the app was closed in between */
@@ -1785,6 +1792,7 @@ function tintDone() {
   paintEd();
 }
 function amount(c) { var s = newCanvas(64, 64), x = s.getContext("2d", { willReadFrequently: true }), n = 0; x.drawImage(c, 0, 0, 64, 64); var d = x.getImageData(0, 0, 64, 64).data; for (var i = 3; i < d.length; i += 4) n += d[i]; return n / (64 * 64 * 255); }
+$("tipLoop").addEventListener("click", function () { $("loopBtn").click(); });
 $("loopBtn").addEventListener("click", function () { ed.lasso = true; $("cutMsg").textContent = ""; paintEd(); $("dlg").scrollTop = 0; });
 function loopDone(pts) {
   ed.lasso = false; if (!pts) { paintEd(); return; }
@@ -2263,7 +2271,7 @@ $("saveItem").addEventListener("click", function () {
     if (!me.it || me.trOwn) { var l = me.tries.map(function (e) { return { k: e.k, b: e.b, w: !!e.w, tv: me.tidyNew && e.k === me.tryK ? it.tv : 0 }; }); if (l.length || me.it) return trEdit(it.id, function () { return l; }); }
     else if (me.tidyNew && me.tidy) return trMark(it.id, me.tryK, it.tv);
   }).then(function () {
-    if (ed !== me) return; if (me.cart) { phTries = 0; closeItem(); put("looks", it); toast(me.it ? "Saved." : "It's in your cart."); if ($("cdlg").open) paintCart(); return; } if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
+    if (ed !== me) return; if (me.cart) { phTries = 0; closeItem(); put("looks", it); if (me.it) { toast("Saved."); if ($("cdlg").open) paintCart(); } else { dTab = "shop"; renderAll(); cartOpen(it.id); } return; } if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
     phTries = 0; if (me.moving) { put("items", it); toast("Saved."); if (itemById(me.moving)) return openItem(itemById(me.moving), null, edList); } closeItem(); if (!me.moving) { put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe."); if (!me.it) { fxNew.push(it.id); setTimeout(fxLand, 60); } }
   }).catch(function (e) { if (ed !== me) return; me.moving = ""; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
 });
@@ -2378,7 +2386,7 @@ function paintTiles() {
     tile("mat", "Material", t.mat && tagArt("mat", t.mat), names("mat", [t.mat])[0] || "") + (uses(t, "pat") ? tile("pat", "Pattern", t.pat && tagArt("pat", t.pat), names("pat", [t.pat])[0] || "") : "") + tile("occ", "Good for", many("occ"), andList(names("occ", t.occ || []))) +
     (uses(t, "warm") ? tile("warm", "Warmth", w && tagArt("warm", w), names("warm", [w])[0] || "") : "") + tile("sty", "Style", many("sty"), andList(names("sty", t.sty || []))) +
     (function (l) { if (!l.length) return ""; var set = l.filter(function (y) { return t[y.k]; }); return tile("shape", "How it fits", set.length && tagArt(set[0].k, t[set[0].k]) + (set[1] ? tagArt(set[1].k, t[set[1].k]) : ""), andList(set.map(function (y) { return names(y.k, [t[y.k]])[0]; }))); })(TAGS.filter(function (y) { return y.on && y.on(t); })) +
-    '<button type="button" class="tile2 star" data-often="1" aria-pressed="' + !!t.often + '">' + iconSVG("star") + "<b>" + (t.often ? "You wear this a lot" : "I wear this a lot") + "</b></button>");
+    (ed.cart ? "" : '<button type="button" class="tile2 star" data-often="1" aria-pressed="' + !!t.often + '">' + iconSVG("star") + "<b>" + (t.often ? "You wear this a lot" : "I wear this a lot") + "</b></button>"));
 }
 /* one tag's choices at a time */
 function panOpen(k) {
@@ -3309,7 +3317,7 @@ $("board").addEventListener("click", function (e) {
 });
 var addOpen = false; $("lkAdd").addEventListener("click", function () { addOpen = !addOpen; slotOpen = null; badOpen = false; saveOpen = null; renderAll(); if (addOpen) bring("addPc"); });
 $("addPc").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { slotOpen = slotOpen === b.dataset.s ? null : b.dataset.s; badOpen = false; renderAll(); bring("swapBox"); } });
-$("swapStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; remember(); var s = slotOpen; if (!b.dataset.p) slotOpen = null; fxDo(b.dataset.p ? "swing" : "drop", function () { handEdit(function (o) { if (b.dataset.p) { o.ids[s] = b.dataset.p; if (s === "top" && !oneP(o.ids) && !o.ids.bottom) { var fill = rankFor("bottom", live(o.ids), ctx()).find(function (x) { return !x.clash && !x.off; }); if (fill) o.ids.bottom = fill.it.id; } } else { delete o.ids[s]; delete o.lock[s]; } }); }); });
+$("swapStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (!b) return; remember(); var s = slotOpen; if (!b.dataset.p) slotOpen = null; fxDo(b.dataset.p ? "swing" : "drop", function () { handEdit(function (o) { if (b.dataset.p) { o.ids[s] = b.dataset.p; o.ids = underSay(o.ids, layered(o.ids)); if (s === "top" && !oneP(o.ids) && !o.ids.bottom) { var fill = rankFor("bottom", live(o.ids), ctx()).find(function (x) { return !x.clash && !x.off; }); if (fill) o.ids.bottom = fill.it.id; } } else { delete o.ids[s]; delete o.lock[s]; } }); }); });
 /* ---------- The i on every tab ----------
    One place for all explanations. Changed or added a feature? Change its line here too. [title, what it is for, [[what, how], ...]] */
 /* what the i on every tab shows: [title, one sentence, groups]. A group = [name, [[thing, one short sentence], ...]]. Closed until tapped. Leave out what a button already says */
@@ -3355,9 +3363,9 @@ var HELP = {
       ["Not for me", "Won't come back, and Fitbox learns your taste."],
       ["Seen something you like?", "Check it against your wardrobe before you buy."]]],
     ["My cart", [
-      ["Add a piece", "Its picture, the link and the price. Shuffle leaves it alone until you buy it."],
-      ["Try it on", "Pick clothes of yours to go with it, then see it on the mannequin or on you."],
-      ["Bought it", "Moves the piece to your wardrobe."],
+      ["Add a piece", "Copy or save its picture in the shop, then add it here with the link and the price."],
+      ["Try it on", "Fitbox picks clothes of yours to go with it. Swap them, then see it worn."],
+      ["Bought it", "Moves the piece to your wardrobe. Until then Shuffle leaves it alone."],
       ["Will it fit?", "Your size for each kind, and a shop's numbers checked against your body."]]]]],
   log: ["Log", "What you wore, so outfits don't repeat.", [
     ["Find a day", [
@@ -3658,8 +3666,13 @@ function mineCart(x) {
   mk = { cart: x.id, sock: "", ids: g && g.ids[slotOf(x)] === x.id ? Object.assign({}, g.ids) : keep, c: c, occ: c.occ, slot: ["bottom", "top", "shoes"].find(function (s) { return s !== slotOf(x) && !(s === "bottom" && x.type === "dress"); }), crit: false };
   paintMine(); if (!$("mdlg").open) $("mdlg").showModal(); $("mdlg").scrollTop = 0;
 }
+/* two tops that only work the other way round, like a shirt over a sweater, change places */
+function layered(ids) {
+  var t = ids.top && itemById(ids.top), o = ids.over && itemById(ids.over), x; if (!t || !o || wearsOn(o, t) !== NO || wearsOn(t, o) === NO || !inSlot(t, "over") || !inSlot(o, "top")) return ids; x = Object.assign({}, ids); x.top = ids.over; x.over = ids.top; return x;
+}
+function underSay(a, b) { if (a !== b) toast("The " + calls(itemById(b.top)) + " goes under the " + calls(itemById(b.over)) + "."); return b; }
 function inCart(ids) { var v = Object.keys(ids).map(function (s) { return ids[s]; }); return cart().filter(function (x) { return v.indexOf(x.id) >= 0; }); }
-function mineSet(ids) { if (ids.bottom && oneP(ids)) delete ids.bottom; mk.ids = ids; if (ids.over && !ids.top) delete ids.over; if (!mk.cart) lsSet("fx-mine", ids); paintMine(); }
+function mineSet(ids) { ids = underSay(ids, layered(ids)); if (ids.bottom && oneP(ids)) delete ids.bottom; mk.ids = ids; if (ids.over && !ids.top) delete ids.over; if (!mk.cart) lsSet("fx-mine", ids); paintMine(); }
 function paintMine() { if (mk.cart) tryOn(inCart(mk.ids), paintMine2); else paintMine2(); }
 function paintMine2() {
   var l = mk.ids, c = mineCtx(), pos = places(l), any = Object.keys(l).length > 0;
@@ -3673,8 +3686,8 @@ function paintMine2() {
   mk.sug = any && !mk.crit ? mineSug(l, c) : []; $("mSugBox").hidden = !mk.sug.length;
   if (setHTML("mSug", mk.sug.map(function (o, n) { return '<button type="button" data-n="' + n + '"><img alt="" data-i="' + esc(o.i.id) + '"><span><b>' + esc(fullName(o.i)) + "</b><small>" + esc(o.why) + "." + (o.old ? " You rarely wear it." : "") + "</small></span></button>"; }).join(""))) { showPics("mSug"); $("mSug").scrollLeft = 0; }
   $("mShow").hidden = !onOk(l); $("mClear").hidden = !any; $("mCrit").hidden = !mk.crit || !any; $("mGo").textContent = mk.crit ? "Wear this" : "Critique it"; $("mGo").disabled = !any || (mk.crit && !needOf(l).every(function (s) { return l[s]; })); $("mSave").disabled = !needOf(l).every(function (s) { return l[s]; }) || !!savedAs(l); $("mSave").textContent = savedAs(l) ? "Saved" : "Save outfit"; $("mWhere").hidden = true; $("mBar").hidden = false;
-  $("mTitle").textContent = mk.cart ? "With your clothes" : "Your outfit";
-  if (mk.cart) { $("mShow").hidden = true; $("mSave").textContent = "Critique it"; $("mSave").disabled = mk.crit || !needOf(l).every(function (s) { return l[s]; }); $("mGo").textContent = "Try it on"; $("mGo").disabled = !onOk(l); }
+  $("mTitle").textContent = mk.cart ? "Pick clothes" : "Your outfit"; $("mCartSay").hidden = !mk.cart; if (mk.cart) $("mCartSay").textContent = Object.keys(l).length > 1 ? "Fitbox picked these from your wardrobe. Swap what you like, then see it worn." : "Pick clothes of yours to go with it, then see it worn.";
+  if (mk.cart) { $("mShow").hidden = true; $("mSave").textContent = "Critique it"; $("mSave").disabled = mk.crit || !needOf(l).every(function (s) { return l[s]; }); $("mGo").textContent = "See it worn"; $("mGo").disabled = !onOk(l); }
   if (mk.crit && any) paintCrit(l, c);
 }
 function swapsHTML(r) { return r.swaps.map(function (x, n) { var i = itemById(x.in), o = x.out && itemById(x.out); return '<button type="button" data-n="' + n + '"><img alt="" data-i="' + esc(i.id) + '"><span><b>' + (o ? "Swap in the " : "Add the ") + esc(calls(i)) + "</b><small>" + (o ? "Instead of the " + esc(calls(o)) + ". " : "") + esc(x.why) + "</small></span></button>"; }).join(""); }
@@ -3699,7 +3712,7 @@ $("mPick").addEventListener("click", function (e) {
 $("mSug").addEventListener("click", function (e) { var b = e.target.closest("[data-n]"), o = b && mk.sug[Number(b.dataset.n)]; if (!o) return; var l = Object.assign({}, mk.ids); l[o.s] = o.i.id; mk.slot = needOf(l).find(function (z) { return !l[z]; }) || o.s; mineSet(l); });
 $("mSwaps").addEventListener("click", function (e) { var b = e.target.closest("[data-n]"), x = b && mk.r.swaps[Number(b.dataset.n)]; if (!x) return; var l = Object.assign({}, mk.ids); l[x.s] = x.in; mk.slot = x.s; mineSet(l); });
 $("mGo").addEventListener("click", function () {
-  if (mk.cart) { onOpen(mk.ids, sockWith(mk.ids, mineCtx(), mk.sock)); return; }
+  if (mk.cart) { onOpen(mk.ids, sockWith(mk.ids, mineCtx(), mk.sock), mk.cart); return; }
   if (!mk.crit) { mk.crit = true; critAsk(); paintMine(); $("mCrit").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   remember(); slotOpen = null; badOpen = false; saveOpen = null; $("mdlg").close(); lsSet("fx-occ", mk.occ); change(function (o) { o.ids = live(mk.ids); o.occ = mk.occ; o.lock = {}; delete o.sock; delete o.sockU; if (mk.sock) { o.sock = mk.sock; o.sockU = 1; } }); lsSet("fx-mine", {}); lsSet("fx-minesock", ""); $("lkWear").click();
 });
@@ -4290,7 +4303,7 @@ function renderDiscover() {
   setHTML("dOcc", [["", "Anything"]].concat(tagVals("occ")).map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === dOcc) + ">" + v[1] + "</button>"; }).join(""));
   if (ready) { dRank = buyRank(dOcc); setHTML("dGrid", dRank.map(function (r) { return buyTile(r.x, buyLine(r.f), r.new ? "You don't own one" : ""); }).join("")); $("dNone").hidden = dRank.length > 0; var ex = buyExtras(dOcc); $("dExBox").hidden = !ex.length; setHTML("dEx", ex.map(function (r) { return buyTile(r.x, EXTRAWHY[r.s]); }).join("")); }
   var shop = dTab === "shop"; setHTML("dTabs", [["", "Ideas", ""], ["shop", "My cart"]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === dTab) + ">" + x[1] + "</button>"; }).join(""));
-  var C = cart(); $("dCheck").hidden = shop; $("dNoCart").hidden = C.length > 0; $("dWantH").hidden = !w.length;
+  var C = cart(); $("dCheck").hidden = shop; $("dNoCart").hidden = C.length > 0; $("cHint").hidden = !C.length || !!lsGet("fx-ctried", 0); $("dFit").hidden = !C.length; $("dWantH").hidden = !w.length;
   if (setHTML("dCart", C.map(function (x) { return '<button type="button" class="btile ctile" data-t="' + x.type + '" data-c="' + esc(x.id) + '"><img alt="" data-i="' + esc(x.id) + '"><b>' + esc(fullName(x)) + "</b><small>" + esc([x.price, shopOf(x)].filter(Boolean).join(", ")) + "</small></button>"; }).join(""))) showPics("dCart");
   $("dList").hidden = !shop; $("dCred").hidden = shop; if (shop) $("dOff").hidden = $("dOn").hidden = true;
   setHTML("dWant", w.map(function (z) { var x = buyItem(z.kind, z.n); return '<div class="want" data-w="' + esc(z.id) + '"><button type="button" class="btile" data-t="' + x.type + '" data-k="' + x.kind + '" data-n="' + esc(z.n) + '" aria-label="' + esc(buyName(x)) + ', outfits with it">' + buyArt(x) + "</button><div><h3>" + esc(buyName(x)) + "</h3><p>" + esc(buyLine(buyFit(x, T, ""))) + '</p><div class="lkmore"><button type="button" class="link" data-a="got">Bought it</button><button type="button" class="link" data-a="off">Take it off</button></div></div><div class="bshops">' + shopLinks(x) + "</div></div>"; }).join(""));
@@ -4299,6 +4312,10 @@ $("dOcc").addEventListener("click", function (e) { var b = e.target.closest("[da
 $("dTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === dTab) return; dTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
 $("cAdd").addEventListener("click", function () { openItem(null, null, null, true); }); $("cX").addEventListener("click", function () { $("cdlg").close(); });
 $("dCart").addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (b) cartOpen(b.dataset.c); });
+$("cnFit").addEventListener("click", function () { $("dFit").click(); });
+$("cdOther").addEventListener("click", function () { $("odlg").close(); });
+$("cdShop").addEventListener("click", function () { var x = itemById(on.cart), u = x && linkOf(x.link); if (u) window.open(u, "_blank", "noopener"); else if (x) openItem(x); });
+$("cdOff").addEventListener("click", function () { var id = on.cart; $("odlg").close(); $("mdlg").close(); cartDrop(id); });
 $("cEdit").addEventListener("click", function () { openItem(itemById(cCur)); }); $("cNoShop").addEventListener("click", function () { openItem(itemById(cCur)); });
 $("cGot").addEventListener("click", function () { cartGot(cCur); }); $("cOff").addEventListener("click", function () { cartDrop(cCur); }); $("cTry").addEventListener("click", function () { mineCart(itemById(cCur)); }); $("cFit").addEventListener("click", function () { fitOpen(fitKindOf(itemById(cCur))); });
 $("dWant").addEventListener("click", function (e) { var b = e.target.closest("[data-a]"), id = b && b.closest("[data-w]").dataset.w; if (!id) return; delMany("looks", [id]); if (b.dataset.a === "off") { toast("Taken off the list."); return; } setView("wardrobe"); toast("Nice. Add a photo of it, and it joins your outfits."); openItem(null); });
@@ -4399,21 +4416,23 @@ Object.assign(ONKIND, { daydress: "dress", evedress: "evening gown", fitdress: "
 var ONTYPE = { dress: "dress", top: "top", bottom: "trousers", shoes: "shoes", outer: "jacket", hat: "hat", belt: "belt", scarf: "scarf", tie: "tie" }, ONPAT = { plain: "plain", stripes: "striped", checks: "checked", floral: "floral", dots: "dotted", camo: "camouflage" };
 var ONLEN = { waist: "ending at the waist", hip: "long, its hem ending at the hips, well below the belt", thigh: "long, its hem ending at mid-thigh", knee: "long, its hem ending at the knees", calf: "very long, its hem ending below the knees", floor: "very long, its hem ending just above the floor" };
 var ONCUT = { slim: "slim, close to the leg", straight: "the same width from knee to shoe, not tapered", wide: "wide and loose all the way down to the shoe", tapered: "narrower towards the ankle" };
-var ONFIT = { slim: ", slim fit, close to the body", regular: ", regular fit", over: ", oversized fit, clearly wide and boxy with dropped shoulders" }, ONSLV = { rolled: ", its sleeves rolled up to the elbows so the forearms are bare", down: ", its sleeves down to the wrists" };
+var ONFIT = { slim: ", slim fit, close to the body", regular: ", regular fit", over: ", oversized fit, clearly wide and boxy with dropped shoulders" }, ONSLV = { rolled: ", its sleeves rolled up to the elbows so the white plastic forearms show", down: ", its sleeves down to the wrists" };
 var ONTLEN = { ankle: ", cropped, the hem ending above the ankles with bare ankles visible over the shoes", shoe: ", full length, the hem touching the shoes", fold: ", extra long, the hem folding and bunching up over the shoes" };
-var ONHEM = { waist: 222, hip: 262, thigh: 310, knee: 372, calf: 425, floor: 480 }, ONWID = { slim: 21, tapered: 21, straight: 27, wide: 33 }, ONUSUAL = { coat: "thigh", raincoat: "thigh", bomber: "waist", skirt: "knee", daydress: "knee", shirtdress: "knee", wrapdress: "knee", slipdress: "calf", fitdress: "knee", knitdress: "knee", evedress: "floor", pencilskirt: "knee", pleatskirt: "calf", pinafore: "knee", trench: "knee", biker: "waist", cropjacket: "waist", croptop: "waist", tunic: "thigh", cape: "hip", otherdress: "knee" };
+
 var ONTOP = ["outer", "over", "top", "tie", "scarf", "hat"], ONLOW = ["bottom", "shoes", "belt"], on = null, onBusy = {};
 function onOk(l) { return !!TIDY_URL && needOf(l).every(function (s) { var i = l[s] && itemById(l[s]); return i && i.pv; }); }
 function onLen(i) { return i.len || ONUSUAL[i.kind] || "hip"; }
 function onName(i) {
   var c = colsOf(i).map(function (x) { return x.n.toLowerCase(); });
-  return [c[0], c.length > 1 ? "and " + c.slice(1).join(" and ") : "", ONPAT[i.pat], i.mat === "knit" ? "knitted" : ["denim", "corduroy", "linen", "leather", "suede", "fleece", "plush"].indexOf(i.mat) >= 0 && (ONKIND[i.kind] || "").indexOf(i.mat) < 0 ? i.mat : "", ONKIND[i.kind] || (!i.kind || !i.kind.indexOf("other") ? ONTYPE[i.type] : i.kind)].filter(Boolean).join(" ");
+  return [c[0], c.length > 1 ? "and " + c.slice(1).join(" and ") : "", ONPAT[i.pat], i.mat === "knit" ? "knitted" : ["denim", "corduroy", "linen", "leather", "suede", "fleece", "plush"].indexOf(i.mat) >= 0 && (ONKIND[i.kind] || "").indexOf(i.mat) < 0 ? i.mat : "", i.kind === "hoodie" && { yes: "hoodie with a hood", no: "crew neck sweatshirt without a hood" }[i.hood] || ONKIND[i.kind] || (!i.kind || !i.kind.indexOf("other") ? ONTYPE[i.type] : i.kind)].filter(Boolean).join(" ");
 }
 function hasSlv(i) { return TAGS.find(function (t) { return t.k === "slv"; }).on(i); }
 /* shut = the jacket is worn closed. One without a zip or buttons is always open */
+function onVee(l) { return !!l.outer && itemById(l.outer).kind === "blazer"; } /* buttoned, it still leaves a V over the chest */
+function onOver(l, shut) { return onShut(l, shut) && !onVee(l); } /* closed so far that nothing under it shows but the neck */
 function onShut(l, shut) { return !!(shut && l.outer && itemById(l.outer).front !== "open"); }
 /* the top is hidden under a closed sweater or hoodie. A cardigan or open shirt shows what is under it */
-function ONTYPE2(i) { return { hoodie: "hoodie", sweater: "sweater", shirt: "shirt", sshirt: "shirt", polo: "polo shirt" }[i.kind] || (i.type === "top" ? "T-shirt" : "layer"); }
+function ONTYPE2(i) { return { hoodie: i.hood === "no" ? "sweatshirt" : "hoodie", sweater: "sweater", shirt: "shirt", sshirt: "shirt", polo: "polo shirt" }[i.kind] || (i.type === "top" ? "T-shirt" : "layer"); }
 function onHid(l) { return !!(l.over && l.top && ["cardigan", "overshirt", "shirt", "gilet"].indexOf(itemById(l.over).kind) < 0 && !oneP(l)); }
 /* a jacket with sleeves down to the wrists, over other long sleeves: no cuffs come out of it */
 function noCuffs(l) { var o = l.outer && itemById(l.outer), long = function (s) { var t = l[s] && itemById(l[s]); return t && ["tshirt", "polo", "sshirt", "tank", "croptop", "camisole", "corset", "gilet"].indexOf(t.kind) < 0; }; return !!(o && ["gilet", "cape", "kimono"].indexOf(o.kind) < 0 && o.slv !== "rolled" && (long("over") || long("top"))); }
@@ -4428,50 +4447,41 @@ function onSock(l) {
 function sockWith(ids, c, had) { var k = socksFor(ids, c), x = sockPick(k, had, ids); return x ? { n: x.n, tights: !!k.tights } : null; }
 function onHigh(l) { var b = l.bottom && itemById(l.bottom), h = l.shoes && itemById(l.shoes); return !!(b && h && b.tlen === "ankle" && b.kind !== "shorts" && !isSkirt(b) && ["boots", "hightops", "tabi", "ankleboots"].indexOf(h.kind) >= 0); }
 function hasCollar(i) { return ["shirt", "sshirt", "polo"].indexOf(i.kind) >= 0; }
+/* a belt only shows when the top is tucked in and nothing closed hangs over it */
+function onTucked(l, tuck, shut) { return !!(tuck && l.bottom && !oneP(l) && !onHid(l) && !onOver(l, shut)); }
+function onBelt(l, tuck, shut) { return !!l.belt && (oneP(l) ? !onOver(l, shut) : tuck && !onHid(l) && !onOver(l, shut)); }
+/* the tops whose pictures the AI gets */
+function onUp(l, shut) { var hide = onOver(l, shut), k = hide && onPeek(l); return ONTOP.filter(function (s) { return l[s] && !(hide && !(k && k.s === s) && (s === "top" || s === "over" || s === "tie")) && !(s === "top" && !hide && onHid(l) && !hasCollar(itemById(l.top))); }); }
 /* a shop often shows the piece on somebody */
 function onWorn(l) { return Object.keys(l).some(function (s) { return itemById(l[s]).v === "cart"; }) ? " If somebody wears a garment in its picture, take only that garment from it, never the person or their other clothes." : ""; }
+/* under a closed jacket only this shows, at the neck: a hood, a collar or the edge of a neckline. A scarf covers all but the hood */
+function onPeek(l) {
+  if (oneP(l)) return null; var o = l.over && itemById(l.over), t = itemById(l.top), h = function (i) { return i && i.kind === "hoodie" && i.hood !== "no"; }, s = h(o) ? "over" : h(t) ? "top" : ""; if (s) return { s: s, how: "hood" };
+  return l.scarf ? null : hasCollar(t) ? { s: "top", how: "collar" } : o || ["sweater", "hoodie"].indexOf(t.kind) >= 0 ? { s: o ? "over" : "top", how: "edge" } : null; /* a T-shirt stays out of sight */
+}
 /* the clothes in words */
 function onWords(l, tuck, shut) {
-  shut = onShut(l, shut);
-  var g = function (s) { return l[s] && itemById(l[s]); }, n = function (s) { return onName(g(s)); }, far = function (i) { return (ONLEN[i.len] ? ", " + ONLEN[i.len] : "") + fitted(i); }, fitted = function (i) { return (ONFIT[i.fit] || "") + (hasSlv(i) && ONSLV[i.slv] || ""); }, p = [], d = oneP(l) ? g("top") : null, b = g("bottom"), hid = onHid(l);
+  var vee = onShut(l, shut) && onVee(l), belt = onBelt(l, tuck, shut); shut = onOver(l, shut);
+  var g = function (s) { return l[s] && itemById(l[s]); }, n = function (s) { return onName(g(s)); }, far = function (i) { return (ONLEN[i.len] ? ", " + ONLEN[i.len] : "") + fitted(i); }, fitted = function (i) { return (ONFIT[i.fit] || "") + (hasSlv(i) && ONSLV[i.slv] || ""); }, p = [], d = oneP(l) ? g("top") : null, b = g("bottom"), hid = onHid(l), k = shut && onPeek(l);
   if (d) { p.push("a " + n("top") + (d.kind === "jumpsuit" ? ", trousers and top in one piece" : d.kind === "playsuit" ? ", shorts and top in one piece" : ", one single piece from the shoulders down" + (ONLEN[onLen(d)] || "").replace(/^(very )?long, /, ", ")) + ({ none: ", sleeveless", short: ", with short sleeves", long: ", with long sleeves" }[d.arms] || "") + (ONFIT[d.fit] || "") + (g("belt") ? ", with a " + n("belt") : "")); if (g("base")) p.push("under it a " + n("base")); }
-  else if (!shut && hid) p.push("a " + n("over") + far(g("over")) + ", pulled over the head and closed all around. It covers the " + ONTYPE2(g("top")) + " under it completely: " + (hasCollar(g("top")) ? "only the collar of a " + n("top") + " comes out at the neck" + (g("top").kind === "shirt" && !(g("over").slv === "rolled") && g("top").slv !== "rolled" && !noCuffs(l) ? ", and a narrow edge of its cuffs at the wrists" : "") : "at most a thin edge of a " + n("top") + " shows at the neckline") + ". Below the hem of the " + ONTYPE2(g("over")) + (b && isSkirt(b) ? " the skirt begins" : " the trousers begin") + " directly, no shirt hangs out");
-  else if (!shut) p.push("a " + n("top") + (["graphic", "print"].indexOf(g("top").pat) >= 0 ? " with the print from its picture" : "") + (g("over") || g("outer") ? "" : fitted(g("top"))) + (tuck ? ", tucked into the " + (isSkirt(b) ? "skirt" : "trousers") : ", worn loose over the waistband"));
-  if (g("over") && !shut && !hid) p.push("over it a " + n("over") + far(g("over"))); if (g("tie") && !shut) p.push("a " + n("tie"));
-  if (g("outer")) { var fr = { zip: " with a zip", buttons: " with buttons", open: " without any zip or buttons" }[g("outer").front] || "", how = shut ? { zip: "fully zipped up to the neck, ", buttons: "with all its buttons done up to the neck, " }[g("outer").front] || "completely closed up to the neck, " : "on top, open at the front, ", one = { knee: ["knee-length", "at the knees"], calf: ["calf-length", "below the knees"] }[g("outer").len]; p.push(one ? how + "one single " + one[0] + " " + n("outer").replace(/jacket$/, "coat") + fr + ", in one piece from the shoulders down to its hem " + one[1] + fitted(g("outer")) : how + "a " + n("outer") + fr + far(g("outer"))); if (noCuffs(l)) p[p.length - 1] += ". The sleeves of the " + n("outer") + " are long and end at the hands: only the bare hands come out of them, every sleeve and cuff underneath stays hidden inside"; }
-  if (!d) p.push(n("bottom") + (b.kind === "shorts" ? ", ending above the knee" : isSkirt(b) ? far(b) : (ONCUT[b.cut] ? ", " + ONCUT[b.cut] : "") + (onHigh(l) ? ", cropped, the hem ending just above the top edge of the " + ONSHOE(g("shoes")) + ". The whole " + ONSHOE(g("shoes")) + " are visible from the sole up to the top edge, laces and shaft too, no trouser fabric covers them" : b.tlen === "ankle" && onSock(l) === "all" ? ", cropped, the hem ending above the ankles" : ONTLEN[b.tlen] || "") + ({ yes: ", with two clear pleats below the waistband on each side", no: ", with a flat front without pleats" }[b.pleat] || "")) + (g("belt") ? ", with a thin " + n("belt") : ""));
+  else if (!shut && hid) p.push((noCuffs(l) ? "the front of a " : "a ") + n("over") + far(g("over")) + ", pulled over the head and closed all around. " + (noCuffs(l) && g("outer") ? "Its closed front fills the whole opening of the " + n("outer") + ". " : "") + (!hasCollar(g("top")) ? "Nothing under it can be seen" : noCuffs(l) ? "A pointed " + n("top").replace(/ ((short-sleeve )?button-up )?shirt$/, "") + " collar lies over its neckline" : "It covers the " + ONTYPE2(g("top")) + " under it completely: ") + (noCuffs(l) || !hasCollar(g("top")) ? "" : hasCollar(g("top")) ? "only its collar, a " + n("top").replace(/ (button-up )?shirt$/, " shirt") + " collar, comes out at the neck" + (g("top").kind === "shirt" && !(g("over").slv === "rolled") && g("top").slv !== "rolled" && !noCuffs(l) ? ", and a narrow edge of its cuffs at the wrists" : "") : "at most a thin edge of a " + n("top") + " shows at the neckline") + ". Below the hem of the " + ONTYPE2(g("over")) + (b && isSkirt(b) ? " the skirt begins" : " the trousers begin") + " directly, no shirt hangs out");
+  else if (!shut) p.push("a " + n("top") + (["graphic", "print"].indexOf(g("top").pat) >= 0 ? " with the print from its picture" : "") + (g("over") || g("outer") ? "" : fitted(g("top"))) + (tuck ? ", tucked in all around, its hem hidden inside the waistband of the " + (isSkirt(b) ? "skirt" : "trousers") : ", worn loose over the waistband"));
+  if (g("over") && !shut && !hid) p.push("over it a " + n("over") + far(g("over")) + (g("outer") ? " under the " + n("outer") + ": just the front edges of it show, a strip on each side in the opening of the " + n("outer") + ", the " + ONTYPE2(g("top")) + " in the middle" : ", worn open, with the " + ONTYPE2(g("top")) + " showing in the middle")); if (g("tie") && !shut) p.push("a " + n("tie"));
+  if (g("outer")) { var fr = { zip: " with a zip", buttons: " with buttons", open: " without any zip or buttons" }[g("outer").front] || "", how = shut ? { zip: "fully zipped up to the neck, ", buttons: "with all its buttons done up to the neck, " }[g("outer").front] || "completely closed up to the neck, " : vee ? "on top, both its front halves meet and are buttoned at the waist, above the button its lapels leave a V in which the clothes under it show, " : "on top, open at the front from the collar down to the hem, so that the clothes under it show in the middle, ", one = { knee: ["knee-length", "at the knees"], calf: ["calf-length", "below the knees"] }[g("outer").len]; p.push(one ? how + "one single " + one[0] + " " + n("outer").replace(/jacket$/, "coat") + fr + ", in one piece from the shoulders down to its hem " + one[1] + fitted(g("outer")) : how + "a " + n("outer") + fr + far(g("outer"))); if (noCuffs(l)) p[p.length - 1] += ". Its sleeves are long and cover the wrists: the edge of each sleeve lies directly on the bare white plastic hand"; }
+  if (!d) p.push(n("bottom") + (b.kind === "shorts" ? ", ending above the knee" : isSkirt(b) ? far(b) : (ONCUT[b.cut] ? ", " + ONCUT[b.cut] : "") + (onHigh(l) ? ", cropped, the hem ending just above the top edge of the " + ONSHOE(g("shoes")) + ". The whole " + ONSHOE(g("shoes")) + " are visible from the sole up to the top edge, laces and shaft too, no trouser fabric covers them" : b.tlen === "ankle" && onSock(l) === "all" ? ", cropped, the hem ending above the ankles" : ONTLEN[b.tlen] || "") + ({ yes: ", with two clear pleats below the waistband on each side", no: ", with a flat front without pleats" }[b.pleat] || "")) + (belt ? ", with a thin " + n("belt") + " through the belt loops" : onTucked(l, tuck, shut) ? ", with a flat " + colsOf(b)[0].n.toLowerCase() + " fabric belt in the cloth of the " + (isSkirt(b) ? "skirt" : "trousers") + ", without a buckle" : ""));
   p.push(n("shoes")); var so = onSock(l), sc = so && l.sock.n.toLowerCase(); if (so) p.push(so === "tights" ? sc + " tights covering both legs down into the shoes" : so === "bit" ? "should a bit of ankle show above the shoes, it is covered by " + sc + " socks" : "knitted " + sc + " socks, clearly visible on both legs, " + (b && b.tlen === "ankle" && b.kind !== "shorts" ? "filling the gap between the hem of the trousers and the shoes" : "coming out of the shoes and reaching up to the middle of the calves") + ", no bare ankles");
   if (g("scarf")) p.push("a " + n("scarf") + " around the neck"); if (g("hat")) p.push("a " + n("hat") + " on the head");
-  if (shut) p.push("the closed front of the " + n("outer") + " covers the whole chest, nothing is visible under it");
+  if (shut) p.push("the closed front of the " + n("outer") + " covers the whole chest and stomach" + (k ? ". At the neck, above the closed front, " + { hood: "a " + n(k.s).replace(/ hoodie.*$/, "") + " hood" + (g(k.s).hood ? "" : " (just a round neckline if its picture shows no hood)") + " comes out and lies around the neck, over the collar of the " + n("outer"), collar: "only a " + n(k.s).replace(/ (button-up )?shirt$/, " shirt") + " collar comes out", edge: "only a narrow edge of the neckline of a " + n(k.s) + " shows" }[k.how] : ", nothing is visible under it"));
   return p.join("; ").replace(/\ba (?=[aeiou])/g, "an ");
 }
+/* the pictures of the tops in words, in the order they lie on the sheet */
+function onLeft(l, tuck, shut) { var u = onUp(l, shut); return u.length > 1 && u.length < 4 ? " Image 2 shows, from left to right: " + u.map(function (s) { return onName(itemById(l[s])); }).join(", ") + "." : ""; }
 function onPrompt(l, tuck, shut) {
-  return "Image 1 shows a white plastic shop-window mannequin with a smooth blank egg-shaped head and flat colour shapes painted on it. The shapes mark exactly how far down and how wide each garment reaches. Turn it into a real photo: the same white plastic mannequin, in a relaxed walking pose caught mid-step: one foot in front of the other, arms swinging slightly, shoulders a little turned, its head a blank white egg without face, ears or hair, its neck, hands and any bare arms or legs hard white plastic, with every hem at the same height as in image 1, wearing exactly the clothes from the other images: " + onWords(l, tuck, shut) + ". Copy the shape, length, cut, colour, pockets and seams of each garment from its picture. These are somebody's own clothes, worn and washed many times, not new and not ironed: soft creases at the elbows, the waist and behind the knees, slightly uneven hems, a little faded along the seams, visible weave, fabric hanging with its own weight. Ignore hangers." + onWorn(l) + " Keep a print or logo that a garment has in its picture, add none. No extra clothes. Full body from head to shoes, front view, bare white wall close behind the mannequin. Shot with direct on-camera flash: hard small shadow on the wall behind, bright raw light that shows every crease and the texture of the cloth, slightly grainy, like a snapshot from a compact camera.";
-}
-/* the shapes, back to front, on a 510 x 510 canvas with the mannequin 340 wide in the middle */
-function onShapes(l, tuck, shut) {
-  shut = onShut(l, shut);
-  var g = function (s) { return l[s] && itemById(l[s]); }, out = [], hex = function (i) { var c = colsOf(i)[0]; return c ? hexOf(c) : "#888888"; }, b = g("bottom"), y, w;
-  if (oneP(l)) { var d = g("top"), legs = d.kind === "jumpsuit" || d.kind === "playsuit", full = ["fitdress", "slipdress", "knitdress"].indexOf(d.kind) < 0 ? 30 : 12; y = d.kind === "playsuit" ? 330 : d.kind === "jumpsuit" ? 480 : ONHEM[onLen(d)]; if (legs) out.push([hex(d), [[204, 200], [306, 200], [312, 300], [310, y], [262, y], [256, 275], [250, y], [202, y], [200, 300]]]); else out.push([hex(d), [[204, 190], [306, 190], [308 + full * (y - 215) / 200, y], [203 - full * (y - 215) / 200, y]]]); }
-  else if (isSkirt(b)) { y = ONHEM[onLen(b)]; out.push([hex(b), [[207, 215], [303, 215], [318, y], [192, y]]]); }
-  else { w = b.kind === "shorts" ? 30 : ONWID[b.cut] || 27; y = b.kind === "shorts" ? 345 : { ankle: onHigh(l) ? 446 : 456, fold: 490 }[b.tlen] || 480; out.push([hex(b), [[207, 215], [303, 215], [310, 300], [284 + w, y], [296 - w, y], [256, 275], [214 + w, y], [226 - w, y], [200, 300]]]); if (b.pleat === "yes") [[222, 226], [234, 236], [276, 274], [288, 284]].forEach(function (x) { out.push(["rgba(0,0,0,.5)", [[x[0] - 1.5, 224], [x[0] + 1.5, 224], [x[1], 285]]]); }); }
-  if (onHigh(l)) [0, 1].forEach(function (m) { out.push([hex(g("shoes")), [[211, 445], [238, 445], [238, 493], [204, 493], [207, 483], [212, 474]].map(function (q) { return m ? [511 - q[0], q[1]] : q; })]); });
-  var so = onSock(l), sh = so && so !== "bit" && [[211, so === "tights" ? 330 : b && b.tlen === "ankle" && b.kind !== "shorts" ? 455 : 420], [238, 0], [237, 480], [211, 480]]; if (sh) { sh[1][1] = sh[0][1]; [0, 1].forEach(function (m) { out[so === "tights" ? "unshift" : "push"]([sockCol(l.sock.n).c, sh.map(function (q) { return m ? [511 - q[0], q[1]] : q; })]); }); }
-  var body = function (i, y, open, under) {
-    var a = under || ["tank", "gilet", "camisole", "corset", "cape"].indexOf(i.kind) >= 0 || i.type === "dress" && (i.arms ? i.arms === "none" : ["slipdress", "evedress", "jumpsuit"].indexOf(i.kind) >= 0) ? 0 : ["tshirt", "polo", "sshirt", "croptop"].indexOf(i.kind) >= 0 || i.type === "dress" && i.arms !== "long" && i.kind !== "knitdress" ? 175 : hasSlv(i) && i.slv === "rolled" ? 196 : 250, c = hex(i), w = { slim: 5, over: -12 }[i.fit] || 0;
-    var L = [[196 + w * .6, 100]].concat(a ? [[178 + w, 130], [(a === 250 ? 172 : 174) + w, a], [(a === 250 ? 192 : 196) + (w > 0 ? 0 : w * .5), a + 2], [198 + w, 150]] : [[198 + w, 130]], [[196 + w, y]]), R = L.map(function (p) { return [511 - p[0], p[1]]; }).reverse();
-    if (open) out.push([c, [[236, 86]].concat(L, [[236, y]])], [c, [[274, y]].concat(R, [[274, 86]])]); else out.push([c, [[236, 86]].concat(L, R, [[274, 86]])]);
-  };
-  if (oneP(l)) body(g("top"), 215, false, g("over") || g("outer")); else if (!shut && !onHid(l)) body(g("top"), tuck ? 215 : Math.min(ONHEM[onLen(g("top"))], 262), false, g("over") || g("outer")); /* no sleeves sticking out from under a jacket */
-  if (g("over") && !shut) body(g("over"), ONHEM[onLen(g("over"))], ["cardigan", "overshirt", "shirt", "gilet"].indexOf(g("over").kind) >= 0);
-  if (onHid(l) && !shut && hasCollar(g("top"))) out.push([hex(g("top")), [[238, 82], [272, 82], [266, 98], [255, 106], [244, 98]]]);
-  if (g("outer")) body(g("outer"), ONHEM[onLen(g("outer"))], !shut); return out;
+  return "Image 1 is a photo of a bare white plastic shop-window mannequin with a smooth blank egg-shaped head, caught mid-step." + (noCuffs(l) ? (onHang(l, shut) ? " Its arms and both sides are painted in the colour of the cardigan: it hangs open and unbuttoned there, and between its two edges the " + ONTYPE2(itemById(l.over || l.top)) + " shows from the neck down to the waistband of the " + (l.bottom && isSkirt(itemById(l.bottom)) ? "skirt" : "trousers") + "." : onShut(l, shut) && onVee(l) ? " Its arms and chest are painted in the colour of the blazer: this is how far the blazer reaches, and it covers all of that." : " Its arms are painted in the colour of the sleeves, down to where they end.") : "") + (onTucked(l, tuck, shut) ? " The colour painted at the waist is the waistband of the " + (isSkirt(itemById(l.bottom)) ? "skirt" : "trousers") + ": it lies over the " + ONTYPE2(itemById(l.top)) + ", which ends inside it." : "") + " Edit this photo: only put clothes on the mannequin. It now wears exactly the clothes from the other images: " + onWords(l, tuck, shut) + "." + onLeft(l, tuck, shut) + " Copy the shape, length, cut, colour, pockets and seams of each garment from its picture. These are somebody's own clothes, worn and washed many times, not new and not ironed: soft creases at the elbows, the waist and behind the knees, slightly uneven hems, a little faded along the seams, visible weave, fabric hanging with its own weight. Ignore hangers." + onWorn(l) + " Keep a print or logo that a garment has in its picture, add none. No extra clothes. Keep everything else exactly as it is in image 1: the same blank white head without face, ears or hair, the same hard white plastic neck and hands, everything that no clothes cover, also forearms, knees and ankles, stays shiny white plastic and never becomes skin, the same pose with the same foot in front, the same position, size and body width, the same camera angle and framing, the same white wall, the same grey floor and the same hard flash shadow on the wall. There is only this one mannequin in the picture, nothing hangs or lies beside it. Same direct on-camera flash, slightly grainy, like a snapshot from a compact camera.";
 }
 /* ---------- Your build ----------
-   The mannequin in "See it on a mannequin" gets your measurements. Data: bodies/bodies.json (42 generic bodies + "ref", the one in mannequin.png), pictures bodies/<name>.webp, 512 x 768.
-   bodyFor(me, list)   me = {sex, h, kg, chest, waist, hips, inseam}, any of them may be missing -> body, or null = keep mannequin.png and change nothing
-   bodyDraw(x, img, b) draws the mannequin on the 510 x 510 canvas, like drawImage(m, 85, 0, 340, 510) did, with your leg length
-   bodyShapes(s, b, list)  s = the result of onShapes: the same shapes, moved to fit this body */
+   The mannequin gets your measurements. Data: bodies/bodies.json, the widths of 42 generic bodies.
+   bodyFor(me, list)   me = {sex, h, kg, chest, waist, hips, inseam}, any of them may be missing -> body, or null = keep the mannequin as it is */
 var BODY_OFF = { waist: 1.5 }; // a tape sits a little looser than the 3D body
 function bodyFor(me, list) {
   var G = ["chest", "waist", "hips"], num = function (v) { return typeof v === "number" && v > 0; }, any = num(me.kg) || G.some(function (k) { return num(me[k]); });
@@ -4502,30 +4512,6 @@ function bodyWide(b, me, h, bmi) {
   ["sh", "el", "wr"].forEach(function (k) { b[k] = b[k].map(function (p) { return [p[0] * wideAt(b, p[1]), p[1]]; }); });
 }
 function wideAt(b, y) { for (var i = 1; i < b.f.length - 1 && y > b.f[i][0]; i++); var p = b.f[i - 1], q = b.f[i], t = Math.max(0, Math.min(1, (y - p[0]) / (q[0] - p[0]))); t = t * t * (3 - 2 * t); return p[1] + (q[1] - p[1]) * t; }
-function bodyCut(img, b) { /* the picture of the body, made as wide as b.f says, row by row */
-  var c = newCanvas(512, 768), x = c.getContext("2d"), y, w; x.imageSmoothingQuality = "high"; for (y = 0; y < 768; y++) { w = 512 * wideAt(b, y); x.drawImage(img, 0, y, 512, 1, 256 - w / 2, y, w, 1); } return c;
-}
-function bodyY(b, y) { return y <= b.y.crotch ? y * b.up : b.y.crotch * b.up + (y - b.y.crotch) * b.legs; }
-function bodyDraw(x, img, b) {
-  img = bodyCut(img, b); var k = 510 / 768, c = b.y.crotch, m = bodyY(b, c); x.drawImage(img, 0, 0, 512, c, 85, 0, 340, m * k); x.drawImage(img, 0, c, 512, 768 - c, 85, m * k, 340, (bodyY(b, 768) - m) * k);
-}
-function bodyShapes(shapes, b, list) {
-  var R = list.find(function (z) { return z.name === "ref"; }), k = 510 / 768, C = 255.5;
-  var walk = function (v, from, to) { for (var i = 1; i < from.length - 1 && v > from[i]; i++); var a = from[i - 1], d = from[i] - a || 1; return to[i - 1] + (v - a) * (to[i] - to[i - 1]) / d; };
-  var ys = function (z) { return [0, z.y.neck, z.y.waist, z.y.crotch, z.y.knee, z.y.ankle, z.y.foot, 768]; }, row = function (l, y) { var t = Math.max(0, Math.min(l.length - 1.001, (y - 160) / 16)), i = Math.floor(t); return l[i] + (l[i + 1] - l[i]) * (t - i); };
-  var arm = function (z, n, y) { var p = [z.sh, z.el, z.wr], q = p.map(function (s) { return s[1][1]; }); return walk(y, [0].concat(q, 768), [p[0][n][0]].concat(p.map(function (s) { return s[n][0]; }), p[2][n][0])); };
-  var move = function (p) {
-    var y = p[1] / k, ax = Math.abs(p[0] - C) / k, sg = p[0] < C ? -1 : 1, y2 = walk(y, ys(R), ys(b)), x2;
-    if (y < R.y.crotch) { /* body, then arms: the shapes keep the same room around the body as on mannequin.png */
-      var side = 89, side2 = side + row(b.rows, y2) - row(R.rows, y), ai = 91, ai2 = Math.max(side2 + 2, ai + arm(b, 0, y2) - arm(R, 0, y)), ao = 117, ao2 = Math.max(ai2 + 8, ao + arm(b, 1, y2) - arm(R, 1, y));
-      if (y > R.wr[1][1] + 30) x2 = ax <= side ? ax * side2 / side : ax + side2 - side; else x2 = ax <= side ? ax * side2 / side : ax <= ai ? side2 + (ax - side) * (ai2 - side2) / (ai - side) : ax <= ao ? ai2 + (ax - ai) * (ao2 - ai2) / (ao - ai) : ax + ao2 - ao;
-    } else { var o = row(R.rows, y), i = Math.min(row(R.inner, y), o - 5), o2 = row(b.rows, y2), i2 = Math.min(row(b.inner, y2), o2 - 5); x2 = ax >= o ? ax + o2 - o : ax >= i ? i2 + (ax - i) * (o2 - i2) / (o - i) : i ? ax * i2 / i : ax; }
-    return [C + sg * x2 * k, bodyY(b, y2) * k];
-  };
-  return shapes.map(function (s) { /* long edges get points in between, so that they follow the body */
-    var out = []; s[1].forEach(function (p, i, l) { var q = l[(i + 1) % l.length], n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 10)); for (var t = 0; t < n; t++) out.push(move([p[0] + (q[0] - p[0]) * t / n, p[1] + (q[1] - p[1]) * t / n])); }); return [s[0], out];
-  });
-}
 /* The AI makes every mannequin average unless the words name the build too. [up to this BMI, what it is, what must show] */
 var BODY_SAY = {
   soft: [[18, "very thin", "thin arms and legs"], [20, "slim", "narrow waist and slim legs"], [22, "slim to average", "flat stomach"], [24, "average", "average waist"], [26, "slightly stocky", "slightly soft waist"], [29, "stocky", "small belly and full thighs"], [31.5, "heavyset", "belly, a wide waist and full thighs"], [35, "heavy", "clear round belly, a wide waist and thick thighs"], [39, "plus-size", "big round belly, a wide waist and thick legs"], [99, "very heavy plus-size", "very big round belly, a very wide waist and thick arms and legs"]],
@@ -4534,25 +4520,20 @@ var BODY_SAY = {
 };
 function bodyWords(b) { var m = b.bmi * b.lean * b.lean, w = BODY_SAY[b.kind].find(function (x) { return m <= x[0]; }); return [w[1] + (b.sex === "f" ? " female" : " male"), (b.sex === "f" ? "a bust, hips wider than the waist, " : "") + "a " + w[2]]; }
 /* p = the text of onPrompt */
-function bodyPrompt(p, b) {
-  var w = bodyWords(b); return p.replace("egg-shaped head and flat", "egg-shaped head, its " + (b.sex === "f" ? "female " : "") + "body " + w[0].replace(/ (fe)?male$/, "") + " with " + w[1] + ", and flat").replace("the same white plastic mannequin, in a", "the same white plastic mannequin, exactly as wide as in image 1, with " + w[1] + " under the clothes, in a");
-}
-/* after the shapes are painted: lets the light and shade of the body show through them. img = the body picture */
-function bodyShade(x, img, b) { x.save(); x.globalCompositeOperation = "multiply"; bodyDraw(x, img, b); x.restore(); }
-/* the list of bodies, fetched once. Without it everything uses mannequin.png */
+function bodyPrompt(p, b) { var w = bodyWords(b); return p.replace("Edit this photo:", "Its " + (b.sex === "f" ? "female " : "") + "body is " + w[0].replace(/ (fe)?male$/, "") + ", with " + w[1] + ". Edit this photo:"); }
+/* the list of bodies, fetched once. Without it the mannequin keeps its own build */
 var bodies = null, bodyWait = null;
 function bodyReady() {
   if (bodies) return Promise.resolve(); if (bodyWait) return bodyWait;
   bodyWait = fetch("./bodies/bodies.json").then(function (r) { if (!r.ok) throw new Error("bodies"); return r.json(); }).then(function (l) { bodies = l; }).catch(function () {}).then(function () { bodyWait = null; }); return bodyWait;
 }
 function bodyNow() { return bodies ? bodyFor(Object.assign({}, me1(), { sex: bodySex() }, me1().pleg ? { inseam: me1().pleg + 3 } : {}), bodies) : null; }
-function bodyPic(b) { return fetch(b ? "./bodies/" + b.name + ".webp" : "./mannequin.png").then(function (r) { if (!r.ok) throw new Error("photo"); return r.blob(); }).then(readPhoto); }
 /* the small picture of it in Settings */
 function paintBody() {
   return bodyReady().then(function () {
-    paintWide(); var b = bodyNow(), c = $("meBody"), key = b ? b.name + b.legs + b.f.join() : "plain"; if (b && b.miss > 4) $("meMsg").textContent = ME_ODD; else if ($("meMsg").textContent === ME_ODD) $("meMsg").textContent = ME_SAY;
+    paintWide(); var b = bodyNow(), c = $("meBody"), key = b ? b.name + b.legs + b.f.join() : "plain-" + walkSex(b); if (b && b.miss > 4) $("meMsg").textContent = ME_ODD; else if ($("meMsg").textContent === ME_ODD) $("meMsg").textContent = ME_SAY;
     if (c.dataset.b === key) return; c.dataset.b = key;
-    return bodyPic(b).then(function (m) { if (c.dataset.b !== key) return; var x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(1, 0, 0, 1, -85, 0); x.imageSmoothingQuality = "high"; if (b) bodyDraw(x, m, b); else x.drawImage(m, 85, 0, 340, 510); c.hidden = false; }).catch(function () { c.dataset.b = ""; c.hidden = true; });
+    return walkPic(b).then(function (m) { if (c.dataset.b !== key) return; var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; walkDraw(x, m, b, c.width, c.height); c.hidden = false; }).catch(function () { c.dataset.b = ""; c.hidden = true; });
   });
 }
 /* ---------- Will it fit? ----------
@@ -4677,26 +4658,73 @@ function paintWide() {
 }
 [["wideLess", -1], ["wideMore", 1]].forEach(function (z) { $(z[0]).addEventListener("click", function () { meSet("wide", Math.max(-5, Math.min(5, (me1().wide || 0) + z[1])) || null); paintBody(); }); });
 $("wideBack").addEventListener("click", function () { meSet("wide", null); paintBody(); $("wideLess").focus({ preventScroll: true }); });
-function onGuide(l, tuck, shut) {
-  var b = bodyNow(); return bodyPic(b).then(function (m) {
-    var c = newCanvas(510, 510), x = c.getContext("2d"); x.fillStyle = "#E8E8E8"; x.fillRect(0, 0, 510, 510); x.imageSmoothingQuality = "high"; if (b) bodyDraw(x, m, b); else x.drawImage(m, 85, 0, 340, 510);
-    var z = onShapes(l, tuck, shut); if (b) z = bodyShapes(z, b, bodies); z.forEach(function (s) { x.fillStyle = s[0]; x.beginPath(); s[1].forEach(function (p, i) { x[i ? "lineTo" : "moveTo"](p[0], p[1]); }); x.closePath(); x.fill(); }); if (b) bodyShade(x, m, b); return c;
-  });
+/* ---------- The one mannequin ----------
+   Every drawing starts from the same photo, walk/m.webp or walk/f.webp, so that pose, camera, wall and shadow are always the same. The AI only dresses it.
+   half = half its width at chest, waist and hips, leg = the width of one thigh and one calf, all in pixels of that photo. walkDraw gives it your build, row by row, around the middle of the body */
+var WALK = { m: { x: 258, half: [69, 61, 72], leg: [62, 50] }, f: { x: 258, half: [62, 54, 70], leg: [60, 44] } };
+function walkY(y) { return 20 + .94 * y; } /* the numbers here are for a mannequin that fills the picture; in the photo there is some room around it, for boots and hats */
+function walkSex(b) { return b ? b.sex : bodySex() === "f" ? "f" : "m"; }
+function walkPic(b) { return fetch("./walk/" + walkSex(b) + ".webp").then(function (r) { if (!r.ok) throw new Error("photo"); return r.blob(); }).then(readPhoto); }
+function walkF(b) { /* [[y, how much wider], ...] */
+  var w = WALK[b.sex], Y = b.y, r = function (i, k, y) { return Math.max(.7, Math.min(1.6, b.half[k] * wideAt(b, y) / w.half[i])); }, at = function (l, y) { return l[Math.max(0, Math.min(l.length - 1, Math.round((y - 160) / 16)))]; }, leg = function (i, y) { return Math.max(.72, Math.min(1.5, (at(b.rows, y) - at(b.inner, y)) / w.leg[i])); };
+  var c = r(0, "chest", Y.neck + 95), h = r(2, "hip", Y.crotch - 25), up = Math.sqrt(c); return [[0, 1], [128, 1], [165, up], [215, c], [315, r(1, "waist", Y.waist)], [395, h], [480, leg(0, Y.crotch + 65) * .5 + h * .5], [580, 1 + (leg(1, Y.knee + 60) - 1) * .7], [700, 1 + (leg(1, Y.knee + 60) - 1) * .35], [768, 1]];
+}
+function walkDraw(x, img, b, W, H) {
+  if (!b) { x.drawImage(img, 0, 0, W, H); return; }
+  var c = newCanvas(512, 768), z = c.getContext("2d"), F = { f: walkF(b) }, mid = WALK[b.sex].x, R = 155, y, c1 = walkY(Math.max(385, Math.min(445, 755 * b.up * b.y.crotch / b.y.foot))); z.imageSmoothingQuality = "high";
+  for (y = 0; y < 768; y++) { var f = wideAt(F, (y - 20) / .94), a = Math.min(250, R * f), l = mid - R, r = mid + R; z.drawImage(img, 0, y, l, 1, 0, y, mid - a, 1); z.drawImage(img, r, y, 512 - r, 1, mid + a, y, 512 - mid - a, 1); z.drawImage(img, l, y, 2 * R, 1, mid - a, y, 2 * a, 1); }
+  var k = H / 768, n = walkY(128), t = walkY(412), e = walkY(755); x.drawImage(c, 0, 0, 512, n, 0, 0, W, n * k + .5); x.drawImage(c, 0, n, 512, t - n, 0, n * k, W, (c1 - n) * k + .5); x.drawImage(c, 0, t, 512, e - t, 0, c1 * k, W, (e - c1) * k + .5); x.drawImage(c, 0, e, 512, 768 - e, 0, e * k, W, (768 - e) * k); /* head and feet stay where they are, only the crotch moves */
+}
+/* the arms of the photo. Under a jacket they get the colour of its sleeves, or the AI lets the cuffs of a shirt come out */
+var WALKARM = { m: [[182, 160, 162, 172, 150, 240, 134, 300, 127, 414, 164, 416, 172, 330, 190, 235], [326, 160, 348, 172, 364, 240, 380, 300, 394, 408, 357, 411, 344, 310, 326, 235]], f: [[194, 158, 168, 168, 158, 240, 146, 290, 135, 377, 174, 381, 184, 310, 196, 235], [320, 158, 346, 168, 360, 240, 376, 290, 395, 364, 357, 369, 346, 300, 322, 235]] };
+/* and a buttoned blazer its two halves */
+var WALKVEE = [[182, 160, 232, 140, 258, 300, 258, 430, 178, 430, 184, 320, 190, 235], [326, 160, 284, 140, 258, 300, 258, 430, 338, 430, 332, 320, 326, 235]];
+/* and the top of the trousers, when something is tucked into them */
+var WALKHIP = [[189, 338, 256, 344, 327, 338, 334, 425, 182, 425]];
+/* and an open cardigan its two sides, or the AI buttons it up */
+var WALKOPEN = [[182, 160, 224, 145, 226, 405, 178, 405, 184, 320, 190, 235], [326, 160, 292, 145, 290, 405, 338, 405, 332, 320, 326, 235]];
+function onHang(l, shut) { return !!l.outer && itemById(l.outer).kind === "cardigan" && !onShut(l, shut) && noCuffs(l); }
+function walkArms(m, sex, l, tuck, shut) {
+  var o = noCuffs(l) && colsOf(itemById(l.outer))[0], h = onTucked(l, tuck, shut) && colsOf(itemById(l.bottom))[0], c = newCanvas(512, 768), x = c.getContext("2d"), dye = function (col, list) { x.fillStyle = hexOf(col);
+    list.forEach(function (p) { x.beginPath(); for (var i = 0; i < p.length; i += 2) x[i ? "lineTo" : "moveTo"](256 + (p[i] - 256) * .94, walkY(p[i + 1])); x.closePath(); x.save(); x.clip(); x.globalCompositeOperation = "source-over"; x.drawImage(m, 0, 0, 512, 768); x.globalCompositeOperation = "multiply"; x.fill(); x.restore(); }); };
+  if (!o && !h) return m; x.drawImage(m, 0, 0, 512, 768); if (h) dye(h, WALKHIP); if (o) dye(o, WALKARM[sex].concat(onShut(l, shut) && onVee(l) ? WALKVEE : onHang(l, shut) ? WALKOPEN : [])); return c;
+}
+function onGuide(l, tuck, shut) { var b = bodyNow(); return walkPic(b).then(function (m) { m = walkArms(m, walkSex(b), l, tuck, shut); var c = newCanvas(340, 510), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; walkDraw(x, m, b, 340, 510); return c; }); }
+/* The AI now and then lets the cuffs of a shirt or a sweater come out of a jacket. The mannequin stands in the same place in every drawing, so the bare wrist of the photo goes back there.
+   Only what has the colour of the pieces under the jacket is replaced, never the sleeve itself */
+function walkCuffs(c, l) {
+  var o = l.outer && colsOf(itemById(l.outer))[0]; if (!noCuffs(l) || !o || c.width !== 512) return Promise.resolve(c); var b = bodyNow();
+  return walkPic(b).then(function (m) {
+    var e = newCanvas(512, 768), x = e.getContext("2d"), z = newCanvas(512, 768), q = z.getContext("2d"), sex = walkSex(b), F = b ? { f: walkF(b) } : null, up = b ? (walkY(Math.max(385, Math.min(445, 755 * b.up * b.y.crotch / b.y.foot))) - walkY(128)) / (walkY(412) - walkY(128)) : 1;
+    walkDraw(x, m, b, 512, 768); q.drawImage(c, 0, 0);
+    var outer = colsOf(itemById(l.outer)).map(function (y) { return labOf(hexOf(y)); }), under = []; ["top", "over"].forEach(function (s) { if (l[s]) colsOf(itemById(l[s])).slice(0, 2).forEach(function (y) { under.push(labOf(hexOf(y))); }); });
+    WALKARM[sex].forEach(function (p) {
+      var cx = (p[8] + p[10]) / 2, cy = (p[9] + p[11]) / 2 - 8, f = F ? wideAt(F, cy) : 1, X = Math.round(258 + (256 + (cx - 256) * .94 - 258) * f), Y = Math.round(walkY(128) + (walkY(cy) - walkY(128)) * up), W = 56, H = 62, x0 = X - W / 2, y0 = Y - 42, D = q.getImageData(x0, y0, W, H), d = D.data, B = x.getImageData(x0, y0, W, H).data, hit = new Uint8Array(W * H), lab = [0, 0, 0], n = 0, i, k;
+      for (i = 0; i < W * H; i++) {
+        toLab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2], lab); var ch = Math.hypot(lab[1], lab[2]), near = Math.min.apply(null, outer.map(function (y) { return Math.hypot(lab[1] - y[1], lab[2] - y[2]) + Math.abs(lab[0] - y[0]) * .5; }));
+        hit[i] = ch > 5 && near > 12 && under.some(function (u) { var uc = Math.hypot(u[1], u[2]); return uc > 5 && (lab[1] * u[1] + lab[2] * u[2]) / (ch * uc) > .8 && lab[0] > u[0] - 30; }) ? 1 : 0; n += hit[i];
+      }
+      if (n < 25) return; /* a little wider and soft at the edge */
+      var a = new Float32Array(W * H); for (i = 0; i < W * H; i++) { var yy = Math.floor(i / W), xx = i % W, s = 0; for (k = 0; k < 49; k++) { var u = xx + k % 7 - 3, v = yy + Math.floor(k / 7) - 3; if (u >= 0 && v >= 0 && u < W && v < H) s += hit[v * W + u]; } a[i] = Math.min(1, s / 12); }
+      for (i = 0; i < W * H; i++) for (k = 0; k < 3; k++) d[i * 4 + k] = d[i * 4 + k] * (1 - a[i]) + B[i * 4 + k] * a[i]; q.putImageData(D, x0, y0);
+    });
+    return z;
+  }).catch(function () { return c; });
 }
 /* several cut-outs on one grey picture, each in its own box: [x, y, w, h] */
-function onSheet(ids, boxes, neck, arms) { /* neck = the piece of which only the collar is shown */
+function onSheet(ids, boxes, neck, arms, low) { /* neck = the piece of which only the collar is shown, arms = pieces without their sleeves, low = the one that is tucked in, without its hem */
   var c = newCanvas(510, 510), x = c.getContext("2d"); x.fillStyle = "#E8E8E8"; x.fillRect(0, 0, 510, 510); x.imageSmoothingQuality = "high";
   return Promise.all(ids.map(function (id, n) {
     return phLoad(phShown(itemById(id))).then(function (b) { if (!b) throw new Error("photo"); return readPhoto(b); }).then(function (p) {
-      var m = maskBox(p, .01), q = boxes[n], k, it = itemById(id), t; if (!m) return; if (id === arms && m[2] > m[3] * .55) m = [m[0] + m[2] * .17, m[1], m[2] * .66, m[3]]; if (id === neck) m = [m[0] + m[2] * .2, m[1], m[2] * .6, m[3] * .22]; t = it.type === "outer" ? Math.max(1, Math.min(1.8, ({ thigh: 1.25, knee: 1.55, calf: 1.8 }[it.len] || 0) * m[2] / m[3])) : 1; /* a coat photographed too short is stretched to the length you set, or the AI draws it in two parts */
+      var m = maskBox(p, .01), q = boxes[n], k, it = itemById(id), t; if (!m) return; if (arms && arms.indexOf(id) >= 0 && id !== neck && m[2] > m[3] * .55) m = [m[0] + m[2] * .17, m[1], m[2] * .66, m[3]]; if (id === low && id !== neck) m = [m[0], m[1], m[2], m[3] * .8]; if (id === neck) m = [m[0] + m[2] * .2, m[1], m[2] * .6, m[3] * (it.kind === "hoodie" && it.hood !== "no" ? .34 : .3)]; t = it.type === "outer" ? Math.max(1, Math.min(1.8, ({ thigh: 1.25, knee: 1.55, calf: 1.8 }[it.len] || 0) * m[2] / m[3])) : 1; /* a coat photographed too short is stretched to the length you set, or the AI draws it in two parts */
       k = Math.min((q[2] - 12) / m[2], (q[3] - 12) / (m[3] * t)); x.drawImage(p, m[0], m[1], m[2], m[3], q[0] + (q[2] - m[2] * k) / 2, q[1] + (q[3] - m[3] * t * k) / 2, m[2] * k, m[3] * t * k);
     });
   })).then(function () { return c; });
 }
 function onSheets(l, tuck, shut) {
-  var hide = onShut(l, shut), up = ONTOP.filter(function (s) { return l[s] && !(hide && (s === "top" || s === "over" || s === "tie")) && !(s === "top" && onHid(l) && !hasCollar(itemById(l.top))); }), n = up.length, cols = n < 4 ? n : 3, rows = Math.ceil(n / 3), low = ONLOW.filter(function (s) { return l[s]; });
-  return Promise.all([onGuide(l, tuck, shut), onSheet(up.map(function (s) { return l[s]; }), up.map(function (s, i) { return [i % cols * 510 / cols, Math.floor(i / cols) * 510 / rows, 510 / cols, 510 / rows]; }), onHid(l) ? l.top : "", noCuffs(l) && !l.over ? l.top : ""),
-    onSheet(low.map(function (s) { return l[s]; }), [[0, 0, 280, 510], l.belt ? [280, 0, 230, 330] : [280, 0, 230, 510], [280, 330, 230, 180]])]);
+  var hide = onOver(l, shut), k = hide && onPeek(l), up = onUp(l, shut), n = up.length, cols = n < 4 ? n : 3, rows = Math.ceil(n / 3), belt = onBelt(l, tuck, shut), low = ONLOW.filter(function (s) { return l[s] && (s !== "belt" || belt); });
+  return Promise.all([onGuide(l, tuck, shut), onSheet(up.map(function (s) { return l[s]; }), up.map(function (s, i) { return [i % cols * 510 / cols, Math.floor(i / cols) * 510 / rows, 510 / cols, 510 / rows]; }), k ? l[k.s] : onHid(l) ? l.top : "", noCuffs(l) ? [l.top, l.over] : null, onTucked(l, tuck, shut) ? l.top : ""),
+    onSheet(low.map(function (s) { return l[s]; }), [[0, 0, 280, 510], belt ? [280, 0, 230, 330] : [280, 0, 230, 510], [280, 330, 230, 180]])]);
 }
 /* ---------- On me ----------
    Your photo is kept as photo "me-photo" (version me.pic), only on your devices and in your account. me.size = the size of a drawing, me.head = [x, y, height] of the oval on your face, as parts of the picture.
@@ -4704,7 +4732,7 @@ function onSheets(l, tuck, shut) {
 function mePic() { var x = me1(); return x.pic ? { id: "me-photo", pv: x.pic } : null; }
 function onMe() { return !!(mePic() && lsGet("fx-who", "") === "me"); }
 function mePrompt(l, tuck, shut) {
-  return "Image 1 is a photo of a person. Edit this photo and change only the clothes. The person now wears exactly the clothes from the other images: " + onWords(l, tuck, shut) + ". They replace every piece of clothing in image 1 completely, the shoes and any belt too." + (l.belt || oneP(l) ? "" : " No belt.") + " Copy the shape, length, cut, colour, pockets and seams of each garment from its picture, with the print or logo it has there. The clothes hang on this body with natural folds and soft creases, in the same light as the photo. Keep everything else exactly as it is in image 1: the same face, hair and expression, the same body shape and size, the same pose, the same hands and what they hold, the same background, the same framing. Ignore hangers." + onWorn(l) + " No extra clothes.";
+  return "Image 1 is a photo of a person. Edit this photo and change only the clothes. The person now wears exactly the clothes from the other images: " + onWords(l, tuck, shut).replace(/white plastic /g, "") + ". They replace every piece of clothing in image 1 completely, the shoes and any belt too." + (onBelt(l, tuck, shut) || oneP(l) ? "" : " No belt.") + " Copy the shape, length, cut, colour, pockets and seams of each garment from its picture, with the print or logo it has there. The clothes hang on this body with natural folds and soft creases, in the same light as the photo. Keep everything else exactly as it is in image 1: the same face, hair and expression, the same body shape and size, the same pose, the same hands and what they hold, the same background, the same framing. Ignore hangers." + onWorn(l) + " No extra clothes.";
 }
 function meSheet() { return phLoad(mePic()).then(function (b) { if (!b) throw new Error("mephoto"); return readPhoto(b); }); }
 function meFitTo(c, side) { var k = side / Math.max(c.width, c.height), n = newCanvas(c.width * k, c.height * k), x = n.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, n.width, n.height); return n; }
@@ -4767,7 +4795,7 @@ $("pOval").addEventListener("pointerdown", function (e) {
 $("pOval").addEventListener("keydown", function (e) { var d = { ArrowLeft: [-.004, 0], ArrowRight: [.004, 0], ArrowUp: [0, -.004], ArrowDown: [0, .004] }[e.key], h = me1().head; if (d) { e.preventDefault(); headTo(h[0] + d[0], h[1] + d[1], h[2]); } });
 $("oWho").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; lsSet("fx-who", b.dataset.v); on.msg = ""; if (b.dataset.v === "me" && !mePic()) { picOpen(); return; } onShow(); });
 $("oPicSet").addEventListener("click", picOpen);
-function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); if (onMe()) return "on-y-" + me1().pic.toString(36) + "-" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onHigh(l) ? "h" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); return "on-w-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onHigh(l) ? "h" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); }
+function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); if (onMe()) return "on-y-" + me1().pic.toString(36) + "-" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onHigh(l) ? "h" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); return "on-p-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onHigh(l) ? "h" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); }
 /* the drawing on this device, then a newer one from your other device */
 function onLoad(id, show) {
   return phGet(id).then(function (r) {
@@ -4785,26 +4813,27 @@ function onAsk(l, tuck, shut) {
     var f = new FormData(), y = bodyNow(), t = onPrompt(l, tuck, shut); f.append("prompt", me ? mePrompt(l, tuck, shut) : y ? bodyPrompt(t, y) : t); r.slice(1).forEach(function (b, i) { f.append("image" + i, b, "p" + i); }); f.append("width", String(z[0])); f.append("height", String(z[1])); f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
     slow = setTimeout(function () { ctl.abort(); }, 150000); return fetch(TIDY_URL + "/show", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: ctl.signal });
   }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); })
-    .then(readPhoto).then(function (c) { return me ? toBlob(headBack(c, mp, hd, !!l.hat), "image/jpeg", .9) : toBlob(c, "image/webp", .9); }).finally(function () { clearTimeout(slow); });
+    .then(readPhoto).then(function (c) { return me ? c : walkCuffs(c, l); }).then(function (c) { return me ? toBlob(headBack(c, mp, hd, !!l.hat), "image/jpeg", .9) : toBlob(c, "image/webp", .9); }).finally(function () { clearTimeout(slow); });
 }
 function onTuck(l) { var i = itemById(l.top); return ["hoodie", "sweater", "blouse"].indexOf(i.kind) < 0 && i.type === "top"; }
-function onOpen(ids, sock) { if (bodies) onOpen2(ids, sock); else bodyReady().then(function () { onOpen2(ids, sock); }); }
-function onOpen2(ids, sock) {
-  var l = {}; ONTOP.concat(ONLOW).forEach(function (s) { if (ids[s] && (itemById(ids[s]) || {}).pv) l[s] = ids[s]; }); if (!onOk(l)) return; Object.defineProperty(l, "sock", { value: sock || null });
-  on = { open: {}, l: l, tuck: onTuck(l), rec: null, msg: "", skip: Object.keys(ids).some(function (s) { return ACCS.indexOf(s) >= 0; }) }; onShow(); if (!$("odlg").open) $("odlg").showModal(); $("odlg").scrollTop = 0;
+function onOpen(ids, sock, cart) { if (bodies) onOpen2(ids, sock, cart); else bodyReady().then(function () { onOpen2(ids, sock, cart); }); }
+function onOpen2(ids, sock, cart) {
+  ids = layered(ids);  var l = {}; ONTOP.concat(ONLOW).forEach(function (s) { if (ids[s] && (itemById(ids[s]) || {}).pv) l[s] = ids[s]; }); if (!onOk(l)) return; Object.defineProperty(l, "sock", { value: sock || null });
+  on = { cart: cart || "", open: {}, l: l, tuck: onTuck(l), rec: null, msg: "", skip: Object.keys(ids).some(function (s) { return ACCS.indexOf(s) >= 0; }) }; onShow(); if (!$("odlg").open) $("odlg").showModal(); $("odlg").scrollTop = 0;
 }
 function onShow() { var me = on, id = onKey(on.l, on.tuck, on.shut); on.id = id; on.rec = null; paintOn(); onLoad(id, function (r) { if (on === me && on.id === id) { on.rec = r; paintOn(); } }); }
 function paintOn() {
   if (!on) return; var busy = onBusy[on.id], any = Object.keys(onBusy).length, r = on.rec, l = on.l;
   if (r && !busy) { if (on.shown !== r) { if (on.url) URL.revokeObjectURL(on.url); on.url = URL.createObjectURL(r.blob); on.shown = r; } setHTML("oPic", '<img alt="This outfit on ' + (onMe() ? "you" : "a mannequin") + '" src="' + on.url + '">'); }
   else { setHTML("oPic", '<span class="mini">' + miniLook(l, places(l)) + "</span><p>" + (busy ? "Drawing it. This can take a minute." : "Not drawn yet") + "</p>"); showPics("oPic"); }
+  var cx = on.cart && itemById(on.cart); $("cDone").hidden = !cx || cx.v !== "cart" || !r || !!busy; if (!$("cDone").hidden) { $("cdShopT").textContent = linkOf(cx.link) ? "Open the shop" : "Add the link"; lsSet("fx-ctried", 1); }
   $("oPic").classList.toggle("busy", !!busy); $("oMsg").hidden = !on.msg; $("oMsg").textContent = on.msg;
   $("oWho").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "me") === onMe())); }); $("oPicSet").hidden = !onMe(); $("oSees").textContent = onMe() ? "The AI gets the pictures of these clothes and your photo, nothing else." : "The AI only gets the pictures of these clothes.";
   $("oTuck").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === on.tuck)); });
   $("oTuck").hidden = onHid(l); $("oShut").hidden = !l.outer || itemById(l.outer).front === "open"; $("oShut").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === !!on.shut)); });
   $("oGo").textContent = any ? "Drawing…" : r ? "Draw again" : "Draw it"; $("oGo").disabled = !!any; $("oNot").textContent = on.skip ? " A watch, bag or jewellery isn't drawn." : "";
   setHTML("oFix", ["outer", "over", "top", "bottom"].map(function (s) {
-    var i = l[s] && itemById(l[s]); if (!i || (onShut(l, on.shut) && (s === "top" || s === "over"))) return ""; var T = TAGS.filter(function (t) { return t.on && t.on(i) && !(t.k === "len" && s === "top" && on.tuck) && !(s === "top" && (l.over || l.outer) && (t.k === "slv" || t.k === "fit")); }); if (!T.length) return "";
+    var i = l[s] && itemById(l[s]); if (!i) return ""; var under = onOver(l, on.shut) && (s === "top" || s === "over"), T = TAGS.filter(function (t) { return t.on && t.on(i) && !(under && t.k !== "hood") && !(t.k === "len" && s === "top" && on.tuck) && !(s === "top" && (l.over || l.outer) && (t.k === "slv" || t.k === "fit")); }); if (!T.length) return "";
     var set = T.filter(function (t) { return i[t.k]; }).map(function (t) { return names(t.k, [i[t.k]])[0]; });
     return '<details data-i="' + esc(i.id) + '"' + (on.open[i.id] ? " open" : "") + '><summary><img alt="" data-i="' + esc(i.id) + '"><span><b>' + esc(fullName(i)) + "</b><small>" + (set.length ? esc(andList(set)) : "Nothing set, the AI guesses from the photo") + '</small></span></summary><div class="ogrid">' + T.map(function (t) { return "<label><span>" + t.name + '</span><select data-i="' + esc(i.id) + '" data-k="' + t.k + '"><option value="">Not set</option>' + t.v.filter(function (v) { return i[t.k] === v[0] || !noSense(i, t.k, v[0]); }).map(function (v) { return '<option value="' + v[0] + '"' + (i[t.k] === v[0] ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div></details>";
   }).join("")) && showPics("oFix");
