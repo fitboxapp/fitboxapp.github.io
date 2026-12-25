@@ -865,7 +865,7 @@ function phShow(img, it) {
 var phTries = 0, phT = null;
 function phRetry() { clearTimeout(phT); if (phTries < 8) phT = setTimeout(function () { phTries++; if (document.querySelector("#view-" + view + " img[data-ph]:not([src])")) renderAll(); }, 2000 * Math.pow(1.6, phTries)); }
 function phPush(list) {
-  list.reduce(function (a, it) { return a.concat(phAll(it)); }, []).forEach(function (it) {
+  list.reduce(function (a, it) { return a.concat(it.v === "me" ? it.pic ? [{ id: "me-photo", pv: it.pic }] : [] : phAll(it)); }, []).forEach(function (it) {
     phGet(it.id).then(function (r) {
       if (!r || r.up || r.pv !== it.pv || !cloud) return;
       return r.blob.arrayBuffer().then(function (b) {
@@ -963,7 +963,7 @@ function saveFailed(e) { syncFail(e && e.code === "permission-denied" ? "Your ac
 function cloudSet(name, objs) {
   var col = cloud.cols[name];
   noteRestored(name, objs.map(function (o) { return o.id; }));
-  if (name === "items") phPush(objs); if (name === "looks") phPush(objs.filter(function (o) { return o.v === "cart"; }));
+  if (name === "items") phPush(objs); if (name === "looks") phPush(objs.filter(function (o) { return o.v === "cart" || o.v === "me"; }));
   for (var i = 0; i < objs.length; i += 400) {
     var b = fbDb.batch();
     objs.slice(i, i + 400).forEach(function (o) { var d = clean(o); delete d.id; b.set(col.doc(o.id), stamp(d)); });
@@ -1030,7 +1030,7 @@ function listenCol(name, before, uploadAll, pend) {
       var dels = (pend.dels[name] || []).filter(function (id) { return have[id]; });
       if (up.length || upd.length) cloudSet(name, up.concat(upd));
       if (dels.length) cloudDel(name, dels);
-      if (name === "looks" && !uploadAll) phPush(cart());
+      if (name === "looks" && !uploadAll) phPush(cart().concat(me1()));
       if (name === "items" && !uploadAll) phPush(items); /* photos that didn't get away last time */
       if (up.length && uploadAll) toast("Added " + count(up.length, COL[name].one) + " from this device to your account.");
     }
@@ -4116,7 +4116,7 @@ function barColour() { document.querySelector('meta[name="theme-color"]').setAtt
 function toDataUrl(b) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(b); }); }
 $("bkDown").addEventListener("click", function () {
   var btn = $("bkDown"), photos = {}, miss = 0; btn.disabled = true; $("bkMsg").textContent = "Collecting your photos…";
-  items.concat(cart()).reduce(function (a, i) { return a.concat(phAll(i)); }, []).reduce(function (p, it) {
+  items.concat(cart()).reduce(function (a, i) { return a.concat(phAll(i)); }, []).concat(mePic() || []).reduce(function (p, it) {
     return p.then(function () { return phLoad(it); }).then(function (b) { if (!b) { miss++; return; } return toDataUrl(b).then(function (d) { photos[it.id] = { pv: it.pv, data: d }; }); });
   }, Promise.resolve()).then(function () {
     var blob = new Blob([JSON.stringify({ app: "fitbox", v: 2, at: new Date().toISOString(), items: items, wears: wears, looks: looks, photos: photos })], { type: "application/json" });
@@ -4132,8 +4132,8 @@ $("bkFile").addEventListener("change", function () {
     if (!j || j.app !== "fitbox" || !Array.isArray(j.items) || !Array.isArray(j.wears)) { $("bkMsg").textContent = "That isn't a Fitbox backup."; return; }
     var okId = function (x) { return x && typeof x.id === "string" && /^[A-Za-z0-9-]+$/.test(x.id); };
     var it = j.items.filter(okId), we = j.wears.filter(okId), lo = (Array.isArray(j.looks) ? j.looks : []).filter(okId), ph = j.photos || {};
-    return Promise.all(it.concat(lo.filter(function (x) { return x.v === "cart"; })).reduce(function (a, i) { return a.concat(phAll(i)); }, []).map(function (x) {
-      var p = Object.prototype.hasOwnProperty.call(ph, x.id) ? ph[x.id] : null; if (!p || p.pv !== x.pv || !/^data:image\/(webp|png);base64,/.test(p.data)) return;
+    return Promise.all(it.concat(lo.filter(function (x) { return x.v === "cart"; })).reduce(function (a, i) { return a.concat(phAll(i)); }, []).concat(lo.filter(function (x) { return x.id === "me" && x.pic; }).map(function (x) { return { id: "me-photo", pv: x.pic }; })).map(function (x) {
+      var p = Object.prototype.hasOwnProperty.call(ph, x.id) ? ph[x.id] : null; if (!p || p.pv !== x.pv || !/^data:image\/(webp|png|jpeg);base64,/.test(p.data)) return;
       return fetch(p.data).then(function (r) { return r.blob(); }).then(function (b) { return phSet({ id: x.id, pv: x.pv, blob: b, up: false }); });
     })).then(function () {
       putMany("items", it.map(clean)); putMany("wears", we.map(clean)); putMany("looks", lo.map(clean));
@@ -4171,7 +4171,10 @@ function tastePair(a, b, T) { var A = tone(a).all[0], B = tone(b).all[0]; return
 
 /* kind, usual material, occasions, colours worth buying it in */
 /* About you: one private document in your account, looks {id "me", v "me", shop m/f/mf, sex m/f, h, kg, chest, waist, hips, tw, head, foot, pleg, th, cw, toplen, sh, sl, collar, belt (inseam, thigh, shoulder, arm, neck: before v102, measured on the body), feels {hot, warm, cold}, wide -5 to 5} */
-function me1() { return looks.find(function (x) { return x.id === "me"; }) || { id: "me", v: "me" }; }
+function me1() {
+  var x = looks.find(function (x) { return x.id === "me"; }) || { id: "me", v: "me" }; if (!Array.isArray(x.head) && !(x.pic && !x.oval)) return x;
+  x = clean(x); if (Array.isArray(x.head)) { x.oval = x.oval || x.head; delete x.head; } if (x.pic && !x.oval) x.oval = [.5, .1, .15]; return x; /* before v117 the oval was saved over the head measurement, or the other way round */
+}
 function meSet(k, v) { var x = clean(me1()); if (v == null || v === "") delete x[k]; else x[k] = v; put("looks", x); }
 /* the limits of hot, warm and cold. One can't pass the other: it pushes it along */
 function paintFeels() {
@@ -4873,7 +4876,7 @@ function halfTop(p, m) {
   var d = p.getContext("2d").getImageData(m[0], m[1], m[2], m[3]).data, r = 0, n, i; for (; r < m[3] * .4; r++) { for (n = i = 0; i < m[2]; i += 2) if (d[(r * m[2] + i) * 4 + 3] > 128) n += 2; if (n > m[2] * .3) break; } return [m[0], m[1] + r, m[2], m[3] - r];
 }
 /* ---------- On me ----------
-   Your photo is kept as photo "me-photo" (version me.pic), only on your devices and in your account. me.size = the size of a drawing, me.head = [x, y, height] of the oval on your face, as parts of the picture.
+   Your photo is kept as photo "me-photo" (version me.pic), only on your devices and in your account. me.size = the size of a drawing, me.oval = [x, y, height] of the oval on your face, as parts of the picture.
    The AI changes only the clothes, but it redraws a face a little, so the real one is put back afterwards. */
 function mePic() { var x = me1(); return x.pic ? { id: "me-photo", pv: x.pic } : null; }
 function onMe() { return !!(mePic() && lsGet("fx-who", "") === "me"); }
@@ -4882,7 +4885,7 @@ function mePrompt(l, tuck, shut) {
 }
 function meSheet() { return phLoad(mePic()).then(function (b) { if (!b) throw new Error("mephoto"); return readPhoto(b); }); }
 function meFitTo(c, side) { var k = side / Math.max(c.width, c.height), n = newCanvas(c.width * k, c.height * k), x = n.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, n.width, n.height); return n; }
-/* c = the drawing, pic = your photo, hd = me.head, hat = the outfit has one, so only the face below it comes back */
+/* c = the drawing, pic = your photo, hd = me.oval, hat = the outfit has one, so only the face below it comes back */
 function headBack(c, pic, hd, hat) {
   var W = c.width, H = c.height, w = 240, q = w / W, h = Math.round(H * q);
   var grey = function (s) { var n = newCanvas(w, h), x = n.getContext("2d"), d, g = new Float32Array(w * h); x.imageSmoothingQuality = "high"; x.drawImage(s, 0, 0, w, h); d = x.getImageData(0, 0, w, h).data; for (var i = 0; i < g.length; i++) g[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; return g; };
@@ -4912,7 +4915,7 @@ function picSave(file) {
   $("pMsg").textContent = "Saving it…";
   return readPhoto(file).then(function (c) {
     var z = picSize(c.width, c.height), r = z[0] / z[1], w = Math.min(c.width, c.height * r), h = w / r, k = Math.min(1.5, w / z[0]), n = newCanvas(z[0] * k, z[1] * k), x = n.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, (c.width - w) / 2, (c.height - h) / 2, w, h, 0, 0, n.width, n.height);
-    return toBlob(n, "image/jpeg", .92).then(function (b) { return onSave("me-photo", b); }).then(function (r) { meDrop(); var m = clean(me1()); m.pic = r.pv; m.size = z; m.head = [.5, .1, .15]; put("looks", m); lsSet("fx-who", "me"); $("pMsg").textContent = ""; paintPic(); });
+    return toBlob(n, "image/jpeg", .92).then(function (b) { return onSave("me-photo", b); }).then(function (r) { meDrop(); var m = clean(me1()); m.pic = r.pv; m.size = z; m.oval = [.5, .1, .15]; put("looks", m); lsSet("fx-who", "me"); $("pMsg").textContent = ""; paintPic(); });
   }).catch(function () { $("pMsg").textContent = "This photo couldn't be read. Try another one."; });
 }
 /* the drawings on an older photo go with it */
@@ -4923,22 +4926,22 @@ function meDrop() {
 var pUrl = null;
 function paintPic() {
   var x = me1(), p = mePic(); $("pBox").hidden = $("pSet").hidden = $("pHow").hidden = $("pDone").parentNode.hidden = !p; $("pNone").hidden = !!p; $("pPick").textContent = p ? "Another photo" : "Choose a photo"; $("pDel").hidden = !p; if (!p) return;
-  var place = function () { var h = me1().head, z = me1().size, o = $("pOval"); if (!h) return; o.style.left = h[0] * 100 + "%"; o.style.top = h[1] * 100 + "%"; o.style.height = h[2] * 100 + "%"; o.style.width = h[2] * .8 * z[1] / z[0] * 100 + "%"; }; $("pBox").style.aspectRatio = x.size[0] + " / " + x.size[1]; place();
+  var place = function () { var h = me1().oval, z = me1().size, o = $("pOval"); if (!h) return; o.style.left = h[0] * 100 + "%"; o.style.top = h[1] * 100 + "%"; o.style.height = h[2] * 100 + "%"; o.style.width = h[2] * .8 * z[1] / z[0] * 100 + "%"; }; $("pBox").style.aspectRatio = x.size[0] + " / " + x.size[1]; place();
   if ($("pImg").dataset.v !== String(p.pv)) phLoad(p).then(function (b) { if (!b) { $("pMsg").textContent = "Your photo isn't on this device yet. Connect to the internet and try again."; return; } if (pUrl) URL.revokeObjectURL(pUrl); $("pImg").src = pUrl = URL.createObjectURL(b); $("pImg").dataset.v = p.pv; });
 }
 function picOpen() { $("pMsg").textContent = ""; paintPic(); if (!$("pdlg").open) $("pdlg").showModal(); $("pdlg").scrollTop = 0; }
-function headTo(x, y, h) { h = Math.max(.05, Math.min(.4, h)); meSet("head", [Math.max(0, Math.min(1, x)), Math.max(0, Math.min(1, y)), h].map(function (v) { return Math.round(v * 1000) / 1000; })); paintPic(); }
+function headTo(x, y, h) { h = Math.max(.05, Math.min(.4, h)); meSet("oval", [Math.max(0, Math.min(1, x)), Math.max(0, Math.min(1, y)), h].map(function (v) { return Math.round(v * 1000) / 1000; })); paintPic(); }
 $("setPic").addEventListener("click", picOpen); $("pX").addEventListener("click", function () { $("pdlg").close(); }); $("pDone").addEventListener("click", function () { $("pdlg").close(); });
 $("pdlg").addEventListener("close", function () { paintSets(); if (on) onShow(); });
 $("pFile").addEventListener("change", function () { var f = this.files[0]; this.value = ""; if (f) picSave(f); });
-$("pDel").addEventListener("click", function () { meDrop(); phDrop(["me-photo"]); if (cloud) cloud.photos.doc("me-photo").delete().catch(function () {}); var m = clean(me1()); delete m.pic; delete m.size; delete m.head; put("looks", m); $("pImg").removeAttribute("src"); $("pImg").dataset.v = ""; paintPic(); $("pMsg").textContent = "Your photo and the drawings made with it are gone."; });
-$("pLess").addEventListener("click", function () { var h = me1().head; headTo(h[0], h[1], h[2] / 1.08); }); $("pMore").addEventListener("click", function () { var h = me1().head; headTo(h[0], h[1], h[2] * 1.08); });
+$("pDel").addEventListener("click", function () { meDrop(); phDrop(["me-photo"]); if (cloud) cloud.photos.doc("me-photo").delete().catch(function () {}); var m = clean(me1()); delete m.pic; delete m.size; delete m.oval; put("looks", m); $("pImg").removeAttribute("src"); $("pImg").dataset.v = ""; paintPic(); $("pMsg").textContent = "Your photo and the drawings made with it are gone."; });
+$("pLess").addEventListener("click", function () { var h = me1().oval; headTo(h[0], h[1], h[2] / 1.08); }); $("pMore").addEventListener("click", function () { var h = me1().oval; headTo(h[0], h[1], h[2] * 1.08); });
 $("pOval").addEventListener("pointerdown", function (e) {
-  var o = this, b = $("pBox").getBoundingClientRect(), h = me1().head, x = e.clientX, y = e.clientY, at = h; o.setPointerCapture(e.pointerId); e.preventDefault(); o.focus({ preventScroll: true });
+  var o = this, b = $("pBox").getBoundingClientRect(), h = me1().oval, x = e.clientX, y = e.clientY, at = h; o.setPointerCapture(e.pointerId); e.preventDefault(); o.focus({ preventScroll: true });
   var mv = function (e) { at = [Math.max(0, Math.min(1, h[0] + (e.clientX - x) / b.width)), Math.max(0, Math.min(1, h[1] + (e.clientY - y) / b.height)), h[2]]; o.style.left = at[0] * 100 + "%"; o.style.top = at[1] * 100 + "%"; }, up = function () { o.removeEventListener("pointermove", mv); o.removeEventListener("pointerup", up); o.removeEventListener("pointercancel", up); if (at !== h) headTo(at[0], at[1], at[2]); };
   o.addEventListener("pointermove", mv); o.addEventListener("pointerup", up); o.addEventListener("pointercancel", up);
 });
-$("pOval").addEventListener("keydown", function (e) { var d = { ArrowLeft: [-.004, 0], ArrowRight: [.004, 0], ArrowUp: [0, -.004], ArrowDown: [0, .004] }[e.key], h = me1().head; if (d) { e.preventDefault(); headTo(h[0] + d[0], h[1] + d[1], h[2]); } });
+$("pOval").addEventListener("keydown", function (e) { var d = { ArrowLeft: [-.004, 0], ArrowRight: [.004, 0], ArrowUp: [0, -.004], ArrowDown: [0, .004] }[e.key], h = me1().oval; if (d) { e.preventDefault(); headTo(h[0] + d[0], h[1] + d[1], h[2]); } });
 $("oWho").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; lsSet("fx-who", b.dataset.v); on.msg = ""; if (b.dataset.v === "me" && !mePic()) { picOpen(); return; } onShow(); });
 $("oPicSet").addEventListener("click", picOpen);
 function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); if (onMe()) return "on-y-" + me1().pic.toString(36) + "-" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onHigh(l) ? "h" : "") + (onHalf(l) && !onOver(l, shut) ? "d" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); return "on-p-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onHigh(l) ? "h" : "") + (onHalf(l) && !onOver(l, shut) ? "d" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); }
@@ -4954,7 +4957,7 @@ function onSave(id, blob) {
   return phSet(r).catch(function () {}).then(function () { if (cloud) blob.arrayBuffer().then(function (b) { return cloud.photos.doc(id).set({ pv: r.pv, type: blob.type, img: firebase.firestore.Blob.fromUint8Array(new Uint8Array(b)) }); }).catch(saveFailed); return r; });
 }
 function onAsk(l, tuck, shut) {
-  var user = fbAuth && fbAuth.currentUser, ctl = new AbortController(), slow, me = onMe(), mp = null, z = me ? me1().size : [512, 768], hd = me1().head; if (!user) return Promise.reject(new Error("signin"));
+  var user = fbAuth && fbAuth.currentUser, ctl = new AbortController(), slow, me = onMe(), mp = null, z = me ? me1().size : [512, 768], hd = me1().oval; if (!user) return Promise.reject(new Error("signin"));
   return onSheets(l, tuck, shut).then(function (c) { return !me ? c : meSheet().then(function (p) { mp = p; c[0] = meFitTo(p, 510); return c; }); }).then(function (c) { return Promise.all([user.getIdToken()].concat(c.map(function (x, i) { return toBlob(x, i ? "image/jpeg" : "image/png", .95); }))); }).then(function (r) {
     var f = new FormData(), y = bodyNow(), t = onPrompt(l, tuck, shut); f.append("prompt", me ? mePrompt(l, tuck, shut) : y ? bodyPrompt(t, y) : t); r.slice(1).forEach(function (b, i) { f.append("image" + i, b, "p" + i); }); f.append("width", String(z[0])); f.append("height", String(z[1])); f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
     slow = setTimeout(function () { ctl.abort(); }, 150000); return fetch(TIDY_URL + "/show", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: ctl.signal });
