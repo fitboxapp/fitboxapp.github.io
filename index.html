@@ -259,7 +259,7 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
 .sec > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); }
 .sec[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .sec .in { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
-.kv { display: flex; justify-content: space-between; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.kv[hidden] { display: none; } .kv { display: flex; justify-content: space-between; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
 .kv span:last-child { color: var(--muted); text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .cartfld.cartfld { grid-template-columns: minmax(0, 1fr); } .cpay { display: grid; grid-template-columns: 150px 1fr; gap: 8px; } .cpay .seg { min-width: 0; } .cpay .seg button { font-size: 17px; min-width: 0; padding: 0; } .cpay .txt { width: 100%; min-width: 0; }
 .seg { display: flex; padding: 3px; gap: 3px; border-radius: var(--r); background: var(--bg); border: 1px solid var(--line); }
@@ -524,7 +524,7 @@ main { overflow-x: clip; }
     <div id="sockBox" class="sockbox" hidden><b class="wh">Socks</b><p id="sockTxt"></p><div id="sockRow" role="group" aria-label="Sock colour"></div><div class="mks"><button id="sockMore" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7v9l-1 5-6 4H6l-1-3 4-4z"/></svg><span id="sockMoreT">Other colour</span></button></div><div id="sockAll" class="bcols" role="group" aria-label="All sock colours" hidden></div></div>
     <div class="whybox"><b class="wh" id="lkNot" hidden>Not finished yet</b><details id="lkWhyD" class="whyd"><summary class="wh" id="lkWhy">Why this works</summary><div id="lkNote" class="lknote"></div></details><div id="lkCrit" class="mcrit lkcrit" hidden></div></div>
     <button id="lkTodo" class="link todo" type="button" hidden></button><button id="lkKind" class="link todo" type="button" hidden></button>
-    <p class="msg cred">Tap a piece to swap it, edit it, or keep it when you shuffle. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
+    <p class="msg cred">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
     <button id="lkMine" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make an outfit</button>
   </div>
 </section>
@@ -554,14 +554,12 @@ main { overflow-x: clip; }
 
 <section id="view-discover" hidden>
   <div id="dTabs" class="toptabs tline" role="group" aria-label="Discover"></div>
-  <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>Check it, or try it on, before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+  <button id="dCheck" class="dcheck" type="button"><span><b>Seen something you like?</b><small>See if it goes with your clothes before you buy it.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
   <div id="dOff" class="empty"><h2>Add clothes first</h2><p>With at least one top, one bottom and one pair of shoes, Fitbox can work out what would go with them.</p></div>
   <div id="dOn" hidden><div class="whrow"><b class="wh">Goes with your clothes</b><button id="dNew" class="lmk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>New ideas</button></div><div id="dOcc" class="chips occ4" role="group" aria-label="For"></div><div id="dGrid" class="bgrid"></div><p id="dNone" class="msg" hidden>Nothing to suggest here right now.</p><div id="dExBox" hidden><b class="wh">Finishing touches</b><div id="dEx" class="bgrid"></div></div></div>
   <div id="dList" hidden><div id="dNoCart"><h2>Try clothes on before you buy them</h2><div class="chow"><img src="./walk/how-1.webp" alt="A cream sweater from a shop" width="600" height="480"><img src="./walk/how-2.webp" alt="The same sweater on the mannequin, with jeans and sneakers" width="600" height="480"></div><ol class="csteps"><li><b>Get its picture</b><span>Save or copy it in the online shop.</span></li><li><b>Put it in Finds</b><span>Fitbox cuts it out for you.</span><button id="cnFit" class="link" type="button">Will it fit?</button></li><li><b>Try it on</b><span>With your own clothes, on the mannequin or on you.</span></li></ol></div><div id="dCart" class="bgrid"></div><p id="cHint" class="msg" hidden>Tap it to try it on with your own clothes.</p>
-    <button id="dFit" class="dcheck" type="button"><span><b>Will it fit?</b><small>Your size, and a shop's numbers checked against you.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
     <b id="dWantH" class="wh">Ideas you saved</b><p id="dWantP" class="msg">Tap one for the shops that have it.</p><div id="dWant" class="bgrid"></div>
     <button id="cAdd" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a piece</button></div>
-  <p id="dCred" class="msg cred" style="margin-top:18px">Based on what you own, the styling rules behind Shuffle, and what you wear, save and turn down. For ideas for one outfit, tap "Improve it" under it.</p>
 </section>
 
 <section id="view-log" hidden>
@@ -609,13 +607,13 @@ main { overflow-x: clip; }
     <p class="msg">For this device. Auto follows its own setting.</p>
   </div></details>
   <details class="sec" id="set-acct" name="set"><summary><b>Account</b><span id="set-acct-v"></span></summary><div class="in">
-    <div class="kv"><span>Google account</span><span id="acct">Not signed in</span></div>
+    <div id="acctRow" class="kv"><span>Google account</span><span id="acct">Not signed in</span></div>
     <div class="kv"><span>Sync</span><span id="syncState"></span></div>
     <div class="row"><button id="signInBtn" class="btn pri" type="button" hidden>Sign in with Google</button><button id="signOutBtn" class="btn" type="button" hidden>Sign out</button></div>
     <p id="syncMsg" class="msg" role="status"></p>
   </div></details>
   <details class="sec" id="set-data" name="set"><summary><b>Backup</b><span id="set-data-v"></span></summary><div class="in">
-    <div class="kv"><span>Saved</span><span id="dataState"></span></div>
+    <div class="kv"><span>Worn days</span><span id="dataState"></span></div>
     <div class="row"><button id="bkDown" class="btn" type="button">Download backup</button><input id="bkFile" type="file" accept=".json,application/json" class="sr"><label class="btn" for="bkFile">Restore a backup</label></div>
     <p id="bkMsg" class="msg" role="status"></p>
   </div></details>
@@ -1068,6 +1066,7 @@ function paintSync() {
   $("syncDot").dataset.s = s; $("syncDot").title = "Settings. Sync: " + t; $("syncDot").setAttribute("aria-label", "Settings. Sync: " + t);
   $("syncState").textContent = t;
   $("acct").textContent = cloud ? cloud.email || cloud.name || "Signed in" : authKnown || !lsRaw("fx-owner") ? "Not signed in" : "Connecting…";
+  $("acctRow").hidden = !cloud; /* the closed line already says it */
   $("signInBtn").hidden = !!cloud || !authKnown; $("signOutBtn").hidden = !cloud;
   $("banner").hidden = !!cloud || !authKnown || bannerLater || view === "settings"; paintSets();
 }
@@ -1152,7 +1151,7 @@ function renderAll() {
   $("kicker").textContent = view === "outfit" ? new Date(bday + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) :
     view === "wardrobe" ? count(items.length, "item") : "";
   if (view === "wardrobe") renderWardrobe(); barColour();
-  if (view === "settings") { paintPairs(); paintMe(); } if (view === "settings") $("dataState").textContent = count(items.length, "item") + " · " + count(wears.length, "worn day"); paintSets();
+  if (view === "settings") { paintPairs(); paintMe(); } if (view === "settings") $("dataState").textContent = wears.length; paintSets();
 }
 
 /* ---------- Wardrobe ---------- */
@@ -4419,16 +4418,16 @@ function renderDiscover() {
   setHTML("dOcc", [["", "Anything"]].concat(tagVals("occ")).map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === dOcc) + ">" + v[1] + "</button>"; }).join(""));
   if (ready) { dRank = buyRank(dOcc); setHTML("dGrid", dRank.map(function (r) { return buyTile(r.x, buyLine(r.f), r.new ? "You don't own one" : ""); }).join("")); $("dNone").hidden = dRank.length > 0; var ex = buyExtras(dOcc); $("dExBox").hidden = !ex.length; setHTML("dEx", ex.map(function (r) { return buyTile(r.x, EXTRAWHY[r.s]); }).join("")); }
   var shop = dTab === "shop"; setHTML("dTabs", [["", "Ideas", ""], ["shop", "Finds"]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === dTab) + ">" + x[1] + "</button>"; }).join(""));
-  var C = cart(); $("dCheck").hidden = shop; $("dNoCart").hidden = C.length > 0; $("cHint").hidden = !C.length || !!lsGet("fx-ctried", 0); $("dFit").hidden = !C.length; $("dWantH").hidden = !w.length;
+  var C = cart(); $("dCheck").hidden = shop; $("dNoCart").hidden = C.length > 0; $("cHint").hidden = !C.length || !!lsGet("fx-ctried", 0); $("dWantH").hidden = !w.length;
   if (setHTML("dCart", C.map(function (x) { return '<button type="button" class="btile ctile" data-t="' + x.type + '" data-c="' + esc(x.id) + '"><img alt="" data-i="' + esc(x.id) + '"><b>' + esc(fullName(x)) + "</b><small>" + esc([x.price, shopOf(x)].filter(Boolean).join(", ")) + "</small></button>"; }).join(""))) showPics("dCart");
-  $("dList").hidden = !shop; $("dCred").hidden = shop; if (shop) $("dOff").hidden = $("dOn").hidden = true;
+  $("dList").hidden = !shop; if (shop) $("dOff").hidden = $("dOn").hidden = true;
   setHTML("dWant", w.map(function (z) { var x = buyItem(z.kind, z.n); return '<button type="button" class="btile" data-t="' + x.type + '" data-k="' + x.kind + '" data-n="' + esc(z.n) + '">' + buyArt(x) + "<b>" + esc(buyName(x)) + "</b></button>"; }).join("")); $("dWantP").hidden = !w.length;
 }
 $("dOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (b) { dOcc = b.dataset.o; renderAll(); } });
 $("dTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === dTab) return; dTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
 $("cAdd").addEventListener("click", function () { openItem(null, null, null, true); }); $("cX").addEventListener("click", function () { $("cdlg").close(); });
 $("dCart").addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (b) cartOpen(b.dataset.c); });
-$("cnFit").addEventListener("click", function () { $("dFit").click(); });
+$("cnFit").addEventListener("click", function () { fitOpen(); });
 $("cdOther").addEventListener("click", function () { $("odlg").close(); });
 $("cdShop").addEventListener("click", function () { var x = itemById(on.cart), u = x && linkOf(x.link); if (u) window.open(u, "_blank", "noopener"); else if (x) openItem(x); });
 $("cdOff").addEventListener("click", function () { var id = on.cart; $("odlg").close(); $("mdlg").close(); cartDrop(id); });
@@ -4457,12 +4456,12 @@ function buyLooks(x) {
   return tryOn(x, function () { var keep = {}, now = null; keep[slotOf(x)] = x.id; for (var i = 0; i < 3; i++) { var g = makeLook(c, keep, seen, now); if (!g || g.seen || !needOf(g.ids).every(function (s) { return g.ids[s]; })) break; out.push(g.ids); seen[lookKey(g.ids)] = 1; now = g.ids; } return out; });
 }
 function paintBuy() {
-  var x = buyItem(bs.kind, bs.n), T = tasteOf(), f = buyFit(x, T, ""), dup = buyDup(x), L = buyLooks(x), sh = f ? f.share : 0, had = wanted().find(function (z) { return z.kind === x.kind && z.n === x.cols[0].n; });
+  var x = buyItem(bs.kind, bs.n), T = tasteOf(), f = buyFit(x, T, ""), dup = buyDup(x), L = buyLooks(x), had = wanted().find(function (z) { return z.kind === x.kind && z.n === x.cols[0].n; });
   $("bTitle").textContent = bs.check ? "Check before you buy" : bs.on ? "For this outfit" : bs.find ? "Saved idea" : "Suggestion"; $("bPick").hidden = !bs.check;
   setHTML("bKind", TYPES.filter(function (t) { return !forHer(t[0]); }).map(function (t) { return '<optgroup label="' + t[1] + '">' + KINDS.filter(function (k) { return k[1] === t[0] && k[0].indexOf("other") && !forHer(k[0]); }).map(function (k) { return '<option value="' + k[0] + '">' + k[2] + "</option>"; }).join("") + "</optgroup>"; }).join("")); $("bKind").value = bs.kind;
   $("bHero").dataset.t = x.type; setHTML("bHero", buyArt(x) + "<b>" + esc(buyName(x)) + "</b>");
-  $("bSay").textContent = dup ? "You already own something close" : !f ? "Nothing to compare it with yet" : sh >= .65 ? "It goes with most of your clothes" : sh >= .35 ? "It goes with some of your clothes" : "Hard to wear with what you own";
-  $("bLine").textContent = [f ? buyLine(f) + "." : "", buyWhy(x, f, T, L[0])].join(" ").trim();
+  $("bSay").textContent = dup ? "You already own something close" : !f ? "Nothing to compare it with yet" : buyLine(f);
+  $("bLine").textContent = [dup && f ? buyLine(f) + "." : "", buyWhy(x, f, T, L[0])].join(" ").trim();
   $("bDup").hidden = !dup; if (dup) { setHTML("bDup", '<img alt="" data-i="' + esc(dup.id) + '"><span>Your ' + esc(calls(dup)) + "</span>"); showPics("bDup"); }
   setHTML("bCols", (bs.check ? PAL.filter(function (p) { return !p.alias; }).map(function (p) { return p.n; }) : buyCols((BUY.find(function (b) { return b[0] === bs.kind; }) || [0, 0, 0, bs.n])[3])).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + '" title="' + n + '"' + pressed(n === bs.n) + '><i style="background:' + sockCol(n).c + '"></i></button>'; }).join(""));
   $("bWith").hidden = !L.length; tryOn(x, function () { setHTML("bLooks", L.map(function (l) { return '<div data-t="' + x.type + '">' + buyLook(l, x) + "</div>"; }).join("")); }); $("bLooks").classList.toggle("one", L.length === 1); showPics("bLooks");
@@ -4805,7 +4804,7 @@ function paintFitOut() {
   $("fOut").innerHTML = r ? "<h3>" + r.t + "</h3><ul>" + r.l.map(function (x) { return li(x.m, x.w, x.d); }).join("") + r.no.map(function (m) { return li(m, "not checked", "your own measurement is missing, it's asked above"); }).join("") + r.open.map(function (m) { return li(m, "not checked", "the shop's number is still missing"); }).join("") + "</ul>" : "";
 }
 function fitOpen(k) { if (k) fk1 = k; paintFit(); if (!$("fdlg").open) $("fdlg").showModal(); $("fdlg").scrollTop = 0; }
-$("dFit").addEventListener("click", function () { fitOpen(); }); $("bFit").addEventListener("click", function () { fitOpen(fitKindOf(buyItem(bs.kind, bs.n))); }); $("fX").addEventListener("click", function () { $("fdlg").close(); });
+$("bFit").addEventListener("click", function () { fitOpen(fitKindOf(buyItem(bs.kind, bs.n))); }); $("fX").addEventListener("click", function () { $("fdlg").close(); });
 $("fdlg").addEventListener("close", function () { paintMe(); paintSets(); if ($("bdlg").open) paintBuy(); if ($("cdlg").open) paintCart(); });
 $("fKinds").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) { fk1 = b.dataset.k; paintFit(); } });
 $("fSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { fHow = b.dataset.v; paintFit(); } });
