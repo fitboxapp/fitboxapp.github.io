@@ -3728,12 +3728,12 @@ function mineSug(l, c) {
 }
 var MSLOTS = ["top", "bottom", "shoes", "outer", "over", "belt", "watch", "bag", "hat", "scarf", "tie", "eyes", "wrist", "neck", "ring", "ears", "hair", "extra", "base"];
 function mineCtx() { return Object.assign({}, mk.c, { occ: mk.occ }); }
-function mineOpen() { var c = ctx(); mk = { sock: lsGet("fx-minesock", ""), ids: live(lsGet("fx-mine", {})), c: c, occ: c.occ, slot: "", crit: false }; mk.slot = needOf(mk.ids).find(function (s) { return !mk.ids[s]; }) || "top"; paintMine(); if (!$("mdlg").open) $("mdlg").showModal(); $("mdlg").scrollTop = 0; }
+function mineOpen() { var c = ctx(); mk = { sock: lsGet("fx-minesock", ""), ids: live(lsGet("fx-mine", {})), c: c, occ: c.occ, slot: "", crit: false }; mk.slot = needOf(mk.ids).find(function (s) { return !mk.ids[s]; }) || "top"; paintMine(); if (!$("mdlg").open) (backOr("mX"), $("mdlg").showModal()); $("mdlg").scrollTop = 0; }
 /* the same page for a piece from the cart: with your clothes around it, to look at and not to wear. mk.cart = the piece it is about */
 function mineCart(x) {
   bs = null; var y = Object.assign({}, x, { occ: x.occ || [] }), c = buyCtx(y), keep = {}, g; keep[slotOf(x)] = x.id; g = tryOn(x, function () { return makeLook(c, keep, {}, null); });
   mk = { cart: x.id, sock: "", ids: g && g.ids[slotOf(x)] === x.id ? Object.assign({}, g.ids) : keep, c: c, occ: c.occ, slot: ["bottom", "top", "shoes"].find(function (s) { return s !== slotOf(x) && !(s === "bottom" && x.type === "dress"); }), crit: false };
-  paintMine(); if (!$("mdlg").open) $("mdlg").showModal(); $("mdlg").scrollTop = 0;
+  paintMine(); if (!$("mdlg").open) (backOr("mX"), $("mdlg").showModal()); $("mdlg").scrollTop = 0;
 }
 /* two tops that only work the other way round, like a shirt over a sweater, change places */
 function layered(ids) {
@@ -5000,10 +5000,12 @@ function onAsk(l, tuck, shut) {
     .then(readPhoto).then(function (c) { return me ? c : walkCuffs(c, l).then(function (c) { try { return onOver(l, shut) ? c : walkTails(c, l); } catch (e) { return c; } }); }).then(function (c) { return me ? toBlob(headBack(c, mp, hd, !!l.hat), "image/jpeg", .9) : toBlob(c, "image/webp", .9); }).finally(function () { clearTimeout(slow); });
 }
 function onTuck(l) { var i = itemById(l.top); return ["hoodie", "sweater", "blouse"].indexOf(i.kind) < 0 && i.type === "top"; }
+/* the word on a window: back to the one underneath, or close */
+function backOr(id) { $(id).textContent = document.querySelector("dialog.sheet[open]") ? "Back" : "Close"; }
 function onOpen(ids, sock, cart) { if (bodies) onOpen2(ids, sock, cart); else bodyReady().then(function () { onOpen2(ids, sock, cart); }); }
 function onOpen2(ids, sock, cart) {
   ids = layered(ids);  var l = {}; ONTOP.concat(ONLOW).forEach(function (s) { if (ids[s] && (itemById(ids[s]) || {}).pv) l[s] = ids[s]; }); if (!onOk(l)) return; Object.defineProperty(l, "sock", { value: sock || null }); Object.defineProperty(l, "half", { value: canHalf(l) && !!lsGet("fx-half", false), writable: true });
-  on = { cart: cart || "", open: {}, l: l, tuck: onHalf(l) || onTuck(l), rec: null, msg: "", skip: Object.keys(ids).some(function (s) { return ACCS.indexOf(s) >= 0; }) }; onShow(); if (!$("odlg").open) $("odlg").showModal(); $("odlg").scrollTop = 0;
+  on = { cart: cart || "", open: {}, l: l, tuck: onHalf(l) || onTuck(l), rec: null, msg: "", skip: Object.keys(ids).some(function (s) { return ACCS.indexOf(s) >= 0; }) }; onShow(); if (!$("odlg").open) { backOr("oX"); $("odlg").showModal(); } $("odlg").scrollTop = 0;
 }
 function onShow() { var me = on, id = onKey(on.l, on.tuck, on.shut); on.id = id; on.rec = null; paintOn(); onLoad(id, function (r) { if (on === me && on.id === id) { on.rec = r; paintOn(); } }); }
 function paintOn() {
