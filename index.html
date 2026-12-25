@@ -346,7 +346,7 @@ main { overflow-x: clip; }
 #dWantP { margin: 2px 0 12px; } #bHero + #bShopBox { margin: 20px 0 22px; } .bart { display: block; width: 100%; height: 100%; filter: var(--lift-s); } .btile .bart { height: 132px; margin-top: 14px; }
 .bhero { display: flex; align-items: center; gap: 12px; margin: 0 -20px; padding: 14px 20px; background: var(--k); } .bhero .bart { flex: 0 0 46%; height: 180px; } .bhero b { font: 400 34px/1.2 var(--poster); text-transform: uppercase; color: var(--word); overflow-wrap: anywhere; }
 .bcols { display: flex; flex-wrap: wrap; gap: 2px; margin: 10px -7px 6px; } .bcols button { width: 44px; height: 44px; padding: 7px; border: 0; background: none; } .bcols i { display: block; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); } .bcols button[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.16), 0 0 0 2.5px var(--card), 0 0 0 5px var(--ink); }
-.bsay { margin: 10px 0 2px; font-size: 19px; line-height: 1.3; } .bline { margin: 0 0 16px; font-size: 15.5px; line-height: 1.5; } .bdup { display: flex; align-items: center; gap: 12px; margin: -4px 0 16px; font-size: 15px; font-weight: 600; } .bdup[hidden] { display: none; } .bdup img { width: 64px; height: 72px; object-fit: contain; filter: var(--lift-s); }
+.bsay { margin: 10px 0 2px; font-size: 19px; line-height: 1.3; } .bline { margin: 0 0 16px; font-size: 15.5px; line-height: 1.5; } .bdup { display: flex; align-items: center; gap: 12px; margin: -4px 0 16px; font-size: 15px; font-weight: 600; } .bdup[hidden] { display: none; } .bfound { margin-top: 10px; } .bfound .btile:last-child { align-items: center; justify-content: center; min-height: 64px; padding: 14px 20px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); text-align: center; } .bfound .btile:last-child svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .bfound .btile:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; gap: 12px; } .bfound .btile:last-child:nth-child(odd) b { margin: 0; } .bdup img { width: 64px; height: 72px; object-fit: contain; filter: var(--lift-s); }
 .bpick { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-weight: 600; } .bpick[hidden] { display: none; } .bpick select { flex: 1; min-width: 0; min-height: 46px; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); font: 600 16px var(--body); }
 .blooks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px -20px 20px; } .blooks > div { padding: 8px 0; background: var(--k); overflow: hidden; } .blooks > div:nth-child(2) { background: color-mix(in srgb, var(--k) 70%, var(--bg)); } .blooks .mini { height: auto; aspect-ratio: 350 / 384; margin: 0 8px; } .blooks.one { grid-template-columns: 1fr; } .blooks.one .mini { width: 280px; margin: 0 auto; } .mini .bin { position: absolute; }
 .slook { margin: 0 -20px 14px; padding: 10px 0; background: var(--stage); } .slook .mini { height: auto; width: 250px; aspect-ratio: 350 / 384; margin: 0 auto; }
@@ -752,7 +752,7 @@ main { overflow-x: clip; }
   <div id="bHero" class="bhero"></div>
   <div id="bCols" class="bcols" role="group" aria-label="Colour"></div>
   <h3 id="bSay" class="bsay" role="status"></h3><p id="bLine" class="bline"></p><div id="bDup" class="bdup" hidden></div>
-  <div id="bWith"><b class="wh">With your clothes</b><div id="bLooks" class="blooks"></div></div>
+  <b class="wh">Found one?</b><div id="bFound" class="bgrid bfound"></div><div id="bWith"><b class="wh">With your clothes</b><div id="bLooks" class="blooks"></div></div>
   <div id="bSize" class="bsize" hidden><p id="bSizeT"></p><button id="bFit" class="link" type="button">Will it fit?</button></div><div id="bShopBox"><b class="wh">Look for it</b><div id="bShops" class="bshops"></div><p class="msg">Secondhand shops open on this type of clothes, in all colours. The others open a search for this piece. Prices and stock are on their site.</p></div>
   <div class="two2 bgo"><button id="bNo" class="btn" type="button">Not for me</button><button id="bSave" class="btn pri" type="button">Save to my list</button></div>
 </dialog>
@@ -1538,7 +1538,8 @@ function edMove(d) {
   if (edState(me) === me.was) { openItem(to, null, edList); return; }
   me.moving = to.id; paintEd(); $("saveItem").disabled = false; $("saveItem").click();
 }
-function openItem(it, q, list, toCart) {
+/* idea = {kind, n} of a suggestion this new piece was found for: its kind is filled in already */
+function openItem(it, q, list, toCart, idea) {
   toCart = !!(toCart || (it && it.v === "cart"));
   edList = it && list || [];
   if (!it) cutWarm(); if (ed) trShow(ed, []);
@@ -1546,6 +1547,7 @@ function openItem(it, q, list, toCart) {
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it && !toCart; $("pickLbl").textContent = it || toCart ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("pick").classList.toggle("cartp", toCart); $("pickPaste").hidden = !toCart || !(navigator.clipboard && navigator.clipboard.read); $("pickNote").textContent = toCart ? (matchMedia("(pointer: fine)").matches ? "Right-click the picture in the shop and copy it, then paste it here. A picture without a person in it works best." : "In the shop, press on the picture to copy or save it, or take a screenshot. A picture without a person in it works best.") : "Choose as many as you like. Fitbox cuts them out one after the other."; $("cLink").value = toCart && it && it.link || ""; priceIn(toCart && it && it.price || ""); $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : toCart ? "Add to Finds" : "New item"; $("fName").value = it ? it.brand || "" : ""; ed.name = it && it.name || "";
   $("delItem").hidden = !it; $("delItem").textContent = toCart ? "Take it out of Finds" : "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
+  if (idea) { var ix = buyItem(idea.kind, idea.n); ed.idea = ideaKey(idea.kind, idea.n); ed.type = ix.type; ed.tags = { kind: ix.kind, occ: ix.occ.slice() }; $("dlgTitle").innerHTML = "Add to Finds<small>" + esc(buyName(ix)) + "</small>"; }
   ed.tags.type = ed.type; ed.was = edState(ed); if (it && edList.length > 1) $("dlgTitle").innerHTML = "Edit item<small>" + (edList.indexOf(it.id) + 1) + " of " + edList.length + "</small>";
   panOpen(""); paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
   if (it && it.pv) { var me = ed; phLoad(it).then(function (b) { return b && ed === me ? readPhoto(b) : null; }).then(function (c) {
@@ -2287,7 +2289,7 @@ function byKind() {
 function keepLast(it) { var a = lsGet("fx-last", {}), o = {}; LASTK.forEach(function (k) { if (it[k] != null) o[k] = it[k]; }); a[it.type] = o; if (it.kind) a[it.type + "/" + it.kind] = o; lsSet("fx-last", a); }
 $("saveItem").addEventListener("click", function () {
   var me = ed, it = me.it ? clean(itemById(me.it.id) || me.it) : me.cart ? { id: newId(), v: "cart", at: Date.now() } : { id: newId(), addedAt: Date.now() }; $("saveItem").disabled = true;
-  if (me.cart) { var ln = linkOf($("cLink").value), pr = priceNow(); if (ln) it.link = ln; else delete it.link; if (pr) it.price = pr; else delete it.price; }
+  if (me.cart) { var ln = linkOf($("cLink").value), pr = priceNow(); if (ln) it.link = ln; else delete it.link; if (pr) it.price = pr; else delete it.price; if (me.idea) it.idea = me.idea; }
   it.type = me.type; var br = brandIn(); if (br) it.brand = br; else delete it.brand; if (me.name) it.name = me.name; else delete it.name; if (me.sig && !me.it) it.sig = me.sig;
   ["kind", "occ", "sty", "warm", "mat", "pat"].concat(ONSETS, "often").forEach(function (k) { if (me.tags[k] == null || !uses(me.tags, k)) delete it[k]; else it[k] = me.tags[k]; });
   if (me.cols) it.cols = me.cols; if (me.colFix) it.colFix = true; else delete it.colFix;
@@ -2303,7 +2305,7 @@ $("saveItem").addEventListener("click", function () {
     if (!me.it || me.trOwn) { var l = me.tries.map(function (e) { return { k: e.k, b: e.b, w: !!e.w, tv: me.tidyNew && e.k === me.tryK ? it.tv : 0 }; }); if (l.length || me.it) return trEdit(it.id, function () { return l; }); }
     else if (me.tidyNew && me.tidy) return trMark(it.id, me.tryK, it.tv);
   }).then(function () {
-    if (ed !== me) return; if (me.cart) { phTries = 0; closeItem(); put("looks", it); if (me.it) { toast("Saved."); if ($("cdlg").open) paintCart(); } else { dTab = "shop"; renderAll(); cartOpen(it.id); } return; } if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
+    if (ed !== me) return; if (me.cart) { phTries = 0; closeItem(); put("looks", it); if (me.it) { toast("Saved."); if ($("cdlg").open) paintCart(); } else { if (!$("bdlg").open) { dTab = "shop"; renderAll(); } cartOpen(it.id); } return; } if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
     phTries = 0; if (me.moving) { put("items", it); toast("Saved."); if (itemById(me.moving)) return openItem(itemById(me.moving), null, edList); } closeItem(); if (!me.moving) { put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe."); if (!me.it) { fxNew.push(it.id); setTimeout(fxLand, 60); } }
   }).catch(function (e) { if (ed !== me) return; me.moving = ""; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
 });
@@ -3415,7 +3417,7 @@ var HELP = {
       ["To try", "You're not sure yet. The heart moves one to My outfits, and Fitbox asks once you've worn it."]]]]],
   discover: ["Discover", "Clothes to buy that go with what you already own.", [
     ["Ideas", [
-      ["Tap an idea", "See it with your clothes, change its colour, and search the shops."],
+      ["Tap an idea", "See it with your clothes, change its colour, search the shops, and add photos of the ones you find."],
       ["New ideas", "Shows others. The ones you've seen come back later."],
       ["Not for me", "Won't come back, and Fitbox learns your taste."],
       ["Seen something you like?", "Check it against your wardrobe before you buy."]]],
@@ -4373,8 +4375,13 @@ function buyBands() { var m = new Date().getMonth(); return [0, 1, 2].map(functi
 function cart() { return looks.filter(function (x) { return x.v === "cart"; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
 function linkOf(t) { var m = String(t || "").trim().match(/https?:\/\/\S+/i), u; if (!m && /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(String(t).trim())) m = ["https://" + String(t).trim()]; try { u = m && new URL(m[0]); } catch (e) {} return u ? u.href : ""; }
 function shopOf(x) { var u = linkOf(x.link); return u ? new URL(u).hostname.replace(/^(www|m|en|il)\./, "") : ""; }
+/* the suggestion a piece was found for, as in "sweater|Mustard" */
+function ideaKey(kind, n) { return kind + "|" + n; }
+/* everything in Finds that belongs to a suggestion: added there, or the same kind in the same colour */
+function foundFor(kind, n) { return cart().filter(function (x) { return x.idea === ideaKey(kind, n) || (!x.idea && x.kind === kind && x.cols && x.cols[0] && x.cols[0].n === n); }); }
+function foundTile(x) { return '<button type="button" class="btile ctile" data-t="' + x.type + '" data-c="' + esc(x.id) + '"><img alt="" data-i="' + esc(x.id) + '"><b>' + esc(fullName(x)) + "</b><small>" + esc([x.price, shopOf(x)].filter(Boolean).join(", ")) + "</small></button>"; }
 var cCur = "";
-function cartOpen(id) { cCur = id; paintCart(); if (!$("cdlg").open) $("cdlg").showModal(); $("cdlg").scrollTop = 0; }
+function cartOpen(id) { cCur = id; paintCart(); if (!$("cdlg").open) { backOr("cX"); $("cdlg").showModal(); } $("cdlg").scrollTop = 0; }
 function paintCart() {
   var x = cart().find(function (z) { return z.id === cCur; }); if (!x) { if ($("cdlg").open) $("cdlg").close(); return; }
   var f = x.cols && x.cols[0] && PARTNER[x.type] ? buyFit(Object.assign({}, x, { occ: x.occ || [] }), tasteOf(), "") : null, k = fitKindOf(x), z = k && fitSize(k), u = linkOf(x.link);
@@ -4390,7 +4397,7 @@ function cartDrop(id) {
   var t = setTimeout(function () { if (!itemById(id)) cartPhotos(id); }, 9000); toast("Taken out of Finds.", function () { clearTimeout(t); put("looks", old); });
 }
 function cartGot(id) {
-  var x = itemById(id); if (!x || x.v !== "cart") return; x = clean(x); delete x.v; delete x.at; delete x.link; delete x.price; x.addedAt = Date.now(); if ($("cdlg").open) $("cdlg").close();
+  var x = itemById(id); if (!x || x.v !== "cart") return; x = clean(x); delete x.v; delete x.at; delete x.link; delete x.price; delete x.idea; x.addedAt = Date.now(); ["cdlg", "bdlg", "sdlg"].forEach(function (d) { if ($(d).open) $(d).close(); });
   put("items", x); delMany("looks", [id]); setView("wardrobe"); toast("Nice. It's in your wardrobe now.");
 }
 function wanted() { return looks.filter(function (x) { return x.v === "want"; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
@@ -4489,7 +4496,7 @@ function renderDiscover() {
   if (ready) { dRank = buyRank(dOcc); setHTML("dGrid", dRank.map(function (r) { return buyTile(r.x, buyLine(r.f), r.new ? "You don't own one" : ""); }).join("")); $("dNone").hidden = dRank.length > 0; var ex = buyExtras(dOcc); $("dExBox").hidden = !ex.length; setHTML("dEx", ex.map(function (r) { return buyTile(r.x, EXTRAWHY[r.s]); }).join("")); }
   var shop = dTab === "shop"; setHTML("dTabs", [["", "Ideas", ""], ["shop", "Finds"]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === dTab) + ">" + x[1] + "</button>"; }).join(""));
   var C = cart(); $("dCheck").hidden = shop; $("dNoCart").hidden = C.length > 0; $("cHint").hidden = !C.length || !!lsGet("fx-ctried", 0); $("dWantH").hidden = !w.length;
-  if (setHTML("dCart", C.map(function (x) { return '<button type="button" class="btile ctile" data-t="' + x.type + '" data-c="' + esc(x.id) + '"><img alt="" data-i="' + esc(x.id) + '"><b>' + esc(fullName(x)) + "</b><small>" + esc([x.price, shopOf(x)].filter(Boolean).join(", ")) + "</small></button>"; }).join(""))) showPics("dCart");
+  if (setHTML("dCart", C.map(foundTile).join(""))) showPics("dCart");
   $("dList").hidden = !shop; if (shop) $("dOff").hidden = $("dOn").hidden = true;
   setHTML("dWant", w.map(function (z) { var x = buyItem(z.kind, z.n); return '<button type="button" class="btile" data-t="' + x.type + '" data-k="' + x.kind + '" data-n="' + esc(z.n) + '">' + buyArt(x) + "<b>" + esc(buyName(x)) + "</b></button>"; }).join("")); $("dWantP").hidden = !w.length;
 }
@@ -4501,6 +4508,8 @@ $("cnFit").addEventListener("click", function () { fitOpen(); });
 $("cdOther").addEventListener("click", function () { $("odlg").close(); });
 $("cdShop").addEventListener("click", function () { var x = itemById(on.cart), u = x && linkOf(x.link); if (u) window.open(u, "_blank", "noopener"); else if (x) openItem(x); });
 $("cdOff").addEventListener("click", function () { var id = on.cart; $("odlg").close(); $("mdlg").close(); cartDrop(id); });
+$("bFound").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.c) cartOpen(b.dataset.c); else openItem(null, null, null, true, { kind: bs.kind, n: bs.n }); });
+$("cdlg").addEventListener("close", function () { if ($("bdlg").open) paintBuy(); });
 $("cEdit").addEventListener("click", function () { openItem(itemById(cCur)); }); $("cNoShop").addEventListener("click", function () { openItem(itemById(cCur)); });
 $("cGot").addEventListener("click", function () { cartGot(cCur); }); $("cOff").addEventListener("click", function () { cartDrop(cCur); }); $("cTry").addEventListener("click", function () { mineCart(itemById(cCur)); }); $("cFit").addEventListener("click", function () { fitOpen(fitKindOf(itemById(cCur))); });
 $("dNew").addEventListener("click", function () {
@@ -4534,6 +4543,7 @@ function paintBuy() {
   $("bLine").textContent = [dup && f ? buyLine(f) + "." : "", buyWhy(x, f, T, L[0])].join(" ").trim();
   $("bDup").hidden = !dup; if (dup) { setHTML("bDup", '<img alt="" data-i="' + esc(dup.id) + '"><span>Your ' + esc(calls(dup)) + "</span>"); showPics("bDup"); }
   setHTML("bCols", (bs.check ? PAL.filter(function (p) { return !p.alias; }).map(function (p) { return p.n; }) : buyCols((BUY.find(function (b) { return b[0] === bs.kind; }) || [0, 0, 0, bs.n])[3])).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + '" title="' + n + '"' + pressed(n === bs.n) + '><i style="background:' + sockCol(n).c + '"></i></button>'; }).join(""));
+  var FD = foundFor(x.kind, x.cols[0].n); if (setHTML("bFound", FD.map(foundTile).join("") + '<button type="button" class="btile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10.500v5M9.500 13h5"/></svg><b>' + (FD.length ? "Add another" : "Add a photo of it") + "</b></button>")) showPics("bFound");
   $("bWith").hidden = !L.length; tryOn(x, function () { setHTML("bLooks", L.map(function (l) { return '<div data-t="' + x.type + '">' + buyLook(l, x) + "</div>"; }).join("")); }); $("bLooks").classList.toggle("one", L.length === 1); showPics("bLooks");
   var fk = fitKindOf(x), fz = fk && fitSize(fk); $("bSize").hidden = !fk; if (fk) $("bSizeT").innerHTML = fz.big ? "Your size: <b>" + esc(fz.big) + "</b>" + (fz.more ? "<small>" + esc(fz.more) + "</small>" : "") : "Your size isn't known yet";
   /* from Finds you come for the shops: they stand right under the picture */ $(bs.find ? "bHero" : "bSize").after($("bShopBox"));
