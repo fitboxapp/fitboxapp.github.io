@@ -4328,12 +4328,17 @@ function onName(i) {
 function hasSlv(i) { return TAGS.find(function (t) { return t.k === "slv"; }).on(i); }
 /* shut = the jacket is worn closed. One without a zip or buttons is always open */
 function onShut(l, shut) { return !!(shut && l.outer && itemById(l.outer).front !== "open"); }
+/* the top is hidden under a closed sweater or hoodie. A cardigan or open shirt shows what is under it */
+function ONTYPE2(i) { return { hoodie: "hoodie", sweater: "sweater", shirt: "shirt", sshirt: "shirt", polo: "polo shirt" }[i.kind] || (i.type === "top" ? "T-shirt" : "layer"); }
+function onHid(l) { return !!(l.over && l.top && ["cardigan", "overshirt", "shirt", "gilet"].indexOf(itemById(l.over).kind) < 0 && !oneP(l)); }
+function hasCollar(i) { return ["shirt", "sshirt", "polo"].indexOf(i.kind) >= 0; }
 function onPrompt(l, tuck, shut) {
   shut = onShut(l, shut);
-  var g = function (s) { return l[s] && itemById(l[s]); }, n = function (s) { return onName(g(s)); }, far = function (i) { return (ONLEN[i.len] ? ", " + ONLEN[i.len] : "") + fitted(i); }, fitted = function (i) { return (ONFIT[i.fit] || "") + (hasSlv(i) && ONSLV[i.slv] || ""); }, p = [], d = oneP(l) ? g("top") : null, b = g("bottom");
+  var g = function (s) { return l[s] && itemById(l[s]); }, n = function (s) { return onName(g(s)); }, far = function (i) { return (ONLEN[i.len] ? ", " + ONLEN[i.len] : "") + fitted(i); }, fitted = function (i) { return (ONFIT[i.fit] || "") + (hasSlv(i) && ONSLV[i.slv] || ""); }, p = [], d = oneP(l) ? g("top") : null, b = g("bottom"), hid = onHid(l);
   if (d) { p.push("a " + n("top") + (d.kind === "jumpsuit" ? ", trousers and top in one piece" : d.kind === "playsuit" ? ", shorts and top in one piece" : ", one single piece from the shoulders down" + (ONLEN[onLen(d)] || "").replace(/^(very )?long, /, ", ")) + ({ none: ", sleeveless", short: ", with short sleeves", long: ", with long sleeves" }[d.arms] || "") + (ONFIT[d.fit] || "") + (g("belt") ? ", with a " + n("belt") : "")); if (g("base")) p.push("under it a " + n("base")); }
+  else if (!shut && hid) p.push("a " + n("over") + far(g("over")) + ", pulled over the head and closed all around. It covers the " + ONTYPE2(g("top")) + " under it completely: " + (hasCollar(g("top")) ? "only the collar of a " + n("top") + " comes out at the neck" + (g("top").kind === "shirt" && !(g("over").slv === "rolled") ? ", and a narrow edge of its cuffs at the wrists" : "") : "at most a thin edge of a " + n("top") + " shows at the neckline") + ". Below the hem of the " + ONTYPE2(g("over")) + (b && isSkirt(b) ? " the skirt begins" : " the trousers begin") + " directly, no shirt hangs out");
   else if (!shut) p.push("a " + n("top") + (["graphic", "print"].indexOf(g("top").pat) >= 0 ? " with the print from its picture" : "") + (g("over") || g("outer") ? "" : fitted(g("top"))) + (tuck ? ", tucked into the " + (isSkirt(b) ? "skirt" : "trousers") : ", worn loose over the waistband"));
-  if (g("over") && !shut) p.push("over it a " + n("over") + far(g("over"))); if (g("tie") && !shut) p.push("a " + n("tie"));
+  if (g("over") && !shut && !hid) p.push("over it a " + n("over") + far(g("over"))); if (g("tie") && !shut) p.push("a " + n("tie"));
   if (g("outer")) { var fr = { zip: " with a zip", buttons: " with buttons", open: " without any zip or buttons" }[g("outer").front] || "", how = shut ? { zip: "fully zipped up to the neck, ", buttons: "with all its buttons done up to the neck, " }[g("outer").front] || "completely closed up to the neck, " : "on top, open at the front, ", one = { knee: ["knee-length", "at the knees"], calf: ["calf-length", "below the knees"] }[g("outer").len]; p.push(one ? how + "one single " + one[0] + " " + n("outer").replace(/jacket$/, "coat") + fr + ", in one piece from the shoulders down to its hem " + one[1] + fitted(g("outer")) : how + "a " + n("outer") + fr + far(g("outer"))); }
   if (!d) p.push(n("bottom") + (b.kind === "shorts" ? ", ending above the knee" : isSkirt(b) ? far(b) : (ONCUT[b.cut] ? ", " + ONCUT[b.cut] : "") + (ONTLEN[b.tlen] || "") + ({ yes: ", with two clear pleats below the waistband on each side", no: ", with a flat front without pleats" }[b.pleat] || "")) + (g("belt") ? ", with a thin " + n("belt") : ""));
   p.push(n("shoes")); if (g("scarf")) p.push("a " + n("scarf") + " around the neck"); if (g("hat")) p.push("a " + n("hat") + " on the head");
@@ -4352,8 +4357,9 @@ function onShapes(l, tuck, shut) {
     var L = [[196 + w * .6, 100]].concat(a ? [[178 + w, 130], [(a === 250 ? 172 : 174) + w, a], [(a === 250 ? 192 : 196) + (w > 0 ? 0 : w * .5), a + 2], [198 + w, 150]] : [[198 + w, 130]], [[196 + w, y]]), R = L.map(function (p) { return [511 - p[0], p[1]]; }).reverse();
     if (open) out.push([c, [[236, 86]].concat(L, [[236, y]])], [c, [[274, y]].concat(R, [[274, 86]])]); else out.push([c, [[236, 86]].concat(L, R, [[274, 86]])]);
   };
-  if (oneP(l)) body(g("top"), 215, false, g("over") || g("outer")); else if (!shut) body(g("top"), tuck ? 215 : Math.min(ONHEM[onLen(g("top"))], 262), false, g("over") || g("outer")); /* no sleeves sticking out from under a jacket */
+  if (oneP(l)) body(g("top"), 215, false, g("over") || g("outer")); else if (!shut && !onHid(l)) body(g("top"), tuck ? 215 : Math.min(ONHEM[onLen(g("top"))], 262), false, g("over") || g("outer")); /* no sleeves sticking out from under a jacket */
   if (g("over") && !shut) body(g("over"), ONHEM[onLen(g("over"))], ["cardigan", "overshirt", "shirt", "gilet"].indexOf(g("over").kind) >= 0);
+  if (onHid(l) && !shut && hasCollar(g("top"))) out.push([hex(g("top")), [[238, 82], [272, 82], [266, 98], [255, 106], [244, 98]]]);
   if (g("outer")) body(g("outer"), ONHEM[onLen(g("outer"))], !shut); return out;
 }
 /* ---------- Your build ----------
@@ -4573,21 +4579,21 @@ function onGuide(l, tuck, shut) {
   });
 }
 /* several cut-outs on one grey picture, each in its own box: [x, y, w, h] */
-function onSheet(ids, boxes) {
+function onSheet(ids, boxes, neck) { /* neck = the piece of which only the collar is shown */
   var c = newCanvas(510, 510), x = c.getContext("2d"); x.fillStyle = "#E8E8E8"; x.fillRect(0, 0, 510, 510); x.imageSmoothingQuality = "high";
   return Promise.all(ids.map(function (id, n) {
     return phLoad(phShown(itemById(id))).then(function (b) { if (!b) throw new Error("photo"); return readPhoto(b); }).then(function (p) {
-      var m = maskBox(p, .01), q = boxes[n], k, it = itemById(id), t; if (!m) return; t = it.type === "outer" ? Math.max(1, Math.min(1.8, ({ thigh: 1.25, knee: 1.55, calf: 1.8 }[it.len] || 0) * m[2] / m[3])) : 1; /* a coat photographed too short is stretched to the length you set, or the AI draws it in two parts */
+      var m = maskBox(p, .01), q = boxes[n], k, it = itemById(id), t; if (!m) return; if (id === neck) m = [m[0] + m[2] * .2, m[1], m[2] * .6, m[3] * .22]; t = it.type === "outer" ? Math.max(1, Math.min(1.8, ({ thigh: 1.25, knee: 1.55, calf: 1.8 }[it.len] || 0) * m[2] / m[3])) : 1; /* a coat photographed too short is stretched to the length you set, or the AI draws it in two parts */
       k = Math.min((q[2] - 12) / m[2], (q[3] - 12) / (m[3] * t)); x.drawImage(p, m[0], m[1], m[2], m[3], q[0] + (q[2] - m[2] * k) / 2, q[1] + (q[3] - m[3] * t * k) / 2, m[2] * k, m[3] * t * k);
     });
   })).then(function () { return c; });
 }
 function onSheets(l, tuck, shut) {
-  var hide = onShut(l, shut), up = ONTOP.filter(function (s) { return l[s] && !(hide && (s === "top" || s === "over" || s === "tie")); }), n = up.length, cols = n < 4 ? n : 3, rows = Math.ceil(n / 3), low = ONLOW.filter(function (s) { return l[s]; });
-  return Promise.all([onGuide(l, tuck, shut), onSheet(up.map(function (s) { return l[s]; }), up.map(function (s, i) { return [i % cols * 510 / cols, Math.floor(i / cols) * 510 / rows, 510 / cols, 510 / rows]; })),
+  var hide = onShut(l, shut), up = ONTOP.filter(function (s) { return l[s] && !(hide && (s === "top" || s === "over" || s === "tie")) && !(s === "top" && onHid(l) && !hasCollar(itemById(l.top))); }), n = up.length, cols = n < 4 ? n : 3, rows = Math.ceil(n / 3), low = ONLOW.filter(function (s) { return l[s]; });
+  return Promise.all([onGuide(l, tuck, shut), onSheet(up.map(function (s) { return l[s]; }), up.map(function (s, i) { return [i % cols * 510 / cols, Math.floor(i / cols) * 510 / rows, 510 / cols, 510 / rows]; }), onHid(l) ? l.top : ""),
     onSheet(low.map(function (s) { return l[s]; }), [[0, 0, 280, 510], l.belt ? [280, 0, 230, 330] : [280, 0, 230, 510], [280, 330, 230, 180]])]);
 }
-function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); return "on-w-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : ""); }
+function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); return "on-w-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (tuck ? "-t" : "-l") + (onShut(l, shut) ? "c" : onHid(l) ? "u" : ""); }
 /* the drawing on this device, then a newer one from your other device */
 function onLoad(id, show) {
   return phGet(id).then(function (r) {
@@ -4620,7 +4626,7 @@ function paintOn() {
   else { setHTML("oPic", '<span class="mini">' + miniLook(l, places(l)) + "</span><p>" + (busy ? "Drawing it. This can take a minute." : "Not drawn yet") + "</p>"); showPics("oPic"); }
   $("oPic").classList.toggle("busy", !!busy); $("oMsg").hidden = !on.msg; $("oMsg").textContent = on.msg;
   $("oTuck").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === on.tuck)); });
-  $("oShut").hidden = !l.outer || itemById(l.outer).front === "open"; $("oShut").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === !!on.shut)); });
+  $("oTuck").hidden = onHid(l); $("oShut").hidden = !l.outer || itemById(l.outer).front === "open"; $("oShut").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === !!on.shut)); });
   $("oGo").textContent = any ? "Drawing…" : r ? "Draw again" : "Draw it"; $("oGo").disabled = !!any; $("oNot").textContent = on.skip ? " A watch, bag or jewellery isn't drawn." : "";
   setHTML("oFix", ["outer", "over", "top", "bottom"].map(function (s) {
     var i = l[s] && itemById(l[s]); if (!i || (onShut(l, on.shut) && (s === "top" || s === "over"))) return ""; var T = TAGS.filter(function (t) { return t.on && t.on(i) && !(t.k === "len" && s === "top" && on.tuck) && !(s === "top" && (l.over || l.outer) && (t.k === "slv" || t.k === "fit")); }); if (!T.length) return "";
