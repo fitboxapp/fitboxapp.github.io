@@ -351,7 +351,7 @@ main { overflow-x: clip; }
 .blooks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px -20px 20px; } .blooks > div { padding: 8px 0; background: var(--k); overflow: hidden; } .blooks > div:nth-child(2) { background: color-mix(in srgb, var(--k) 70%, var(--bg)); } .blooks .mini { height: auto; aspect-ratio: 350 / 384; margin: 0 8px; } .blooks.one { grid-template-columns: 1fr; } .blooks.one .mini { width: 280px; margin: 0 auto; } .mini .bin { position: absolute; }
 .slook { margin: 0 -20px 14px; padding: 10px 0; background: var(--stage); } .slook .mini { height: auto; width: 250px; aspect-ratio: 350 / 384; margin: 0 auto; }
 .bshops { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .bshops a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1.5px solid var(--ink); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; } .bgo { position: sticky; z-index: 2; bottom: calc(-20px - env(safe-area-inset-bottom)); margin: 18px -20px calc(-20px - env(safe-area-inset-bottom)); padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--card); } #sdlg, #bdlg { background: var(--card); } .blooks .mini, .slook .mini { isolation: isolate; } .bgo .btn:only-child, .bgo .btn[hidden] + .btn { grid-column: 1 / -1; }
-.pc img, .mini img { transition: none; } .pc img.long, .mini img.long, .ot img.long { transform: rotate(90deg) scale(.82); } .pc img.thin, .mini img.thin, .ot img.thin { transform: scale(.6); } .pc img.sq, .mini img.sq, .ot img.sq { transform: scale(.42); }
+.pc img, .mini img { transition: none; } .pc img.long, .mini img.long, .ot img.long { transform: scale(.95); } .pc img.thin, .mini img.thin, .ot img.thin { transform: rotate(90deg) scale(.86); } .pc img.sq, .mini img.sq, .ot img.sq { transform: scale(.5); }
 .picks [data-set="type"] button[data-t="dress"] { font-size: 10.5px; line-height: 1.15; } .picks [data-set="type"] button[data-t="acc"] { font-size: 10.5px; }
 #addPc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; } #addPc::-webkit-scrollbar { display: none; } #addPc button { flex: none; }
 .savego { display: flex; align-items: center; gap: 18px; margin-top: 14px; } .savego .btn { min-width: 110px; }
@@ -877,12 +877,12 @@ function phPush(list) {
   });
 }
 
-/* a belt photographed flat is wide and thin: hang it down, so it can be seen */
+/* the belt lies across the trousers, at the waist. One photographed hanging is turned on its side */
 document.addEventListener("load", function (e) { var g = e.target; if (g.tagName !== "IMG" || (g.dataset.s || (g.parentNode && g.parentNode.dataset && g.parentNode.dataset.s)) !== "belt" || !g.closest(".pc, .mini, .ot")) return; var r = g.naturalWidth / g.naturalHeight; g.classList.toggle("long", r > 1.6); g.classList.toggle("sq", r <= 1.6 && r > .6); g.classList.toggle("thin", r <= .6); }, true);
 /* is there cloth at this point of a piece on the board, or only the empty corner of its picture? */
 function clothAt(pc, X, Y) {
   var g = pc.querySelector("img"); if (!g || !g.naturalWidth) return true; var B = $("board").getBoundingClientRect(), w = pc.offsetWidth, h = pc.offsetHeight, x = X - B.left - pc.offsetLeft - w / 2, y = Y - B.top - pc.offsetTop - h / 2;
-  var turn = ((parseFloat((pc.style.transform.match(/rotate\((-?[\d.]+)/) || [])[1]) || 0) + (g.classList.contains("long") ? 90 : 0)) * -Math.PI / 180, u = x * Math.cos(turn) - y * Math.sin(turn), v = x * Math.sin(turn) + y * Math.cos(turn);
+  var turn = ((parseFloat((pc.style.transform.match(/rotate\((-?[\d.]+)/) || [])[1]) || 0) + (g.classList.contains("thin") ? 90 : 0)) * -Math.PI / 180, u = x * Math.cos(turn) - y * Math.sin(turn), v = x * Math.sin(turn) + y * Math.cos(turn);
   var k = Math.min(w / g.naturalWidth, h / g.naturalHeight), iw = g.naturalWidth * k, ih = g.naturalHeight * k, at = parseFloat(getComputedStyle(g).objectPosition.split(" ")[1]); if (isNaN(at)) at = 50; u += iw / 2; v += h / 2 - (h - ih) * at / 100;
   try { var c = newCanvas(15, 15), q = c.getContext("2d"); q.drawImage(g, 7 - u, 7 - v, iw, ih); var d = q.getImageData(0, 0, 15, 15).data; for (var i = 3; i < d.length; i += 4) if (d[i] > 40) return true; return false; } catch (e) { return true; } /* 7 pixels of slack for a finger */
 }
@@ -2950,17 +2950,17 @@ function unfit(w, c) {
 var ART = { top: "g-shirt", bottom: "g-trousers", shoes: "g-shoe", outer: "g-jacket", hat: "g-hat", tie: "g-tie" };
 /* where the pieces lie, as if worn: left, top, width, height in % of the board, tilt, layer */
 function places(l) {
-  var p = { outer: [-8, 8, 52, 56, -7, 1], bottom: [24, 39, 58, 60, 0, 2], shoes: [68, 74, 32, 27, 0, 5], belt: [61, 41, 35, 34, 0, 4], scarf: [-1, 62, 16, 36, 0, 4], tie: [13, 66, 11, 33, 0, 4], hat: [79, 0, 20, 14, 5, 4], base: [83, 18, 17, 23, 0, 1], socks: l.belt ? [85, 53, 14, 19, 6, 4] : [82, 53, 15, 22, 8, 4] }, main = [22, 2, 64, 48, 0, 3];
+  var p = { outer: [-8, 8, 52, 56, -7, 1], bottom: [24, 39, 58, 60, 0, 2], shoes: [68, 74, 32, 27, 0, 5], belt: [40, 43, 26, 24, 0, 4], scarf: [-1, 62, 16, 36, 0, 4], tie: [13, 66, 11, 33, 0, 4], hat: [78, 5, 21, 15, 5, 4], base: [83, 24, 17, 23, 0, 1], socks: [82, 53, 15, 21, 8, 4] }, main = [22, 2, 64, 48, 0, 3];
   if (l.over) { /* the shirt or T-shirt under it lies half behind, on the free side */
-    p.over = [20, 3, 60, 47, 0, 3]; p.top = l.outer ? [60, 6, 42, 38, 7, 2] : [-5, 8, 48, 44, -7, 2]; if (l.outer) { p.hat = [80, -7, 20, 14, 5, 4]; p.base = [82, 40, 17, 17, 0, 1]; if (l.belt) p.base = [-1, 78, 15, 20, 0, 1]; }
+    p.over = [20, 3, 60, 47, 0, 3]; p.top = l.outer ? [60, l.hat ? 19 : 14, 42, 36, 7, 2] : [-5, 14, 48, 44, -7, 2]; if (l.outer) { p.base = [-1, 78, 15, 20, 0, 1]; if (l.hat) p.socks = [83, 56, 14, 18, 8, 4]; }
   } else p.top = main;
   if (!l.outer && !l.over) { p.scarf = [1, 40, 19, 42, 0, 4]; p.tie = [16, 58, 12, 38, 0, 4]; }
   if (oneP(l)) { /* one long piece in the middle, everything else around it */
-    delete p.bottom; p.top = [21, 0, 60, 90, 0, 3]; p.outer = [-9, 5, 48, 54, -7, 4]; p.shoes = [70, 74, 30, 26, 0, 5]; p.scarf = [0, 60, 15, 34, 0, 4]; p.base = [83, 26, 17, 22, 0, 1]; p.belt = [63, 42, 34, 32, 0, 4]; p.socks = [84, 53, 14, 20, 6, 4];
+    delete p.bottom; p.top = [21, 0, 60, 90, 0, 3]; p.outer = [-9, 5, 48, 54, -7, 4]; p.shoes = [70, 74, 30, 26, 0, 5]; p.scarf = [0, 60, 15, 34, 0, 4]; p.base = [83, 26, 17, 22, 0, 1]; p.belt = [38, 26, 26, 24, 0, 4]; p.socks = [84, 53, 14, 20, 6, 4];
     if (l.over) { p.over = l.outer ? [62, 14, 40, 38, 7, 2] : [-8, 6, 46, 46, -7, 4]; if (l.outer) p.base = [1, 76, 15, 20, 0, 1]; }
   }
   /* accessories go where there is room: beside the trousers first, then on the right */
-  var full = ["shoes", "scarf", "tie", "hat", "base", "belt", "socks"].filter(function (s) { return l[s] || s === "socks"; }).map(function (s) { return s === "belt" ? [74, 42, 11, 33] : p[s]; });
+  var full = ["shoes", "scarf", "tie", "hat", "base", "socks"].filter(function (s) { return l[s] || s === "socks"; }).map(function (s) { return p[s]; }); if (l.outer && l.over) full.push([68, p.top[1], 31, 36]);
   ["watch", "bag"].concat(ACCS.filter(function (s) { return s !== "bag" && s !== "watch"; })).forEach(function (s) {
     if (!l[s]) return; var at = null, sizes = s === "watch" ? [27, 24, 20, 16, 12] : s === "bag" ? [24, 18, 14] : [16, 13, 10, 8, 7], free = function (x, y, w) { return !full.some(function (f) { return x < f[0] + f[2] - 1 && f[0] < x + w - 1 && y < f[1] + f[3] - 1 && f[1] < y + w - 1; }); };
     sizes.some(function (w) {
@@ -4374,7 +4374,7 @@ function buyFor(ids, c) {
 function buyArt(x) { var a = KART[x.kind] || KART["other" + x.type], n = x.cols[0].n, L = tone(x).all[0].l[0]; return '<svg class="bart" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" fill="' + hexOf(x.cols[0]) + '" d="' + a[0] + '"/>' + (a[1] ? '<path fill="none" stroke="' + (L < 45 ? "rgba(255,255,255,.34)" : "rgba(0,0,0,.26)") + '" stroke-width="2.2" stroke-linecap="round" d="' + a[1] + '"/>' : "") + "</svg>"; }
 function buyLook(l, x) { /* an outfit as worn, with the new piece drawn in */
   var pos = places(l), s = Object.keys(l).find(function (z) { return l[z] === x.id; }), r = Object.assign({}, l), p = pos[s]; delete r[s];
-  return '<span class="mini">' + miniLook(r, pos) + (p ? '<i class="bin" style="left:' + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (s === "belt" ? ";transform:rotate(90deg)" : "") + '">' + buyArt(x) + "</i>" : "") + "</span>";
+  return '<span class="mini">' + miniLook(r, pos) + (p ? '<i class="bin" style="left:' + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + '">' + buyArt(x) + "</i>" : "") + "</span>";
 }
 function showPics(id) { $(id).querySelectorAll("img").forEach(function (g) { phShow(g, phShown(itemById(g.dataset.i))); }); }
 var MANY = { top: "tops", bottom: "bottoms", shoes: "pairs of shoes", outer: "jackets", dress: "dresses" };
