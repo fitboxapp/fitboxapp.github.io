@@ -209,6 +209,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .chips button:disabled { opacity: .5; cursor: default; }
 .chips button[aria-pressed="mixed"] { border: 1.5px dashed var(--accent); color: var(--accent); }
 .sw { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; border-radius: 50%; border: 1px solid rgba(128,120,110,.55); }
+.nbox { width: min(400px, calc(100vw - 40px)); padding: 20px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--bg); color: var(--ink); } .nbox::backdrop { background: rgba(12,12,16,.45); } .nbox h2 { margin: 0 0 14px; font: 400 30px/1.05 var(--poster); text-transform: uppercase; text-wrap: balance; } .nbox .btn { min-height: 66px; } #nX { margin-top: 8px; }
 .two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two2 .btn { min-height: 50px; } .wfl { margin-top: 10px; } .wfl[hidden] { display: none; } .wfl .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 10px; } .wfl small { font-size: 13px; font-weight: 400; line-height: 1.25; } .three3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .three3 .btn { min-height: 50px; padding-inline: 6px; } #selTidy { width: 100%; }
 .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ba button { position: relative; height: 52dvh; min-height: 240px; min-width: 0; padding: 10px 8px 40px; border-radius: var(--r); border: 1px solid var(--line); background: var(--stage); } .ba img { width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0; filter: var(--lift-s); } .ba img:not([src]) { visibility: hidden; }
 .ba span { position: absolute; left: 0; right: 0; bottom: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
@@ -443,7 +444,7 @@ main { overflow-x: clip; }
 #sGo.one { grid-template-columns: 1fr; } #sGrid [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #lgOn #badBox { margin: 4px 0 12px; }
 .lgbig .nr .ot { will-change: transform; } 
 /* clothes stick out: over the next outfit, over the big word, over their own name */
-#oTabs { margin: 6px 0 14px; } #wLooks .trybox { margin-top: 0; } .trygrid { isolation: isolate; gap: 0; overflow-x: clip; } .trygrid .tcard { display: flex; flex-direction: column; padding-bottom: 10px; } .trygrid .tcard::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--k); } .trygrid [data-id] { background: none; padding-bottom: 6px; } .trygrid .mini { width: 98%; margin: 16px 0 4px 3%; overflow: visible; } .trygrid .tx { top: auto; bottom: 2px; } .trygrid .tofav { align-self: center; } .trygrid [data-id]:first-child { overflow: visible; }
+#oTabs { margin: 6px 0 14px; } #wLooks { padding-bottom: 72px; } #wMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #wLooks .trybox { margin-top: 0; } .trygrid { isolation: isolate; gap: 0; overflow-x: clip; } .trygrid .tcard { display: flex; flex-direction: column; padding-bottom: 10px; } .trygrid .tcard::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--k); } .trygrid [data-id] { background: none; padding-bottom: 6px; } .trygrid .mini { width: 98%; margin: 16px 0 4px 3%; overflow: visible; } .trygrid .tx { top: auto; bottom: 2px; } .trygrid .tofav { align-self: center; } .trygrid [data-id]:first-child { overflow: visible; }
 .rowx { margin-top: -60px; }
 .edname { display: none; margin: 0 0 -.07em -1px; font: 400 min(66px, calc((100vw - 40px) / var(--n) * 2.25))/1.22 var(--poster); letter-spacing: -.5px; text-transform: uppercase; white-space: nowrap; color: var(--word); } #dlg:not(.editing):not(.queue) .edname:has(+ .edgrid:not(.solo) > .stage.soft) { display: block; } @media (min-width: 601px) { .edname { font-size: min(66px, calc(1080px / var(--n))); } }
 #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft { overflow: visible; z-index: 2; } #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft > #cv { inset: auto; left: -9%; bottom: 2%; width: 116%; height: 118%; max-width: none; max-height: none; object-fit: contain; object-position: 50% 100%; filter: var(--lift-s); pointer-events: none; }
@@ -530,7 +531,8 @@ main { overflow-x: clip; }
 <section id="view-wardrobe" hidden>
   <div id="wTabs" class="toptabs tline" role="group" aria-label="Wardrobe"></div>
   <div id="wLooks" hidden><div id="oTabs" class="chips occ4" role="group" aria-label="Outfits"></div><p id="oSay" class="osay"></p><div id="favBox" class="trybox" hidden><div id="favStrip" class="trygrid"></div></div><div id="tryBox" class="trybox" hidden><div id="tryStrip" class="trygrid"></div></div>
-  <div id="wNone" class="empty" hidden><h2 id="wNoneH"></h2><p id="wNoneT"></p><button id="wMake" class="btn pri" type="button"></button></div></div>
+  <div id="wNone" class="empty" hidden><h2 id="wNoneH"></h2><p id="wNoneT"></p><button id="wMake" class="btn pri" type="button">Go to clothes</button></div>
+  <button id="wMine" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make an outfit</button></div>
   <div id="wClothes">
   <div id="qCard" class="qcard" hidden><h2 id="qHead" role="status"></h2><p id="qNote" class="msg"></p><div id="qStrip" class="strip"></div><button id="qGo" class="btn pri" type="button"></button></div>
   <div id="tCard" class="qcard" hidden><h2 id="tHead" role="status"></h2><p id="tMsg" class="msg"></p><button id="tGo" class="btn pri" type="button"></button><div class="lkmore" style="margin:2px 0 -10px"><button id="tRetry" class="link" type="button">Try again</button><button id="tStop" class="link" type="button">Stop</button></div></div>
@@ -681,6 +683,7 @@ main { overflow-x: clip; }
   <div id="mSlots" class="chips mslots" role="group" aria-label="Part of the outfit"></div><p id="mSockSay" class="msg" style="margin:12px 0 0" role="status" hidden></p><div id="mPick" class="ownrow mpick" role="group" aria-label="Your clothes"></div>
   <div id="mWhere" class="two2 wfl bgo" role="group" aria-label="Where to save it" hidden><button type="button" class="btn" data-w="fav"><b>My outfits</b><small>I like it</small></button><button type="button" class="btn" data-w="try"><b>To try</b><small>Not sure yet</small></button></div><div id="mBar" class="two2 bgo"><button id="mSave" class="btn" type="button">Save outfit</button><button id="mGo" class="btn pri" type="button">Critique it</button></div>
 </dialog>
+<dialog id="ndlg" class="nbox" aria-labelledby="nTitle"><h2 id="nTitle">When will you wear it?</h2><div id="nDays" class="two2 wfl"></div><button id="nX" class="link" type="button">Cancel</button></dialog>
 <dialog id="wdlg" class="sheet" aria-labelledby="wTitle">
   <div class="shead"><button id="wX" class="link" type="button">Close</button><h2 id="wTitle"></h2><span></span></div>
   <div class="mks wone"><button id="wShuf" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg><span>Shuffle for this day</span></button><button id="wEdit" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></svg><span>Change single pieces</span></button></div>
@@ -1411,12 +1414,12 @@ function paintLooks() {
   var tab = oTab || lsGet("fx-otab", "") || (fav.length || !list.length ? "fav" : "try"), none = !(tab === "fav" ? fav : list).length;
   setHTML("oTabs", [["fav", "My outfits"], ["try", "To try"]].map(function (x) { return '<button type="button" data-o="' + x[0] + '"' + pressed(x[0] === tab) + ">" + x[1] + "</button>"; }).join(""));
   [["try", list], ["fav", fav]].forEach(function (z) { $(z[0] + "Box").hidden = z[0] !== tab || !z[1].length; setHTML(z[0] + "Strip", z[1].map(function (x, i) { return tryCard(x, {}, c).replace('class="tcard"', 'class="tcard" data-t="' + DAYCOL[(i + (z[0] === "try" ? 3 : 0)) % 7] + '"'); }).join("")); if (z[1].length) showPics(z[0] + "Strip"); });
-  $("oSay").hidden = none; $("oSay").textContent = tab === "fav" ? "Outfits you like and wear again." : "Outfits you\u2019re not sure about yet. The heart moves one to My outfits."; $("wNone").hidden = !none; $("wNoneH").textContent = tab === "fav" ? "None yet" : "Nothing to try"; $("wNoneT").textContent = !can ? "Add some clothes first. The outfits you save wait here." : tab === "fav" ? "For outfits you like and wear again. Tap Save on one and choose My outfits, or tap the heart in To try." : "For outfits you're not sure about yet. Tap Save on one and choose To try."; $("wMake").hidden = can && tab === "fav"; $("wMake").textContent = can ? "Make an outfit" : "Go to clothes";
+  $("oSay").hidden = none; $("oSay").textContent = tab === "fav" ? "Outfits you like and wear again." : "Outfits you\u2019re not sure about yet. The heart moves one to My outfits."; $("wNone").hidden = !none; $("wNoneH").textContent = tab === "fav" ? "None yet" : "Nothing to try"; $("wNoneT").textContent = !can ? "Add some clothes first. The outfits you save wait here." : tab === "fav" ? "For outfits you like and wear again. Tap Save on one and choose My outfits, or tap the heart in To try." : "For outfits you're not sure about yet. Tap Save on one and choose To try."; $("wMake").hidden = can; $("wMine").hidden = !can;
 }
 $("wTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === wTab) return; if (sel) selEnd(); wTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
 var oTab = "";
 $("oTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (!b) return; oTab = b.dataset.o; lsSet("fx-otab", oTab); renderAll(); });
-$("wMake").addEventListener("click", function () { if (items.some(function (i) { return i.pv; })) $("lkMine").click(); else { wTab = ""; renderAll(); } });
+$("wMake").addEventListener("click", function () { wTab = ""; renderAll(); }); $("wMine").addEventListener("click", function () { mineOpen(); });
 function renderWardrobe() {
   paintLooks(); if (wTab) return;
   segOn("newSeg", me1().shop); var has = items.length > 0, any = has || qList.length > 0 || !!qSaving; $("grid").hidden = $("fBar").hidden = $("fTool").hidden = !has; $("rack").hidden = $("wdEmpty").hidden = any; paintQ(); paintT();
@@ -3360,7 +3363,7 @@ var HELP = {
       ["Improve it", "Ideas that make it better, shown on the outfit first."],
       ["Make an outfit", "Build your own and get tips on it."]]],
     ["Keep or wear it", [
-      ["Wear this", "Puts it in your log for that day."],
+      ["Wear this", "Asks if it is for today or tomorrow, then puts it in your log for that day."],
       ["Save", "In My outfits when you like it, in To try when you're not sure. If you swapped a piece, Fitbox asks why and learns from it."],
       ["Today", "Stays as you wore it. Tap \u201cChange\u201d for something else."]]],
     ["Ask the AI", [
@@ -3747,23 +3750,43 @@ $("mSwaps").addEventListener("click", function (e) { var b = e.target.closest("[
 $("mGo").addEventListener("click", function () {
   if (mk.cart) { onOpen(mk.ids, sockWith(mk.ids, mineCtx(), mk.sock), mk.cart); return; }
   if (!mk.crit) { mk.crit = true; critAsk(); paintMine(); $("mCrit").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
-  remember(); slotOpen = null; badOpen = false; saveOpen = null; $("mdlg").close(); lsSet("fx-occ", mk.occ); change(function (o) { o.ids = live(mk.ids); o.occ = mk.occ; o.lock = {}; delete o.sock; delete o.sockU; if (mk.sock) { o.sock = mk.sock; o.sockU = 1; } }); lsSet("fx-mine", {}); lsSet("fx-minesock", ""); $("lkWear").click();
+  askDay(mineWear);
 });
+function mineWear(d) {
+  goDay(d); bdayKeep = false; remember(); $("mdlg").close(); lsSet("fx-occ", mk.occ); change(function (o) { o.ids = live(mk.ids); o.occ = mk.occ; o.lock = {}; delete o.sock; delete o.sockU; if (mk.sock) { o.sock = mk.sock; o.sockU = 1; } }); lsSet("fx-mine", {}); lsSet("fx-minesock", ""); if (view !== "outfit") setView("outfit"); wearNow();
+}
 $("mSave").addEventListener("click", function () { if (mk.cart) { mk.crit = true; paintMine(); $("mCrit").scrollIntoView({ block: "start", behavior: "smooth" }); return; } $("mWhere").hidden = false; $("mBar").hidden = true; });
 $("mWhere").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"), fav = b && b.dataset.w === "fav"; if (!b) return; put("looks", Object.assign({ id: newId(), v: "try", ids: Object.assign({}, mk.ids), occ: [mk.occ], band: mk.c.band, mine: true, at: Date.now() }, fav ? { fav: Date.now() } : {}, mk.sock ? { sock: mk.sock } : {})); lsSet("fx-otab", oTab = b.dataset.w); toast(savedMsg(fav)); paintMine(); });
 
 /* where an outfit is worn can differ from the tab it was found under */
 function wearAt(d, occ) { var w = wornOn(d); if (!w || !w.ids || w.occ === occ) return; w = clean(w); w.occ = occ; if (drafts[d]) { delete drafts[d]; lsSet("fx-drafts", drafts); } put("wears", w); toast(w.id > todayKey() ? "Planned for " + occName(occ).toLowerCase() + "." : "Saved under " + occName(occ).toLowerCase() + "."); }
 $("whereOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (b) wearAt(bday, b.dataset.o); });
-var lackS = "";
+var lackS = "", whenGo = null;
+/* "Wear this" always asks: today or tomorrow. go(day) only runs once a day is picked */
+function askDay(go) {
+  whenGo = go; setHTML("nDays", [todayKey(), dayPlus(1)].map(function (d) { var w = wornOn(d); return '<button type="button" class="btn" data-d="' + d + '"><b>' + dayName(d) + "</b><small>" + (w ? d === todayKey() ? "Replaces today's outfit" : "Replaces your plan" : dayWord2(d)) + "</small></button>"; }).join("")); $("ndlg").showModal();
+}
+$("nDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), go = whenGo; if (!b) return; whenGo = null; $("ndlg").close(); if (go) go(b.dataset.d); });
+$("nX").addEventListener("click", function () { $("ndlg").close(); }); $("ndlg").addEventListener("close", function () { whenGo = null; }); $("ndlg").addEventListener("click", function (e) { if (e.target === this) this.close(); });
+/* the outfit on the page goes to the day you picked. The day it was made for gets a new one */
+function wearOn(d) {
+  if (d !== bday) {
+    var o = draft() || {}, ids = nowIds(), occ = ctx().occ, was = bday; if (drafts[was]) { delete drafts[was]; lsSet("fx-drafts", drafts); } if (occLooks[was]) { delete occLooks[was][occ]; lsSet("fx-occs", occLooks); }
+    goDay(d); bdayKeep = false; change(function (n) { n.ids = ids; n.occ = occ; n.lock = {}; delete n.sock; delete n.sockU; if (o.sockU && o.sock) { n.sock = o.sock; n.sockU = 1; } });
+  }
+  wearNow();
+}
 $("lkWear").addEventListener("click", function () {
   if (lackS) { slotOpen = lackS; badOpen = false; renderAll(); bring("swapBox"); return; }
+  if (fromLog || dayFree || [todayKey(), dayPlus(1)].indexOf(bday) < 0) wearNow(); else askDay(wearOn); /* a day opened from the log is already picked, and so is today when you change it */
+});
+function wearNow() {
   if (dayFree) { var was = wornOn(bday); dayFree = ""; if (was && !draft()) { slotOpen = null; if (fromLog === bday) backToLog(bday); else renderAll(); return; } }
   var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
   var old = wornOn(bday), day = bday; delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w);
   if (fromLog === day) { backToLog(day); toast(day > todayKey() ? "The plan is changed." : old ? "Changed in your log." : "Added to your log.", function () { if (old) put("wears", old); else delMany("wears", [day]); renderAll(); }); return; }
-  toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log."); $("toast").classList.add("low"); fxWear(); if (fxWearEnd) fxWearEnd.scroll = scrollY; else bring("whereBox");
-});
+  toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log.", old && !sameLook(live(old.ids), ids) ? function () { put("wears", old); renderAll(); } : null); $("toast").classList.add("low"); fxWear(); if (fxWearEnd) fxWearEnd.scroll = scrollY; else bring("whereBox");
+}
 $("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); toast("Removed from your wear log."); });
 $("lkKind").addEventListener("click", function () { wTab = ""; wdF = "all"; wdRest = false; wdOnly = "nokind"; setView("wardrobe"); });
 $("lkTodo").addEventListener("click", function () { wTab = ""; wdF = "all"; wdRest = false; wdOnly = "todo"; setView("wardrobe"); });
@@ -4438,7 +4461,7 @@ $("sUse").addEventListener("click", function () { var ids = ss.ids; $("sdlg").cl
   if (ss.day && ss.day <= todayKey()) { if (!savedAs(ids)) put("looks", { id: newId(), v: "try", ids: live(ids), occ: [ss.c.occ], band: ss.c.band, at: Date.now() }); toast("Saved in Wardrobe, under Outfits to try."); return; }
   if (ss.day) openDay(ss.day); remember(); slotOpen = null; badOpen = false; saveOpen = null; handEdit(function (o) { o.ids = live(ids); }); window.scrollTo({ top: 0, behavior: "smooth" }); });
 function sugUse(go) { remember(); slotOpen = null; badOpen = false; saveOpen = null; $("sdlg").close(); change(function (o) { o.ids = live(ss.ids); o.lock = {}; delete o.sock; delete o.sockU; var x = looks.find(function (y) { return y.id === ss.id; }); if (x && x.sock) { o.sock = x.sock; o.sockU = 1; } if (x && x.occ && x.occ.length && x.occ.indexOf(o.occ) < 0) o.occ = x.occ[0]; }); if (view === "wardrobe") setView("outfit"); if (go) window.scrollTo({ top: 0, behavior: "smooth" }); }
-$("sOpen").addEventListener("click", function () { sugUse(true); }); $("sWear").addEventListener("click", function () { sugUse(false); $("lkWear").click(); });
+$("sOpen").addEventListener("click", function () { sugUse(true); }); $("sWear").addEventListener("click", function () { askDay(function (d) { goDay(d); bdayKeep = false; sugUse(false); wearNow(); }); });
 $("sGrid").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"), r = b && ss.r.find(function (z) { return z.x.kind === b.dataset.k && z.x.cols[0].n === b.dataset.n; }); if (!r) return; ss.pick = ss.pick && ss.pick.x.kind === r.x.kind && ss.pick.x.cols[0].n === r.x.cols[0].n ? null : r; paintSug(); $("sdlg").scrollTo({ top: 0, behavior: "smooth" }); });
 $("sNew").addEventListener("click", function () { var k = ss.pick; if (k) buyOpen(k.x.kind, k.x.cols[0].n, { ids: ss.ids, c: ss.c, s: k.s }); });
 $("lkFix").addEventListener("click", function () { sugOpen(nowIds(), ctx(), ""); });
