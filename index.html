@@ -2834,6 +2834,10 @@ var MATW = { viscose: [3, 2, -1, -3], wool: [-6, -2, 2, 3], straw: [4, 1, -9, -2
 var SNUG = ["sweater", "mocksweater", "hoodie", "cardigan", "fleecejacket", "plushjacket"];
 function snug(i) { return !!i && i.kind !== "gilet" && (SNUG.indexOf(i.kind) >= 0 || ((i.type === "top" || i.type === "dress") && warmOf(i) >= 3)); }
 function bare12(l, by, c) { return c.band === "cold" && !!l.top && !snug(by[l.top]) && !snug(by[l.over]); }
+/* A cool day, or a mild one that starts almost cold: never just a shirt. A jacket, a sweater or something like it that can come off later */
+function coolStart(c) { return c.band === "cool" || c.band === "cold" || !c.feel && !!c.sky && c.band === "warm" && c.sky.lo < feels().cold + 2; }
+function covers(i) { return !!i && (i.type === "outer" || snug(i)); }
+function uncovered(l, by, c) { return coolStart(c) && !!l.top && !covers(by[l.outer]) && !covers(by[l.over]) && !covers(by[l.top]); }
 /* how well it fits the weather in this outfit: under a layer a thin top is fine, and when it's cool a jacket makes up for most of it */
 function suitsIn(it, l, by, c) {
   var f = suits(it, c.band), o = by[l.outer]; if (it.id !== l.top || f >= 0 || c.band === "hot") return f;
@@ -3196,7 +3200,7 @@ function scoreLook(l, c, m) {
   s += 8 * Math.min(1.5, pick); /* picking up a pattern colour once looks planned, everywhere looks like a uniform */
   var w = accents(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
   var core = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
-  if (m.snug && bare12(l, m.by, c)) s -= 150; if (c.sky && c.sky.c <= feels().cold - 5) s += 3 * ["over", "top", "outer", "scarf"].filter(function (x) { return m.by[l[x]] && warmOf(m.by[l[x]]) >= 3; }).length; /* well below cold the warmest things count for more */
+  if (m.snug && bare12(l, m.by, c) || m.cover && uncovered(l, m.by, c)) s -= 150; if (c.sky && c.sky.c <= feels().cold - 5) s += 3 * ["over", "top", "outer", "scarf"].filter(function (x) { return m.by[l[x]] && warmOf(m.by[l[x]]) >= 3; }).length; /* well below cold the warmest things count for more */
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
   var tw = twistOf(l, m.by); if (tw && m.wild) { var tk = tw.replace("a pale skirt", "pale trousers").slice(0, 12); if (m.wild[tk] == null) m.wild[tk] = (tk === "pale trouser" ? 8 : 16) + Math.random() * 30; s += m.wild[tk]; } else if (tw) s -= 5; /* luck decides which experiment, so they differ */ s += together(l, c, m.by).s * .8;
   if (m.habit && !rareOn()) s += 5 * core.filter(function (x) { return usual(x, m.h); }).length; else if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
@@ -3233,6 +3237,7 @@ function turnDone(id, c) { var T = lsGet("fx-turn", {}), n = {}, all = choices("
 function matcher(c) {
   var m = { by: {}, tp: {}, duo: {}, pick: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, lean: {}, away: {}, habit: false, taste: tasteOf() }; m.belts = choices("belt", c); m.watches = choices("watch", c);
   items.forEach(function (i) { m.by[i.id] = i; }); m.outer = c.band !== "hot" && choices("outer", c).length > 0; m.snug = c.band === "cold" && items.some(function (i) { return i.pv && snug(i) && fitsOcc(i, c.occ) && (inSlot(i, "top") || inSlot(i, "over")); });
+  m.cover = m.outer || items.some(function (i) { return i.pv && covers(i) && fitsOcc(i, c.occ) && (inSlot(i, "top") || inSlot(i, "over")); });
   m.habit = items.filter(function (i) { return CLOTHES.indexOf(i.type) >= 0 && usual(i, m.h); }).length > 1;
   wears.forEach(function (w) { if (w.ids && w.id !== c.day && Math.abs(dayDiff(c.day, w.id)) <= 14) m.pair[(w.ids.top || "") + "|" + (w.ids.bottom || "")] = 1; });
   looks.forEach(function (b) {
@@ -3302,6 +3307,7 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
       var p = s === "belt" ? (gym || (b && (b.kind === "joggers" || bib(b))) ? 0 : .95) : s === "tie" ? (!gym && tieOn(t, b) ? .9 : 0) : ACCS.indexOf(s) >= 0 ? { watch: shopFor() === "f" ? .5 : 1, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? (shopFor() === "m" ? 0 : .4) : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2, ears: .75, hair: .15 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
       if (Math.random() < p) l[s] = any(beltP || pool[s]).id;
     });
+    if (pool.outer.length && uncovered(l, m.by, c)) l.outer = any(pool.outer).id;
     if (l.extra && m.by[l.extra].kind === "suspenders") { /* instead of a belt, on trousers with a shirt */ var hold = b && ["trousers", "chinos", "jeans"].indexOf(b.kind) >= 0 && t && t.kind === "shirt" && (!l.over || m.by[l.over].kind === "waistcoat" || m.by[l.over].kind === "cardigan") && !keep.belt; if (hold || keep.extra) { if (!keep.belt) delete l.belt; } else delete l.extra; }
     if (ACCS.filter(function (y) { return l[y] && y !== "bag" && y !== "ears" && !keep[y]; }).length > 3) continue;
     var k = lookKey(l), full = SLOTS.map(function (y) { return l[y] || ""; }).join(); if (seen[full]) continue; seen[full] = 1;
@@ -3486,7 +3492,7 @@ function unfit(w, c) {
   var D = DRESS[c.band], ids = live(w.ids), out = Object.keys(ids).filter(function (s) { var i = itemById(ids[s]); return !anyDay(s) && (!D[s] || suits(i, c.band) <= -10); });
   var by = {}; Object.keys(ids).forEach(function (s) { by[ids[s]] = itemById(ids[s]); }); out = out.filter(function (s) { return s !== "top" || suitsIn(by[ids.top], ids, by, c) <= -10; });
   if (out.indexOf("top") < 0 && bare12(ids, by, c) && matcher(c).snug) out.push("top");
-  if (!ids.outer && (c.band === "cold" || c.band === "cool" || (c.wet && c.band !== "hot")) && choices("outer", c).length) out.push("outer"); return out;
+  if (!ids.outer && (c.band === "cold" || uncovered(ids, by, c) || (c.wet && c.band !== "hot")) && choices("outer", c).length) out.push("outer"); return out;
 }
 /* the same in words: too hot, too cold, or only the rain. The pieces that are most wrong decide */
 function unfitSay(ids, c) {
@@ -4389,7 +4395,7 @@ function critFix(l, c) { /* everything the rules would complain about, worst fir
   var fam = accents(L), W = fam.reduce(function (s, f) { return s + f.w; }, 0); if (fam.length > 2 || W > 1.9) add(fam.length > 2 ? 2 : 1, "too many colours", "There are " + (fam.length > 2 ? fam.length + " strong colours" : "two strong colours") + ", " + listOf(fam.map(function (f) { return low(f.n); })) + ". The eye doesn't know where to go first. Keep one and calm the rest.");
   var thin = bare12(l, by, c); if (thin) add(2, "weather", "It\u2019s too cold for " + the(t) + " without a sweater or hoodie, also with a coat on." + (matcher(c).snug ? "" : " You have none for " + occName(c.occ).toLowerCase() + " yet, so this is the warmest Fitbox can make it."));
   Object.keys(l).forEach(function (s) { var i = it(s); if (!i || (v && s === "top") || (s === "top" && thin)) return; var d = anyDay(s) ? 0 : suitsIn(i, l, by, c); if (!anyDay(s) && !DRESS[c.band][s] || d <= -10) { var warm = c.band === "hot" || c.band === "warm"; add(d <= -20 || !DRESS[c.band][s] ? 3 : 2, "weather", The(i) + (pl(i) ? " are" : " is") + (warm ? " too warm" : " not warm enough") + " for " + (c.band === "cool" || c.band === "cold" ? "this " + c.band : "this " + c.band) + " weather.").s = s; } });
-  if (!o && c.band === "cold" && t) add(2, "weather", "It's cold and there's no jacket or coat."); if (c.wet && L.some(function (i) { return i.mat === "suede"; })) add(1, "weather", "Rain is likely, and suede doesn't like water.");
+  if (!o && c.band === "cold" && t) add(2, "weather", "It's cold and there's no jacket or coat."); else if (uncovered(l, by, c)) add(2, "weather", (c.sky && !c.feel ? "It starts at " + c.sky.lo + "\u00b0" : "It's cool") + " and there's nothing warm over " + the(t) + "." + (matcher(c).cover ? "" : " You have no jacket or sweater for " + occName(c.occ).toLowerCase() + " yet.")).s = "outer"; if (c.wet && L.some(function (i) { return i.mat === "suede"; })) add(1, "weather", "Rain is likely, and suede doesn't like water.");
   var G = [o, v || t, b, sh].filter(Boolean).map(smartOf).filter(function (x) { return x != null; }), mean = G.reduce(function (s, x) { return s + x; }, 0) / (G.length || 1), want = { dressy: 2.5, work: 1.8, out: 1.5, everyday: 0 }[c.occ] || 0;
   if (G.length > (t && t.type === "dress" ? 1 : 2)) { if (mean < want - .3) add(mean < want - .9 ? 3 : 2, "occasion", "For " + { dressy: "a dressy day", work: "work", out: "going out" }[c.occ] + " it's a little too relaxed."); if (Math.max.apply(null, G) - Math.min.apply(null, G) > 2.1 && !F.some(function (f) { return f.k === "pieces that don't suit each other"; })) add(1, "smart and casual", "The smartest and the most relaxed piece are far apart. Something in between would connect them."); }
   var n = ACCS.filter(function (s) { return l[s] && s !== "bag" && s !== "ears"; }).length; if (n > 3) add(2, "accessories", n + " accessories are a lot. Take one off before you leave.");
@@ -6133,7 +6139,7 @@ function styCheck(ids, c) {
   if (its.some(function (i) { return i.type === "top"; })) ls = ls.filter(function (l) { return l.top; }); if (!ls.length) return { no: ["two in one place"], score: null };
   var ok = ls.filter(function (l) { return !misfit(l, m.by); }); if (!ok.length) no.push("layers"); var best = (ok.length ? ok : ls).map(function (l) { return [scoreLook(l, c, m), l]; }).sort(function (a, b) { return b[0] - a[0]; })[0], l = best[1];
   needOf(l).forEach(function (s) { if (!l[s]) no.push("no " + s); }); if (oneP(l) && l.bottom) no.push("two in one place"); its.forEach(function (i) { if (suitsIn(i, l, m.by, c) <= -10) no.push("weather"); if (!fitsOcc(i, c.occ)) no.push("occasion"); });
-  if (m.snug && bare12(l, m.by, c) && no.indexOf("weather") < 0) no.push("weather"); if (clashIn(l, m)) no.push("clash"); if (pairHit(l)) no.push("ruled out"); if (!no.length && best[0] < -8) no.push("weak"); return { no: no, score: best[0], look: l };
+  if ((m.snug && bare12(l, m.by, c) || m.cover && uncovered(l, m.by, c)) && no.indexOf("weather") < 0) no.push("weather"); if (clashIn(l, m)) no.push("clash"); if (pairHit(l)) no.push("ruled out"); if (!no.length && best[0] < -8) no.push("weak"); return { no: no, score: best[0], look: l };
 }
 function styAsk(sys, usr, schema, max, temp) {
   var user = fbAuth && fbAuth.currentUser, ctl = new AbortController(), slow = setTimeout(function () { ctl.abort(); }, 90000); if (!user) return Promise.reject(new Error("signin"));
