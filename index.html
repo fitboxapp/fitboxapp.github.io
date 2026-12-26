@@ -2739,7 +2739,7 @@ function scoreLook(l, c, m) {
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
   var tw = twistOf(l, m.by); if (tw && m.wild) { var tk = tw.slice(0, 12); if (m.wild[tk] == null) m.wild[tk] = (tk === "pale trouser" ? 8 : 16) + Math.random() * 30; s += m.wild[tk]; } else if (tw) s -= 5; /* luck decides which experiment, so they differ */ s += together(l, c, m.by).s * .8;
   if (m.habit && !rareOn()) s += 5 * core.filter(function (x) { return usual(x, m.h); }).length; else if (m.habit) s += r === 1 ? 9 : r === 0 ? 0 : 3 - 3 * r;
-  if (l.belt) s += oneP(l) ? 0 : 6; /* a belt always, unless it fights with the shoes */ s += accScore(l, c, m.by);
+  if (l.belt) s += oneP(l) ? 0 : 6; /* a belt always, unless it fights with the shoes */ s += accScore(l, c, m.by) + notOwned(l, m);
   if (m.pair[(l.top || "") + "|" + (l.bottom || "")]) s -= 14;
   if (l.bottom) { var bt = tone(m.by[l.bottom]).all[0]; [l.over || l.top, l.outer].forEach(function (x) { var q = x && tone(m.by[x]).all[0]; if (q && bt && q.n !== bt.n && far(q.l, bt.l) < 13) s -= 12; }); } /* nearly the same colour looks like a mistake; the page says so too */
   return s;
@@ -2754,9 +2754,23 @@ function accScore(l, c, by) {
   var worn = n.filter(function (x) { return x !== "bag" && x !== "ears" && !(x === "eyes" && by[l.eyes].kind === "glasses"); }).length; return s - 6 * Math.max(0, worn - 3);
 }
 function clashIn(l, m) { var a = Object.keys(l).filter(function (s) { return s !== "base"; }).map(function (s) { return m.by[l[s]]; }).filter(Boolean); for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) if (clashes(a[i], a[j])) return [a[i], a[j]]; return null; }
+/* brown or black leather. A pair of shoes doesn't lose points for a belt or strap in its colour that you don't own */
+function leatherOf(i) { var a = i && tone(i).all[0]; return a && LEATHER[a.n] || ""; }
+function lowShoe(i) { return ["sneakers", "hightops", "sport", "sandals", "tabi", "espadrilles"].indexOf(i.kind) >= 0; }
+/* belts that go with these shoes: the same leather, or a belt that isn't brown or black. Empty = better no belt */
+function beltsFor(sh, pool) { var f = leatherOf(sh); return f ? pool.filter(function (i) { var g = leatherOf(i); return !g || g === f; }) : pool; }
+function notOwned(l, m) {
+  var sh = m.by[l.shoes], f = leatherOf(sh), b = m.by[l.bottom], w = m.by[l.watch], s = 0; if (!f || !b || oneP(l)) return 0; var lo = lowShoe(sh);
+  if (!l.belt && b.kind !== "joggers" && m.belts.length && !beltsFor(sh, m.belts).length) s += lo ? 6 : 11;
+  if (!lo && w && (w.mat === "leather" || w.mat === "suede") && leatherOf(w) && leatherOf(w) !== f && !m.watches.some(function (i) { return !leatherOf(i) || leatherOf(i) === f || i.mat !== "leather" && i.mat !== "suede"; })) s += 8;
+  return s;
+}
+/* how many shuffles ago a pair of shoes came up. It waits a little longer each time, until it is its turn */
+function turnOf(c) { var T = lsGet("fx-turn", {}), o = {}; items.forEach(function (i) { if (i.type === "shoes" && T[i.id] > 0 && suits(i, c.band) > -5) o[i.id] = Math.min(40, 6 * T[i.id]); }); return o; }
+function turnDone(id, c) { var T = lsGet("fx-turn", {}), n = {}, all = choices("shoes", c).map(function (i) { return i.id; }); items.forEach(function (i) { if (i.type !== "shoes") return; var v = i.id === id ? 0 : (T[i.id] || 0) + (all.indexOf(i.id) >= 0 ? 1 : 0); if (v) n[i.id] = Math.min(20, v); }); lsSet("fx-turn", n); }
 /* everything the scoring looks up, collected once per question */
 function matcher(c) {
-  var m = { by: {}, tp: {}, duo: {}, pick: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, lean: {}, away: {}, habit: false, taste: tasteOf() };
+  var m = { by: {}, tp: {}, duo: {}, pick: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, lean: {}, away: {}, habit: false, taste: tasteOf() }; m.belts = choices("belt", c); m.watches = choices("watch", c);
   items.forEach(function (i) { m.by[i.id] = i; }); m.outer = c.band !== "hot" && choices("outer", c).length > 0; m.snug = c.band === "cold" && items.some(function (i) { return i.pv && snug(i) && fitsOcc(i, c.occ) && (inSlot(i, "top") || inSlot(i, "over")); });
   m.habit = items.filter(function (i) { return CLOTHES.indexOf(i.type) >= 0 && usual(i, m.h); }).length > 1;
   wears.forEach(function (w) { if (w.ids && w.id !== c.day && Math.abs(dayDiff(c.day, w.id)) <= 14) m.pair[(w.ids.top || "") + "|" + (w.ids.bottom || "")] = 1; });
@@ -2793,7 +2807,7 @@ function makeLook() { toneRun = new Map(); try { return makeLook1.apply(null, ar
 function faulty(l, c) { return critFix(l, c).some(function (f) { return f.sev > 1; }); }
 var noneBetter = {}; /* outfits shown although something is off, because nothing passed: "kept" when that's due to pieces you kept */
 function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experiment, if the clothes allow one */
-  var m = matcher(c), D = DRESS[c.band], pool = {}, best = null, top = -1e9, seen = {}, all = [], clean1 = false; m.wild = wild ? {} : null; SLOTS.forEach(function (t) { pool[t] = keep[t] ? [m.by[keep[t]]] : choices(t, c); });
+  var m = matcher(c), D = DRESS[c.band], pool = {}, best = null, top = -1e9, seen = {}, all = [], clean1 = false; m.wild = wild ? {} : null; var turnS = turnOf(c); SLOTS.forEach(function (t) { pool[t] = keep[t] ? [m.by[keep[t]]] : choices(t, c); });
   /* dresses take turns with tops, about as often as there are of them, so points don't decide between two different sorts of outfit */
   var dr = keep.top ? [] : pool.top.filter(function (i) { return i.type === "dress"; }), sep = dr.length ? pool.top.filter(function (i) { return i.type !== "dress"; }) : [], both1 = dr.length && sep.length && pool.bottom.length && !keep.bottom;
   if (dr.length) { if (both1 && !turn) turn = Math.random() < Math.max(.25, Math.min(.6, 2.2 * dr.length / (dr.length + sep.length))) ? "dress" : "top"; if (keep.bottom || both1 && turn === "top") pool.top = sep; else if (both1 || !sep.length || !pool.bottom.length) pool.top = dr; if (pool.top === dr && keep.bottom) pool.top = sep; }
@@ -2805,18 +2819,19 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
     var t = m.by[l.top], b = m.by[l.bottom], gym = (t && both(t.sty, ["sporty"]) && !both(t.sty, ["smart"])) || (b && both(b.sty, ["sporty"]) && !both(b.sty, ["smart"]));
     EXTRA.forEach(function (s) {
       if (l[s] || !pool[s].length) return;
-      if (s === "belt" && (one || HERK.length && pool.belt.some(function (i) { return i.kind === "waistbelt"; }))) { var bl = pool.belt.filter(function (i) { return one ? i.kind === "waistbelt" : i.kind !== "waistbelt" || isSkirt(m.by[l.bottom]); }); if (bl.length && Math.random() < (one ? .35 : b && b.kind === "joggers" ? 0 : .8)) l.belt = any(bl).id; return; }
+      var beltP = s === "belt" ? beltsFor(m.by[l.shoes], pool.belt) : null; if (beltP && !beltP.length) return;
+      if (s === "belt" && (one || HERK.length && pool.belt.some(function (i) { return i.kind === "waistbelt"; }))) { var bl = beltP.filter(function (i) { return one ? i.kind === "waistbelt" : i.kind !== "waistbelt" || isSkirt(m.by[l.bottom]); }); if (bl.length && Math.random() < (one ? .35 : b && b.kind === "joggers" ? 0 : .8)) l.belt = any(bl).id; return; }
       if (s === "tie" && one) return;
       if (s === "over") { /* only over something it can be worn over */
         if (!t || !kindOf(t) || t.kind === "othertop" || Math.random() > (m.snug && !snug(t) ? 1 : D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (!m.snug || snug(t) || snug(i)) && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
       }
       var p = s === "belt" ? (gym || (b && b.kind === "joggers") ? 0 : .95) : s === "tie" ? (t && !gym && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : ACCS.indexOf(s) >= 0 ? { watch: shopFor() === "f" ? .5 : 1, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? (shopFor() === "m" ? 0 : .4) : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2, ears: .75, hair: .15 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
-      if (Math.random() < p) l[s] = any(pool[s]).id;
+      if (Math.random() < p) l[s] = any(beltP || pool[s]).id;
     });
     if (ACCS.filter(function (y) { return l[y] && y !== "bag" && y !== "ears" && !keep[y]; }).length > 3) continue;
     var k = lookKey(l), full = SLOTS.map(function (y) { return l[y] || ""; }).join(); if (seen[full]) continue; seen[full] = 1;
     if (m.bad[k] || l.over === l.top || (l.over && l.over === l.outer) || clashIn(l, m) || misfit(l, m.by)) continue;
-    var s = scoreLook(l, c, m) + Math.random() * 9 - (skip && skip[k] ? 60 : 0);
+    var s = scoreLook(l, c, m) + (keep.shoes ? 0 : turnS[l.shoes] || 0) + Math.random() * 9 - (skip && skip[k] ? 60 : 0);
     if (now) CORE4.concat("over").forEach(function (x) { if (l[x] && l[x] === now[x] && !keep[x]) s -= 7; });
     all.push([s, l]);
     }
@@ -2975,7 +2990,7 @@ function deal(quiet, better) {
   if (!got) { if (!quiet) toast(Object.keys(keep).length ? "Nothing goes with the locked pieces without clashing. Unlock one." : "No look fits without clashing colours. Try another occasion."); return false; }
   if (!quiet && sameLook(got.ids, now)) { toast("That's the only look that fits right now."); return false; }
   if (got.seen) { had = shown[c.occ] = {}; if (!quiet) toast("You've seen all the looks that fit, so they start again."); }
-  if (!quiet) remember(); had[lookKey(got.ids)] = 1;
+  if (!quiet) remember(); had[lookKey(got.ids)] = 1; if (!keep.shoes && got.ids.shoes) turnDone(got.ids.shoes, c);
   saveDraft({ ids: got.ids, lock: lock, occ: c.occ, feel: c.feel, auto: !!quiet && !wornOn(bday), band: c.band }); return true;
 }
 /* a plan that no longer suits the forecast: which pieces are wrong now? */
