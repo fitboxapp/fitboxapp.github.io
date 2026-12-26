@@ -217,7 +217,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .picks :is([data-set="mat"], [data-set="pat"]) .chips { gap: 12px 8px; } .picks :is([data-set="mat"], [data-set="pat"]) button, .picks :is([data-set="mat"], [data-set="pat"]) button[aria-pressed="true"] { min-height: 0; padding: 4px 0 0; gap: 7px; border: 0; background: none; color: var(--ink); justify-content: flex-start; font-weight: 500; } .picks .mt { width: calc(100% - 10px); height: 50px; border-radius: var(--r); } .picks :is([data-set="mat"], [data-set="pat"]) button[aria-pressed="true"] { font-weight: 700; } .picks :is([data-set="mat"], [data-set="pat"]) button[aria-pressed="true"] .mt { box-shadow: 0 0 0 2.5px var(--bar), 0 0 0 5px var(--accent); }
 .tagbar .chips button { display: inline-flex; align-items: center; gap: 7px; padding-left: 10px; } .tagbar .kg { width: 24px; height: 24px; } .tagbar .ig { width: 18px; height: 18px; } .tagbar .mt { width: 22px; height: 22px; border-radius: 7px; } .tagbar button[aria-pressed="true"] .ln { stroke: var(--accent); }
 .dots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 2px; } .dots button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 5px 0 0; border: 0; background: none; font-size: 11.5px; line-height: 1.1; } .dots i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); } .dots svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; }
-.dots button[aria-pressed="true"] { font-weight: 700; } .dots button[aria-pressed="true"] i { box-shadow: 0 0 0 2.5px var(--bar), 0 0 0 5px var(--accent); } .dots button[aria-pressed="true"] svg { display: block; }
+.dots button[aria-pressed="true"] { font-weight: 700; } @media (max-width: 370px) { .dots button { font-size: 9.8px; } } .dots button[aria-pressed="true"] i { box-shadow: 0 0 0 2.5px var(--bar), 0 0 0 5px var(--accent); } .dots button[aria-pressed="true"] svg { display: block; }
 .mix { display: flex; height: 46px; margin: 16px 0 7px; border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px var(--line); } .mix button { border: 0; padding: 0; min-width: 0; display: grid; place-items: center; transition: flex-grow .2s; } .mix span { padding: 4px 10px; border-radius: var(--r); background: #1C1A17; color: #fff; font-size: 12px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .pan { animation: none; } .mix button { transition: none; } }
 .chips button:disabled { opacity: .5; cursor: default; }
@@ -340,7 +340,7 @@ main { overflow-x: clip; }
 /* one choice out of a few (occasions): words on one line across the whole width */
 .chips.occ4 { display: flex; flex-wrap: nowrap; gap: 0; margin: 0 0 12px; } .chips.occ4 button { flex: 1 1 0; min-width: max-content; min-height: 46px; padding: 0 3px; border: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; white-space: nowrap; } .chips.occ4 button[aria-pressed="true"] { background: none; border-color: var(--ink); color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px var(--ink); } @media (hover: hover) { .chips.occ4 button:hover { color: var(--ink); } } .chips#dOcc button { flex: 1 1 auto; font-size: 15px; } #lkOn .occ4 { margin: 0; } .sheet .occ4 { margin-top: 8px; }
 /* several boxes to tick: all the same size, edge to edge */
-.chips.even { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .chips.even.two { grid-template-columns: 1fr 1fr; } .chips.even.one { grid-template-columns: 1fr; gap: 0; } .savego .btn { flex: 1; min-height: 46px; }
+.chips.even { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .chips.even.two { grid-template-columns: 1fr 1fr; } .chips.even.three { grid-template-columns: repeat(3, 1fr); } @media (max-width: 370px) { #oRise button { font-size: 12px; } } .chips.even.one { grid-template-columns: 1fr; gap: 0; } .savego .btn { flex: 1; min-height: 46px; }
 .chips.even button { min-height: 44px; padding: 0; white-space: nowrap; border: 1.5px solid var(--ink); background: none; font-weight: 600; } .chips.even button[aria-pressed="true"] { background: var(--ink); color: var(--bg); } #badWhy button:first-child { grid-column: 1 / -1; }
 .chips.even.one button { min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 15.5px; } .chips.even.one button:first-child { border-top: 1px solid var(--line); }
 /* a mark on one line, beside a heading */
@@ -759,7 +759,7 @@ main { overflow-x: clip; }
   <div class="seg" id="oWho" role="group" aria-label="Who wears it"><button type="button" data-v="doll">Mannequin</button><button type="button" data-v="me">Me</button></div>
   <div id="oPic" class="opic"></div><div id="cDone" class="mks three" hidden><button id="cdOther" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg><span>Other clothes</span></button><button id="cdShop" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cdShopT"></span></button><button id="cdOff" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span>Remove</span></button></div><p id="oMsg" class="msg" role="status" hidden></p>
   <div id="oTuck" class="chips even two" role="group" aria-label="How the top is worn"><button type="button" data-v="1">Tucked in</button><button type="button" data-v="0">Worn loose</button></div>
-  <div id="oRise" class="chips even two" role="group" aria-label="How high the trousers sit" style="margin-top:8px"><button type="button" data-v="0">Normal waist</button><button type="button" data-v="1">Worn higher</button></div>
+  <div id="oRise" class="chips even three" role="group" aria-label="How high the waist sits" style="margin-top:8px"><button type="button" data-v="-1">Low waist</button><button type="button" data-v="0">Normal waist</button><button type="button" data-v="1">Worn higher</button></div>
   <div id="oHalf" class="chips even two" role="group" aria-label="How the shirt is worn" style="margin-top:8px"><button type="button" data-v="0">Shirt open</button><button type="button" data-v="1">Half open</button></div>
   <div id="oShut" class="chips even two" role="group" aria-label="How the jacket is worn" style="margin-top:8px"><button type="button" data-v="0">Jacket open</button><button type="button" data-v="1">Jacket closed</button></div>
   <b class="wh">How it fits</b><p class="msg">A photo doesn't show how a piece really sits on you. Set it here once per piece, for every drawing.</p><div id="oFix" class="ofix"></div>
@@ -891,6 +891,10 @@ function phFresh(open) { try { sessionStorage.setItem("fx-fresh", String(Date.no
 function phHeal(g) {
   var u = g.getAttribute("src") || "", b = g.closest("[data-q]"); if (u.indexOf("blob:")) return;
   if (b) { var r = qList.find(function (x) { return x.id === b.dataset.q; }); if (!r || (r.re = (r.re || 0) + 1) > 5) return; qRec(r).then(function (x) { if (!x || !x.thumb) return; r.thumb = x.thumb; r.fresh = false; var n = qPic(r); setTimeout(function () { if (g.isConnected) g.src = n; }, 400 * r.re); }).catch(function () {}); return; }
+  var tb = g.closest("#cmpTry [data-k]"); if (tb && ed && ed.it && !ed.trOwn) {
+    var me = ed, key = Number(tb.dataset.k); me.trBad = me.trBad || {}; if ((me.trBad[key] = (me.trBad[key] || 0) + 1) > 4) { tb.hidden = true; return; } var had = me.tries.find(function (e) { return e.k === key; }); if (had && had.a) { if (had.u.indexOf("data:")) had.u = trData(had); g.src = had.u; return; }
+    trRead(me.it.id).then(function (l) { var n = l.find(function (e) { return e.k === key; }), o = me.tries.find(function (e) { return e.k === key; }); if (ed !== me || !n || !o) return; if (o.u === u) { o.b = n.b; o.a = n.a; o.t = n.t; o.u = n.a ? trData(n) : URL.createObjectURL(n.b); } setTimeout(function () { if (g.isConnected) g.src = o.u; }, 250 * me.trBad[key]); }); return;
+  }
   var k = g.dataset.ph, it = phIts[k]; if (!it || (phBad[k] || 0) > 6) return; phBad[k] = (phBad[k] || 0) + 1;
   var n = phUrl[it.id], again = function () { g.removeAttribute("src"); phShow(g, it); }; if (n && (n.url === u || n.small === u)) phForget(it.id); if (litTmp[k] === u) delete litTmp[k];
   if (phBad[k] !== 5) { setTimeout(function () { if (g.isConnected) again(); }, 150 * Math.pow(2, phBad[k])); return; }
@@ -913,8 +917,10 @@ function phTidy(it) { return { id: it.id + "-t", pv: it.tv }; }
 /* "{item id}-l": the original in studio light. Each device makes it from the original by itself, so it is never uploaded or backed up */
 function phLit(it) { var h = lightHow(it); return { id: it.id + "-l", pv: it.pv + "-" + h, lit: phOrig(it), how: h }; }
 function phShown(it) { return it.tidy && it.tv ? phTidy(it) : phLit(it); }
-function phAll(it) { return (it.pv ? [phOrig(it)] : []).concat(it.tv ? [phTidy(it)] : [], (it.tv || it.v === "wore") && it.bv ? [phBase(it)] : []); }
+function phAll(it) { return (it.pv ? [phOrig(it)] : []).concat(it.tv ? [phTidy(it)] : [], (it.tv || it.v === "wore") && it.bv ? [phBase(it)] : [], it.ov ? [phWhole(it)] : []); }
 /* "{item id}-b" with version bv: the tidied picture before it was coloured, so the colours can be changed later. it.how = "photo" or "pick" */
+/* "{item id}-o" with version ov: the whole photo, for cutting out again. ob = [left, top, width, height] of the cut-out in it, as parts of its size */
+function phWhole(it) { return { id: it.id + "-o", pv: it.ov }; }
 function phBase(it) { return { id: it.id + "-b", pv: it.bv }; }
 function phLoad(it) {
   return phGet(it.id).then(function (r) {
@@ -1073,7 +1079,7 @@ function cloudSet(name, objs) {
 function cloudDel(name, ids) {
   var col = cloud.cols[name];
   for (var i = 0; i < ids.length; i += 400) { var b = fbDb.batch(); ids.slice(i, i + 400).forEach(function (id) { b.delete(col.doc(id)); }); b.commit().catch(saveFailed); }
-  if (name === "items") ids.forEach(function (id) { [id, id + "-t", id + "-b"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); });
+  if (name === "items") ids.forEach(function (id) { [id, id + "-t", id + "-b", id + "-o"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); });
   noteDeleted(name, ids);
 }
 function fullSync(name) {
@@ -1319,7 +1325,7 @@ var TAGS = [
   { k: "tlen", name: "Trouser length", on: function (o) { return (o.type === "bottom" || o.kind === "jumpsuit") && !isSkirt(o) && ["shorts", "leggings"].indexOf(o.kind) < 0; }, v: [["ankle", "Stops at the ankle"], ["shoe", "Touches the shoe"], ["fold", "Folds over the shoe"]] },
   { k: "hood", name: "Hood", on: function (o) { return o.type === "top" && o.kind === "hoodie"; }, v: [["yes", "With a hood"], ["no", "No hood"]] },
   { k: "pleat", name: "Pleats", on: function (o) { return o.type === "bottom" && ["skirt", "pencilskirt", "pleatskirt", "pinafore", "leggings", "dungarees", "shorts", "jeans", "joggers"].indexOf(o.kind) < 0; }, v: [["yes", "Pleats"], ["no", "Flat front"]] },
-  { k: "rise", name: "Waist", on: function (o) { return o.type === "bottom" && !isSkirt(o) && ["dungarees", "leggings"].indexOf(o.kind) < 0; }, v: [["cut", "High-waisted"], ["high", "I wear it high"], ["mid", "Normal"]] },
+  { k: "rise", name: "Waist", on: function (o) { return o.type === "bottom" && ["dungarees", "leggings"].indexOf(o.kind) < 0; }, v: [["cut", "High-waisted"], ["high", "I wear it high"], ["mid", "Normal"], ["low", "Low waist"]] },
   { k: "arms", name: "Sleeves", on: function (o) { return o.type === "dress"; }, v: [["none", "Sleeveless"], ["short", "Short"], ["long", "Long"]] },
   { k: "fit", name: "Fit", on: function (o) { return o.type === "top" || o.type === "outer" || o.type === "dress"; }, v: [["slim", "Slim"], ["regular", "Regular"], ["over", "Oversized"]] },
   { k: "slv", name: "Sleeves", on: function (o) { return o.type === "top" ? ["tshirt", "polo", "sshirt", "tank", "sweatervest", "croptop", "camisole", "corset"].indexOf(o.kind) < 0 : o.kind === "overshirt"; /* jackets stay down */ }, v: [["down", "Down"], ["rolled", "Rolled up"]] },
@@ -1349,7 +1355,7 @@ var KART = {
   len_calf: ["M36 6 H44 Q50 11 56 6 H64 Q74 9 77 20 L83 50 L74 52 L69 30 V88 H31 V30 L26 52 L17 50 L23 20 Q26 9 36 6 Z M36 88 H46 V96 H36 Z M54 88 H64 V96 H54 Z", "M31 88 H69"],
   cut_slim: ["M32 8 H68 L65 94 H55 L50 34 L45 94 H35 Z"], cut_straight: ["M30 8 H70 L71 94 H54 L50 34 L46 94 H29 Z"], cut_wide: ["M30 8 H70 L84 94 H55 L50 36 L45 94 H16 Z"], cut_tapered: ["M30 8 Q18 40 34 94 H45 L50 38 L55 94 H66 Q82 40 70 8 Z"],
   tlen_ankle: ["M30 6 H70 L70 66 H54 L50 34 L46 66 H30 Z M33 71 H43 V80 H28 Q22 80 24 88 H44 V71 Z M57 71 H67 V80 H72 Q78 80 76 88 H56 V71 Z"], tlen_shoe: ["M30 6 H70 L71 78 H54 L50 34 L46 78 H29 Z M30 80 H45 V92 H20 Q20 84 30 80 Z M55 80 H70 Q80 84 80 92 H55 Z"], tlen_fold: ["M30 6 H70 L74 82 Q64 90 54 82 L50 34 L46 82 Q36 90 26 82 Z M22 86 Q36 96 46 87 V95 H18 Q18 89 22 86 Z M78 86 Q64 96 54 87 V95 H82 Q82 89 78 86 Z", "M28 74 Q38 80 46 74 M72 74 Q62 80 54 74"],
-  rise_high: ["M27 26 H73 L79 97 H56 L50 55 L44 97 H21 Z", "M27 35 H73 M50 18 V5 M43 11 L50 4 L57 11"], rise_cut: ["M29 8 H71 L79 97 H56 L50 55 L44 97 H21 Z", "M28 17 H72 M50 17 V50 M28 23 H72"], rise_mid: ["M27 26 H73 L79 97 H56 L50 55 L44 97 H21 Z", "M27 35 H73"],
+  rise_low: ["M24 40 H76 L79 97 H56 L50 64 L44 97 H21 Z", "M24 49 H76 M50 10 V29 M43 23 L50 30 L57 23"], riseS_high: ["M31 32 H69 L82 90 H18 Z", "M30 41 H70 M50 22 V7 M43 13 L50 6 L57 13"], riseS_cut: ["M34 10 H66 L82 90 H18 Z", "M33 19 H67 M32 26 H68"], riseS_mid: ["M31 32 H69 L82 90 H18 Z", "M30 41 H70"], riseS_low: ["M26 46 H74 L82 90 H18 Z", "M25 55 H75 M50 12 V33 M43 27 L50 34 L57 27"], rise_high: ["M27 26 H73 L79 97 H56 L50 55 L44 97 H21 Z", "M27 35 H73 M50 18 V5 M43 11 L50 4 L57 11"], rise_cut: ["M29 8 H71 L79 97 H56 L50 55 L44 97 H21 Z", "M28 17 H72 M50 17 V50 M28 23 H72"], rise_mid: ["M27 26 H73 L79 97 H56 L50 55 L44 97 H21 Z", "M27 35 H73"],
   pleat_yes: ["M26 8 H74 L80 94 H56 L50 44 L44 94 H20 Z", "M26 18 H74 M36 18 L34 48 M42 18 L41 40 M64 18 L66 48 M58 18 L59 40"], pleat_no: ["M26 8 H74 L80 94 H56 L50 44 L44 94 H20 Z", "M26 18 H74"],
   fit_slim: ["M38 12 L45 9 Q50 14 55 9 L62 12 Q69 15 70 26 L73 62 L65 63 L62 36 V88 H38 V36 L35 63 L27 62 L30 26 Q31 15 38 12 Z"], fit_regular: ["M33 13 L43 9 Q50 15 57 9 L67 13 Q76 17 78 30 L83 66 L73 68 L68 40 V88 H32 V40 L27 68 L17 66 L22 30 Q24 17 33 13 Z"], fit_over: ["M25 16 L42 9 Q50 16 58 9 L75 16 Q86 22 88 38 L94 72 L80 75 L75 50 V92 H25 V50 L20 75 L6 72 L12 38 Q14 22 25 16 Z"],
   slv_down: ["M33 13 L43 9 Q50 15 57 9 L67 13 Q78 17 81 32 L90 76 L79 79 L69 44 V88 H31 V44 L21 79 L10 76 L19 32 Q22 17 33 13 Z", "M80 71 L90 68 M20 71 L10 68"], slv_rolled: ["M33 13 L43 9 Q50 15 57 9 L67 13 Q78 17 81 32 L85 52 L73 55 L69 44 V88 H31 V44 L27 55 L15 52 L19 32 Q22 17 33 13 Z", "M71 46 L83 43 M29 46 L17 43"],
@@ -1468,7 +1474,7 @@ function tagsHTML(typeId) { return TAGS.map(function (t) { return '<fieldset cla
 function tagVals(k) { return TAGS.find(function (t) { return t.k === k; }).v; }
 function hasTag(o, t, v) { return t.many ? (o[t.k] || []).indexOf(v) >= 0 : t.k === "type" ? sqOf(o) === v : o[t.k] === v; }
 function tagOf(b) { var t = TAGS.find(function (x) { return x.k === b.dataset.k; }); return { t: t, v: t.v[b.dataset.i][0] }; }
-function paintTags(root, objs) { var key = objs.map(function (o) { return o.id || ""; }).join(); if (root._sq && root._key !== key) root._sq = ""; root._key = key; var type = objs.length && (root._sq || objs.every(function (o) { return sqOf(o) === sqOf(objs[0]); }) && sqOf(objs[0])); root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), can = objs.filter(function (o) { return uses(o, g.t.k); }), n = can.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", root._sq && (g.t.k === "type" || g.t.k === "kind") ? String(g.v === root._sq) : !n ? "false" : n === can.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2] || !n && (forHer(g.v) || type === "small" && !g.v.indexOf("other")); else if (g.t.k === "type") { var pic = TART[g.v === "dress" && shopFor() === "m" ? "dressm" : g.v]; if (b.dataset.a !== pic) { b.dataset.a = pic; b.querySelector("svg").outerHTML = kindSVG(pic); } } else if (g.t.on || g.t.k === "mat") b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
+function paintTags(root, objs) { var key = objs.map(function (o) { return o.id || ""; }).join(); if (root._sq && root._key !== key) root._sq = ""; root._key = key; var type = objs.length && (root._sq || objs.every(function (o) { return sqOf(o) === sqOf(objs[0]); }) && sqOf(objs[0])); root.querySelectorAll("[data-k]").forEach(function (b) { var g = tagOf(b), can = objs.filter(function (o) { return uses(o, g.t.k); }), n = can.filter(function (o) { return hasTag(o, g.t, g.v); }).length; b.setAttribute("aria-pressed", root._sq && (g.t.k === "type" || g.t.k === "kind") ? String(g.v === root._sq) : !n ? "false" : n === can.length ? "true" : "mixed"); if (g.t.k === "kind") b.hidden = type !== g.t.v[b.dataset.i][2] || !n && (forHer(g.v) || type === "small" && !g.v.indexOf("other")); else if (g.t.k === "type") { var pic = TART[g.v === "dress" && shopFor() === "m" ? "dressm" : g.v]; if (b.dataset.a !== pic) { b.dataset.a = pic; b.querySelector("svg").outerHTML = kindSVG(pic); } } else if (g.t.k === "rise") { var rs = "rise" + (objs.length && objs.every(isSkirt) ? "S_" : "_") + g.v; if ((b.dataset.a || "rise_" + g.v) !== rs) { b.dataset.a = rs; b.querySelector("svg").outerHTML = kindSVG(rs); } } else if (g.t.on || g.t.k === "mat") b.hidden = !n && objs.some(function (o) { return noSense(o, g.t.k, g.v); }); });
   TAGS.forEach(function (t) { if (t.on) root.querySelector("[data-set=" + t.k + "]").hidden = !objs.length || !objs.every(t.on); else if (t.k === "warm" || t.k === "pat") root.querySelector("[data-set=" + t.k + "]").hidden = objs.length > 0 && !objs.some(function (o) { return uses(o, t.k); }); });
   root.querySelector("[data-set=kind]").hidden = !type; }
 /* one tap sets the tag on all of them; a second tap takes it off again (a type can only be changed) */
@@ -1668,7 +1674,7 @@ function paintEd() {
   var ok = !!(ed.src && ed.mask), busy = !!ed.job, hand = ed.brush || ed.lasso || ed.tint;
   $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved ? "Wipe away what doesn't belong." : "Wipe away what doesn't belong, or bring back what's missing."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
   $("pick").hidden = !!ed.src || !!ed.q || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
-  $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("loopT").textContent = ok && !ed.saved ? "Cut out again" : "Circle it"; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok ? !ed.loop && !ed.touched : ed.none); $("cutT").textContent = ok ? "First cut-out" : "Cut it out";
+  $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("loopT").textContent = ok && (!ed.saved || ed.it && ed.it.ov && ed.whole !== null) ? "Cut out again" : "Circle it"; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok ? !ed.loop && !ed.touched : ed.none); $("cutT").textContent = ok ? "First cut-out" : "Cut it out";
   $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyT").textContent = ed.tidy || ed.tries.length ? "Tidy up again" : "Tidy up";
   if (hand || busy || !ok || $("tidyBtn").hidden || !canWear({ type: ed.type })) $("tidyPick").hidden = true; $("cmp").hidden = !(ok && ed.tidy && ed.cmpOpen) || hand || busy; $("cmpFit").hidden = true; if (ok && ed.tidy && !hand && !busy) paintCmp();
   $("cmpBtn").hidden = !(ok && (ed.tidy || ed.tries.length)) || !!(ed.cmpOpen && ed.tidy); $("picTools").classList.toggle("open", !$("cmp").hidden); $("picTools").classList.toggle("six", !$("cmpBtn").hidden && !$("tidyBtn").hidden); $("edOpen").hidden = !ed.src || !ok && ed.saved || !$("cmp").hidden; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src || !$("cmp").hidden;
@@ -1760,7 +1766,17 @@ function recropSaved() {
     });
   }, Promise.resolve()).then(function () { if (items.length) lsSet("fx-recrop", 1); }).catch(function () {});
 }
-setTimeout(function () { Promise.resolve(recropSaved()).then(fillCols).then(noMetal); }, 3000);
+setTimeout(function () { Promise.resolve(recropSaved()).then(fillCols).then(noMetal); }, 3000); setTimeout(newNames, 15000); /* after the newest data from the account is in */
+/* Once per device: colours that were guessed when there were fewer names. A colour chosen by hand (u) stays */
+function newNames() {
+  if (!items.length || lsGet("fx-names", 0) || ed || cloud && navigator.onLine === false) return; lsSet("fx-names", 1); var l = [];
+  items.forEach(function (it) {
+    if (metal(it) || !(it.cols || []).length || it.cols.some(function (c) { return c.u; })) return; var out = [], n;
+    it.cols.forEach(function (c) { var v = parseInt(String(c.c).slice(1), 16), o = [0, 0, 0]; if (isNaN(v)) { n = c.n; } else { toLab(v >> 16, v >> 8 & 255, v & 255, o); n = nameOf(o); if (!sockCol(n).base && c.n !== "Black") n = c.n; } var had = out.find(function (z) { return z.n === n; }); if (had) had.p = Math.round((had.p + c.p) * 100) / 100; else out.push(Object.assign({}, c, { n: n })); });
+    if (out.length === it.cols.length && out.every(function (c, i) { return c.n === it.cols[i].n; })) return; var i = clean(it); i.cols = out; l.push(i);
+  });
+  if (l.length) putMany("items", l);
+}
 function readPhoto(file) {
   return new Promise(function (res, rej) {
     var u = URL.createObjectURL(file), i = new Image();
@@ -1828,7 +1844,7 @@ function takePhoto(file) {
   var me = ed, seq = ++me.seq; $("cutMsg").textContent = "";
   readPhoto(file).then(function (c) {
     if (ed !== me || me.seq !== seq) return;
-    me.sig = file.size + "-" + file.lastModified; me.loop = null; me.colFix = false; me.src = me.src0 = c; me.wb = null; me.mask = null; me.saved = false; me.dirty = true; me.undo = []; dropTidy(); runCut();
+    me.sig = file.size + "-" + file.lastModified; me.loop = null; me.colFix = false; me.src = me.src0 = c; me.wb = null; me.mask = null; me.saved = me.whole = false; me.dirty = true; me.undo = []; dropTidy(); runCut();
   }, function () { if (ed === me) $("cutMsg").textContent = "This photo couldn't be opened. Try another one, or take it with the camera here."; });
 }
 /* was: the line before this one. A cut-out that fails brings the one from before back */
@@ -1891,12 +1907,59 @@ function flatCut(src) {
   for (i = 0; i < n; i++) { p = i % w; d[i * 4 + 3] = out[i] === 1 || p && out[i - 1] === 1 || p < w - 1 && out[i + 1] === 1 || i >= w && out[i - w] === 1 || i < n - w && out[i + w] === 1 ? 0 : 255; }
   x.putImageData(im, 0, 0); var o = newCanvas(src.width, src.height), g = o.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(t, 0, 0, o.width, o.height); dropBits(o); return o;
 }
+/* The cut-out tool takes light checks and stripes for background and cuts holes into the clothes. Looks at every hole and every narrow channel into the
+   piece: one with the colours of the cloth, or many small ones like a pattern makes, is filled. A real gap, such as between two legs or inside a loop of a belt,
+   shows the background, maybe in shadow, and stays open */
+function patchCloth(src, mask) {
+  var k = 512 / Math.max(src.width, src.height), w = Math.round(src.width * k), h = Math.round(src.height * k), n = w * h, i, x, y, o = [0, 0, 0];
+  var px = function (s) { var t = newCanvas(w, h), g = t.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(s, 0, 0, w, h); return g.getImageData(0, 0, w, h).data; }, I = px(src), A = px(mask);
+  var own = new Uint8Array(n), area = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; for (i = 0; i < n; i++) if (A[i * 4 + 3] > 127) { own[i] = 1; area++; x = i % w; y = (i - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (area < 400) return mask;
+  /* checked and striped cloth on a plain background: every part next to the piece with a pattern like that belongs to it, also a sleeve or a hem that is missing altogether */
+  var V = [new Float32Array(n), new Float32Array(n), new Float32Array(n)], tex = new Uint8Array(n), a, b, c, q, lo, hi; for (i = 0; i < n; i++) { toLab(I[i * 4], I[i * 4 + 1], I[i * 4 + 2], o); V[0][i] = o[0]; V[1][i] = o[1]; V[2][i] = o[2]; }
+  for (y = 1; y < h - 1; y++) for (x = 1; x < w - 1; x++) { i = y * w + x; q = 0; for (c = 0; c < 3; c++) { lo = 1e3; hi = -1e3; for (b = -w; b <= w; b += w) for (a = -1; a < 2; a++) { var v = V[c][i + a + b]; if (v < lo) lo = v; if (v > hi) hi = v; } q += (hi - lo) * (hi - lo); } if (q > 110) tex[i] = 1; }
+  var S0 = Math.sqrt((x1 - x0 + 1) * (y1 - y0 + 1)), nr = chamfer(own, w, h), oi = new Uint8Array(n), t0 = 0, t1 = 0, b0 = 0, b1 = 0, grown = 0; for (i = 0; i < n; i++) oi[i] = 1 - own[i]; oi = chamfer(oi, w, h); for (i = 0; i < n; i++) { if (oi[i] > 9) { t0++; t1 += tex[i]; } if (nr[i] > 12) { b0++; b1 += tex[i]; } }
+  var shut = function (on, r) { var e = new Uint8Array(n), d = chamfer(on, w, h), j; for (j = 0; j < n; j++) e[j] = d[j] > 3 * r ? 1 : 0; d = chamfer(e, w, h); for (j = 0; j < n; j++) e[j] = d[j] > 3 * r ? 1 : 0; return e; }, slim = function (on, r) { var e = new Uint8Array(n), d, j; for (j = 0; j < n; j++) e[j] = 1 - on[j]; d = chamfer(e, w, h); for (j = 0; j < n; j++) e[j] = d[j] > 3 * r ? 1 : 0; return e; };
+  patchCloth.tex = [t1 / t0, b1 / b0]; if (t1 > t0 * .3 && b1 < b0 * .25) {
+    var all = new Uint8Array(n); for (i = 0; i < n; i++) all[i] = own[i] | tex[i]; all = slim(shut(all, Math.max(3, Math.round(S0 * .016))), 1); var core = slim(all, 4), cd = chamfer(core, w, h), add = new Uint8Array(n); for (i = 0; i < n; i++) add[i] = own[i] || all[i] && cd[i] <= 15 ? 1 : 0;
+    var ab = blobs(add, w, h), has = {}; for (i = 0; i < n; i++) if (own[i]) has[ab.lab[i]] = (has[ab.lab[i]] || 0) + 1; for (i = 0; i < n; i++) if (add[i] && !own[i] && has[ab.lab[i]] > area * .05) { own[i] = 2; grown++; }
+    if (grown < area * .002) { grown = 0; for (i = 0; i < n; i++) if (own[i] === 2) own[i] = 0; } else for (i = 0; i < n; i++) if (own[i]) { area += own[i] === 2 ? 1 : 0; own[i] = own[i] === 2 ? 1 : own[i]; x = i % w; y = (i - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  var was = A, fine = t1 > t0 * .5 && b1 < b0 * .25, thick = t1 > t0 * .7 ? 2 : 5; /* wide stripes have smooth parts of their own */
+  /* closed = the piece with its narrow channels and slits shut. Room all around it, or the edge of the picture would count as cloth */
+  var S = Math.sqrt((x1 - x0 + 1) * (y1 - y0 + 1)), R = Math.max(3, Math.round(S * .024)), near = chamfer(own, w, h), far = new Uint8Array(n), cl = new Uint8Array(n), open = new Uint8Array(n), bl; for (i = 0; i < n; i++) { x = i % w; y = (i - x) / w; far[i] = near[i] > 3 * R || !x || !y || x === w - 1 || y === h - 1 ? 1 : 0; }
+  far = chamfer(far, w, h); for (i = 0; i < n; i++) { cl[i] = own[i] || far[i] > 3 * R ? 1 : 0; open[i] = 1 - cl[i]; }
+  bl = blobs(open, w, h); var hole = new Uint8Array(n), out = new Uint8Array(n), any = 0; for (i = 0; i < n; i++) { if (open[i] && bl.edge[bl.lab[i]]) out[i] = 1; else if (!own[i]) { hole[i] = 1; any++; } } if (any < area * .0008 && !grown && !fine) return mask;
+  /* the main colours of the background close by, and of the piece */
+  var LAB = function (i) { toLab(I[i * 4], I[i * 4 + 1], I[i * 4 + 2], o); return [o[0], o[1], o[2]]; }, main = function (ok, m) {
+    var P = [], C, z, q, b, v; for (i = 0; i < n; i++) if (ok(i)) P.push(i); if (!P.length) return []; z = Math.max(1, Math.floor(P.length / 3000)); P = P.filter(function (p, j) { return !(j % z); }).map(LAB); C = [P[0]];
+    while (C.length < m) { b = -1; v = null; P.forEach(function (p) { var d = Math.min.apply(null, C.map(function (c) { return Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]); })); if (d > b) { b = d; v = p; } }); if (b < 6) break; C.push(v); }
+    for (q = 0; q < 6; q++) { var T = C.map(function () { return [0, 0, 0, 0]; }); P.forEach(function (p) { var j = 0, bd = 1e9; C.forEach(function (c, a) { var d = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]); if (d < bd) { bd = d; j = a; } }); T[j][0] += p[0]; T[j][1] += p[1]; T[j][2] += p[2]; T[j][3]++; }); C = C.map(function (c, j) { return T[j][3] ? [T[j][0] / T[j][3], T[j][1] / T[j][3], T[j][2] / T[j][3], T[j][3] / P.length] : c; }); }
+    return C.filter(function (c) { return c[3] > .03; });
+  };
+  var inn = new Uint8Array(n); for (i = 0; i < n; i++) inn[i] = 1 - own[i]; var deep = chamfer(inn, w, h), B = main(function (i) { return out[i] && near[i] > 9 && near[i] < S * .9; }, 6), C = main(function (i) { return own[i] && deep[i] > 6; }, 6); if (!C.length) return mask;
+  bl = blobs(hole, w, h); var L = bl.size.map(function (s) { return { s: s, l: 0, a: 0, b: 0 }; }), p; for (i = 0; i < n; i++) if (hole[i]) { p = L[bl.lab[i]]; toLab(I[i * 4], I[i * 4 + 1], I[i * 4 + 2], o); p.l += o[0]; p.a += o[1]; p.b += o[2]; }
+  var many = 0; L.forEach(function (p, j) { if (!j || p.s < 5) return; if (p.s < area * .015) many++; p.l /= p.s; p.a /= p.s; p.b /= p.s;
+    p.c = Math.min.apply(null, C.map(function (c) { return Math.hypot(p.l - c[0], p.a - c[1], p.b - c[2]); }));
+    /* the background in shadow is darker, but has the same tint */
+    p.g = Math.min.apply(null, [99].concat(B.map(function (c) { var d = p.l - c[0]; return Math.hypot(d < 0 ? Math.max(0, -d - 22) : d, (p.a - c[1]) * 1.4, (p.b - c[2]) * 1.4); }))); });
+  var fill = new Uint8Array(n), got = 0, yes = L.map(function (p, j) { if (!j) return false; var lot = many > 7 && t1 > t0 * .27; if (p.s < 5) return lot; return p.s < area * .015 && lot || p.c < p.g * .7 && p.g > 7; });
+  for (i = 0; i < n; i++) if (hole[i] && yes[bl.lab[i]]) { fill[i] = 1; got++; } patchCloth.say = { many: many, got: got / area, L: L.filter(function (p, j) { return p.s > 20; }).map(function (p) { return [p.s, Math.round(p.c), Math.round(p.g)]; }).slice(0, 12), B: B.length }; if (!got && !grown && !fine) return mask; if (grown) for (i = 0; i < n; i++) if (own[i] && was[i * 4 + 3] <= 127) fill[i] = 1;
+  /* with a fine pattern all over, a smooth patch in the colour of the wall is wall: between the legs, or between a sleeve and the body */
+  var drop = null; if (fine && B.length) {
+    drop = new Uint8Array(n); for (i = 0; i < n; i++) if (cl[i] || own[i]) { var bg = false; for (q = 0; q < B.length && !bg; q++) { c = B[q]; v = V[0][i] - c[0]; bg = Math.hypot(v < 0 ? Math.max(0, -v - 34) : v, (V[1][i] - c[1]) * 1.4, (V[2][i] - c[2]) * 1.4) < 9; } drop[i] = bg && !tex[i] ? 1 : 0; } else drop[i] = 1;
+    var dc = chamfer(slim(drop, thick), w, h); for (i = 0; i < n; i++) { drop[i] = dc[i] <= 3 * thick + 2 && was[i * 4 + 3] <= 127 ? 1 : 0; if (drop[i]) fill[i] = 0; }
+    var kept = new Uint8Array(n); for (i = 0; i < n; i++) kept[i] = fill[i] || was[i * 4 + 3] > 127 ? 0 : 1; kept = chamfer(kept, w, h); for (i = 0; i < n; i++) if (kept[i] > 6) fill[i] = 1;
+  }
+  /* a little wider than the hole, to cover its frayed rim, but never outside the piece */
+  near = chamfer(fill, w, h); var t = newCanvas(w, h), g = t.getContext("2d"), im = g.createImageData(w, h); for (i = 0; i < n; i++) if (fill[i] || near[i] <= 6 && cl[i] && !(drop && drop[i])) im.data[i * 4 + 3] = 255; g.putImageData(im, 0, 0);
+  var m = newCanvas(mask.width, mask.height), z = m.getContext("2d"); z.imageSmoothingQuality = "high"; z.drawImage(t, 0, 0, m.width, m.height); z.drawImage(mask, 0, 0); return m;
+}
 function cutWith(src, loop, onStep) {
   var w = src.width, h = src.height, b = [0, 0, w, h], pic = src, own = loop ? null : ownCut(src); if (own) return Promise.resolve(own);
   if (loop) {
     b = maskBox(loopPic(w, h, loop), .06) || b; pic = newCanvas(b[2], b[3]); pic.getContext("2d").drawImage(src, b[0], b[1], b[2], b[3], 0, 0, b[2], b[3]);
   }
-  return cutOut(pic, onStep).then(function (m) {
+  return cutOut(pic, onStep).then(function (m) { try { return patchCloth(pic, m); } catch (e) { return m; } }).then(function (m) {
     var c = newCanvas(w, h), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(m, b[0], b[1], b[2], b[3]);
     if (loop) { onlyIn(c, loop); dropBits(c); if (!maskBox(c, 0)) throw new Error("empty"); } return c;
   });
@@ -1936,7 +1999,8 @@ function tintDone() {
   paintEd();
 }
 function amount(c) { var s = newCanvas(64, 64), x = s.getContext("2d", { willReadFrequently: true }), n = 0; x.drawImage(c, 0, 0, 64, 64); var d = x.getImageData(0, 0, 64, 64).data; for (var i = 3; i < d.length; i += 4) n += d[i]; return n / (64 * 64 * 255); }
-$("loopBtn").addEventListener("click", function () { ed.lasso = true; $("cutMsg").textContent = ""; paintEd(); $("dlg").scrollTop = 0; });
+$("loopBtn").addEventListener("click", function () { wholeIn(loopOpen); });
+function loopOpen() { ed.lasso = true; $("cutMsg").textContent = ""; paintEd(); $("dlg").scrollTop = 0; }
 function loopDone(pts) {
   ed.lasso = false; if (!pts) { paintEd(); return; }
   var size = amount(loopPic(200, 200, pts));
@@ -1959,8 +2023,12 @@ $("loopHow").addEventListener("click", function (e) { var b = e.target.closest("
 /* ---------- Earlier results ----------
    Every tidied picture stays on this device, so a good one can be brought back after a worse one: "{item id}-h" = { list: [{ k: when it was made, b: blob, w: worn, tv: the version it was saved as }] }, the last six. */
 var trJob = Promise.resolve();
-function trRead(id) { return phGet(id + "-h").then(function (r) { return r && r.list || []; }); }
-function trEdit(id, fn) { return trJob = trJob.then(function () { return trRead(id).then(function (l) { var n = fn(l); return n ? phSet({ id: id + "-h", pv: Date.now(), list: n.slice(-6), up: true }).then(function () { return n.slice(-6); }) : l; }); }).catch(function () { return []; }); }
+function trRead(id) { return phGet(id + "-h").then(function (r) { return (r && r.list || []).map(function (e) { return e.a ? Object.assign({}, e, { b: new Blob([e.a], { type: e.t }) }) : e; }); }); }
+/* bytes to a picture address that doesn't depend on Safari's store */
+function trData(e) { var u = new Uint8Array(e.a), s = "", i; for (i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return "data:" + (e.t || "image/png") + ";base64," + btoa(s); }
+function trPic(e) { return new Promise(function (ok, no) { var g = new Image(); g.onload = function () { var c = newCanvas(g.naturalWidth, g.naturalHeight); c.getContext("2d").drawImage(g, 0, 0); ok(c); }; g.onerror = no; g.src = trData(e); }); }
+function trPack(l) { return Promise.all(l.map(function (e) { var o = { k: e.k, w: !!e.w }; if (e.tv) o.tv = e.tv; if (e.a) { o.a = e.a; o.t = e.t; return o; } return new Response(e.b).arrayBuffer().then(function (a) { if (!a.byteLength) throw new Error("empty"); o.a = a; o.t = e.b.type; return o; }).catch(function () { o.b = e.b; return o; }); })); }
+function trEdit(id, fn) { return trJob = trJob.then(function () { return trRead(id).then(function (l) { var n = fn(l) || (l.some(function (e) { return !e.a; }) ? l : null); return n ? trPack(n.slice(-6)).then(function (p) { return phSet({ id: id + "-h", pv: Date.now(), list: p, up: true }).then(function () { return n.slice(-6).map(function (e, i) { return Object.assign({}, e, { a: p[i].a, t: p[i].t }); }); }); }).catch(function (x) { if (n === l) return l; throw x; }) : l; }); }).catch(function () { return []; }); }
 function trAdd(id, e) { return trEdit(id, function (l) { return l.concat([{ k: e.k, b: e.b, w: !!e.w, tv: e.tv || 0 }]); }); }
 function trMark(id, k, tv) { return trEdit(id, function (l) { l.forEach(function (e) { if (e.k === k) e.tv = tv; }); return l; }); }
 /* the tidied picture the item has now belongs in the list too */
@@ -1971,7 +2039,7 @@ function trShow(me, l) { l.forEach(function (e) { var o = me.tries.find(function
 function trNew(me, pic) {
   return shrink(900, pic).then(function (b) { var e = { k: Date.now(), b: b, w: me.worn }; me.tryK = e.k; return me.it && !me.trOwn ? trAdd(me.it.id, e) : me.tries.concat([e]).slice(-6); }).then(function (l) { if (ed === me) { trShow(me, l); paintEd(); } }).catch(function () {});
 }
-function trUse(e, use) { var me = ed; return readPhoto(e.b).then(function (c) { if (ed !== me || me.job) return; me.tryK = e.k; me.tidy = me.tidy0 = c; me.full = me.back = null; me.worn = !!e.w; me.tidyHow = me.tidyFit = ""; me.based = me.noFit = false; me.tidyNew = true; me.useTidy = use; paintEd(); }).catch(function () {}); }
+function trUse(e, use) { var me = ed; return (e.a ? trPic(e) : readPhoto(e.b)).catch(function () { return trRead(me.it.id).then(function (l) { var x = l.find(function (x) { return x.k === e.k; }); return x.a ? trPic(x) : readPhoto(x.b); }); }).then(function (c) { if (ed !== me || me.job) return; me.tryK = e.k; me.tidy = me.tidy0 = c; me.full = me.back = null; me.worn = !!e.w; me.tidyHow = me.tidyFit = ""; me.based = me.noFit = false; me.tidyNew = true; me.useTidy = use; paintEd(); }).catch(function () {}); }
 function trPaint() { var l = ed.tries; $("cmpOld").hidden = l.length < 2; setHTML("cmpTry", l.map(function (e, i) { return '<button type="button" data-k="' + e.k + '"' + pressed(e.k === ed.tryK) + ' aria-label="Result ' + (i + 1) + (e.w ? ", worn" : "") + '"><img src="' + e.u + '" alt=""><span>' + (i + 1) + "</span></button>"; }).join("")); }
 $("cmpTry").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"), t = b && ed && ed.tries.find(function (x) { return x.k === Number(b.dataset.k); }); if (t && t.k !== ed.tryK) trUse(t, true); else if (t) { ed.useTidy = true; paintCmp(); } });
 
@@ -2353,7 +2421,8 @@ function edBrush() {
   else if (ed.mask === ed.raw) { ed.mask = newCanvas(ed.raw.width, ed.raw.height); ed.mask.getContext("2d").drawImage(ed.raw, 0, 0); }
   ed.brush = true; ed.undo = []; paintMode(); paintEd(); $("dlg").scrollTop = 0;
 }
-$("edOpen").addEventListener("click", edBrush); $("edWipe").addEventListener("click", edBrush);
+function edBrushOn() { if (ed.tidy && ed.useTidy) edBrush(); else wholeIn(edBrush); }
+$("edOpen").addEventListener("click", edBrushOn); $("edWipe").addEventListener("click", edBrushOn);
 /* The tidied picture takes the photo's place under the brush. full = the AI's picture before its background was cut away, kept with the newest result
    on this device ("{item id}-f"), so parts that were cut off can come back. Without it only what you wipe away now can */
 function holdTidy() {
@@ -2426,6 +2495,28 @@ function byKind() {
   if (!ed.tags.warm && k[3]) ed.tags.warm = ed.autoWarm = k[3]; if (!ed.tags.mat && (k[0] === "jeans" || k[0] === "denimjacket")) { ed.tags.mat = "denim"; ed.autoMat = true; }
 }
 function keepLast(it) { var a = lsGet("fx-last", {}), o = {}; LASTK.forEach(function (k) { if (it[k] != null) o[k] = it[k]; }); a[it.type] = o; if (it.kind) a[it.type + "/" + it.kind] = o; lsSet("fx-last", a); }
+/* A photo that came without a background has nothing to cut again. Without the whole photo everything else still works, so a failure here is no failure of saving */
+function seeThrough(c) { var t = newCanvas(100, 100), x = t.getContext("2d", { willReadFrequently: true }), d, i, n = 0; x.drawImage(c, 0, 0, 100, 100); d = x.getImageData(0, 0, 100, 100).data; for (i = 3; i < d.length; i += 4) if (d[i] < 200) n++; return n > 50; }
+function wholeKeep(me, it, now) {
+  var b = maskBox(me.mask, .01), W = me.src.width, H = me.src.height, r = b && [b[0] / W, b[1] / H, b[2] / W, b[3] / H], four = function (l) { return l.map(function (v) { return Math.round(v * 1e4) / 1e4; }); };
+  if (me.saved) { if (it.ov && it.ob && r) it.ob = four([it.ob[0] + r[0] * it.ob[2], it.ob[1] + r[1] * it.ob[3], r[2] * it.ob[2], r[3] * it.ob[3]]); return; } /* cut smaller, without its background */
+  if (!r || seeThrough(me.src)) { delete it.ov; delete it.ob; return phDrop([it.id + "-o"]); }
+  if (it.ov && me.whole && !me.wb) { it.ob = four(r); return; }
+  var go = function (side, q) { var k = Math.min(1, side / Math.max(W, H)), c = k < 1 ? newCanvas(W * k, H * k) : me.src; if (k < 1) { var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(me.src, 0, 0, c.width, c.height); } return toBlob(c, "image/jpeg", q).then(function (b) { return b && b.size > 5e5 && side > 700 ? go(side * .8, q - .04) : b; }); };
+  return go(1500, .84).then(function (b) { if (!b) return; return phSet({ id: it.id + "-o", pv: now, blob: b, up: false }).then(function () { it.ov = now; it.ob = four(r); }); }).catch(function () { delete it.ov; delete it.ob; });
+}
+/* brings the whole photo of a saved piece back under its cut-out, then goes on */
+function wholeIn(then) {
+  var me = ed, it = me.it; if (!me.saved || !it || !it.ov || !it.ob || me.whole === null) { then(); return; }
+  var seq = ++me.seq; me.job = seq; $("cutMsg").textContent = ""; busyBar("Getting the whole photo\u2026", null); paintEd();
+  phLoad(phWhole(it)).then(function (b) { return b ? readPhoto(b) : null; }).catch(function () { return null; }).then(function (c) {
+    if (ed !== me || me.seq !== seq) return; me.job = 0;
+    if (!c) { me.whole = null; paintEd(); then(); if (!ed.lasso && !ed.brush) return; toast("The whole photo isn't here right now, so only what's left of the cut-out can be changed."); return; }
+    var W = c.width, H = c.height, o = it.ob, m = newCanvas(W, H), x = m.getContext("2d"), src = newCanvas(W, H), y = src.getContext("2d"); x.imageSmoothingQuality = y.imageSmoothingQuality = "high";
+    x.drawImage(me.mask, o[0] * W, o[1] * H, o[2] * W, o[3] * H); y.drawImage(c, 0, 0);
+    me.src = me.src0 = src; me.mask = m; me.box = maskBox(m, .06) || [0, 0, W, H]; me.wb = null; me.saved = false; me.whole = true; me.raw = null; me.touched = false; me.lit = null; paintEd(); then();
+  });
+}
 $("saveItem").addEventListener("click", function () {
   var me = ed, it = me.it ? clean(itemById(me.it.id) || me.it) : me.cart ? { id: newId(), v: "cart", at: Date.now() } : { id: newId(), addedAt: Date.now() }; $("saveItem").disabled = true;
   if (me.cart) { var ln = linkOf($("cLink").value), pr = priceNow(); if (ln) it.link = ln; else delete it.link; if (pr) it.price = pr; else delete it.price; if (me.idea) it.idea = me.idea; }
@@ -2433,7 +2524,7 @@ $("saveItem").addEventListener("click", function () {
   ["kind", "occ", "sty", "warm", "mat", "pat"].concat(ONSETS, "often").forEach(function (k) { if (me.tags[k] == null || !uses(me.tags, k)) delete it[k]; else it[k] = me.tags[k]; });
   if (me.cols) it.cols = me.cols; if (me.colFix) it.colFix = true; else delete it.colFix;
   var now = Date.now(), oldTidy = !!it.tv, job = Promise.resolve();
-  if (me.dirty && me.mask) job = shrink(900).then(function (b) { it.pv = now; return phSet({ id: it.id, pv: now, blob: b, up: false }); });
+  if (me.dirty && me.mask) job = shrink(900).then(function (b) { it.pv = now; return phSet({ id: it.id, pv: now, blob: b, up: false }); }).then(function () { return wholeKeep(me, it, now); });
   job.then(function () {
     if (!me.tidy) { if (me.dirty && oldTidy) { delete it.tv; delete it.tidy; delete it.bv; delete it.how; delete it.worn; return phDrop([it.id + "-t", it.id + "-b", it.id + "-f"]); } return; }
     it.tidy = me.useTidy; if (!me.tidyNew) return; if (me.worn) it.worn = true; else delete it.worn; if (it.type === "shoes") it.toe = 1;
@@ -2454,7 +2545,7 @@ $("delItem").addEventListener("click", function () {
   if (ed.q) { var r = ed.q; if (cutJob && ed.job) cutStop(); ed.q = null; qDrop(r); qNext(); return; }
   var b = $("delItem"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete it for good"; return; }
   if (ed.cart) { b = ed.it.id; closeItem(); cartDrop(b); return; }
-  var id = ed.it.id; closeItem(); delMany("items", [id]); phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f"]); tClean(); toast("Deleted.");
+  var id = ed.it.id; closeItem(); delMany("items", [id]); phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f", id + "-o"]); tClean(); toast("Deleted.");
 });
 $("useItem").addEventListener("click", function () { var it = ed && ed.it && itemById(ed.it.id); if (!it) return; closeItem(); lookWith(it); });
 $("addBtn").addEventListener("click", function () { openItem(null); });
@@ -2482,9 +2573,22 @@ $("grid").addEventListener("click", function (e) { var b = e.target.closest("[da
 var PAL = [["Black", "#1C1C1F"], ["Charcoal", "#45474B"], ["Grey", "#85878A"], ["Light grey", "#BDBFC1"], ["White", "#EEEEEC"], ["Cream", "#E9DFC8"], ["Beige", "#CDB796"], ["Tan", "#AE8356"], ["Brown", "#6F4D36"], ["Dark brown", "#3F2D24"],
   ["Navy", "#232D49"], ["Blue", "#3560A8"], ["Denim", "#56708F"], ["Light blue", "#A6C1DD"], ["Teal", "#33696D"], ["Dark green", "#2C4435"], ["Green", "#4A8A4F"], ["Olive", "#67663B"], ["Khaki", "#99926E"], ["Mint", "#B0DAC2"],
   ["Yellow", "#EBCF4E"], ["Mustard", "#C59935"], ["Orange", "#DF7A32"], ["Rust", "#A34E2A"], ["Red", "#BF2D31"], ["Burgundy", "#6A2233"], ["Pink", "#E3A3B3"], ["Purple", "#6F4B8B"], ["Lilac", "#BBAAD4"],
-  /* how white, pale blue and black look in a dim room */ ["White", "#D3D4D4", 1], ["Light blue", "#B6C1CF", 1], ["Black", "#2B2B2E", 1]].map(function (p) {
-  var n = parseInt(p[1].slice(1), 16), o = [0, 0, 0]; toLab(n >> 16, n >> 8 & 255, n & 255, o); return { n: p[0], c: p[1], l: o, alias: p[2] };
+  /* how white, pale blue and black look in a dim room */ ["White", "#D3D4D4", 1], ["Light blue", "#B6C1CF", 1], ["Black", "#2B2B2E", 1],
+  /* finer names. The third word is the older colour whose rules they follow (socks, leather, tights) */
+  ["Midnight blue", "#172039", "Navy"], ["Slate blue", "#4B5871", "Denim"], ["Petrol", "#1D4450", "Teal"], ["Turquoise", "#3DB0B5", "Teal"], ["Sage", "#A5B294", "Khaki"], ["Forest green", "#2A5A38", "Dark green"], ["Dark olive", "#3D3D28", "Olive"],
+  ["Lavender", "#BDBFE6", "Lilac"], ["Mauve", "#A0809A", "Lilac"], ["Plum", "#5E2A4E", "Burgundy"], ["Aubergine", "#35202F", "Burgundy"], ["Oxblood", "#44181D", "Burgundy"], ["Fuchsia", "#CC2F7F", "Pink"], ["Dusty pink", "#C79C98", "Pink"], ["Coral", "#EA7B6B", "Orange"], ["Peach", "#F3C6A6", "Pink"], ["Terracotta", "#BE6B4A", "Rust"], ["Camel", "#C39A62", "Tan"], ["Taupe", "#8D7D71", "Beige"]].map(function (p) {
+  var n = parseInt(p[1].slice(1), 16), o = [0, 0, 0]; toLab(n >> 16, n >> 8 & 255, n & 255, o); return { n: p[0], c: p[1], l: o, alias: p[2] === 1, base: p[2] === 1 ? "" : p[2] || "" };
 });
+/* the colours in the order you choose from */
+var PALSHOW = "Black,Charcoal,Grey,Light grey,White,Cream,Beige,Taupe,Camel,Tan,Brown,Dark brown,Khaki,Sage,Olive,Dark olive,Mint,Green,Forest green,Dark green,Petrol,Teal,Turquoise,Light blue,Denim,Slate blue,Blue,Navy,Midnight blue,Lavender,Lilac,Mauve,Purple,Plum,Aubergine,Oxblood,Burgundy,Red,Fuchsia,Coral,Pink,Dusty pink,Peach,Terracotta,Rust,Orange,Mustard,Yellow".split(",");
+/* gives the finer names the rules of their older colour */
+function asBase(t) { PAL.forEach(function (p) { if (p.base && t[p.n] === undefined && t[p.base] !== undefined) t[p.n] = t[p.base]; }); return t; }
+/* the name nearest to a colour. Black is only for cloth without a colour: a very dark plum or green gets its own name */
+function nameOf(l) {
+  var best = function (ok) { return PAL.reduce(function (m, p) { return ok(p) && (!m || far(p.l, l) < far(m.l, l)) ? p : m; }, null); }, n = best(function () { return true; });
+  return n.n === "Black" && Math.hypot(l[1], l[2]) > TINTED ? best(function (p) { return p.n !== "Black" && Math.hypot(p.l[1], p.l[2]) > 3; }).n : n.n;
+}
+var TINTED = 6;
 function far(a, b) { var l = (a[0] - b[0]) * .7, x = a[1] - b[1], y = a[2] - b[2]; return Math.sqrt(l * l + x * x + y * y); }
 function hex(l) { var y = (l[0] + 16) / 116, X = .95047 * unF(y + l[1] / 500), Y = unF(y), Z = 1.08883 * unF(y - l[2] / 200); return "#" + [3.2406 * X - 1.5372 * Y - .4986 * Z, -.9689 * X + 1.8758 * Y + .0415 * Z, .0557 * X - .204 * Y + 1.057 * Z].map(function (v) { return Math.round(Math.min(255, Math.max(0, gam(v)))).toString(16).padStart(2, "0"); }).join(""); }
 function readCols(c) {
@@ -2511,8 +2615,8 @@ function readCols(c) {
   g.filter(function (a) { return a.px.length > px.length * .08; }).sort(function (a, b) { return b.px.length - a.px.length; }).forEach(function (a) {
     /* folds make cloth look darker than it is: use its lighter side */
     var L = a.px.map(function (p) { return p[0]; }).sort(function (p, q) { return p - q; }), l = [L[Math.floor(L.length * .7)], a.m[1], a.m[2]];
-    var n = PAL.reduce(function (m, p) { return far(p.l, l) < far(m.l, l) ? p : m; }), had = out.find(function (z) { return z.n === n.n; }), p = a.px.length / px.length;
-    if (had) had.p += p; else out.push({ c: hex(l), n: n.n, p: p });
+    var n = nameOf(l), had = out.find(function (z) { return z.n === n; }), p = a.px.length / px.length;
+    if (had) had.p += p; else out.push({ c: hex(l), n: n, p: p });
   });
   out.forEach(function (z) { z.p = Math.round(z.p * 100) / 100; }); return out.slice(0, 3);
 }
@@ -2527,7 +2631,7 @@ var SHARE = [[1], [.65, .35], [.5, .28, .22], [.4, .22, .2, .18], [.36, .16, .16
 function setCols(list, main) { ed.cols = list.map(function (c, i) { return { c: c.c, n: c.n, p: main ? SHARE[list.length - 1][i] : Math.round(100 / list.length) / 100, u: 1 }; }); ed.colFix = true; }
 function paintCols() {
   var mine = ed.cols ? colsOf(ed) : [], lead = mine.length > 1 && !even(mine); $("colNone").hidden = !!ed.cols; $("colAll").hidden = !ed.cols; $("colTop").hidden = mine.length < 2;
-  setHTML("colAll", PAL.map(function (p, i) { return p.alias ? "" : '<button type="button" data-c="' + i + '" aria-pressed="' + mine.some(function (c) { return c.n === p.n; }) + '"><i style="background:' + p.c + ";color:" + (p.l[0] > 62 ? "#1C1A17" : "#fff") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></i><span>' + p.n + "</span></button>"; }).join(""));
+  setHTML("colAll", PALSHOW.map(function (n) { var p = sockCol(n), i = PAL.indexOf(p); return '<button type="button" data-c="' + i + '" aria-pressed="' + mine.some(function (c) { return c.n === p.n; }) + '"><i style="background:' + p.c + ";color:" + (p.l[0] > 62 ? "#1C1A17" : "#fff") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg></i><span>' + p.n + "</span></button>"; }).join(""));
   setHTML("colMain", mine.map(function (c, i) { var top = lead && !i; return '<button type="button" data-c="m' + i + '" aria-pressed="' + top + '" aria-label="' + esc(c.n) + ', main colour" style="background:' + hexOf(c) + ";flex:" + (top ? mine.length : 1) + ' 1 0">' + (top ? "<span>Main</span>" : "") + "</button>"; }).join(""));
   $("colTip").textContent = lead ? "Mostly " + mine[0].n.toLowerCase() + ". Tap it again if they are about equal." : "About equal. Tap one if it is the main colour.";
 }
@@ -2791,8 +2895,8 @@ Object.assign(LOOSE.slides, { parka: -10, waistcoat: -14, sweatervest: -6 });
 LOOSE.trackjacket = { trousers: -10, chinos: -2, laceups: -13, loafers: -9, dressbelt: -5, necktie: -16, bowtie: -16, skirt: -2, pencilskirt: -12, heels: -10 }; LOOSE.waistcoat = { sport: -14, hightops: -4, sandals: -12, cap: -8, beanie: -6, bucket: -10 }; LOOSE.flatcap = { hoodie: -6, joggers: -7, sport: -9, trackjacket: -8, shorts: -3 };
 LOOSE.suspenders = { casualbelt: -14, dressbelt: -14, dungarees: -14, joggers: -14, shorts: -8, cargos: -5, hoodie: -12, tshirt: -3, sport: -8 }; LOOSE.jumpsuit = Object.assign({ necktie: -12, bowtie: -12, suspenders: -14 }, LOOSE.jumpsuit);
 /* Colours that go with everything. The rest count as an accent. */
-var CALM = ["Black", "Charcoal", "Grey", "Light grey", "White", "Cream", "Beige", "Tan", "Brown", "Dark brown", "Navy", "Denim", "Khaki"];
-var LEATHER = { Black: "black", Charcoal: "black", Brown: "brown", "Dark brown": "brown", Tan: "brown", Rust: "brown" };
+var CALM = ["Black", "Charcoal", "Grey", "Light grey", "White", "Cream", "Beige", "Tan", "Brown", "Dark brown", "Navy", "Denim", "Khaki", "Midnight blue", "Slate blue", "Dark olive", "Sage", "Camel", "Taupe"];
+var LEATHER = { Black: "black", Charcoal: "black", Brown: "brown", "Dark brown": "brown", Tan: "brown", Rust: "brown" }; asBase(LEATHER);
 var tones = {};
 var toneRun = null;
 function tone(it) { if (!toneRun) return tone1(it); var t = toneRun.get(it); if (!t) toneRun.set(it, t = tone1(it)); return t; }
@@ -3317,7 +3421,7 @@ function lessonOf(ids, c) {
   else if (uk === "blazer") Z.push("The blazer gives you clear shoulders and a waist. The " + B + " " + (bk === "jeans" || bk === "cargos" || bk === "joggers" ? "are looser and tougher, so the sharp top doesn't look like half a suit." : "continue that clean line down to the shoes."));
   else if (uk === "waistcoat") Z.push("The suit vest closes over the shirt and follows your waist, so your middle looks slim and the sleeves of the shirt become part of the picture."); else if (uk === "sweatervest") Z.push("The sweater vest covers your middle and leaves the sleeves of the shirt free, so you see two pieces at once without extra bulk at the arms."); else if (uk === "gilet") Z.push("The vest makes your middle fuller and leaves the arms slim. That widens the shoulders and makes the hips look narrower.");
   else if (uk === "overshirt" || uk === "lightjacket" || uk === "trackjacket" || uk === "cardigan" || (v && uk === "shirt")) Z.push(U + " hangs straight from the shoulders, over the hips. Leave it open: the front turns into three narrow strips instead of one wide block.");
-  else Z.push(say("z", ["Without a jacket, the line where the " + bare(up) + " meets the " + B + " is the most important one. " + (riseUp(b) ? "You wear your trousers a little higher, so tuck in at least the front: then your legs look as long as they can." : "Tuck in just the front, and your legs start higher."), "Two simple shapes, " + bare(up) + " and " + B + ". With so few pieces, the fit matters more than anything else: the shoulder seam should sit on your shoulder."]));
+  else Z.push(say("z", ["Without a jacket, the line where the " + bare(up) + " meets the " + B + " is the most important one. " + (riseUp(b) > 0 && !isSkirt(b) ? "You wear your trousers a little higher, so tuck in at least the front: then your legs look as long as they can." : "Tuck in just the front, and your legs start higher."), "Two simple shapes, " + bare(up) + " and " + B + ". With so few pieces, the fit matters more than anything else: the shoulder seam should sit on your shoulder."]));
   if (sh) Z.push(HEAVY.indexOf(sk) >= 0 ? sk === "tabi" ? "The ninja boots keep the leg slim down to the split toe, which gives a very plain leg a surprising end." : "The " + bare(sh) + " are solid, so they give " + (BULKY.concat(LONG).indexOf(uk) >= 0 ? "a big jacket enough weight below. Thin shoes would make you look top-heavy." : "the outfit a firm end.") : LOW.indexOf(sk) >= 0 ? sk === "sandals" || sk === "slides" ? "Open shoes take all the weight out of the bottom, so it looks airy." : "The " + bare(sh) + " are slim and low, so the " + B + " can fall cleanly over them." : BULKY.concat(LONG).indexOf(uk) >= 0 ? "Light " + bare(sh) + " keep all that jacket from looking heavy." : sk ? "The " + bare(sh) + " are light and simple, so the eye goes back up." : "");
   add("Shape", Z);
 
@@ -3408,7 +3512,7 @@ function socksFor(ids, c) { /* {none: no socks, long, list: [{n: colour, why}]},
   var of = function (s) { return ids[s] && itemById(ids[s]); }, kind = function (i) { return i && i.kind || ""; }, b = of("bottom"), sh = of("shoes"), t1 = of("top"); if (!b && t1 && t1.kind === "jumpsuit") b = t1; if (isSkirt(b) && shopFor() !== "m" || t1 && t1.type === "dress" && b !== t1) return tightsFor(ids, c, b || t1, sh); if (!b || !(b.cols || []).length) return null;
   var bk = kind(b), sk = kind(sh), bn = tone(b).all[0].n, l = Object.keys(ids).map(function (s) { return itemById(ids[s]); }), fam = accents(l), shorts = bk === "shorts" || bk === "skirt";
   if (sk === "sandals" || sk === "slides") return { none: true, list: [] }; if (["heels", "blockheels", "heelsandals", "wedges", "flats", "mules", "espadrilles"].indexOf(sk) >= 0) return { none: true, say: sk === "heelsandals" ? "<b>No socks</b> with open shoes." : "<b>No socks that show.</b> Low, thin ones or none with " + calls({ type: "shoes", kind: sk }) + ".", list: [] };
-  var smart = c.occ === "dressy" || sk === "laceups", sporty = sk === "sport" || bk === "joggers", trainers = !sk || sk === "sneakers" || sk === "hightops" || sk === "sport", safe = SOCKSAFE[bn] || "Charcoal", out = [];
+  var smart = c.occ === "dressy" || sk === "laceups", sporty = sk === "sport" || bk === "joggers", trainers = !sk || sk === "sneakers" || sk === "hightops" || sk === "sport", safe = asBase(SOCKSAFE)[bn] || "Charcoal", out = [];
   if (smart && (bn === "Black" || bn === "Navy")) safe = bn;
   var item = function (n) { return { id: "sock " + n, type: "sock", cols: [{ c: sockCol(n).c, n: n, p: 1 }] }; };
   var calmSock = function (n) { return CALM.indexOf(n) >= 0; }, bare = function (n) { return n === "White" || n === "Cream" || n === "Light grey"; };
@@ -3417,10 +3521,10 @@ function socksFor(ids, c) { /* {none: no socks, long, list: [{n: colour, why}]},
   var add = function (n, why) { if (n && out.length < 3 && fine(n)) { out.push({ n: n, why: why }); return true; } };
   var echo = function () { /* repeat a colour from higher up */
     ["over", "top", "outer", "scarf", "hat"].some(function (s) { var i = of(s); if (!i) return false; return tone(i).acc.some(function (x) {
-      var n = PAL.filter(function (p) { return !p.alias && CALM.indexOf(p.n) < 0; }).reduce(function (m, p) { return far(p.l, x.l) < far(m.l, x.l) ? p : m; }).n;
+      var n = PAL.filter(function (p) { return !p.alias && !p.base && CALM.indexOf(p.n) < 0; }).reduce(function (m, p) { return far(p.l, x.l) < far(m.l, x.l) ? p : m; }).n;
       return n !== bn && add(n, "Picks up the " + x.n.toLowerCase() + " of your " + (kindOf(i) ? calls({ type: i.type, kind: i.kind }) : { top: "top", outer: "jacket", scarf: "scarf", hat: "hat", over: "layer" }[s]) + "."); }); });
   };
-  var bold = function () { if (!fam.length) turned(SOCKBOLD[bn] || ["Burgundy"], lookKey(ids)).some(function (n) { return add(n, "The one accent in a calm outfit."); }); };
+  var bold = function () { if (!fam.length) turned(asBase(SOCKBOLD)[bn] || ["Burgundy"], lookKey(ids)).some(function (n) { return add(n, "The one accent in a calm outfit."); }); };
   var quiet = function () { add(safe, safe === bn ? "Same colour as the " + (bk === "jeans" ? "jeans" : "trousers") + ", the smart choice." : "Close to your " + (bk === "jeans" ? "jeans" : bk === "joggers" ? "joggers" : "trousers") + ", so it stays calm."); };
   if (shorts) { if (sk === "loafers" || sk === "moccasins") add("Cream", "Softer than white with " + sk + "."); else add("White", "Clean and simple with " + (bk === "skirt" ? "a skirt" : "shorts") + "."); add("Grey", "Quieter than white."); echo(); add("Cream", "Softer than white."); }
   else if (sporty) { if (trainers) add("White", "The classic with sporty clothes."); add("Grey", "Quieter than white."); echo(); quiet(); }
@@ -3441,7 +3545,7 @@ function sockPick(k, had, ids) {
   var me = { id: "sock " + had, type: "sock", cols: [{ c: sockCol(had).c, n: had, p: 1 }] }, L = Object.keys(ids).map(function (s) { return itemById(ids[s]); }).filter(function (i) { return i.type !== "base"; }), foe = L.find(function (i) { return clashes(me, i); }), twin = L.find(function (i) { return (i.type === "bottom" || i.type === "top" || i.type === "outer") && tone(i).all.length && tone(i).all[0].n === had; });
   return { n: had, own: true, foe: !!foe, why: foe ? "Your choice, but they fight with the " + calls(foe) + "." + (k.list[0] ? " " + k.list[0].n + " would be safer." : "") : twin ? "Your choice. They match the " + calls(twin) + "." : CALM.indexOf(had) >= 0 ? "Your choice. A calm colour, so they stay in the background." : "Your choice. Nothing else has this colour, so they stand out." };
 }
-var SOCKN = null, sockOpen = false, sockShow = false, sockNow = null; function sockNames() { return SOCKN = SOCKN || PAL.filter(function (p) { return !p.alias; }).map(function (p) { return p.n; }); }
+var SOCKN = null, sockOpen = false, sockShow = false, sockNow = null; function sockNames() { return SOCKN = SOCKN || PAL.filter(function (p) { return !p.alias && !p.base; }).map(function (p) { return p.n; }); }
 function paintSocks(ids, c) {
   var k = Object.keys(ids).length ? socksFor(ids, c) : null, d = draft(), w = wornOn(bday), had = d ? d.sock : w && w.sock, pick = sockPick(k, had, ids);
   sockNow = pick ? pick.n : null; if (!pick) sockShow = sockOpen = false; $("sockBox").hidden = !sockShow; $("lkBare").hidden = !(k && k.none); if (k && k.none) $("lkBare").innerHTML = k.say || "<b>No socks</b> with sandals."; if (!pick) return null; $("sockBox").querySelector(".wh").textContent = k.tights ? "Tights" : "Socks";
@@ -3631,10 +3735,10 @@ var HELP = {
       ["Today", "Stays as you wore it. Tap \u201cChange\u201d for something else."]]],
     ["Ask the AI", [
       ["Ask the stylist", "Outfits for anything you describe, such as a wedding."],
-      ["Try it on", "Draws the outfit on a mannequin with your build, or on your own photo. The socks lie with the clothes before you draw. A shirt over a T-shirt can be open or half open: only the button next to the belt closed, and tucked in."], ["Normal or higher waist", "When the top is tucked in, choose how high the trousers sit. Each pair can have its own start: Edit item, Waist."]]]]],
+      ["Try it on", "Draws the outfit on a mannequin with your build, or on your own photo. The socks lie with the clothes before you draw. A shirt over a T-shirt can be open or half open: only the button next to the belt closed, and tucked in."], ["Low, normal or higher waist", "When the top is tucked in, choose how high the trousers or skirt sit. Set it per piece under How it fits."]]]]],
   wardrobe: ["Wardrobe", "Everything you own, what you wear most first, and the outfits you saved.", [
     ["Add and find clothes", [
-      ["Add clothes", "One photo or many at once. Fitbox cuts them out and guesses what they are. Cut out wrong? Cut out again: circle it, or cut exactly on your line."],
+      ["Add clothes", "One photo or many at once. Fitbox cuts them out and guesses what they are. Cut out wrong? Cut out again: circle it, or cut exactly on your line. That works for saved clothes too, because the whole photo is kept."],
       ["Icons at the top", "Show one type, then narrow it down."],
       ["Needs tags", "Pieces that miss something. More tags, better outfits."],
       ["Select", "Tap clothes, then Tidy up or Tags for all of them at once."]]],
@@ -4758,7 +4862,7 @@ function paintCart() {
   $("cSize").hidden = !k; if (k) $("cSizeT").innerHTML = z.big ? "Your size: <b>" + esc(z.big) + "</b>" + (z.more ? "<small>" + esc(z.more) + "</small>" : "") : "Your size isn't known yet";
   $("cShop").hidden = !u; $("cNoShop").hidden = !!u; if (u) $("cShop").href = u; else $("cShop").removeAttribute("href");
 }
-function cartPhotos(id) { phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f"]); if (cloud) [id, id + "-t", id + "-b"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); }
+function cartPhotos(id) { phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f", id + "-o"]); if (cloud) [id, id + "-t", id + "-b", id + "-o"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); }
 /* the photos go a little later, so Undo brings everything back */
 function cartDrop(id) {
   var old = itemById(id); if (!old || old.v !== "cart") return; old = clean(old); if ($("cdlg").open) $("cdlg").close(); delMany("looks", [id]);
@@ -4828,7 +4932,7 @@ var HEW = { henley: ["חולצת הנלי", 1], sweatervest: ["וסט סריג",
   daydress: ["שמלה", 1], shirtdress: ["שמלת חולצה", 1], wrapdress: ["שמלת מעטפת", 1], slipdress: ["שמלת סאטן", 1], fitdress: ["שמלה צמודה", 1], knitdress: ["שמלת סריג", 1], evedress: ["שמלת ערב", 1], jumpsuit: ["אוברול נשים", 0], playsuit: ["אוברול קצר נשים", 0], croptop: ["קרופ טופ", 0], camisole: ["גופיית סאטן", 1], bodysuit: ["בגד גוף", 0], corset: ["טופ מחוך", 0], tunic: ["טוניקה", 1], rollneck: ["גולף דק", 0], pencilskirt: ["חצאית עיפרון", 1], pleatskirt: ["חצאית פליסה", 1], leggings: ["טייץ", 0], culottes: ["מכנסי קולוט", 2], dungarees: ["סרבל ג'ינס נשים", 0], pinafore: ["שמלת סרפן", 1],
   heels: ["נעלי עקב", 2], blockheels: ["נעלי עקב רחב", 2], heelsandals: ["סנדלי עקב", 2], wedges: ["נעלי פלטפורמה", 2], flats: ["נעלי בובה", 2], maryjanes: ["נעלי מרי ג'יין", 2], mules: ["כפכפי מיולז", 2], espadrilles: ["אספדרילים", 2], ankleboots: ["מגפונים", 2], kneeboots: ["מגפיים גבוהים", 2], trench: ["טרנץ' קוט", 0], biker: ["ז'קט אופנוענים", 0], cropjacket: ["ז'קט קצר", 0], cape: ["פונצ'ו", 0], kimono: ["קימונו", 0], beret: ["כומתה", 1], headscarf: ["מטפחת ראש", 1], waistbelt: ["חגורת מותן", 1],
   handbag: ["תיק יד", 0], shoulderbag: ["תיק כתף", 0], clutch: ["תיק קלאץ'", 0], earrings: ["עגילים", 2], headband: ["קשת לשיער", 1], hairclip: ["קליפס לשיער", 0], scrunchie: ["גומיית סקראנצ'י", 1], brooch: ["סיכת נוי", 1], anklet: ["צמיד רגל", 0] };
-var HEC = { Black: "שחור", Charcoal: "אפור כהה", Grey: "אפור", "Light grey": "אפור בהיר", White: "לבן", Cream: "שמנת", Beige: "בז'", Tan: "קאמל", Brown: "חום", "Dark brown": "חום כהה", Navy: "נייבי", Blue: "כחול", Denim: "כחול", "Light blue": "תכלת", Teal: "טורקיז", "Dark green": "ירוק כהה", Green: "ירוק", Olive: "זית", Khaki: "חאקי", Mint: "מנטה", Yellow: "צהוב", Mustard: "חרדל", Orange: "כתום", Rust: "חלודה", Red: "אדום", Burgundy: "בורדו", Pink: "ורוד", Purple: "סגול", Lilac: "לילך" };
+var HEC = { Black: "שחור", Charcoal: "אפור כהה", Grey: "אפור", "Light grey": "אפור בהיר", White: "לבן", Cream: "שמנת", Beige: "בז'", Tan: "קאמל", Brown: "חום", "Dark brown": "חום כהה", Navy: "נייבי", Blue: "כחול", Denim: "כחול", "Light blue": "תכלת", Teal: "טורקיז", "Dark green": "ירוק כהה", Green: "ירוק", Olive: "זית", Khaki: "חאקי", Mint: "מנטה", Yellow: "צהוב", Mustard: "חרדל", Orange: "כתום", Rust: "חלודה", Red: "אדום", Burgundy: "בורדו", Pink: "ורוד", Purple: "סגול", Lilac: "לילך", "Midnight blue": "כחול כהה", "Slate blue": "כחול אפור", Petrol: "פטרול", Turquoise: "טורקיז", Sage: "מרווה", "Forest green": "ירוק בקבוק", "Dark olive": "זית כהה", Lavender: "לבנדר", Mauve: "סגול עתיק", Plum: "שזיף", Aubergine: "חציל", Oxblood: "בורדו כהה", Fuchsia: "פוקסיה", "Dusty pink": "ורוד עתיק", Coral: "קורל", Peach: "אפרסק", Terracotta: "טרקוטה", Camel: "קאמל", Taupe: "טאופ" };
 function hebrew(x) {
   var k = HEW[x.kind] || ["", 0], n = x.cols[0].n; if (shopFor() === "m") k = [k[0].replace(" נשים", ""), k[1]]; var bend = "שחור אפור לבן חום כחול ירוק צהוב כתום אדום ורוד סגול בהיר".split(" "), open = { "ן": "נ", "ם": "מ" };
   var c = x.kind === "denimjacket" && n === "Denim" ? "" : HEC[n].split(" ").map(function (w) { if (w === "כהה") return k[1] === 2 ? "כהים" : w; if (bend.indexOf(w) < 0 || !k[1]) return w; var e = w.slice(-1); return w.slice(0, -1) + (open[e] || e) + (k[1] === 1 ? "ה" : "ים"); }).join(" ");
@@ -4911,7 +5015,7 @@ function paintBuy() {
   $("bSay").textContent = dup ? "You already own something close" : !f ? "Nothing to compare it with yet" : buyLine(f);
   $("bLine").textContent = [dup && f ? buyLine(f) + "." : "", buyWhy(x, f, T, L[0])].join(" ").trim();
   $("bDup").hidden = !dup; if (dup) { setHTML("bDup", '<img alt="" data-i="' + esc(dup.id) + '"><span>Your ' + esc(calls(dup)) + "</span>"); showPics("bDup"); }
-  setHTML("bCols", (bs.check ? PAL.filter(function (p) { return !p.alias; }).map(function (p) { return p.n; }) : buyCols((BUY.find(function (b) { return b[0] === bs.kind; }) || [0, 0, 0, bs.n])[3])).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + '" title="' + n + '"' + pressed(n === bs.n) + '><i style="background:' + sockCol(n).c + '"></i></button>'; }).join(""));
+  setHTML("bCols", (bs.check ? PALSHOW : buyCols((BUY.find(function (b) { return b[0] === bs.kind; }) || [0, 0, 0, bs.n])[3])).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + '" title="' + n + '"' + pressed(n === bs.n) + '><i style="background:' + sockCol(n).c + '"></i></button>'; }).join(""));
   var FD = foundFor(x.kind, x.cols[0].n); if (setHTML("bFound", FD.map(foundTile).join("") + '<button type="button" class="btile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10.500v5M9.500 13h5"/></svg><b>' + (FD.length ? "Add another" : "Add a photo of it") + "</b></button>")) showPics("bFound");
   $("bWith").hidden = !L.length; tryOn(x, function () { setHTML("bLooks", L.map(function (l) { return '<div data-t="' + x.type + '">' + buyLook(l, x) + "</div>"; }).join("")); }); $("bLooks").classList.toggle("one", L.length === 1); showPics("bLooks");
   var fk = fitKindOf(x), fz = fk && fitSize(fk); $("bSize").hidden = !fk; if (fk) $("bSizeT").innerHTML = fz.big ? "Your size: <b>" + esc(fz.big) + "</b>" + (fz.more ? "<small>" + esc(fz.more) + "</small>" : "") : "Your size isn't known yet";
@@ -5017,11 +5121,12 @@ function canHalf(l) { var o = l.over && itemById(l.over), t = l.top && itemById(
 function onHalf(l) { return !!l.half && canHalf(l); }
 /* a belt only shows when the top is tucked in and nothing closed hangs over it */
 function onTucked(l, tuck, shut) { return !!(tuck && l.bottom && !oneP(l) && !bib(itemById(l.bottom)) && !onOver(l, shut)); }
-/* trousers worn higher, "so the proportions of the body look better". b.rise: cut = made high-waisted, high = a normal pair worn high, mid = normal; not set = high with men's clothes.
-   That is what "Try it on" starts with; l.up is the choice for this drawing (not enumerable, like l.sock). Only seen when something is tucked in */
-function canRise(b) { return !!b && b.type === "bottom" && !isSkirt(b) && ["dungarees", "leggings"].indexOf(b.kind) < 0; }
-function riseUp(b) { return canRise(b) && (b.rise ? b.rise !== "mid" : !fitHer()); }
-function onUpper(l) { return canRise(itemById(l.bottom)) && !!l.up; }
+/* trousers worn higher, "so the proportions of the body look better". b.rise: cut = made high-waisted, high = a normal pair worn high, mid = normal, low = made to sit on the hips; not set = high with men's trousers.
+   That is what "Try it on" starts with; l.up (1 higher, 0 normal, -1 low) is the choice for this drawing (not enumerable, like l.sock). Only seen when something is tucked in */
+function canRise(b) { return !!b && b.type === "bottom" && ["dungarees", "leggings"].indexOf(b.kind) < 0; }
+function riseUp(b) { return !canRise(b) ? 0 : b.rise ? { low: -1, mid: 0 }[b.rise] === undefined ? 1 : { low: -1, mid: 0 }[b.rise] : fitHer() || isSkirt(b) ? 0 : 1; }
+function onUpper(l) { return canRise(itemById(l.bottom)) && l.up > 0; }
+function onLower(l, tuck, shut) { return onTucked(l, tuck, shut) && canRise(itemById(l.bottom)) && l.up < 0; }
 function onRise(l, tuck, shut) { return onTucked(l, tuck, shut) && onUpper(l); }
 function riseCut(l) { return itemById(l.bottom).rise === "cut"; }
 function onBelt(l, tuck, shut) { return !!l.belt && !bib(l.bottom && itemById(l.bottom)) && (oneP(l) ? !onOver(l, shut) : tuck && !onOver(l, shut)); }
@@ -5048,7 +5153,7 @@ function onWords(l, tuck, shut) {
   else if (!shut) p.push("a " + n("top") + (["graphic", "print"].indexOf(g("top").pat) >= 0 ? " with the print from its picture" : "") + (g("over") || g("outer") ? "" : fitted(g("top"))) + (tuck ? ", tucked in all around, its hem hidden inside the waistband of the " + (isSkirt(b) ? "skirt" : "trousers") : ", worn loose over the waistband"));
   if (g("over") && !shut && !hid && !onHalf(l)) p.push("over it a " + n("over") + far(g("over")) + (g("outer") ? " under the " + n("outer") + ": just the front edges of it show, a strip on each side in the opening of the " + n("outer") + ", the " + ONTYPE2(g("top")) + " in the middle" : g("over").kind === "waistcoat" ? ", with all its buttons done up: the " + ONTYPE2(g("top")) + " shows in the V at the chest, its collar at the neck, and both its " + (g("top").slv === "rolled" ? "rolled-up " : "whole ") + "sleeves" : ", worn open, with the " + ONTYPE2(g("top")) + " showing in the middle")); if (g("tie") && !shut) p.push("a " + n("tie"));
   if (g("outer")) { var fr = { zip: " with a zip", buttons: " with buttons", open: " without any zip or buttons" }[g("outer").front] || "", how = shut ? { zip: "fully zipped up to the neck, ", buttons: "with all its buttons done up to the neck, " }[g("outer").front] || "completely closed up to the neck, " : vee ? "on top, both its front halves meet and are buttoned at the waist, above the button its lapels leave a V in which the clothes under it show, " : "on top, open at the front from the collar down to the hem, so that the clothes under it show in the middle, ", one = { knee: ["knee-length", "at the knees"], calf: ["calf-length", "below the knees"] }[g("outer").len]; p.push(one ? how + "one single " + one[0] + " " + n("outer").replace(/jacket$/, "coat") + fr + ", in one piece from the shoulders down to its hem " + one[1] + fitted(g("outer")) : how + "a " + n("outer") + fr + far(g("outer"))); if (["gilet", "waistcoat", "cape", "kimono"].indexOf(g("outer").kind) < 0 && g("outer").slv !== "rolled" && !noCuffs(l)) p[p.length - 1] += ONFULL; if (noCuffs(l)) p[p.length - 1] += ". Its sleeves are long and cover the wrists: the edge of each sleeve lies directly on the bare white plastic hand"; }
-  if (!d) p.push(n("bottom") + (b.kind === "shorts" ? ", ending above the knee" : isSkirt(b) ? far(b) : (ONCUT[b.cut] ? ", " + ONCUT[b.cut] : "") + (onHigh(l) ? ", cropped, the hem ending just above the top edge of the " + ONSHOE(g("shoes")) + ". The whole " + ONSHOE(g("shoes")) + " are visible from the sole up to the top edge, laces and shaft too, no trouser fabric covers them" : b.tlen === "ankle" && onSock(l) === "all" ? ", cropped, the hem ending above the ankles" : ONTLEN[b.tlen] || "") + ({ yes: ", with two clear pleats below the waistband on each side", no: ", with a flat front without pleats" }[b.pleat] || "")) + (onRise(l, tuck, shut) ? riseCut(l) ? ", high-waisted by its cut: a long front from the crotch up to the waistband, which sits above the navel" : ", pulled up high: the waistband sits above the navel, clearly higher than on the hips" : "") + (belt ? ", with a thin " + n("belt") + " through the belt loops" : onTucked(l, tuck, shut) ? ", with a flat " + colsOf(b)[0].n.toLowerCase() + " fabric belt in the cloth of the " + (isSkirt(b) ? "skirt" : "trousers") + ", without a buckle" : ""));
+  if (!d) p.push(n("bottom") + (b.kind === "shorts" ? ", ending above the knee" : isSkirt(b) ? far(b) : (ONCUT[b.cut] ? ", " + ONCUT[b.cut] : "") + (onHigh(l) ? ", cropped, the hem ending just above the top edge of the " + ONSHOE(g("shoes")) + ". The whole " + ONSHOE(g("shoes")) + " are visible from the sole up to the top edge, laces and shaft too, no trouser fabric covers them" : b.tlen === "ankle" && onSock(l) === "all" ? ", cropped, the hem ending above the ankles" : ONTLEN[b.tlen] || "") + ({ yes: ", with two clear pleats below the waistband on each side", no: ", with a flat front without pleats" }[b.pleat] || "")) + (onRise(l, tuck, shut) ? riseCut(l) ? isSkirt(b) ? ", high-waisted by its cut: the waistband sits above the navel" : ", high-waisted by its cut: a long front from the crotch up to the waistband, which sits above the navel" : ", pulled up high: the waistband sits above the navel, clearly higher than on the hips" : onLower(l, tuck, shut) ? ", low-waisted: the waistband sits low on the hips, a hand below the navel" : "") + (belt ? ", with a thin " + n("belt") + " through the belt loops" : onTucked(l, tuck, shut) ? ", with a flat " + colsOf(b)[0].n.toLowerCase() + " fabric belt in the cloth of the " + (isSkirt(b) ? "skirt" : "trousers") + ", without a buckle" : ""));
   p.push(n("shoes")); var so = onSock(l), sc = so && l.sock.n.toLowerCase(); if (so) p.push(so === "tights" ? sc + " tights covering both legs down into the shoes" : so === "bit" ? "should a bit of ankle show above the shoes, it is covered by " + sc + " socks" : "knitted " + sc + " socks, clearly visible on both legs, " + (b && b.tlen === "ankle" && b.kind !== "shorts" ? "filling the gap between the hem of the trousers and the shoes" : "coming out of the shoes and reaching up to the middle of the calves") + ", no bare ankles");
   if (g("scarf")) p.push("a " + n("scarf") + " around the neck"); if (g("hat")) p.push("a " + n("hat") + " on the head");
   if (shut) p.push("the closed front of the " + n("outer") + " covers the whole chest and stomach" + (k ? ". At the neck, above the closed front, " + { hood: "a " + n(k.s).replace(/ hoodie.*$/, "") + " hood" + (g(k.s).hood ? "" : " (just a round neckline if its picture shows no hood)") + " comes out and lies around the neck, over the collar of the " + n("outer"), collar: "only a small folded " + n(k.s).replace(/ (button-up )?shirt$/, "") + " collar lies around the neck, like a small ring; under it the zip or the buttons are done up to the top", edge: "only a narrow edge of the neckline of a " + n(k.s) + " shows" }[k.how] : ", nothing is visible under it"));
@@ -5441,21 +5546,21 @@ function mePrompt(l, tuck, shut) {
 function meSheet() { return phLoad(mePic()).then(function (b) { if (!b) throw new Error("mephoto"); return readPhoto(b); }); }
 function meFitTo(c, side) { var k = side / Math.max(c.width, c.height), n = newCanvas(c.width * k, c.height * k), x = n.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, n.width, n.height); return n; }
 /* Trousers worn higher. The AI leaves the waist where it is on the body, so afterwards the cloth around it is slid up: the top gets a little shorter, the front of the trousers a little longer.
-   Nothing else moves. y = the waist, r = half the width that moves (then it fades out over a quarter of that), up and down = how far it reaches, by = how much higher, all in pixels */
+   A low waist is the same the other way around, with by below zero. Nothing else moves. y = the waist, r = half the width that moves (then it fades out over a quarter of that), up and down = how far it reaches, by = how much higher, all in pixels */
 function riseWarp(c, x, y, r, up, down, by) {
   var X0 = Math.max(0, Math.floor(x - r * 1.25)), X1 = Math.min(c.width, Math.ceil(x + r * 1.25)), Y0 = Math.max(0, Math.floor(y - up)), Y1 = Math.min(c.height, Math.ceil(y + down)), W = X1 - X0, H = Y1 - Y0, z = c.getContext("2d", { willReadFrequently: true }), S = z.getImageData(X0, Y0, W, H), s = S.data, D = z.createImageData(W, H), d = D.data, i, j, k;
   for (i = 0; i < W; i++) {
     var e = Math.abs(i + X0 - x), fx = e <= r ? 1 : e >= r * 1.25 ? 0 : .5 + .5 * Math.cos(Math.PI * (e - r) / (r * .25));
     for (j = 0; j < H; j++) {
-      var t = j + Y0 - (y - by), f = t < 0 ? -t / (up - by) : t / (down + by), q = f >= 1 ? 0 : .5 + .5 * Math.cos(Math.PI * f), v = Math.min(H - 1, j + by * q * fx), a = Math.floor(v), b = Math.min(H - 1, a + 1), m = v - a, o = (j * W + i) * 4, u = (a * W + i) * 4, w = (b * W + i) * 4;
+      var t = j + Y0 - (y - by), f = t < 0 ? -t / (up - by) : t / (down + by), q = f >= 1 ? 0 : .5 + .5 * Math.cos(Math.PI * f), v = Math.max(0, Math.min(H - 1, j + by * q * fx)), a = Math.floor(v), b = Math.min(H - 1, a + 1), m = v - a, o = (j * W + i) * 4, u = (a * W + i) * 4, w = (b * W + i) * 4;
       for (k = 0; k < 4; k++) d[o + k] = s[u + k] * (1 - m) + s[w + k] * m;
     }
   }
   z.putImageData(D, X0, Y0); return c;
 }
-function riseWalk(c, l) { var b = bodyNow(), k = c.height / 768, x = 254, M = b && walkMap(b), r = M ? Math.max(50, walkTo(M, x + 62, 315) - 258) : 62; return riseWarp(c, x * k, 322 * k, r * k, 90 * k, 130 * k, (riseCut(l) ? 18 : 13) * k); }
+function riseWalk(c, l) { var b = bodyNow(), k = c.height / 768, x = 254, M = b && walkMap(b), r = M ? Math.max(50, walkTo(M, x + 62, 315) - 258) : 62; return riseWarp(c, x * k, 322 * k, r * k, 90 * k, 130 * k, (l.up < 0 ? -14 : riseCut(l) ? 18 : 13) * k); }
 /* on the photo of the person everything is counted in heads, from the oval on the face: the waist is about three heads below the hair */
-function riseMe(c, hd, l) { var h = hd[2] * c.height; return riseWarp(c, hd[0] * c.width, (hd[1] - hd[2] / 2) * c.height + 2.95 * h, .74 * h, h, 1.28 * h, (riseCut(l) ? .24 : .17) * h); }
+function riseMe(c, hd, l) { var h = hd[2] * c.height; return riseWarp(c, hd[0] * c.width, (hd[1] - hd[2] / 2) * c.height + 2.95 * h, .74 * h, h, 1.28 * h, (l.up < 0 ? -.18 : riseCut(l) ? .24 : .17) * h); }
 /* A bare forearm in the photo (short or rolled sleeves) makes the AI roll the sleeves of every jacket, whatever the words say. So before the drawing that part of the arm gets the colour of the jacket.
    c = the photo, hd = the oval on the face, col = the colour. The skin is found by the colour of the face; an arm is a long patch of it that starts near an elbow and doesn't run on into the background, and the hand at its far end stays.
    When nothing looks like an arm for sure, nothing is painted */
@@ -5547,7 +5652,7 @@ $("pOval").addEventListener("keydown", function (e) { var d = { ArrowLeft: [-.00
 $("oWho").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; lsSet("fx-who", b.dataset.v); on.msg = ""; if (b.dataset.v === "me" && !mePic()) { picOpen(); return; } onShow(); });
 $("oPicSet").addEventListener("click", picOpen);
 function onTk(l, tuck, shut) { return onHid(l) ? tuck && !onOver(l, shut) ? "-i" : onTuck(l) ? "-t" : "-l" : tuck ? "-t" : "-l"; }
-function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); if (onMe()) return "on-y-" + me1().pic.toString(36) + "-" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (l.hat ? "r" : "") + (l.outer ? "j" : "") + onTk(l, tuck, shut) + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onRise(l, tuck, shut) ? riseCut(l) ? "x" : "w" : "") + (onHigh(l) ? "h" : "") + (onHalf(l) && !onOver(l, shut) ? "d" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); return "on-p-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + onTk(l, tuck, shut) + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onRise(l, tuck, shut) ? riseCut(l) ? "x" : "w" : "") + (onHigh(l) ? "h" : "") + (onHalf(l) && !onOver(l, shut) ? "d" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); }
+function onKey(l, tuck, shut) { var t = ONTOP.concat(ONLOW).map(function (s) { return l[s] || ""; }).join("|"), a = 5381, b = 52711; for (var i = 0; i < t.length; i++) { a = a * 33 ^ t.charCodeAt(i); b = b * 31 ^ t.charCodeAt(i); } var y = bodyNow(); if (onMe()) return "on-y-" + me1().pic.toString(36) + "-" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + (l.hat ? "r" : "") + (l.outer ? "j" : "") + onTk(l, tuck, shut) + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onRise(l, tuck, shut) ? riseCut(l) ? "x" : "w" : onLower(l, tuck, shut) ? "o" : "") + (onHigh(l) ? "h" : "") + (onHalf(l) && !onOver(l, shut) ? "d" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); return "on-p-" + (y ? y.name + "-" + Math.round(y.legs * 100) + "-w" + Math.round(y.f[4][1] * 50) + Math.round(y.f[5][1] * 50) + "-" : "") + (a >>> 0).toString(36) + (b >>> 0).toString(36) + onTk(l, tuck, shut) + (onOver(l, shut) ? onPeek(l) ? "k" : "c" : onShut(l, shut) ? "v" : onHid(l) ? "u" : "") + (noCuffs(l) ? "n" : "") + (onRise(l, tuck, shut) ? riseCut(l) ? "x" : "w" : onLower(l, tuck, shut) ? "o" : "") + (onHigh(l) ? "h" : "") + (onHalf(l) && !onOver(l, shut) ? "d" : "") + (onSock(l) ? "s" + PAL.indexOf(sockCol(l.sock.n)).toString(36) : ""); }
 /* the drawing on this device, then a newer one from your other device */
 function onLoad(id, show) {
   return phGet(id).then(function (r) {
@@ -5565,7 +5670,7 @@ function onAsk(l, tuck, shut) {
     var f = new FormData(), y = bodyNow(), t = onPrompt(l, tuck, shut); f.append("prompt", me ? mePrompt(l, tuck, shut) : y ? bodyPrompt(t, y) : t); r.slice(1).forEach(function (b, i) { f.append("image" + i, b, "p" + i); }); f.append("width", String(z[0])); f.append("height", String(z[1])); f.append("seed", String(1 + Math.floor(Math.random() * 1e6)));
     slow = setTimeout(function () { ctl.abort(); }, 150000); return fetch(TIDY_URL + "/show", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: f, signal: ctl.signal });
   }).then(function (r) { return r.ok ? r.blob() : r.json().catch(function () { return {}; }).then(function (j) { if (j.error === "limit") lsSet("fx-tidyoff", nextFree()); throw new Error(j.error || "ai"); }); })
-    .then(readPhoto).then(function (c) { return me ? c : walkCuffs(c, l).then(function (c) { try { return onOver(l, shut) ? c : walkTails(c, l); } catch (e) { return c; } }); }).then(function (c) { return onRise(l, tuck, shut) ? me ? riseMe(c, hd, l) : riseWalk(c, l) : c; }).then(function (c) { return me ? toBlob(headBack(c, mp, hd, !!l.hat), "image/jpeg", .9) : toBlob(c, "image/webp", .9); }).finally(function () { clearTimeout(slow); });
+    .then(readPhoto).then(function (c) { return me ? c : walkCuffs(c, l).then(function (c) { try { return onOver(l, shut) ? c : walkTails(c, l); } catch (e) { return c; } }); }).then(function (c) { return onRise(l, tuck, shut) || onLower(l, tuck, shut) ? me ? riseMe(c, hd, l) : riseWalk(c, l) : c; }).then(function (c) { return me ? toBlob(headBack(c, mp, hd, !!l.hat), "image/jpeg", .9) : toBlob(c, "image/webp", .9); }).finally(function () { clearTimeout(slow); });
 }
 function onTuck(l) { var i = itemById(l.top); return ["hoodie", "sweater", "sweatervest", "blouse"].indexOf(i.kind) < 0 && i.type === "top"; }
 /* the word on a window: back to the one underneath, or close */
@@ -5584,7 +5689,7 @@ function paintOn() {
   $("oPic").classList.toggle("busy", !!busy); $("oMsg").hidden = !on.msg; $("oMsg").textContent = on.msg;
   $("oWho").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "me") === onMe())); }); $("oPicSet").hidden = !onMe(); $("oSees").textContent = onMe() ? "The AI gets the pictures of these clothes and your photo, nothing else." : "The AI only gets the pictures of these clothes.";
   $("oTuck").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === on.tuck)); b.disabled = b.dataset.v === "0" && onHalf(l); });
-  $("oRise").hidden = !canRise(itemById(l.bottom)) || !onTucked(l, on.tuck, on.shut); $("oRise").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === !!l.up)); });
+  $("oRise").hidden = !canRise(itemById(l.bottom)) || !onTucked(l, on.tuck, on.shut); $("oRise").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.v) === l.up)); });
   $("oHalf").hidden = !canHalf(l) || onOver(l, on.shut); $("oHalf").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === onHalf(l))); });
   $("oTuck").hidden = oneP(l) || bib(itemById(l.bottom)) || onOver(l, on.shut); $("oShut").hidden = !l.outer || itemById(l.outer).front === "open"; $("oShut").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.v === "1") === !!on.shut)); });
   $("oGo").textContent = any ? "Drawing…" : r ? "Draw again" : "Draw it"; $("oGo").disabled = !!any; $("oNot").textContent = on.skip ? " A watch, bag or jewellery isn't drawn." : "";
@@ -5597,7 +5702,7 @@ function paintOn() {
 $("oFix").addEventListener("click", function (e) { var h = e.target.closest("summary"); if (on && h) on.open[h.parentNode.dataset.i] = !h.parentNode.open; });
 $("oFix").addEventListener("change", function (e) { var b = e.target, i = itemById(b.dataset.i); if (!i) return; i = clean(i); if (b.value) i[b.dataset.k] = b.value; else delete i[b.dataset.k]; put(i.v === "cart" ? "looks" : "items", i); if (b.dataset.k === "rise") on.l.up = riseUp(i); if (onKey(on.l, on.tuck, on.shut) !== on.id) { on.msg = ""; return onShow(); } if (on.rec) on.msg = "Saved. Draw it again to see the change."; paintOn(); });
 $("oTuck").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || (b.dataset.v === "1") === on.tuck) return; on.tuck = !on.tuck; on.msg = ""; onShow(); });
-$("oRise").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || (b.dataset.v === "1") === !!on.l.up) return; on.l.up = !on.l.up; on.msg = ""; onShow(); });
+$("oRise").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || Number(b.dataset.v) === on.l.up) return; on.l.up = Number(b.dataset.v); on.msg = ""; onShow(); });
 /* half open is always tucked in. The choice stays for the next outfit */
 $("oHalf").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || (b.dataset.v === "1") === !!on.l.half) return; on.l.half = !on.l.half; if (on.l.half) on.tuck = true; lsSet("fx-half", on.l.half); on.msg = ""; onShow(); });
 $("oShut").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || (b.dataset.v === "1") === !!on.shut) return; on.shut = !on.shut; on.msg = ""; onShow(); });
