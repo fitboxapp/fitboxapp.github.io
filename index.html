@@ -952,7 +952,7 @@ function litMake(it) {
 }
 /* the same address again would load the picture once more, and that shows as a hitch. The week strip in the log gets small copies */
 function phPut(img, u) {
-  if (!img.closest(".lgstrip") && !img.classList.contains("yth")) { if (img.src !== u.url) { if (SAF && img.src) img.addEventListener("load", function () { fxShade(img); }, { once: true }); img.src = u.url; if (beltR[u.url]) beltWay(img, beltR[u.url]); } return; }
+  if (!img.closest(".lgstrip") && !img.classList.contains("yth")) { if (img.src !== u.url) { img.src = u.url; if (beltR[u.url]) beltWay(img, beltR[u.url]); } return; }
   if (u.small) { if (img.src !== u.small) img.src = u.small; return; }
   if (!u.wait) u.wait = smallQ = smallQ.then(function () { var g = new Image(); g.src = u.url; return g.decode().then(function () { var k = Math.min(1, 200 / Math.max(g.naturalWidth, g.naturalHeight)), c = newCanvas(Math.max(1, Math.round(g.naturalWidth * k)), Math.max(1, Math.round(g.naturalHeight * k))), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(g, 0, 0, c.width, c.height); return toBlob(c, "image/webp", .9); }).then(function (b) { u.small = URL.createObjectURL(b); }).catch(function () { u.small = u.url; }); });
   u.wait.then(function () { if (img.isConnected && u.small) img.src = u.small; });
@@ -963,7 +963,7 @@ var smallQ = Promise.resolve(), busyAt = 0;
 /* heavy work on pictures waits until nothing has moved for a moment */
 function calm() { return new Promise(function (r) { (function t() { var d = busyAt + 900 - Date.now(); if (d > 0) setTimeout(t, d); else setTimeout(r, 30); })(); }); }
 function phShow(img, it) {
-  var u = phUrl[it.id], k = it.id + "/" + it.pv; img.dataset.ph = k; phIts[k] = it; if (u && u.pv === it.pv) { phPut(img, u); return; }
+  var u = phUrl[it.id], k = it.id + "/" + it.pv; img.dataset.ph = k; if (SAF) img.decoding = "sync"; phIts[k] = it; if (u && u.pv === it.pv) { phPut(img, u); return; }
   if (phWait[k]) { if (litTmp[k] && !img.src) img.src = litTmp[k]; return; }
   phWait[k] = phLoad(it).then(function (b) {
     delete phWait[k]; if (!b) return;
@@ -4126,7 +4126,9 @@ function fxWear() {
 /* clothes that are new in the wardrobe swing on their hanger, their neighbours sway */
 var SAF = "GestureEvent" in window;
 function fxFly(p, ms) { if (!SAF) return; p.classList.add("fly"); setTimeout(function () { p.classList.remove("fly"); }, ms); }
-function fxShade(g) { if (!SAF || !g.closest(".pic")) return; g.style.filter = "none"; requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.filter = ""; }); }); }
+/* when a picture arrives, Safari paints only the picture's own box again and leaves the shadow around it cut off in a straight line. Taking it out and putting it back at once makes it paint everything */
+function fxShade(g) { if (!SAF || !g.dataset || !g.dataset.ph) return; var d = g.style.display; if (d === "none") return; g.style.display = "none"; void g.offsetWidth; g.style.display = d; }
+document.addEventListener("load", function (e) { if (e.target.tagName === "IMG") fxShade(e.target); }, true);
 function fxLand() {
   var l = fxNew.splice(0); if (!l.length || fxOff() || view !== "wardrobe" || $("dlg").open) return; var all = Array.prototype.slice.call($("grid").querySelectorAll(".tile")), hits = all.filter(function (t) { return l.indexOf(t.dataset.id) >= 0; }); if (!hits.length) return; hits[0].scrollIntoView({ block: "center", inline: "center" });
   hits.slice(0, 8).forEach(function (t, i) {
