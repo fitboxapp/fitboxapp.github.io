@@ -812,13 +812,15 @@ function count(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
 
 /* ---------- State (var: render functions run during start-up) ---------- */
 /* items = clothes, wears = what was worn or planned on a day {id: date, ids: {type: item id}, occ, band, sky}, looks = looks marked as bad. Photos never go in localStorage (it only holds about 5 MB). */
-var items = lsGet("fx-items", []), wears = lsGet("fx-wears", []), looks = lsGet("fx-looks", []);
+/* a cardigan was an outer layer until v143. Clothes and finds from before are read as tops */
+function asTop(l) { return l.map(function (i) { return i.kind === "cardigan" && i.type === "outer" ? Object.assign({}, i, { type: "top" }) : i; }); }
+var items = asTop(lsGet("fx-items", [])), wears = lsGet("fx-wears", []), looks = asTop(lsGet("fx-looks", []));
 var view = "outfit";
 var cloud = null, fbAuth = null, fbDb = null, fbPersist = false, authKnown = false, bannerLater = false;
 var COL = {
-  items: { key: "fx-items", one: "item", get: function () { return items; }, set: function (v) { items = v; } },
+  items: { key: "fx-items", one: "item", get: function () { return items; }, set: function (v) { items = asTop(v); } },
   wears: { key: "fx-wears", one: "worn day", get: function () { return wears; }, set: function (v) { wears = v; } },
-  looks: { key: "fx-looks", one: "look", get: function () { return looks; }, set: function (v) { looks = v; } }
+  looks: { key: "fx-looks", one: "look", get: function () { return looks; }, set: function (v) { looks = asTop(v); } }
 };
 var COLS = Object.keys(COL);
 try { bannerLater = sessionStorage.getItem("fx-banner-later") === "1"; } catch (e) {}
@@ -930,7 +932,7 @@ function toast(msg, undo) {
 /* ---------- Writes: local first, then the account ---------- */
 function persist(name) { lsSet(COL[name].key, COL[name].get()); }
 function putMany(name, objs) {
-  if (!objs.length) return;
+  if (!objs.length) return; objs = asTop(objs);
   var list = COL[name].get(), idx = {}; list.forEach(function (x, i) { idx[x.id] = i; });
   var now = Date.now();
   objs.forEach(function (o) { o.updatedAt = now; if (idx[o.id] != null) list[idx[o.id]] = o; else { idx[o.id] = list.length; list.push(o); } });
@@ -1194,10 +1196,10 @@ var TYPES = [["top", "Top"], ["dress", "One-piece"], ["bottom", "Bottom"], ["sho
 function typeName(t) { var x = TYPES.find(function (y) { return y[0] === t; }); return x ? x[1] : "Item"; }
 /* What exactly it is: [id, type, name, usual warmth, how it reads in a sentence]. The ids are saved on the items, so keep them */
 var KINDS = [
-  ["tshirt", "top", "T-shirt", 1], ["longtee", "top", "Long-sleeve T-shirt", 2], ["henley", "top", "Henley", 2], ["polo", "top", "Polo", 1], ["shirt", "top", "Shirt", 2], ["sshirt", "top", "Short-sleeve shirt", 1], ["blouse", "top", "Blouse", 1], ["sweater", "top", "Sweater", 3], ["sweatervest", "top", "Sweater vest", 2], ["hoodie", "top", "Hoodie or sweatshirt", 3, "hoodie"], ["tank", "top", "Tank top", 1],
+  ["tshirt", "top", "T-shirt", 1], ["longtee", "top", "Long-sleeve T-shirt", 2], ["henley", "top", "Henley", 2], ["polo", "top", "Polo", 1], ["shirt", "top", "Shirt", 2], ["sshirt", "top", "Short-sleeve shirt", 1], ["blouse", "top", "Blouse", 1], ["sweater", "top", "Sweater", 3], ["cardigan", "top", "Cardigan", 2], ["sweatervest", "top", "Sweater vest", 2], ["hoodie", "top", "Hoodie or sweatshirt", 3, "hoodie"], ["tank", "top", "Tank top", 1],
   ["trousers", "bottom", "Long trousers", 2, "trousers"], ["jeans", "bottom", "Jeans", 2], ["chinos", "bottom", "Chinos", 2], ["cargos", "bottom", "Cargo pants", 2], ["joggers", "bottom", "Joggers", 2], ["shorts", "bottom", "Shorts", 1], ["skirt", "bottom", "Skirt", 1],
   ["sneakers", "shoes", "Sneakers", 1], ["hightops", "shoes", "High-tops", 2], ["tabi", "shoes", "Ninja boots (tabi)", 2, "ninja boots"], ["sport", "shoes", "Running shoes", 1], ["boots", "shoes", "Boots", 3], ["chelsea", "shoes", "Chelsea boots", 3, "Chelsea boots"], ["loafers", "shoes", "Loafers", 1], ["moccasins", "shoes", "Moccasins", 1], ["laceups", "shoes", "Dress shoes", 2], ["sandals", "shoes", "Sandals", 1], ["slides", "shoes", "Slides or flip-flops", 1, "slides"],
-  ["lightjacket", "outer", "Light jacket", 1], ["fleecejacket", "outer", "Fleece jacket", 2], ["plushjacket", "outer", "Plush jacket", 3], ["overshirt", "outer", "Overshirt", 1], ["denimjacket", "outer", "Denim jacket", 2], ["biker", "outer", "Leather jacket", 2], ["bomber", "outer", "Bomber", 2], ["trackjacket", "outer", "Track jacket", 1], ["blazer", "outer", "Blazer", 2], ["waistcoat", "outer", "Suit vest", 1], ["cardigan", "outer", "Cardigan", 2], ["gilet", "outer", "Vest", 1], ["raincoat", "outer", "Rain jacket", 1], ["trench", "outer", "Trench coat", 2], ["coat", "outer", "Coat", 3], ["puffer", "outer", "Puffer", 3], ["parka", "outer", "Parka", 3],
+  ["lightjacket", "outer", "Light jacket", 1], ["fleecejacket", "outer", "Fleece jacket", 2], ["plushjacket", "outer", "Plush jacket", 3], ["overshirt", "outer", "Overshirt", 1], ["denimjacket", "outer", "Denim jacket", 2], ["biker", "outer", "Leather jacket", 2], ["bomber", "outer", "Bomber", 2], ["trackjacket", "outer", "Track jacket", 1], ["blazer", "outer", "Blazer", 2], ["waistcoat", "outer", "Suit vest", 1], ["gilet", "outer", "Vest", 1], ["raincoat", "outer", "Rain jacket", 1], ["trench", "outer", "Trench coat", 2], ["coat", "outer", "Coat", 3], ["puffer", "outer", "Puffer", 3], ["parka", "outer", "Parka", 3],
   ["undershirt", "base", "Undershirt", 1], ["wifebeater", "base", "Sleeveless", 1, "sleeveless undershirt"], ["thermal", "base", "Thermal", 3, "thermal layer"],
   ["cap", "hat", "Cap", 1], ["flatcap", "hat", "Flat cap", 2], ["bucket", "hat", "Bucket hat", 1], ["brim", "hat", "Brimmed hat", 1], ["beanie", "hat", "Beanie", 3],
   ["dressbelt", "belt", "Dress belt", 0], ["casualbelt", "belt", "Casual belt", 0],
@@ -1255,7 +1257,7 @@ var TAGS = [
   { k: "arms", name: "Sleeves", on: function (o) { return o.type === "dress"; }, v: [["none", "Sleeveless"], ["short", "Short"], ["long", "Long"]] },
   { k: "fit", name: "Fit", on: function (o) { return o.type === "top" || o.type === "outer" || o.type === "dress"; }, v: [["slim", "Slim"], ["regular", "Regular"], ["over", "Oversized"]] },
   { k: "slv", name: "Sleeves", on: function (o) { return o.type === "top" ? ["tshirt", "polo", "sshirt", "tank", "sweatervest", "croptop", "camisole", "corset"].indexOf(o.kind) < 0 : o.kind === "overshirt"; /* jackets stay down */ }, v: [["down", "Down"], ["rolled", "Rolled up"]] },
-  { k: "front", name: "Closing", on: function (o) { return o.type === "outer"; }, v: [["zip", "Zip"], ["buttons", "Buttons"], ["open", "Open, no closing"]] },
+  { k: "front", name: "Closing", on: function (o) { return o.type === "outer" || o.kind === "cardigan"; }, v: [["zip", "Zip"], ["buttons", "Buttons"], ["open", "Open, no closing"]] },
   { k: "often", name: "Habit", v: [[true, "I wear this a lot"]] }
 ];
 /* the materials each type, or kind of accessory, comes in */
@@ -2683,6 +2685,7 @@ Object.assign(WEARS.sweatervest, { shirt: 7, blouse: 5, sshirt: 2, tshirt: 1, lo
 WEARS.waistcoat = Object.assign({ shirt: 7, blouse: 4, tshirt: -3, longtee: -4, henley: -4, polo: -5, sshirt: -6, camisole: 1, bodysuit: 1 }, ["sweater", "sweatervest", "hoodie", "tank", "gilet", "waistcoat", "cardigan", "fleecejacket", "overshirt", "croptop", "corset", "tunic", "daydress", "shirtdress", "wrapdress", "slipdress", "fitdress", "knitdress", "evedress", "jumpsuit", "playsuit"].reduce(function (a, k) { a[k] = NO; return a; }, {}));
 ["hoodie", "sweater", "shirt", "cardigan", "fleecejacket", "plushjacket", "overshirt", "gilet", "denimjacket", "bomber", "trackjacket", "biker", "puffer", "parka", "cropjacket", "kimono"].forEach(function (k) { WEARS[k].waistcoat = NO; }); WEARS.blazer.waistcoat = 7; WEARS.coat.waistcoat = 4; WEARS.trench.waistcoat = 3; WEARS.cardigan.sweatervest = -6; WEARS.sweater.sweatervest = NO; WEARS.hoodie.sweatervest = NO; WEARS.shirt.sweatervest = NO;
 Object.assign(WEARS.trackjacket, { tshirt: 6, henley: 1, shirt: -8, polo: 0, sshirt: -6, blouse: -8, sweater: -4, sweatervest: -9, hoodie: -3 }); Object.assign(WEARS.parka, { sweater: 6, hoodie: 6, shirt: 2 });
+SUITS.cardigan = { trousers: 5, chinos: 6, jeans: 5, cargos: 0, joggers: -5, shorts: -2, skirt: 4, pencilskirt: 5, pleatskirt: 5, leggings: 3, culottes: 1, dungarees: 1, pinafore: 1 };
 SUITS.waistcoat = { trousers: 6, chinos: 4, jeans: 2, cargos: -7, joggers: -15, shorts: -10, dungarees: -12, skirt: 1, pencilskirt: 4, culottes: 2, leggings: -8 };
 Object.assign(SUITS.sweatervest, { trousers: 5, chinos: 6, jeans: 4, cargos: -2, joggers: -8, shorts: 1, pleatskirt: 6, skort: 4 }); Object.assign(SUITS.henley, { jeans: 6, chinos: 4, dungarees: 6 });
 Object.assign(SUITS.chelsea, { jeans: 6, chinos: 5, trousers: 4, cargos: -1, joggers: -6 }); SUITS.slides = { shorts: 4, joggers: 2, jeans: -6, chinos: -6, trousers: -13, cargos: -2, dungarees: -4, skirt: 0, skort: 2, daydress: 1, shirtdress: 0, wrapdress: -5, fitdress: -5, knitdress: -8, evedress: -18, slipdress: -2, jumpsuit: -4, playsuit: 3, pencilskirt: -10, pleatskirt: -3, leggings: -2, culottes: 0, pinafore: -5 };
@@ -2849,7 +2852,7 @@ function choices(slot, c) {
   });
   if (slot === "watch" && !list.length) list = items.filter(function (i) { return inSlot(i, "watch") && i.pv; }); /* always a watch, even one that isn't tagged for this occasion */
   /* sandals in the cold and the like only when there is nothing better */
-  if (slot === "top") { var own = shopFor() === "f" ? list : list.filter(function (i) { return i.kind !== "sweatervest"; }); return own.length ? own : list; } /* a thin top can go under a layer. A sweater vest needs a shirt under it */
+  if (slot === "top") { var own = shopFor() === "f" ? list : list.filter(function (i) { return i.kind !== "sweatervest" && i.kind !== "cardigan"; }); return own.length ? own : list; } /* a thin top can go under a layer. A sweater vest or cardigan needs something under it */
   var good = list.filter(function (i) { return !DRESS[c.band][slot] && NEED.indexOf(slot) < 0 || suits(i, c.band) > -10; }); return good.length ? good : list;
 }
 /* keep = {slot: id} stays. skip = looks already shown. Returns {ids, why} or null when nothing goes without a clash. */
@@ -2963,7 +2966,9 @@ function ctx() {
   var d = draft() || {}, w = wornOn(bday), sky = skyOf(bday), auto = sky ? bandOf(sky) : w && w.band || SEASON[Number(bday.slice(5, 7)) - 1];
   return { day: bday, occ: d.occ || w && w.occ || lsGet("fx-occ", "everyday"), band: d.feel || w && !draft() && w.feel || auto, auto: auto, feel: d.feel || w && !draft() && w.feel || null, sky: sky, wet: !!(sky && sky.wet != null), chill: !!(sky && sky.lo < feels().warm - 2) };
 }
-function live(ids) { var o = {}; Object.keys(ids || {}).forEach(function (s) { var i = itemById(ids[s]); if (i && inSlot(i, s) && i.pv) o[s] = ids[s]; }); if (o.bottom && oneP(o)) delete o.bottom; return o; }
+function live(ids) { var o = {}; Object.keys(ids || {}).forEach(function (s) { var i = itemById(ids[s]); if (i && (inSlot(i, s) || s === "outer" && i.kind === "cardigan") && i.pv) o[s] = ids[s]; });
+  if (o.outer && !o.over && itemById(o.outer).kind === "cardigan") { if (o.top) o.over = o.outer; else o.top = o.outer; delete o.outer; } if (o.bottom && oneP(o)) delete o.bottom; return o;
+}
 function nowIds() { var d = draft(), w = wornOn(bday); return live(d && d.ids || w && w.ids); }
 function sameLook(a, b) { return SLOTS.every(function (t) { return (a[t] || "") === (b[t] || ""); }); }
 function change(f) { if (dayOf(bday) === todayKey() && wornOn(bday)) dayFree = bday; var c = ctx(), d = draft(), was = d || wornOn(bday) || {}, o = { ids: nowIds(), lock: d && d.lock || {}, occ: c.occ, feel: c.feel }; if (was.sockU && was.sock) { o.sock = was.sock; o.sockU = 1; } /* socks chosen by hand stay when another piece changes */ f(o); o.band = c.band; saveDraft(o); renderAll(); }
@@ -5408,7 +5413,7 @@ function onTuck(l) { var i = itemById(l.top); return ["hoodie", "sweater", "swea
 function backOr(id) { $(id).textContent = document.querySelector("dialog.sheet[open]") ? "Back" : "Close"; }
 function onOpen(ids, sock, cart) { if (bodies) onOpen2(ids, sock, cart); else bodyReady().then(function () { onOpen2(ids, sock, cart); }); }
 function onOpen2(ids, sock, cart) {
-  ids = layered(ids);  var l = {}; ONTOP.concat(ONLOW).forEach(function (s) { if (ids[s] && (itemById(ids[s]) || {}).pv) l[s] = ids[s]; }); if (!onOk(l)) return; Object.defineProperty(l, "sock", { value: sock || null }); Object.defineProperty(l, "up", { value: riseUp(itemById(l.bottom)), writable: true }); Object.defineProperty(l, "half", { value: canHalf(l) && !!lsGet("fx-half", false), writable: true });
+  ids = layered(ids); if (ids.over && !ids.outer && (itemById(ids.over) || {}).kind === "cardigan") { ids = Object.assign({}, ids, { outer: ids.over }); delete ids.over; }  var l = {}; ONTOP.concat(ONLOW).forEach(function (s) { if (ids[s] && (itemById(ids[s]) || {}).pv) l[s] = ids[s]; }); if (!onOk(l)) return; Object.defineProperty(l, "sock", { value: sock || null }); Object.defineProperty(l, "up", { value: riseUp(itemById(l.bottom)), writable: true }); Object.defineProperty(l, "half", { value: canHalf(l) && !!lsGet("fx-half", false), writable: true });
   on = { cart: cart || "", open: {}, l: l, tuck: onHalf(l) || !onHid(l) && onTuck(l), rec: null, msg: "", skip: Object.keys(ids).some(function (s) { return ACCS.indexOf(s) >= 0; }) }; onShow(); if (!$("odlg").open) { backOr("oX"); $("odlg").showModal(); } $("odlg").scrollTop = 0;
 }
 function onShow() { var me = on, id = onKey(on.l, on.tuck, on.shut); on.id = id; on.rec = null; paintOn(); onLoad(id, function (r) { if (on === me && on.id === id) { on.rec = r; paintOn(); } }); }
