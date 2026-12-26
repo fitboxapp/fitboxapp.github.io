@@ -3524,16 +3524,18 @@ function fxLayer() { var l = $("fxl"); if (!l) { l = document.createElement("div
 var HOPS = [[".toptabs button", "word"], [".chips.occ4 button", "line"], [".trs button", "line"], [".fbar .chips button", "line"], [".bcols button, .dots button", "ring", "i"], ['.picks :is([data-set="mat"], [data-set="pat"]) button', "ring", ".mt"],
   [".trystrip [data-id], .strip button, #sockRow button, .mpick button", "frame"], ["#sGrid button", "frame"], ["#lgCal .mo button", "fill"], [".cmp button", "fill", "span"], [".chips button, .seg button, .fsub button, #wxBands button, #saveGo .btn", "fill"]];
 /* the choices that are only brighter: the big words, and the days in the log */
-function hopGroup(b) { for (var g = b.parentElement, i = 0; g && i < 4; i++, g = g.parentElement) if (g.querySelectorAll("[aria-pressed]").length > 1) return g; return null; }
-function hopOn(g) { var l = [].filter.call(g.querySelectorAll('[aria-pressed="true"]'), function (e) { return e.offsetWidth; }); return l.length === 1 ? l[0] : null; }
+function hopGroup(b) { for (var g = b.parentElement, i = 0; g && i < 4; i++, g = g.parentElement) if (hopAll(g).length > 1) return g; return null; }
+/* the buttons themselves, not the copies that lie there while the mark slides */
+function hopAll(g) { return [].filter.call(g.querySelectorAll("[aria-pressed]"), function (x) { return !x.closest(".hop"); }); }
+function hopOn(g) { var l = hopAll(g).filter(function (e) { return e.offsetWidth && e.getAttribute("aria-pressed") === "true"; }); return l.length === 1 ? l[0] : null; }
 function hopBox(g, e) { var a = g.getBoundingClientRect(), r = e.getBoundingClientRect(), k = g.offsetWidth / (a.width || 1) || 1; return [(r.left - a.left) * k - g.clientLeft + g.scrollLeft, (r.top - a.top) * k - g.clientTop + g.scrollTop, r.width * k, r.height * k]; }
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest("button[aria-pressed]"), h = b && b.getAttribute("aria-pressed") !== "true" && FX.hop && !fxOff() && HOPS.find(function (x) { return b.matches(x[0]); }), g = h && hopGroup(b), old = g && hopOn(g); if (!old || !old.matches(h[0])) return;
-  var part = function (x) { return h[2] && x.querySelector(h[2]) || x; }, run = g.querySelector(".hop"), from = hopBox(g, run && h[1] !== "ring" && h[1] !== "line" ? run : part(old)), all = [].slice.call(g.querySelectorAll("[aria-pressed]")), at = all.indexOf(old), n = 0, set = g.closest("[data-set]"), key = set && set.dataset.set;
+  var part = function (x) { return h[2] && x.querySelector(h[2]) || x; }, run = g.querySelector(".hop"), from = run && run._at ? run._at() : hopBox(g, run && !run._at && h[1] !== "ring" && h[1] !== "line" ? run : part(old)), all = hopAll(g), at = all.indexOf(old), n = 0, set = g.closest("[data-set]"), key = set && set.dataset.set;
   var look = function () {
     var G = g.isConnected ? g : g.id ? $(g.id) : key ? document.querySelector('dialog[open] [data-set="' + key + '"] .chips') : null, now = G && G.offsetWidth ? hopOn(G) : null; if (!G) return;
-    if (!now || (now === old || G.querySelectorAll("[aria-pressed]").length === all.length && [].indexOf.call(G.querySelectorAll("[aria-pressed]"), now) === at)) { if (n++ < 8) requestAnimationFrame(look); return; }
-    if (now.matches(h[0])) hopTo(G, now, G.querySelectorAll("[aria-pressed]")[at], part, h[1], from);
+    if (!now || (now === old || hopAll(G).length === all.length && hopAll(G).indexOf(now) === at)) { if (n++ < 8) requestAnimationFrame(look); return; }
+    if (now.matches(h[0])) hopTo(G, now, hopAll(G)[at], part, h[1], from);
   };
   requestAnimationFrame(look);
 }, true);
@@ -3547,24 +3549,37 @@ function hopLit(g, now, old) {
   [now, old].forEach(function (e) { if (e.closest(".lgstrip")) { dim(e.querySelector(".ot"), { opacity: .34, transform: "none" }); dim(e.querySelector("b"), { opacity: .75 }); } else dim(e, { opacity: .5, color: getComputedStyle(document.body).getPropertyValue("--muted") }); });
   c.animate(F, { duration: D, fill: "both" }).onfinish = function () { h.forEach(function (x) { x.cancel(); }); now.classList.add("hopnow"); c.remove(); requestAnimationFrame(function () { requestAnimationFrame(function () { now.classList.remove("hopnow"); }); }); if (g.dataset.hp && !g.querySelector(".hop")) { g.style.position = ""; delete g.dataset.hp; } };
 }
+/* the mark is a filled block: two copies of the row lie on top while it moves, one with nothing chosen and one with everything chosen. Of the second only a window shows, and that window is the mark. So pictures and words stay in front of it all the way. */
+function hopFill(g, now, part, a) {
+  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), b = hopBox(g, m), D = 560, rad = getComputedStyle(m).borderTopLeftRadius, gs = getComputedStyle(g), W = g.clientWidth, H = g.clientHeight, real = hopAll(g), F = [], lag = Math.abs(a[0] - b[0]) > 9 && Math.abs(a[1] - b[1]) > 9 ? .12 : .28, i; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 2) return;
+  var ez = function (t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }, side = function (t, p, q, first) { return p + (q - p) * (first ? ez(t / (1 - lag)) : ez((t - lag) / (1 - lag))); };
+  var at = function (t) { var l = side(t, a[0], b[0], b[0] < a[0]), r = side(t, a[0] + a[2], b[0] + b[2], b[0] > a[0]), u = side(t, a[1], b[1], b[1] < a[1]), d = side(t, a[1] + a[3], b[1] + b[3], b[1] > a[1]); return [l, u, r - l, d - u]; };
+  var copy = function (on) {
+    var c = g.cloneNode(true), s = c.style; c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(function (x) { x.removeAttribute("id"); }); c.querySelectorAll("[aria-pressed]").forEach(function (x) { x.setAttribute("aria-pressed", String(on)); }); c.classList.add("hop"); c.setAttribute("aria-hidden", "true"); c.inert = true;
+    s.cssText = "position:absolute;left:0;top:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible;box-sizing:border-box;pointer-events:none;transform:none;max-width:none;max-height:none;min-width:0;z-index:3;width:" + Math.max(W, g.scrollWidth) + "px;height:" + H + "px"; ["display", "gridTemplateColumns", "gridAutoFlow", "gridAutoColumns", "columnGap", "rowGap", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "flexWrap", "flexDirection", "justifyContent", "alignItems", "font", "textAlign"].forEach(function (k) { s[k] = gs[k]; }); return c;
+  };
+  var off = copy(false), lit = copy(true), end = function () { off.remove(); lit.remove(); if (g.dataset.hp && !g.querySelector(".hop")) { g.style.position = ""; delete g.dataset.hp; } }; if (gs.position === "static") { g.style.position = "relative"; g.dataset.hp = 1; } g.appendChild(off); g.appendChild(lit);
+  var q = lit.querySelectorAll("[aria-pressed]")[real.indexOf(now)], z = q && hopBox(g, part(q)); if (!z || Math.abs(z[0] - b[0]) + Math.abs(z[1] - b[1]) + Math.abs(z[2] - b[2]) + Math.abs(z[3] - b[3]) > 2) return end(); /* the copy lies differently: better no slide than a crooked one */
+  lit.style.background = getComputedStyle(part(q)).backgroundColor; var LW = lit.offsetWidth, LH = lit.offsetHeight; for (i = 0; i <= 24; i++) { var r = at(i / 24); F.push({ clipPath: "inset(" + r[1] + "px " + (LW - r[0] - r[2]) + "px " + (LH - r[1] - r[3]) + "px " + r[0] + "px round " + rad + ")" }); }
+  var hide = real.map(function (x) { return x.animate([{ opacity: 0 }, { opacity: 0 }], { duration: D + 60 }); }), run = lit.animate(F, { duration: D, fill: "both" }); off._at = lit._at = function () { return at(Math.min(1, (run.currentTime || 0) / D)); };
+  run.onfinish = function () { hide.forEach(function (x) { x.cancel(); }); end(); };
+}
 function hopTo(g, now, old, part, how, a) {
-  if (how === "word") return hopLit(g, now, old);
-  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), c = getComputedStyle(m), b = hopBox(g, m), o = old && getComputedStyle(part(old)), D = 640, i = document.createElement("i"), s = i.style, hold = {}, clear = function (x) { return !x || x === "transparent" || /, 0\)$/.test(x); }, flat = how === "fill" && o && (clear(o.backgroundColor) || o.backgroundColor === getComputedStyle(document.body).getPropertyValue("--card").trim() || o.backgroundColor === getComputedStyle(now.closest("dialog") || document.body).backgroundColor), over = how !== "fill" || !flat;
-  i.className = "hop"; i.setAttribute("aria-hidden", "true"); s.cssText = "position:absolute;margin:0;padding:0;width:auto;height:auto;min-width:0;display:block;box-shadow:none;opacity:1;pointer-events:none;box-sizing:border-box;z-index:" + (over ? 3 : -1) + ";border-radius:" + c.borderRadius;
+  if (how === "word") return hopLit(g, now, old); if (how === "fill") return hopFill(g, now, part, a);
+  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), c = getComputedStyle(m), b = hopBox(g, m), o = old && getComputedStyle(part(old)), D = 640, i = document.createElement("i"), s = i.style, hold = {};
+  i.className = "hop"; i.setAttribute("aria-hidden", "true"); s.cssText = "position:absolute;margin:0;padding:0;width:auto;height:auto;min-width:0;display:block;box-shadow:none;opacity:1;pointer-events:none;box-sizing:border-box;z-index:3;border-radius:" + c.borderRadius;
   if (how === "line") {
     var chips = !!now.closest(".fbar"), sub = chips && now.closest("#fChips"), t = chips ? 2.5 : sub ? 2.5 : now.closest(".trs") ? 3 : 3.5, up = sub ? 2 : chips ? 7 : 0, cut = function (r) { return sub ? [r[0] + 8, r[1] + r[3] - up - t, r[2] - 16, t] : [r[0], r[1] + r[3] - up - t, r[2], t]; };
     a = cut(a); b = cut(b); s.background = chips ? getComputedStyle(now).color : c.borderBottomColor; s.borderRadius = 0; if (chips) hold.backgroundImage = "none"; else { hold.borderBottomColor = o ? o.borderBottomColor : "transparent"; hold.boxShadow = "none"; }
   } else if (how === "ring") { var grow = function (r) { return [r[0] - 5, r[1] - 5, r[2] + 10, r[3] + 10]; }; a = grow(a); b = grow(b); s.border = "2.5px solid " + getComputedStyle(document.body).getPropertyValue(now.closest(".bcols") ? "--ink" : "--accent"); s.background = "none"; if (c.borderRadius !== "50%") s.borderRadius = "calc(" + c.borderTopLeftRadius + " + 5px)"; hold.boxShadow = o ? o.boxShadow : "none"; }
   else if (how === "frame") { s.border = "2.5px solid " + getComputedStyle(document.body).getPropertyValue("--ink"); s.background = "none"; hold.boxShadow = "none"; if (now.closest("#sockRow")) hold.borderColor = "transparent"; }
-  else { s.background = c.backgroundColor; hold.backgroundColor = over && o ? o.backgroundColor : "transparent"; if (flat && !clear(o.backgroundColor)) g.querySelectorAll("[aria-pressed]").forEach(function (x) { if (x !== now) x.animate([{ backgroundColor: "transparent" }, { backgroundColor: "transparent" }], { duration: D }); }); }
   if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 2) return;
   var st = getComputedStyle(g).position === "static", W = g.clientWidth, H = g.clientHeight; if (st) { g.style.position = "relative"; g.dataset.hp = 1; } g.style.isolation = "isolate"; g.appendChild(i);
   var go = function (k, x, y, first) { i.animate([{ [k]: x + "px" }, { [k]: y + "px" }], { duration: first ? 380 : 500, delay: first ? 0 : 130, easing: first ? "cubic-bezier(.3,0,.2,1)" : "cubic-bezier(.5,0,.2,1)", fill: "both" }); };
   go("left", a[0], b[0], b[0] < a[0]); go("right", W - a[0] - a[2], W - b[0] - b[2], b[0] > a[0]); go("top", a[1], b[1], b[1] < a[1]); go("bottom", H - a[1] - a[3], H - b[1] - b[3], b[1] > a[1]);
   var both = function (x) { return [x, x]; }; m.animate(both(hold), { duration: D });
-  if (how === "fill" && !over) { var lit = getComputedStyle(now).color, off = getComputedStyle(old).color; now.animate([{ color: off }, { color: off, offset: .2 }, { color: lit, offset: .5 }, { color: lit }], { duration: D }); old.animate([{ color: lit }, { color: lit, offset: .2 }, { color: off, offset: .45 }, { color: off }], { duration: D }); }
   var end = function () { i.remove(); if (g.querySelector(".hop")) return; if (g.dataset.hp) { g.style.position = ""; delete g.dataset.hp; } g.style.isolation = ""; };
-  if (how === "fill" && over) i.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, delay: 540, fill: "forwards" }).onfinish = end; else setTimeout(end, D);
+  setTimeout(end, D);
 }
 function fxPieces() { var o = {}; $("board").querySelectorAll(".pc:not(.none)").forEach(function (e) { var g = e.querySelector("img"); o[e.dataset.s || "socks"] = { e: e, id: g ? g.dataset.i : e.getAttribute("aria-label") }; }); return o; }
 /* does the change, then moves only what is different. how: deal, swing or drop; way -1 = from the left */
