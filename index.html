@@ -155,6 +155,7 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .edgrid.solo { display: block; } .edgrid.solo .stage { height: 44dvh; min-height: 250px; } .editing .edgrid.solo .stage { height: 64dvh; }
 .edgrid.both { grid-auto-rows: auto; } .edgrid.both .stage { grid-column: 1 / -1; grid-row: auto; height: 34dvh; min-height: 230px; } .edgrid.both .star { grid-column: span 2; } .edgrid.both .tile2 { min-height: 114px; }
 .tiles { display: contents; }
+.fcutb { margin: 14px 0 2px; } .fcutb[hidden] { display: none; }
 /* checking added photos: the marks right under the picture, so they aren't hidden behind the Save button on a phone */
 #edGrid > #edMks { grid-column: 1 / -1; order: 2; } .queue .tiles > :nth-child(n+3) { order: 3; } .queue .tiles > :nth-child(-n+2) { order: 1; } #edGrid > #edMks .mks { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 6px 0 2px; } #edGrid > #edMks .mk { white-space: normal; } #edGrid > #edMks #cutMsg { margin-top: 2px !important; } #edGrid > #edMks #cutMsg:empty { display: none; }
 @media (max-width: 370px) { #edGrid > #edMks #keepBg { font-size: 11.5px; } } #dlg.queue.editing .edgrid.solo .stage { height: 60dvh; } #loopHow { margin: 14px 0 4px; } .edtip { margin-top: 12px; font-size: 15px; }
@@ -493,6 +494,9 @@ main { overflow-x: clip; }
 #sky .dr { position: absolute; top: -40px; width: 9px; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: var(--w-top); opacity: .7; animation: drip 1.6s cubic-bezier(.35,.1,.8,.75) 6 both; will-change: transform; } @keyframes drip { to { transform: translateY(calc(100cqh + 80px)); } }
 #sky .lf { position: absolute; left: -40px; width: 30px; height: 30px; opacity: .85; animation: blow 4s cubic-bezier(.35,.1,.6,.9) 3 both; will-change: transform; } #sky .lf svg { width: 100%; height: 100%; fill: var(--w-bottom); animation: flap 1.2s ease-in-out infinite alternate; } @keyframes blow { 35% { transform: translate(38cqw, 34px); } 65% { transform: translate(70cqw, -26px); } to { transform: translate(calc(100cqw + 80px), 22px); } } @keyframes flap { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
 @media (prefers-reduced-motion: reduce) { #sky { display: none; } }
+.fbar { margin: 0; } .fbar #fChips { display: grid; grid-template-columns: repeat(var(--fc, 4), minmax(0, 1fr)); gap: 0; margin: 0 -6px; padding: 0; overflow: visible; } .fbar #fChips button { min-width: 0; min-height: 60px; gap: 3px; padding: 4px 0 9px; font-size: 13px; background-size: 56px 2.5px; } .fbar #fChips span { white-space: nowrap; } @media (max-width: 370px) { .fbar #fChips button { font-size: 12.5px; } } .ftool { margin-top: 2px; }
+@media (min-width: 700px) { .fbar #fChips { grid-template-columns: repeat(var(--fn, 8), minmax(0, 1fr)); margin: 0 -12px; } .fbar #fChips button { font-size: 11.5px; } .fsub { flex-wrap: wrap; overflow: visible; } }
+.tile .pic.fly img { filter: none; }
 </style>
 </head>
 <body>
@@ -788,6 +792,7 @@ main { overflow-x: clip; }
   <div id="fMiss" hidden><b class="setl">Still missing: your own measurements</b><p id="fOld" class="msg" hidden>Grey numbers are what you typed before, measured another way.</p><div id="fMissB"></div><p id="fHow" class="msg" role="status"></p></div>
   <b class="wh">Will the shop's size fit?</b>
   <div id="fSeg" class="seg" role="group" aria-label="What the numbers are"><button type="button" data-v="body">Size guide</button><button type="button" data-v="piece">The piece itself</button></div>
+  <div id="fCutB" class="fcutb"><b class="setl" id="fCutT"></b><div id="fCut" class="seg" role="group" aria-label="How it is meant to fit"></div></div>
   <p id="fSay" class="msg"></p><div id="fEx" class="fex"></div><b id="fInT" class="setl"></b>
   <div id="fIn" class="body2"></div>
   <div id="fOut" class="fout" role="status"></div>
@@ -925,7 +930,7 @@ function litMake(it) {
 }
 /* the same address again would load the picture once more, and that shows as a hitch. The week strip in the log gets small copies */
 function phPut(img, u) {
-  if (!img.closest(".lgstrip") && !img.classList.contains("yth")) { if (img.src !== u.url) { img.src = u.url; if (beltR[u.url]) beltWay(img, beltR[u.url]); } return; }
+  if (!img.closest(".lgstrip") && !img.classList.contains("yth")) { if (img.src !== u.url) { if (SAF && img.src) img.addEventListener("load", function () { fxShade(img); }, { once: true }); img.src = u.url; if (beltR[u.url]) beltWay(img, beltR[u.url]); } return; }
   if (u.small) { if (img.src !== u.small) img.src = u.small; return; }
   if (!u.wait) u.wait = smallQ = smallQ.then(function () { var g = new Image(); g.src = u.url; return g.decode().then(function () { var k = Math.min(1, 200 / Math.max(g.naturalWidth, g.naturalHeight)), c = newCanvas(Math.max(1, Math.round(g.naturalWidth * k)), Math.max(1, Math.round(g.naturalHeight * k))), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(g, 0, 0, c.width, c.height); return toBlob(c, "image/webp", .9); }).then(function (b) { u.small = URL.createObjectURL(b); }).catch(function () { u.small = u.url; }); });
   u.wait.then(function () { if (img.isConnected && u.small) img.src = u.small; });
@@ -1486,7 +1491,7 @@ function paintFilter() {
   var f = [["all", "All"]].concat(SQ.filter(function (t) { return t[0] === type || n(t[0]); }).map(function (t) { return [t[0], plural(t[0])]; })); /* only what there is to see */
   if (type !== "all") { sub = KINDS.filter(function (k) { return sqKind(k) === type && (wdF === type + "/" + k[0] || n(type + "/" + k[0])); }).map(function (k) { return [type + "/" + k[0], k[2], k[0]]; }); sub = sub.length > 1 || wdF !== type ? [[type, "All"]].concat(sub) : []; }
   var h = f.map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (x[0] === type) + '">' + (x[0] === "all" ? '<svg class="kg" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 33 V28 Q59 25 55 16 Q50 8 43 15 L38 11 Q48 0 59 11 Q66 24 53 32 L94 62 Q100 74 88 76 H12 Q0 74 6 62 Z M50 41 L18 66 H82 Z" fill-rule="evenodd"/></svg>' : kindSVG(TART[x[0] === "dress" && shopFor() === "m" ? "dressm" : x[0]])) + "<span>" + x[1] + "</span></button>"; }).join("");
-  if (h !== filterHTML) { $("fChips").innerHTML = filterHTML = h; var cur = $("fChips").querySelector('[aria-pressed="true"]'), box = $("fChips"); if (cur && (cur.offsetLeft < box.scrollLeft || cur.offsetLeft + cur.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = cur.offsetLeft - 60; }
+  if (h !== filterHTML) { $("fChips").innerHTML = filterHTML = h; $("fChips").style.setProperty("--fn", Math.max(8, f.length)); $("fChips").style.setProperty("--fc", f.length < 6 ? Math.max(4, f.length) : Math.ceil(f.length / 2)); }
   /* the kinds of the chosen type, in a row of their own underneath */
   $("fSub").hidden = !sub.length; $("fSub").dataset.t = type; setHTML("fSub", sub.map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (x[0] === wdF) + '">' + (x[2] ? kindSVG(x[2]) : "") + "<span>" + x[1] + "</span><small>" + n(x[0]) + "</small></button>"; }).join(""));
   var here = function (t) { return items.filter(function (i) { return inType(i, wdF) && t(i); }).length; }, sw = [];
@@ -3636,7 +3641,7 @@ var HELP = {
       ["Add a piece", "Copy or save its picture in the shop, then add it here with the link and the price in ₪, $ or £."],
       ["Try it on", "Fitbox picks clothes of yours to go with it. Swap them, then see it worn."],
       ["Bought it", "Moves the piece to your wardrobe. Until then Shuffle leaves it alone."],
-      ["Will it fit?", "Your size for each kind, and a shop's numbers checked against your body."]]]]],
+      ["Will it fit?", "Your size for each kind, and a shop's numbers checked against your body. For the numbers of a piece, say if it's meant to be slim, regular or oversized."]]]]],
   log: ["Log", "What you wore, so outfits don't repeat.", [
     ["Find a day", [
       ["Swipe", "The outfits go day by day, the row below by week."],
@@ -3736,7 +3741,7 @@ function hopTo(g, now, old, part, how, a) {
   g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), c = getComputedStyle(m), b = hopBox(g, m), o = old && getComputedStyle(part(old)), D = 640, i = document.createElement("i"), s = i.style, hold = {};
   i.className = "hop"; i.setAttribute("aria-hidden", "true"); s.cssText = "position:absolute;margin:0;padding:0;width:auto;height:auto;min-width:0;display:block;box-shadow:none;opacity:1;pointer-events:none;box-sizing:border-box;z-index:3;border-radius:" + c.borderRadius;
   if (how === "line") {
-    var chips = !!now.closest(".fbar"), sub = chips && now.closest("#fChips"), t = chips ? 2.5 : sub ? 2.5 : now.closest(".trs") ? 3 : 3.5, up = sub ? 2 : chips ? 7 : 0, cut = function (r) { return sub ? [r[0] + 8, r[1] + r[3] - up - t, r[2] - 16, t] : [r[0], r[1] + r[3] - up - t, r[2], t]; };
+    var chips = !!now.closest(".fbar"), sub = chips && now.closest("#fChips"), t = chips ? 2.5 : sub ? 2.5 : now.closest(".trs") ? 3 : 3.5, up = sub ? 2 : chips ? 7 : 0, cut = function (r) { return sub ? [r[0] + r[2] / 2 - 28, r[1] + r[3] - up - t, 56, t] : [r[0], r[1] + r[3] - up - t, r[2], t]; };
     a = cut(a); b = cut(b); s.background = chips ? getComputedStyle(now).color : c.borderBottomColor; s.borderRadius = 0; if (chips) hold.backgroundImage = "none"; else { hold.borderBottomColor = o ? o.borderBottomColor : "transparent"; hold.boxShadow = "none"; }
   } else if (how === "ring") { var grow = function (r) { return [r[0] - 5, r[1] - 5, r[2] + 10, r[3] + 10]; }; a = grow(a); b = grow(b); s.border = "2.5px solid " + getComputedStyle(document.body).getPropertyValue(now.closest(".bcols") ? "--ink" : "--accent"); s.background = "none"; if (c.borderRadius !== "50%") s.borderRadius = "calc(" + c.borderTopLeftRadius + " + 5px)"; hold.boxShadow = o ? o.boxShadow : "none"; }
   else if (how === "frame") { s.border = "2.5px solid " + getComputedStyle(document.body).getPropertyValue("--ink"); s.background = "none"; hold.boxShadow = "none"; if (now.closest("#sockRow")) hold.borderColor = "transparent"; }
@@ -3800,11 +3805,14 @@ function fxWear() {
   var end = fxWearEnd = function (done) { if (fxWearEnd === end) fxWearEnd = null; clearTimeout(end.t); run.forEach(function (a) { a.cancel(); }); h.remove(); w.remove(); if (done === true && end.scroll !== undefined && Math.abs(scrollY - end.scroll) < 4 && view === "outfit" && bday === end.day) bring("whereBox"); }; end.day = bday; end.t = setTimeout(function () { end(true); }, 1980);
 }
 /* clothes that are new in the wardrobe swing on their hanger, their neighbours sway */
+var SAF = "GestureEvent" in window;
+function fxFly(p, ms) { if (!SAF) return; p.classList.add("fly"); setTimeout(function () { p.classList.remove("fly"); }, ms); }
+function fxShade(g) { if (!SAF || !g.closest(".pic")) return; g.style.filter = "none"; requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.filter = ""; }); }); }
 function fxLand() {
   var l = fxNew.splice(0); if (!l.length || fxOff() || view !== "wardrobe" || $("dlg").open) return; var all = Array.prototype.slice.call($("grid").querySelectorAll(".tile")), hits = all.filter(function (t) { return l.indexOf(t.dataset.id) >= 0; }); if (!hits.length) return; hits[0].scrollIntoView({ block: "center", inline: "center" });
   hits.slice(0, 8).forEach(function (t, i) {
-    var p = t.querySelector(".pic"); p.style.transformOrigin = "50% 0"; fxGo(p, [{ translate: "0 -70px", rotate: "15deg", opacity: 0 }, { translate: "0", rotate: "-10deg", opacity: 1, offset: .42 }, { rotate: "6deg", offset: .67 }, { rotate: "-2deg", offset: .86 }, {}], 780, 80 + i * 70);
-    [t.previousElementSibling, t.nextElementSibling].forEach(function (o, k) { var q = o && hits.indexOf(o) < 0 && o.querySelector(".pic"); if (!q) return; q.style.transformOrigin = "50% 0"; var a = k ? -6 : 6; fxGo(q, [{}, { rotate: a + "deg" }, { rotate: -a / 2 + "deg" }, {}], 620, 260 + i * 70, "ease-in-out"); });
+    var p = t.querySelector(".pic"); p.style.transformOrigin = "50% 0"; fxFly(p, 900 + i * 70); fxGo(p, [{ translate: "0 -70px", rotate: "15deg", opacity: 0 }, { translate: "0", rotate: "-10deg", opacity: 1, offset: .42 }, { rotate: "6deg", offset: .67 }, { rotate: "-2deg", offset: .86 }, {}], 780, 80 + i * 70);
+    [t.previousElementSibling, t.nextElementSibling].forEach(function (o, k) { var q = o && hits.indexOf(o) < 0 && o.querySelector(".pic"); if (!q) return; q.style.transformOrigin = "50% 0"; fxFly(q, 920 + i * 70); var a = k ? -6 : 6; fxGo(q, [{}, { rotate: a + "deg" }, { rotate: -a / 2 + "deg" }, {}], 620, 260 + i * 70, "ease-in-out"); });
   });
 }
 /* turns around the top edge, like on a hanger, without moving the piece's own turning point */
@@ -5097,9 +5105,9 @@ var HOWM = {
   chest: "Tape around the widest part, under your arms, level at the back. Breathe normally.", waist: "Tape around the narrowest part of your middle, just above the navel. Don't pull your stomach in.",
   hips: "Tape around the widest part of your bottom, feet together.", tw: "Tape around your body where your trousers sit, not around the trousers.",
   head: "Tape or string around the widest part, just above ears and eyebrows.", foot: "Heel against a wall, measure to your longest toe. Take the longer foot.",
-  pleg: "Trousers that fit: from the crotch seam along the inside down to the hem.", th: "The same trousers: straight across one leg, just under the crotch, edge to edge.",
-  cw: "A T-shirt or shirt that fits: straight across, from armpit to armpit.", toplen: "The same shirt: from the highest point of the shoulder, beside the collar, down to the hem.",
-  sh: "A shirt that fits: across the back, from one shoulder seam to the other.", sl: "The same shirt: from the shoulder seam down to the end of the cuff.",
+  pleg: "Trousers that fit: from the crotch seam along the inside down to the hem.", th: "Trousers with a normal leg, not wide ones: straight across one leg, just under the crotch, edge to edge.",
+  cw: "A regular T-shirt or shirt that fits, not an oversized one: straight across, from armpit to armpit.", toplen: "The same shirt: from the highest point of the shoulder, beside the collar, down to the hem.",
+  sh: "A regular shirt that fits: across the back, from one shoulder seam to the other.", sl: "The same shirt: from the shoulder seam down to the end of the cuff.",
   collar: "A shirt that fits: open the collar and lay it flat, from the middle of the button to the far end of the buttonhole. Often printed inside too.", belt: "A belt that fits: from where the buckle meets the leather to the hole you use."
 };
 /* [name, least, most, step]. was = where a number typed before v102 is kept: measured another way, so only shown as a reminder */
@@ -5152,6 +5160,17 @@ var FITK = {
   dress: ["Dress", ["chest", "waist", "hips"], ["chest", "waist", "hips"], { chest: [0, 2, 10, 18], waist: [0, 2, 10, 20], hips: [0, 3, 16, 40] }], skirt: ["Skirt", ["waist", "hips"], ["waist", "hips"], { waist: [-1, 0, 4, 8], hips: [1, 3, 16, 50] }], suit: ["Jumpsuit", ["chest", "waist", "hips"], ["chest", "waist", "hips"], { chest: [0, 3, 14, 22], waist: [0, 2, 14, 24], hips: [2, 4, 16, 26] }],
   shoes: ["Shoes", ["foot"], ["foot"], { foot: [.3, .6, 1.5, 2.2] }], belt: ["Belt", ["belt"], ["belt"], { belt: [-6, -5, 5, 6] }], hat: ["Hat", ["head"], ["head"], { head: [-1, -.4, 1.5, 2.6] }]
 };
+/* The same for a piece that is meant to be slim, or oversized (wide for trousers). reach = half the shoulders plus the sleeve, because on an oversized piece
+   the shoulder hangs over and the sleeve starts lower. cw = chest against twice your own Chest width. All rules of thumb: there is no standard for oversized */
+var FITC = {
+  tee: { slim: { chest: [-3, 0, 10, 15], cw: [-13, -9, 1, 5], sh: [-4, -2.5, 1, 3] }, over: { chest: [10, 15, 38, 52], cw: [1, 5, 27, 40], sh: [-1, 1.5, 14, 20], toplen: [-7, -4, 7, 13] } },
+  shirt: { slim: { chest: [2, 5, 12, 17], cw: [-12, -8, 1, 5], sh: [-3, -1.5, .8, 2] }, over: { chest: [14, 18, 42, 56], cw: [2, 6, 29, 42], sh: [-.5, 2, 14, 20], toplen: [-6, -3, 9, 15] } },
+  knit: { slim: { chest: [-3, 0, 11, 17], sh: [-4, -2.5, 1.5, 4] }, over: { chest: [12, 17, 44, 58], sh: [-1, 2, 18, 24], toplen: [-8, -5, 7, 13] } },
+  jacket: { slim: { chest: [4, 7, 13, 18], sh: [-2, -1, 1.2, 2.5] }, over: { chest: [16, 20, 42, 56], sh: [0, 2, 12, 18] } },
+  coat: { slim: { chest: [7, 11, 19, 26], sh: [-1.5, -.5, 2.5, 4.5] }, over: { chest: [22, 26, 50, 66], sh: [.5, 3, 14, 20] } },
+  pants: { slim: { hips: [-2, 1, 8, 14], th: [-5, -3.5, .5, 2.5] }, over: { hips: [4, 9, 34, 48], th: [0, 2, 12, 18] } }
+}, FREACH = [-3, -1.5, 6, 10], fCut = "";
+function fitRange(k, m, cut) { return cut && FITC[k] && FITC[k][cut][m] || FITK[k][3][m]; }
 var fk1 = "tee", fHow = "body", fNum = {}, MAIN = { chest: 1, tw: 1, waist: 1, hips: 1, pleg: 1 };
 function fitKindOf(x) {
   var k = x.kind, t = x.type; if (k === "jumpsuit" || k === "playsuit") return "suit"; if (t === "dress") return "dress"; if (isSkirt(x)) return "skirt"; if (["shirt", "sshirt", "blouse"].indexOf(k) >= 0) return "shirt"; if (["sweater", "sweatervest", "hoodie", "cardigan", "fleecejacket", "rollneck"].indexOf(k) >= 0) return "knit"; if (["coat", "trench", "puffer", "parka", "raincoat", "plushjacket"].indexOf(k) >= 0) return "coat";
@@ -5186,8 +5205,8 @@ function fitAsk(k, how) { return how === "body" ? FITK[k][2] : Object.keys(FITK[
 /* "96-101", "96 to 101" or "98,5" -> [96, 101] or [98.5, 98.5] */
 function fitRead(t) { var n = (String(t || "").replace(/,/g, ".").match(/\d+(\.\d+)?/g) || []).map(Number).filter(function (v) { return v > 0; }); return n.length ? [Math.min(n[0], n[1] || n[0]), Math.max(n[0], n[1] || n[0])] : null; }
 /* one number of the shop against yours: {s: -2 too small, -1 close, 0 right, 1 roomy, 2 too big, t: name, d: why} */
-function fitOne(k, m, how, v) {
-  var x = me1(), me = fitMe(m), r = FITK[k][3][m], lo = v[0], hi = v[1], d, note = "", cm = function (z) { return half5(Math.abs(z)) + " cm"; }, step = function (d, r) { return d < r[0] ? -2 : d < r[1] ? -1 : d <= r[2] ? 0 : d <= r[3] ? 1 : 2; }; if (!me) return null;
+function fitOne(k, m, how, v, cut, sv) {
+  var x = me1(), me = fitMe(m), r = fitRange(k, m, cut), lo = v[0], hi = v[1], d, note = "", cm = function (z) { return half5(Math.abs(z)) + " cm"; }, step = function (d, r) { return d < r[0] ? -2 : d < r[1] ? -1 : d <= r[2] ? 0 : d <= r[3] ? 1 : 2; }; if (!me) return null;
   if (m === "belt") { v = (lo + hi) / 2; if (v < 60) v = v * 2.54 + 3.5; d = v - me; return { s: step(d, r), d: Math.abs(d) <= 5 ? "you'd use a hole " + (Math.abs(d) < 1.3 ? "in the middle" : cm(d) + " from the middle") : cm(d) + (d < 0 ? " shorter" : " longer") + " than yours, more than its holes allow" }; }
   if (how === "body") {
     if ((m === "pleg" || m === "tw" || m === "waist") && hi < 48) { lo *= 2.54; hi *= 2.54; } if (m === "foot" && lo > 100) { lo /= 10; hi /= 10; }
@@ -5196,20 +5215,23 @@ function fitOne(k, m, how, v) {
     if (me > hi + tight) return { s: me > hi + far ? -2 : -1, d: "made for " + cm(me - hi) + " less than yours" }; if (me < lo - e) return { s: me < lo - e * 3.5 ? 2 : 1, d: "made for " + cm(lo - me) + " more than yours" }; return { s: 0, d: "made for your size" };
   }
   v = (lo + hi) / 2; if (m === "pleg" && v < 45) v *= 2.54; if (m === "foot" && v > 100) v /= 10;
-  if (m === "th") { if (v > me * 1.55) { v /= 2; note = " (halved, it was measured all around)"; } } else if (["chest", "waist", "tw", "hips"].indexOf(m) >= 0 && v < me * .72) { v *= 2; note = " (counted double, it's measured flat)"; }
+  if (m === "th") { if (v > me * 1.55) { v /= 2; note = " (halved, it was measured all around)"; } } else if (["chest", "waist", "tw", "hips"].indexOf(m) >= 0 && v < me * (cut === "over" && m !== "tw" ? .97 : .72)) { v *= 2; note = " (counted double, it's measured flat)"; }
   if (m === "sl" && v > me + 14 && x.sh) { v -= x.sh / 2; note = " (measured from the middle of the back, so half your shoulders is taken off)"; }
   /* a T-shirt or shirt you like says more than your chest */
-  if (m === "chest" && x.cw && (k === "tee" || k === "shirt")) { d = v - 2 * x.cw; return { s: step(d, [-7, -4, 5, 11]), d: Math.abs(d) < 1 ? "as wide as the one that fits you" + note : cm(d) + (d < 0 ? " less" : " more") + " around than the one that fits you" + note }; }
+  if (m === "chest" && x.cw && (k === "tee" || k === "shirt")) { d = v - 2 * x.cw; return { s: step(d, cut ? fitRange(k, "cw", cut) : [-7, -4, 5, 11]), d: Math.abs(d) < 1 ? "as wide as the one that fits you" + note : cm(d) + (d < 0 ? " less" : " more") + " around than the one that fits you" + note }; }
+  if (m === "sl" && cut === "over" && !(sv && x.sh)) return { s: 0, na: 1, d: "needs the shoulders too, yours and the shop's" };
+  if (m === "sl" && cut === "over") { if (sv > x.sh * 1.7) sv /= 2; d = v + sv / 2 - me - x.sh / 2; return { s: step(d, FREACH), d: (Math.abs(d) < .3 ? "reaches as far as yours" : "reaches " + cm(d) + (d < 0 ? " less" : " further") + " than yours") + ", counted together with the shoulders" + note }; }
   d = v - me; var own = ["sh", "sl", "toplen", "collar", "th", "pleg"].indexOf(m) >= 0;
   return { s: step(d, r), d: (own ? Math.abs(d) < .3 ? "the same as yours" : cm(d) + (d < 0 ? " less" : " more") + " than yours" : d < 0 ? cm(d) + " less than you" : cm(d) + " of room") + note };
 }
 var FITW = { pleg: ["too short", "a bit short", "right", "long, can be hemmed", "very long, can be hemmed"], sl: ["too short", "a bit short", "right", "a bit long", "too long"], toplen: ["too short", "a bit short", "right", "a bit long", "too long"], belt: ["too short", "a bit short", "right", "a bit long", "too long"], sh: ["too narrow", "a bit narrow", "right", "a bit wide", "too wide"], foot: ["too small", "tight", "right", "a bit big", "too big"] };
 /* l = what was compared, no = you haven't measured that yourself, open = the shop's number is still missing */
-function fitAll(k, how, nums) {
+function fitAll(k, how, nums, cut) {
+  cut = how === "piece" && FITC[k] && cut || ""; var sv = fitRead(nums.sh); sv = sv && (sv[0] + sv[1]) / 2;
   var asked = fitAsk(k, how), typed = asked.filter(function (m) { return fitRead(nums[m]); }), no = typed.filter(function (m) { return !fitMe(m) && !(m === "chest" && how !== "body" && me1().cw && (k === "tee" || k === "shirt")); }), open = asked.filter(function (m) { return MAIN[m] && typed.indexOf(m) < 0; }); if (!typed.length) return null;
-  var l = typed.filter(function (m) { return no.indexOf(m) < 0; }).map(function (m) { var r = fitOne(k, m, how, fitRead(nums[m])); return Object.assign(r, { m: m, w: (FITW[m] || ["too tight", "tight", "right", "loose", "very loose"])[r.s + 2] }); });
-  var main = l.filter(function (r) { return r.m !== "pleg" || r.s < 0; }).map(function (r) { return r.s; }).concat(0), lo = Math.min.apply(null, main), hi = Math.max.apply(null, main), low = l.find(function (r) { return r.s === lo; }), short = low && ["pleg", "sl", "toplen", "belt"].indexOf(low.m) >= 0, wait = no.length || open.length;
-  return { l: l, no: no, open: open, v: lo === -2 || hi === 2 ? "no" : lo < 0 || hi > 0 || wait ? "hm" : "yes", t: !l.length ? "Can't tell yet" : lo === -2 && hi === 2 ? "Not your cut" : lo === -2 ? short ? "Too short for you" : "Too small. Try a size up" : hi === 2 ? "Too big. Try a size down" : lo < 0 ? short ? "Fits, but a bit short" : "Close fit. A size up is safer" : hi > 0 ? "Fits loosely" : wait ? "Good so far, but not all checked" : "Should fit you" };
+  var l = typed.filter(function (m) { return no.indexOf(m) < 0; }).map(function (m) { var r = fitOne(k, m, how, fitRead(nums[m]), cut, sv); return Object.assign(r, { m: m, w: r.na ? "not checked" : (FITW[m] || ["too tight", "tight", "right", "loose", "very loose"])[r.s + 2] }); });
+  var main = l.filter(function (r) { return r.m !== "pleg" || r.s < 0; }).map(function (r) { return r.s; }).concat(0), lo = Math.min.apply(null, main), hi = Math.max.apply(null, main), low = l.find(function (r) { return r.s === lo; }), far = cut === "over" && l.some(function (r) { return r.m === "sl"; }) && !(sv && fitMe("sh")), short = low && ["pleg", "sl", "toplen", "belt"].indexOf(low.m) >= 0, wait = no.length || open.length || far;
+  return { l: l, no: no, open: open, far: far, cut: cut, v: lo === -2 || hi === 2 ? "no" : lo < 0 || hi > 0 || wait ? "hm" : "yes", t: !l.length ? "Can't tell yet" : lo === -2 && hi === 2 ? "Not your cut" : lo === -2 ? short ? "Too short for you" : "Too small. Try a size up" : hi === 2 ? "Too big. Try a size down" : lo < 0 ? short ? "Fits, but a bit short" : "Close fit. A size up is safer" : hi > 0 ? "Fits loosely" : wait ? "Good so far, but not all checked" : "Should fit you" };
 }
 /* What to copy from the shop, shown on an example: a size guide with one row marked, or the piece with its numbers. FITEX = three rows of a guide, FITFLAT = numbers of a piece laid flat */
 var FITEX = { chest: ["91-96", "96-101", "101-106"], waist: ["76-81", "81-86", "86-91"], hips: ["91-96", "96-101", "101-106"], tw: ["76", "81", "86"], pleg: ["81", "81", "81"], collar: ["38", "40", "42"], foot: ["25.8", "26.2", "27.1"], head: ["56", "58", "60"] },
@@ -5226,20 +5248,22 @@ function paintFit() {
   var x = me1(), z = fitSize(fk1), want = z.miss.concat(fitAsk(fk1, fHow).filter(function (m) { return !fitMe(m); })).filter(function (m, i, l) { return l.indexOf(m) === i; });
   $("fBig").textContent = z.big || "?"; $("fMore").textContent = z.more ? z.more + "." : z.big ? "" : "Fill in what's missing below."; $("fMiss").hidden = !want.length;
   if (setHTML("fMissB", want.length ? mGroup(want.map(measRow).join("")) : "")) { if (want.length) mStart("fMissB"); $("fHow").textContent = ""; $("fMissB").querySelectorAll("input").forEach(function (i) { i.placeholder = x[MWAS[i.dataset.me]] || ""; }); } $("fOld").hidden = !want.some(function (m) { return x[MWAS[m]]; });
-  segOn("fSeg", fHow); $("fSeg").hidden = fk1 === "belt"; $("fSay").textContent = fk1 === "belt" ? "The belt size, like 95. Inches work too." : fHow === "body" ? "In the shop, open the size guide. Find the size you'd buy and copy its row below." : "Secondhand shops often measure the piece itself. Copy those numbers below.";
+  segOn("fSeg", fHow); $("fSeg").hidden = fk1 === "belt"; $("fSay").textContent = fk1 === "belt" ? "The belt size, like 95. Inches work too." : fHow === "body" ? "In the shop, open the size guide. Find the size you'd buy and copy its row below." + (FITC[fk1] ? " Take your normal size for " + (fk1 === "pants" ? "wide trousers" : "oversized clothes") + " too: the extra room is already in them." : "") : "Secondhand shops often measure the piece itself. Copy those numbers below.";
+  var cuts = fHow === "piece" && FITC[fk1]; $("fCutB").hidden = !cuts; $("fCutT").textContent = "How is it meant to fit?"; if (cuts) { setHTML("fCut", '<button type="button" data-v="slim">Slim</button><button type="button" data-v="">Regular</button><button type="button" data-v="over">' + (fk1 === "pants" ? "Wide" : "Oversized") + "</button>"); segOn("fCut", fCut); }
   setHTML("fEx", fk1 === "belt" ? "" : fitEx(fk1, fHow)); $("fInT").textContent = fk1 === "belt" ? "" : "The shop's numbers";
   if (setHTML("fIn", fitAsk(fk1, fHow).map(function (m) { return "<label>" + (fk1 === "belt" ? "Belt size" : fk1 === "shoes" && fHow === "piece" ? "Inside length" : fitName(m)) + '<span><input type="text" inputmode="text" autocomplete="off" maxlength="14" data-n="' + m + '"' + (fk1 === "belt" ? "" : ' placeholder="like ' + (fHow === "body" ? FITEX[m][1] : FITFLAT[m]) + '"') + ">cm</span></label>"; }).join("") + "<!--" + fk1 + fHow + "-->")) $("fIn").querySelectorAll("input").forEach(function (i) { i.value = (fNum[fk1 + fHow] || {})[i.dataset.n] || ""; });
   paintFitOut();
 }
 function paintFitOut() {
-  var r = fitAll(fk1, fHow, fNum[fk1 + fHow] || {}), li = function (m, w, d) { return "<li><b>" + (m === "belt" ? "Length" : esc(fitName(m))) + "</b><span>" + esc(w) + "<small>" + esc(d) + "</small></span></li>"; }; $("fOut").dataset.v = r ? r.v : "";
-  $("fOut").innerHTML = r ? "<h3>" + r.t + "</h3><ul>" + r.l.map(function (x) { return li(x.m, x.w, x.d); }).join("") + r.no.map(function (m) { return li(m, "not checked", "your own measurement is missing, it's asked above"); }).join("") + r.open.map(function (m) { return li(m, "not checked", "the shop's number is still missing"); }).join("") + "</ul>" : "";
+  var r = fitAll(fk1, fHow, fNum[fk1 + fHow] || {}, fCut), li = function (m, w, d) { return "<li><b>" + (m === "belt" ? "Length" : esc(fitName(m))) + "</b><span>" + esc(w) + "<small>" + esc(d) + "</small></span></li>"; }; $("fOut").dataset.v = r ? r.v : "";
+  $("fOut").innerHTML = r ? "<h3>" + r.t + "</h3><ul>" + r.l.map(function (x) { return li(x.m, x.w, x.d); }).join("") + r.no.map(function (m) { return li(m, "not checked", "your own measurement is missing, it's asked above"); }).join("") + r.open.map(function (m) { return li(m, "not checked", "the shop's number is still missing"); }).join("") + "</ul>" + (r.cut ? '<p class="msg">' + "How much room " + (r.cut === "slim" ? "slim" : fk1 === "pants" ? "wide" : "oversized") + " clothes have differs per brand, so this is a rule of thumb.</p>" : "") : "";
 }
 function fitOpen(k) { if (k) fk1 = k; paintFit(); if (!$("fdlg").open) $("fdlg").showModal(); $("fdlg").scrollTop = 0; }
 $("bFit").addEventListener("click", function () { fitOpen(fitKindOf(buyItem(bs.kind, bs.n))); }); $("fX").addEventListener("click", function () { $("fdlg").close(); });
 $("fdlg").addEventListener("close", function () { paintMe(); paintSets(); if ($("bdlg").open) paintBuy(); if ($("cdlg").open) paintCart(); });
 $("fKinds").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) { fk1 = b.dataset.k; paintFit(); } });
 $("fSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { fHow = b.dataset.v; paintFit(); } });
+$("fCut").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) { fCut = b.dataset.v; segOn("fCut", fCut); paintFitOut(); } });
 $("fIn").addEventListener("input", function (e) { var k = fk1 + fHow; (fNum[k] = fNum[k] || {})[e.target.dataset.n] = e.target.value; paintFitOut(); });
 $("fMissB").addEventListener("change", function (e) { measSave(e, "fHow", paintFit); });
 function paintWide() {
