@@ -3857,8 +3857,8 @@ function renderOutfit() {
   var noon = new Date(dayOf(bday) + "T12:00:00"); document.body.dataset.t = DAYCOL[noon.getDay()]; if (fxWearEnd && fxWearEnd.day !== bday) fxWearEnd(); document.body.dataset.day = bday; $("dayWord").textContent = noon.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 3); $("dayDate").textContent = noon.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   $("wxBands").hidden = !wxOpen; setHTML("wxBands", '<button type="button" data-b=""' + pressed(!c.feel) + ">By the forecast</button>" + BANDS.map(function (b) { return '<button type="button" data-b="' + b[0] + '"' + pressed(c.feel === b[0]) + ">" + b[1] + "</button>"; }).join(""));
   /* the forecast moved since this was planned */
-  var off = saved && !past && !c.feel && w.auto && w.auto !== c.band ? unfit(w, c) : [];
-  $("wxNews").hidden = !off.length; if (off.length) $("wxNewsTxt").textContent = "You planned this for other weather. It's now " + bn + " weather" + (c.sky ? ", " + skyText(c.sky) : "") + ".";
+  var off = saved && !past && !c.feel && w.auto && w.auto !== c.band ? unfit(w, c) : [], chose = !off.length && !past && d && d.wx && Object.keys(ids).length ? unfit({ ids: ids }, c) : [];
+  $("wxNews").hidden = !off.length && !chose.length; if (chose.length) $("wxNewsTxt").textContent = "Not everything here is right for " + bn + " weather."; if (off.length) $("wxNewsTxt").textContent = "You planned this for other weather. It's now " + bn + " weather" + (c.sky ? ", " + skyText(c.sky) : "") + ".";
   var pos = places(ids), html = SLOTS.map(function (s) {
     var it = ids[s] && itemById(ids[s]), p = pos[s], at = p && "left:" + p[0] + "%;top:" + p[1] + "%;width:" + p[2] + "%;height:" + p[3] + "%;z-index:" + p[5] + (p[4] ? ";transform:rotate(" + p[4] + "deg)" : ""); if (!p) return "";
     if (!it) return NEED.indexOf(s) < 0 ? "" : '<button type="button" class="pc none" data-s="' + s + '" style="' + at + '"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + ART[s] + '"/></svg><span>' + (choices(s, c).length ? "+ " + slotName(s) : "No " + (s === "shoes" ? "shoes" : typeName(s).toLowerCase()) + (items.some(function (i) { return i.type === s; }) ? " for " + occName(c.occ).toLowerCase() : " yet")) + "</span></button>";
@@ -3919,9 +3919,11 @@ function occGo(occ) {
 $("wxPill").addEventListener("click", function () { wxOpen = !wxOpen; renderAll(); });
 document.addEventListener("click", function (e) { if (wxOpen && !e.target.closest(".hero .side")) { wxOpen = false; $("wxBands").hidden = true; $("wxPill").setAttribute("aria-expanded", "false"); } });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && wxOpen) { wxOpen = false; renderAll(); $("wxPill").focus(); } });
-$("wxBands").addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (!b) return; remember(); wxOpen = false; change(function (o) { o.feel = b.dataset.b || null; }); deal(true); renderAll(); });
+$("wxBands").addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (!b) return; remember(); wxOpen = false; if ((b.dataset.b || null) === ctx().feel) { renderAll(); return; }
+  /* the outfit stays, only Shuffle deals a new one. What is wrong for the chosen weather is offered as a swap */
+  $("toast").hidden = true; var had = Object.keys(nowIds()).length; change(function (o) { o.feel = b.dataset.b || null; if (had) o.wx = 1; }); if (had && $("wxNews").hidden) toast("This outfit is fine for " + BANDS.find(function (x) { return x[0] === ctx().band; })[1].toLowerCase() + " weather too."); });
 $("wxFix").addEventListener("click", function () {
-  var c = ctx(), w = wornOn(bday); if (!w) return; var off = unfit(w, c), keep = {}, ids = live(w.ids); Object.keys(ids).forEach(function (s) { if (off.indexOf(s) < 0) keep[s] = ids[s]; });
+  var c = ctx(), ids = nowIds(), off = unfit({ ids: ids }, c), keep = {}; Object.keys(ids).forEach(function (s) { if (off.indexOf(s) < 0) keep[s] = ids[s]; });
   var got = makeLook(c, keep, null, null) || makeLook(c, {}, null, null); if (!got) { toast("Nothing better fits the new forecast."); return; } remember(); change(function (o) { o.ids = got.ids; });
 });
 /* out of this outfit, not out of the wardrobe. What lay over the top takes its place */
@@ -3954,7 +3956,7 @@ var HELP = {
       ["Shuffle", "Only shows outfits Fitbox finds nothing wrong with, if your clothes allow it. The arrows go back."],
       ["Not this", "Asks why, and that outfit won't come back."],
       ["Occasions", "In the corner at the bottom left. Everyday, Work, Going out and Dressy each have their own outfit. After \u201cWear this\u201d it only changes where you wear it."],
-      ["Weather", "Tap it to dress warmer or cooler than the forecast. For ten seconds you see it behind the clothes: sun, clouds, rain, wind, fog and more."]]],
+      ["Weather", "Tap it to dress warmer or cooler than the forecast. Your outfit stays, and Fitbox offers to swap what doesn't suit. For ten seconds you see it behind the clothes: sun, clouds, rain, wind, fog and more."]]],
     ["Change this one", [
       ["Tap a piece", "Swap it, keep it while you shuffle, edit it or take it off. Tap the socks for other colours."],
       ["A dress or jumpsuit", "Takes the place of top and bottom. Swap it for a top to go back. Set the length, cut and neckline under How it fits, and Shuffle picks shoes, coats and jewellery to match."],
