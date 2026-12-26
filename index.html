@@ -310,7 +310,7 @@ main { overflow-x: clip; }
 .setl { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; }
 .stage.soft, .stage.soft .cmp button { background: var(--k); transition: background .25s; } .stage.soft .cmp { background: none; }
 #lkOn .where .link { margin-top: 4px; }
-.where { margin-top: 12px; } .where[hidden] { display: none; } .where b { display: block; margin-bottom: 10px; font-size: 16px; }
+#lkMore { display: block; width: 100%; min-height: 50px; margin: 14px 0 6px; } #lkOn .outseg { position: relative; z-index: 6; margin: 2px 0 12px; } #lkOn #outSeg:not([hidden]) ~ #board { margin-top: 0; } .outseg[hidden] { display: none; } .nout { display: inline-block; box-sizing: border-box; letter-spacing: 0; } #daySeg button { position: relative; } #daySeg .nout { position: absolute; z-index: 3; right: -8px; bottom: 1px; min-width: 16px; height: 16px; font-size: 11px; line-height: 16px; } #nDays .btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; } #lgDays button .nout { position: absolute; z-index: 3; right: 3px; bottom: 3px; } .nout { min-width: 18px; height: 18px; padding: 0 4px; background: var(--ink); color: var(--bg); font: 700 12px/18px var(--body); text-align: center; } .lgbig .dt .also { position: relative; min-height: 0; margin: 3px 0 5px; padding: 0; font-size: 14px; line-height: 1.35; } .lgbig .dt .also::after { content: ""; position: absolute; inset: -8px -10px; } .where { margin-top: 12px; } .where[hidden] { display: none; } .where b { display: block; margin-bottom: 10px; font-size: 16px; }
 .pc { transition: filter .18s; } .board:has(.pc.on) .pc:not(.on) { filter: saturate(.45) contrast(.55) brightness(1.2); } [data-theme=dark] .board:has(.pc.on) .pc:not(.on) { filter: saturate(.5) brightness(.5); } .pc:focus:not(:focus-visible) { outline: none; }
 .dcheck { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin: 0 0 22px; padding: 15px 16px; border: 0; background: var(--ink); color: var(--bg); text-align: left; } .dcheck b { display: block; font-size: 17px; } .dcheck small { font-size: 14px; } .dcheck svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* one choice out of a few (occasions): words on one line across the whole width */
@@ -472,7 +472,7 @@ main { overflow-x: clip; }
 #cmpHide { float: right; min-height: 40px; margin: -12px 0 0 16px; } .mks.five.open { display: flex; justify-content: flex-start; gap: 24px; }
 #lkOn .mks.five { grid-template-columns: repeat(4, minmax(0, 1fr)); } #lkMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #lkOn .cred { padding-bottom: 64px; }
 .lkcrit ul { margin-bottom: 10px; } .lkcrit ul:first-child li:first-child, .lkcrit .wh + ul li:first-child { border-top: 0; padding-top: 2px; } .lkcrit { margin-top: 14px; }
-#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; }  .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.five.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feels { margin: 0 0 12px; } .feels + .msg { margin-bottom: 22px; } .feels div { display: grid; grid-template-columns: 64px 1fr 48px 48px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .feels b { font-size: 16px; } .feels span { font-variant-numeric: tabular-nums; } .feels button { width: 44px; height: 44px; justify-self: end; padding: 0; border: 0; background: none; color: var(--ink); font: 500 26px/1 var(--body); cursor: pointer; } #feelBack { min-height: 0; } .mks.wone { grid-template-columns: auto auto; justify-content: start; gap: 28px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
+#sdlg .mks:has(> #sShow) { display: flex; gap: 22px; } .lgstrip .msock .sock { filter: none; }  .tile2 { position: relative; } .tile2 .gs { position: absolute; right: 0; top: 40px; padding: 0 6px; font: 600 11.5px/1.7 var(--body); font-style: normal; background: var(--ink); color: var(--bg); } .mks.five.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feels { margin: 0 0 12px; } .feels + .msg { margin-bottom: 22px; } .feels div { display: grid; grid-template-columns: 64px 1fr 48px 48px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .feels b { font-size: 16px; } .feels span { font-variant-numeric: tabular-nums; } .feels button { width: 44px; height: 44px; justify-self: end; padding: 0; border: 0; background: none; color: var(--ink); font: 500 26px/1 var(--body); cursor: pointer; } #feelBack { min-height: 0; } .mks.wone { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0 12px; } #wSets .wh { margin-top: 14px; } #wSets .trygrid + .link { margin-top: 6px; } #wSets .trygrid { margin-bottom: 4px; }
 .osay { margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--muted); } .osay[hidden] { display: none; } #saveBox .savew { margin: 14px 0 6px; } #saveGo { margin: 0; } #mBar[hidden], #mWhere[hidden] { display: none; } #swapBox, #badBox, #saveBox, #whyBox, #whereBox, #addPc { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 70px); } #lkOn:has(#saveBox:not([hidden]), #badBox:not([hidden])) .shuf { margin-bottom: 0 !important; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
 /* weather behind the clothes */
@@ -519,6 +519,7 @@ main { overflow-x: clip; }
   <div id="lkOn" hidden>
     <div id="daySeg" class="toptabs tline" role="group" aria-label="Day"></div>
     <div class="hero"><span id="dayWord" aria-hidden="true"></span><div class="side"><span id="dayDate"></span><button id="wxPill" class="pill" type="button" aria-expanded="false" aria-controls="wxBands"></button><div id="wxBands" role="group" aria-label="Dress for" hidden></div><div class="mkday"><button id="lkWear" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><span id="lkWearT">Wear this</span></button><button id="lkSave" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span id="lkSaveT">Save</span></button><button id="lkBad" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></svg><span>Not this</span></button></div></div></div>
+    <div id="outSeg" class="chips occ4 outseg" role="group" aria-label="Outfits of this day" hidden></div>
     <div id="wxNews" class="news" role="status" hidden><p id="wxNewsTxt"></p><button id="wxFix" class="btn sm" type="button">Swap what doesn't fit</button></div>
     <div class="skyw" aria-hidden="true"><div id="sky" hidden></div></div>
     <div id="board" class="board"></div>
@@ -526,7 +527,7 @@ main { overflow-x: clip; }
     <div id="saveBox" class="news" hidden><p>Where does this outfit fit?</p><div id="saveOcc" class="chips even" role="group" aria-label="Occasions"></div><p class="savew">Save it in</p><div id="saveGo" class="two2 wfl" role="group" aria-label="Where to save it"><button type="button" class="btn" data-w="fav"><b>My outfits</b><small>I like it</small></button><button type="button" class="btn" data-w="try"><b>To try</b><small>Not sure yet</small></button></div><button id="saveNo" class="link" type="button" hidden>Remove it</button></div>
     <div id="whyBox" class="news" hidden><p id="whyQ"></p><div class="whysw"><span><img id="whyOut" alt=""></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span><img id="whyIn" alt=""></span></div><div id="whyGo" class="chips even two"><button type="button" data-w="colours">Colours</button><button type="button" data-w="style">Style</button><button type="button" data-w="weather">Too warm or cold</button><button type="button" data-w="fit">Fit or comfort</button><button type="button" data-w="wash">In the wash</button><button type="button" data-w="like">Like the new one</button></div><button id="whyNo" class="link" type="button">Skip</button></div>
     <div id="badBox" class="news" hidden><p id="badQ">What's wrong with it?</p><div id="badWhy" class="chips even two"><button type="button" data-w="pair">Two pieces don't go together</button><button type="button" data-w="colours">Colours</button><button type="button" data-w="style">Style</button><button type="button" data-w="weather">Too warm or cold</button><button type="button" data-w="taste">Just not me</button></div><div id="pairBox" hidden><div id="pairRow" class="pairrow" role="group" aria-label="Pieces in this outfit"></div><div id="pairGo" hidden><button id="pairOne" class="btn sm" type="button"></button><button id="pairAll" class="btn sm" type="button"></button></div></div></div>
-    <div id="whereBox" class="where" hidden><b id="whereQ"></b><div id="whereOcc" class="chips occ4" role="group" aria-labelledby="whereQ"></div><button id="lkDrop" class="link" type="button"></button></div>
+    <div id="whereBox" class="where" hidden><b id="whereQ"></b><div id="whereOcc" class="chips occ4" role="group" aria-labelledby="whereQ"></div><button id="lkMore" class="btn" type="button"></button><button id="lkDrop" class="link" type="button"></button></div>
     <div id="likeBox" class="news likebox" hidden><div id="likePic"></div><div><p id="likeTxt"></p><div class="row"><button class="btn pri sm" data-l="yes" type="button">Add to my outfits</button><button class="link" data-l="more" type="button">Not sure yet</button><button class="link" data-l="no" type="button">Didn't work</button></div></div></div>
     <div id="occChips" class="chips occ4" role="group" aria-label="Occasion"></div>
     <div class="mks five"><button id="lkFix" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l1.900 5.600 5.600 1.900-5.600 1.900L12 18.500l-1.900-5.600L4.500 11l5.600-1.900zM19 16.500v5M16.500 19h5"/></svg><span>Improve it</span></button><button id="lkShow" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M12 5.500v2M8 7.500h8l.8 3-1.800 3.500 1.200 3.500H7.800L9 14l-1.800-3.500zM12 17.500v4M8.500 21.500h7"/></svg><span>Try it on</span></button><span class="mkw"><button id="lkSty" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><span>Ask the stylist</span></button><button id="lkStyI" class="ibtn" type="button" aria-label="What the stylist does">i</button></span><button id="lkAdd" class="mk" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a piece</span></button></div>
@@ -707,7 +708,7 @@ main { overflow-x: clip; }
 <dialog id="ndlg" class="nbox" aria-labelledby="nTitle"><h2 id="nTitle">When will you wear it?</h2><div id="nDays" class="two2 wfl"></div><button id="nX" class="link" type="button">Cancel</button></dialog>
 <dialog id="wdlg" class="sheet" aria-labelledby="wTitle">
   <div class="shead"><button id="wX" class="link" type="button">Close</button><h2 id="wTitle"></h2><span></span></div>
-  <div class="mks wone"><button id="wShuf" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg><span>Shuffle for this day</span></button><button id="wEdit" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></svg><span>Change single pieces</span></button></div>
+  <div class="mks wone"><button id="wShuf" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4M4 17h4l3-4M14 9l2-2h4M17 4l3 3-3 3M17 14l3 3-3 3"/></svg><span>Shuffle for this day</span></button><button id="wEdit" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></svg><span>Change single pieces</span></button><button id="wMore" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add another outfit</span></button></div>
   <div id="wSets"></div>
 </dialog>
 <dialog id="idlg" class="sheet" aria-labelledby="iTitle">
@@ -968,7 +969,7 @@ function syncSet(k, v) { lsSet(k, v); }
 function syncTs(ms) { return firebase.firestore.Timestamp.fromMillis(ms || 0); }
 function syncHi(docs, hi) { return docs.reduce(function (m, d) { var t = d.get("syncAt"); return t && t.toMillis ? Math.max(m, t.toMillis()) : m; }, hi || 0); }
 function stamp(data) { var o = Object.assign({}, data); o.syncAt = firebase.firestore.FieldValue.serverTimestamp(); return o; }
-function docOf(d) { var x = d.data(); delete x.syncAt; x.id = d.id; return x; }
+function docOf(d) { var x = d.data(); delete x.syncAt; x.id = d.id; return wearIn(x); }
 function skOf(name) { return "fx-sync-" + name + "-" + (cloud ? cloud.uid : ""); }
 function noteDeleted(name, ids) {
   if (!cloud || !ids.length) return;
@@ -988,7 +989,7 @@ function cloudSet(name, objs) {
   if (name === "items") phPush(objs); if (name === "looks") phPush(objs.filter(function (o) { return o.v === "cart" || o.v === "me" || o.v === "wore"; }));
   for (var i = 0; i < objs.length; i += 400) {
     var b = fbDb.batch();
-    objs.slice(i, i + 400).forEach(function (o) { var d = clean(o); delete d.id; b.set(col.doc(o.id), stamp(d)); });
+    objs.slice(i, i + 400).forEach(function (o) { var d = clean(name === "wears" ? wearOut(o) : o); delete d.id; b.set(col.doc(o.id), stamp(d)); });
     b.commit().then(function () { if (syncErr) syncFail(""); }).catch(saveFailed);
   }
 }
@@ -1578,7 +1579,7 @@ function paintEd() {
   var gs = !ed.it && ed.g ? Object.keys(ed.g).length : 0; $("lastTip").hidden = !ed.filled && !gs; $("lastTip").textContent = (gs ? "Guess means the AI read it from your photo. Tap it if it’s wrong. " : "") + (ed.filled ? (gs ? "The rest is from your last " : "Filled in from your last ") + (typeof ed.filled === "string" ? ed.filled.replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "");
   var solo = hand || $("form").hidden; $("edGrid").className = "edgrid" + (solo ? " solo" : !$("cmp").hidden ? " both" : ""); $("tiles").hidden = solo; if (solo && ed.pan) panOpen("");
   paintBrand(); paintCols(); paintTiles(); if (ed.q) { $("delItem").hidden = false; $("delItem").textContent = "Don't add this photo"; }
-  var on = ed.it ? wears.filter(function (w) { return w.ids && w.id <= todayKey() && Object.keys(w.ids).some(function (s) { return w.ids[s] === ed.it.id; }); }).map(function (w) { return w.id; }).sort() : [];
+  var on = ed.it ? wears.filter(function (w) { return w.ids && dayOf(w.id) <= todayKey() && Object.keys(w.ids).some(function (s) { return w.ids[s] === ed.it.id; }); }).map(function (w) { return dayOf(w.id); }).filter(function (d, i, a) { return a.indexOf(d) === i; }).sort() : [];
   $("cartFld").hidden = !ed.cart;
   $("useItem").hidden = !ed.it || !!ed.q || ed.cart; $("wornMsg").textContent = on.length ? "Worn " + (on.length === 1 ? "once" : on.length + " times") + ", last: " + dayName(on[on.length - 1]) + "." : "";
   $("saveItem").disabled = busy || !ed.type || !(ok || (ed.it && ed.it.pv && !ed.src));
@@ -2707,7 +2708,7 @@ function accents(list) {
     });
   }); return fam;
 }
-function dayDiff(a, b) { return Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / 864e5); }
+function dayDiff(a, b) { a = dayOf(a); b = dayOf(b); return Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / 864e5); }
 /* what was worn before (and is planned around) a day: {id: {gap: days to the nearest time, n: times in 60 days}} */
 function history(day) {
   var h = {}; wears.forEach(function (w) {
@@ -2858,17 +2859,27 @@ function getForecast() {
   if (fcBusy || (fc && Date.now() - fc.at < 36e5) || Date.now() - fcTried < 6e4) return; fcBusy = true; fcTried = Date.now();
   fetch(FC_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fc = { at: Date.now(), days: readForecast(j) }; lsSet("fx-fc", fc); }).catch(function () {}).then(function () { fcBusy = false; if (view === "outfit" || view === "wardrobe" && wTab) renderAll(); });
 }
-function skyOf(day) { return fc && fc.days[day] && Date.now() - fc.at < 48 * 36e5 ? fc.days[day] : null; }
+function skyOf(day) { day = dayOf(day); return fc && fc.days[day] && Date.now() - fc.at < 48 * 36e5 ? fc.days[day] : null; }
 
 /* ---------- Outfit board ----------
    A look being tried out is a draft on this device: drafts[day] = {ids, lock, occ, feel, auto, band}. "Wear this" saves it as that day in wears. */
 var drafts = lsGet("fx-drafts", {}), bday = null, slotOpen = null, badOpen = false, pairSel = null, saveOpen = null, wxOpen = false, shown = {}, boardHTML = "", swapHTML = "";
+/* more than one outfit on a day (work, then going out): the first has the date as its id, the others "2026-12-26-2" and so on */
+function dayOf(k) { return String(k).slice(0, 10); }
+function wornAll(d) { d = dayOf(d); return wears.filter(function (w) { return w.ids && dayOf(w.id) === d; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; }); }
+var DAYMAX = 4;
+function freeKey(d) { d = dayOf(d); if (!wornOn(d)) return d; for (var n = 2; n <= DAYMAX; n++) if (!wornOn(d + "-" + n)) return d + "-" + n; return ""; }
+/* in the account the others keep their clothes under "look": a Fitbox that wasn't updated yet leaves them alone instead of tripping over the id */
+function wearOut(w) { if (w.id.length < 11 || !w.ids) return w; w = Object.assign({}, w); w.look = w.ids; delete w.ids; return w; }
+function wearIn(w) { if (!w.look) return w; w = Object.assign({}, w); w.ids = w.look; delete w.look; return w; }
+/* the first outfit of a day went: the next one takes its place, with its photos */
+function dayTidy(d) { d = dayOf(d); var n = wornAll(d)[0], o; if (!n || n.id === d) return; o = clean(n); o.id = d; o.at = Date.now() + 1; yoMove(n.id, d); delete drafts[d]; if (drafts[n.id]) delete drafts[n.id]; lsSet("fx-drafts", drafts); put("wears", o); delMany("wears", [n.id]); }
 function dayPlus(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
 /* an outfit is picked for tomorrow. What you wear today stays as it is until you choose to change it (dayFree) */
 function eveningDay() { return dayPlus(1); }
 var dayFree = "";
-function dayShut() { return bday === todayKey() && dayFree !== bday && !!wornOn(bday); }
-function dayName(d, long) { return d === todayKey() ? "Today" : d === dayPlus(1) ? "Tomorrow" : d === dayPlus(-1) ? "Yesterday" : dayWord2(d, long); }
+function dayShut() { return dayOf(bday) === todayKey() && dayFree !== bday && !!wornOn(bday); }
+function dayName(d, long) { d = dayOf(d); return d === todayKey() ? "Today" : d === dayPlus(1) ? "Tomorrow" : d === dayPlus(-1) ? "Yesterday" : dayWord2(d, long); }
 var dayWords = {}; function dayWord2(d, long) { var k = d + (long ? "l" : ""); return dayWords[k] || (dayWords[k] = new Date(d + "T12:00:00").toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" })); }
 /* a day opened from the log: what you choose goes back there. Leaving without choosing changes nothing */
 var fromLog = "";
@@ -2887,7 +2898,7 @@ function ctx() {
 function live(ids) { var o = {}; Object.keys(ids || {}).forEach(function (s) { var i = itemById(ids[s]); if (i && inSlot(i, s) && i.pv) o[s] = ids[s]; }); if (o.bottom && oneP(o)) delete o.bottom; return o; }
 function nowIds() { var d = draft(), w = wornOn(bday); return live(d && d.ids || w && w.ids); }
 function sameLook(a, b) { return SLOTS.every(function (t) { return (a[t] || "") === (b[t] || ""); }); }
-function change(f) { if (bday === todayKey() && wornOn(bday)) dayFree = bday; var c = ctx(), d = draft(), was = d || wornOn(bday) || {}, o = { ids: nowIds(), lock: d && d.lock || {}, occ: c.occ, feel: c.feel }; if (was.sockU && was.sock) { o.sock = was.sock; o.sockU = 1; } /* socks chosen by hand stay when another piece changes */ f(o); o.band = c.band; saveDraft(o); renderAll(); }
+function change(f) { if (dayOf(bday) === todayKey() && wornOn(bday)) dayFree = bday; var c = ctx(), d = draft(), was = d || wornOn(bday) || {}, o = { ids: nowIds(), lock: d && d.lock || {}, occ: c.occ, feel: c.feel }; if (was.sockU && was.sock) { o.sock = was.sock; o.sockU = 1; } /* socks chosen by hand stay when another piece changes */ f(o); o.band = c.band; saveDraft(o); renderAll(); }
 function remember() { visit(nowIds()); }
 /* Pieces you swapped yourself since this outfit came up. Saving it asks why, once for each piece. Any other change (Shuffle, another day) makes "to" differ, and that ends it */
 var swapped = null, whyAsk = null;
@@ -2906,7 +2917,7 @@ function whyNext() { whyAsk.at++; if (whyAsk.at >= whyAsk.list.length) whyAsk = 
 function handEdit(f) {
   var w = wornOn(bday), d = draft(), same = w && (d ? !!d.log || sameLook(nowIds(), live(w.ids)) : true); change(f); if (!same) return;
   var ids = nowIds(); if (!needOf(ids).every(function (s) { return ids[s]; })) { saveDraft(Object.assign({}, draft(), { log: 1 })); return; } /* half finished: wait for the missing piece */
-  d = draft(); delete drafts[bday]; lsSet("fx-drafts", drafts); if (sameLook(ids, live(w.ids))) return renderAll(); w = clean(w); w.ids = ids; w.at = Date.now(); delete w.sock; delete w.sockU; if (d.sockU) { w.sock = d.sock; w.sockU = 1; } put("wears", w); toast(bday > todayKey() ? "Your plan is updated too." : "Updated in your log too.");
+  d = draft(); delete drafts[bday]; lsSet("fx-drafts", drafts); if (sameLook(ids, live(w.ids))) return renderAll(); w = clean(w); w.ids = ids; w.at = Date.now(); delete w.sock; delete w.sockU; if (d.sockU) { w.sock = d.sock; w.sockU = 1; } put("wears", w); toast(dayOf(bday) > todayKey() ? "Your plan is updated too." : "Updated in your log too.");
 }
 /* every look you passed, per day and occasion, kept on this device for a week */
 var past = lsGet("fx-past", {});
@@ -2930,7 +2941,7 @@ function sockAt(q, svg) { return '<span class="msock" style="left:' + q[0] + "%;
 function lookCtx(x) { return { day: todayKey(), occ: Array.isArray(x.occ) ? x.occ[0] || "everyday" : x.occ || "everyday", band: x.band || "cool", wet: false, chill: false }; }
 function dayCtx(w) { return { day: w.id, occ: w.occ || "everyday", band: w.band || SEASON[Number(w.id.slice(5, 7)) - 1], wet: false, chill: false }; }
 /* outfits saved to try: looks {v: "try", ids, occ: [occasions]}. One you liked after wearing it gets fav (when): then it's in "My outfits". asked = the last day we asked about */
-function triedOn(x) { var l = live(x.ids), d = ""; wears.forEach(function (w) { if (w.ids && w.id <= todayKey() && w.id > d && NEED.concat("over").every(function (s) { return (w.ids[s] || "") === (l[s] || ""); })) d = w.id; }); return d; }
+function triedOn(x) { var l = live(x.ids), d = ""; wears.forEach(function (w) { if (w.ids && dayOf(w.id) <= todayKey() && w.id > d && NEED.concat("over").every(function (s) { return (w.ids[s] || "") === (l[s] || ""); })) d = dayOf(w.id); }); return d; }
 function likeAsk() { var t = todayKey(), late = new Date().getHours() >= 18; return tries().find(function (x) { var d = x.fav ? "" : triedOn(x); return d && d > (x.asked || "") && (d < t || late); }); }
 function tryFav(x, on) { x = clean(x); if (on) x.fav = Date.now(); else delete x.fav; put("looks", x); renderAll(); }
 function tryDrop(x) { var old = clean(x); delMany("looks", [x.id]); renderAll(); toast(x.fav ? "Removed from My outfits." : "Removed from Outfits to try.", function () { old.id = newId(); put("looks", old); renderAll(); }); }
@@ -2940,7 +2951,7 @@ function tryCard(x, ids, c) {
 }
 function tries(occ) { return looks.filter(function (x) { return x.v === "try" && x.ids && (!occ || (x.occ || []).indexOf(occ) >= 0) && needOf(live(x.ids)).every(function (s) { return live(x.ids)[s]; }); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
 function savedAs(ids) { return tries().find(function (x) { return sameLook(live(x.ids), ids); }); }
-function wornLook(ids) { return wears.some(function (w) { return w.ids && w.id <= todayKey() && sameLook(w.ids, ids); }); }
+function wornLook(ids) { return wears.some(function (w) { return w.ids && dayOf(w.id) <= todayKey() && sameLook(w.ids, ids); }); }
 /* a watch is always worn: every outfit gets the one that goes best. Leaving it out by hand still works. */
 function withWatch(ids, c) { if (ids.watch || !ids.top || !ids.bottom && !oneP(ids)) return ids; var m = matcher(c), l = choices("watch", c).map(function (i) { var t = Object.assign({}, ids, { watch: i.id }); return [scoreLook(live(t), c, m), t]; }).sort(function (a, b) { return b[0] - a[0]; }); return l.length ? l[0][1] : ids; }
 /* the first time there is a watch: also on the outfits that are ready, planned or passed, not on days that are over */
@@ -3296,19 +3307,21 @@ function paintBad(ids) {
     $("pairGo").hidden = !both2; if (both2) { $("pairOne").textContent = kn ? "Only these two" : "Never these two together"; $("pairAll").hidden = !kn; if (kn) $("pairAll").textContent = "Never any " + kw(P2[0]) + " with " + kw(P2[1]); } }
 }
 function renderOutfit() {
-  if (!bday || (bday < todayKey() && !bdayKeep)) goDay(eveningDay()); getForecast();
+  if (!bday || (dayOf(bday) < todayKey() && !bdayKeep)) goDay(eveningDay()); getForecast();
   var ready = ["top", "bottom"].every(function (s) { return items.some(function (i) { return i.type === s && i.pv; }); });
   $("lkOff").hidden = ready; $("lkOn").hidden = !ready; if (!ready) return;
   var shut = dayShut(); if (shut && drafts[bday]) { delete drafts[bday]; lsSet("fx-drafts", drafts); } if (shut) wxOpen = false; $("lkOn").classList.toggle("shut", shut);
   watchAll(); var c = ctx(), w = wornOn(bday), d = draft(); if ((!d && !w) || (d && d.auto && d.band !== c.band)) { deal(true); d = draft(); c = ctx(); }
   var stale = d && d.auto && Object.keys(nowIds()).length ? [bday, c.occ, c.band, items.length].join() : ""; if (stale && !redealt[stale] && faulty(nowIds(), c)) { redealt[stale] = 1; if (deal(true, true)) c = ctx(); }
-  var ids = nowIds(), lock = d && d.lock || {}, saved = w && sameLook(live(w.ids), ids), past = bday < todayKey();
-  var days = [dayPlus(1), todayKey()]; if (days.indexOf(bday) < 0) days = [bday, dayPlus(1)]; /* two fit beside the buttons on a phone */
-  setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === bday) + ">" + (x < todayKey() ? "Earlier" : bday < todayKey() ? "Next" : dayName(x)) + "</button>"; }).join(""));
+  var ids = nowIds(), lock = d && d.lock || {}, saved = w && sameLook(live(w.ids), ids), past = dayOf(bday) < todayKey();
+  var days = [dayPlus(1), todayKey()], own = wornAll(bday); if (days.indexOf(dayOf(bday)) < 0) days = [dayOf(bday), dayPlus(1)]; /* two fit beside the buttons on a phone */
+  setHTML("daySeg", days.map(function (x) { return '<button type="button" data-d="' + x + '"' + pressed(x === dayOf(bday)) + ">" + (x < todayKey() ? "Earlier" : dayOf(bday) < todayKey() ? "Next" : dayName(x)) + (wornAll(x).length > 1 ? '<em class="nout" aria-label="' + wornAll(x).length + ' outfits">' + wornAll(x).length + "</em>" : "") + "</button>"; }).join(""));
   setHTML("occChips", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === c.occ) + ">" + v[1] + "</button>"; }).join(""));
+  /* two outfits on this day: switch between them. One that isn't worn yet is called new */
+  $("outSeg").hidden = !(own.length > 1 || own.length && !w); setHTML("outSeg", own.map(function (o) { return '<button type="button" data-k="' + o.id + '"' + pressed(o.id === bday) + ">" + occName(o.occ) + "</button>"; }).join("") + (w ? "" : '<button type="button" data-k="' + bday + '" aria-pressed="true">New outfit</button>'));
   var bn = BANDS.find(function (b) { return b[0] === c.band; })[1].toLowerCase();
   $("wxPill").textContent = c.sky ? "Holon " + skyText(c.sky) + (c.feel ? " · dressed for " + bn : "") : past ? "Dressed for " + bn : "No forecast · " + bn; $("wxPill").insertAdjacentHTML("beforeend", '<i class="cv"></i>'); $("wxPill").setAttribute("aria-expanded", wxOpen);
-  var noon = new Date(bday + "T12:00:00"); document.body.dataset.t = DAYCOL[noon.getDay()]; if (fxWearEnd && fxWearEnd.day !== bday) fxWearEnd(); document.body.dataset.day = bday; $("dayWord").textContent = noon.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 3); $("dayDate").textContent = noon.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  var noon = new Date(dayOf(bday) + "T12:00:00"); document.body.dataset.t = DAYCOL[noon.getDay()]; if (fxWearEnd && fxWearEnd.day !== bday) fxWearEnd(); document.body.dataset.day = bday; $("dayWord").textContent = noon.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 3); $("dayDate").textContent = noon.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   $("wxBands").hidden = !wxOpen; setHTML("wxBands", '<button type="button" data-b=""' + pressed(!c.feel) + ">By the forecast</button>" + BANDS.map(function (b) { return '<button type="button" data-b="' + b[0] + '"' + pressed(c.feel === b[0]) + ">" + b[1] + "</button>"; }).join(""));
   /* the forecast moved since this was planned */
   var off = saved && !past && !c.feel && w.auto && w.auto !== c.band ? unfit(w, c) : [];
@@ -3331,10 +3344,10 @@ function renderOutfit() {
   }
   $("lkNote").innerHTML = Object.keys(ids).length ? aboutLook(ids, c) : "No look fits without clashing colours. Try another occasion, or add more clothes."; paintHonest(ids, c);
   var todo = items.filter(function (i) { return missing(i).length; }).length; $("lkTodo").hidden = !todo; $("lkTodo").textContent = count(todo, "item") + (todo === 1 ? " needs" : " need") + " tags, so looks are partly a guess. Tag them"; var nk = items.filter(noKind).length; $("lkKind").hidden = !!todo || !nk; $("lkKind").textContent = count(nk, "item") + (nk === 1 ? " doesn't" : " don't") + " say what " + (nk === 1 ? "it is" : "they are") + ", like T-shirt or shirt. Add it for better looks";
-  $("lkWearT").textContent = saved ? (bday > todayKey() ? "Planned" : past ? "Saved" : "Wearing this") : past ? "I wore this" : "Wear this"; $("lkWear").disabled = !!saved || !Object.keys(ids).length; if (saved && bday === todayKey() && !shut) { $("lkWearT").textContent = "Done"; $("lkWear").disabled = false; } lackS = Object.keys(ids).length ? needOf(ids).find(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); }) || "" : ""; if (lackS) { $("lkWear").disabled = false; $("lkWearT").textContent = { top: "Add a top", bottom: "Add bottoms", shoes: "Add shoes" }[lackS]; }
-  $("whereBox").hidden = !saved; if (saved) $("occChips").hidden = true; if (saved) { $("whereQ").textContent = past ? "Where did you wear it?" : "Where will you wear it?"; setHTML("whereOcc", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === w.occ) + ">" + v[1] + "</button>"; }).join("")); }
+  $("lkWearT").textContent = saved ? (dayOf(bday) > todayKey() ? "Planned" : past ? "Saved" : "Wearing this") : past ? "I wore this" : "Wear this"; $("lkWear").disabled = !!saved || !Object.keys(ids).length; if (saved && dayOf(bday) === todayKey() && !shut) { $("lkWearT").textContent = "Done"; $("lkWear").disabled = false; } lackS = Object.keys(ids).length ? needOf(ids).find(function (s) { return !ids[s] && items.some(function (i) { return inSlot(i, s) && i.pv; }); }) || "" : ""; if (lackS) { $("lkWear").disabled = false; $("lkWearT").textContent = { top: "Add a top", bottom: "Add bottoms", shoes: "Add shoes" }[lackS]; }
+  $("lkMore").hidden = !freeKey(bday); $("lkMore").textContent = "+ Another outfit for " + (dayOf(bday) >= todayKey() ? dayName(bday).toLowerCase() : "this day"); $("whereBox").hidden = !saved; if (saved) $("occChips").hidden = true; if (saved) { $("whereQ").textContent = past ? "Where did you wear it?" : "Where will you wear it?"; setHTML("whereOcc", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(v[0] === w.occ) + ">" + v[1] + "</button>"; }).join("")); }
   fitWord(); visit(ids); var pl = pastList(), pi = pastAt(ids); $("lkBack").disabled = pi < 1; $("lkFwd").disabled = pi < 0 || pi > pl.length - 2; $("lkBack").hidden = $("lkFwd").hidden = shut; /* always there otherwise, or Shuffle jumps */
-  $("lkBad").setAttribute("aria-expanded", badOpen); $("lkDrop").textContent = past || bday === todayKey() ? "Take it out of the log" : "Remove the plan"; paintBad(ids); paintWhy(ids);
+  $("lkBad").setAttribute("aria-expanded", badOpen); $("lkDrop").textContent = past || dayOf(bday) === todayKey() ? "Take it out of the log" : "Remove the plan"; paintBad(ids); paintWhy(ids);
   $("lkShow").hidden = !onOk(ids); $("lkSty").parentNode.hidden = !TIDY_URL; var had = savedAs(ids); $("lkSave").hidden = !needOf(ids).every(function (s) { return ids[s]; }); $("lkSave").title = had ? "Saved. Change or remove it" : "Save outfit"; $("lkSave").setAttribute("aria-label", $("lkSave").title); $("lkSave").classList.toggle("had", !!had); $("lkWear").classList.toggle("had", !!saved); $("lkSaveT").textContent = had ? "Saved" : "Save"; $("lkSave").setAttribute("aria-expanded", !!saveOpen); $("saveBox").hidden = !saveOpen;
   if (saveOpen) { setHTML("saveOcc", tagVals("occ").map(function (v) { return '<button type="button" data-o="' + v[0] + '"' + pressed(saveOpen.indexOf(v[0]) >= 0) + ">" + v[1] + "</button>"; }).join("")); $("saveGo").querySelectorAll("button").forEach(function (b) { b.disabled = !saveOpen.length; b.setAttribute("aria-pressed", String(!!had && (b.dataset.w === "fav") === !!had.fav)); }); $("saveNo").hidden = !had; }
   var ask = likeAsk(); $("likeBox").hidden = !ask; if (ask) { var al = live(ask.ids), ad = triedOn(ask); $("likeBox").dataset.id = ask.id; $("likeTxt").textContent = "You wore this " + (ad === todayKey() ? "today" : ad === dayPlus(-1) ? "yesterday" : "on " + dayName(ad, true)) + ". Did you like it?"; setHTML("likePic", '<span class="mini">' + miniLook(al, places(al)) + "</span>"); showPics("likePic"); }
@@ -3346,7 +3359,15 @@ function menuUp() { var m = $("board").querySelector(".pmenu"), over; if (!m) re
 function fitWord() { var d = $("dayWord"), h = d.parentNode, k = d.textContent + $("lkWearT").textContent + $("lkSave").textContent + $("wxPill").textContent + innerWidth + (document.fonts ? document.fonts.status : ""); if (d._k === k || !h.clientWidth) return; d._k = k; d.style.fontSize = ""; var over = h.scrollWidth - h.clientWidth - 7, w = d.offsetWidth; if (over > 0 && w) d.style.fontSize = Math.floor(parseFloat(getComputedStyle(d).fontSize) * (w - over - 6) / w) + "px"; }
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { if (view === "outfit") fitWord(); });
 var bdayKeep = false; /* an older day opened from the log */
-$("daySeg").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b && b.dataset.d !== bday) { goDay(b.dataset.d); bdayKeep = bdayKeep && bday < todayKey(); renderAll(); } });
+$("daySeg").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b && b.dataset.d !== bday) { var fl = dayOf(bday) === b.dataset.d ? fromLog : ""; goDay(b.dataset.d); if (fl) fromLog = b.dataset.d; bdayKeep = bdayKeep && dayOf(bday) < todayKey(); renderAll(); } });
+$("outSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"), l = fromLog; if (!b || b.dataset.k === bday) return; goDay(b.dataset.k); bdayKeep = dayOf(bday) < todayKey(); if (l) fromLog = bday; renderAll(); });
+/* one more outfit for a day that has one: laid out for another occasion, from clothes that aren't in the first */
+var OTHEROCC = { work: "out", everyday: "out", out: "everyday", dressy: "everyday" };
+function moreOn(d) {
+  var k = freeKey(d), l = fromLog || view === "log", has = wornAll(d).map(function (w) { return w.occ || "everyday"; }), occ = [OTHEROCC[has[has.length - 1]]].concat(tagVals("occ").map(function (v) { return v[0]; })).find(function (o) { return has.indexOf(o) < 0; }) || "everyday"; if (!k) return;
+  goDay(k); bdayKeep = dayOf(k) < todayKey(); if (l) fromLog = k; if (!draft()) { saveDraft({ ids: {}, lock: {}, occ: occ, feel: null, band: ctx().band }); deal(true); } if (view !== "outfit") setView("outfit"); else renderAll(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("lkMore").addEventListener("click", function () { moreOn(bday); });
 $("occChips").addEventListener("click", function (e) {
   var b = e.target.closest("[data-o]"), c = ctx(); if (!b || b.dataset.o === c.occ) return; var occ = b.dataset.o, d = draft(), w = wornOn(bday), was = d || w || {}; lsSet("fx-occ", occ); slotOpen = null; saveOpen = null; badOpen = false;
   if (Object.keys(nowIds()).length) keepOcc({ ids: nowIds(), lock: was.lock || {}, occ: c.occ, sock: was.sock, sockU: was.sockU, auto: was.auto, band: c.band });
@@ -3399,7 +3420,7 @@ var HELP = {
       ["Improve it", "Ideas that make it better, shown on the outfit first."],
       ["Make an outfit", "Build your own and get tips on it."]]],
     ["Keep or wear it", [
-      ["Wear this", "Asks if it is for today or tomorrow, then puts it in your log for that day."],
+      ["Wear this", "Asks if it is for today or tomorrow, then puts it in your log. If that day has an outfit, wear both or replace it."],
       ["Save", "In My outfits when you like it, in To try when you're not sure. If you swapped a piece, Fitbox asks why and learns from it."],
       ["Today", "Stays as you wore it. Tap \u201cChange\u201d for something else."]]],
     ["Ask the AI", [
@@ -3440,7 +3461,7 @@ var HELP = {
     ["Add or change a day", [
       ["The plus", "Adds what you wore on an empty day."],
       ["Date and place", "Tap them beside the outfit to change them."],
-      ["Change outfit", "Wore something else? Pick an outfit you saw or saved, shuffle a new one for that day, or change single pieces."]]],
+      ["Change outfit", "Wore something else? Pick an outfit you saw or saved, shuffle a new one for that day, change single pieces, or add another outfit."]]],
     ["Do it better", [
       ["Improve it", "Saves a better version for next time. The log stays."],
       ["Try it on", "Draws that day's outfit on the mannequin or on you."]]],
@@ -3656,7 +3677,7 @@ $("whyGo").addEventListener("click", function (e) {
 });
 $("whyNo").addEventListener("click", function () { if (whyAsk) whyNext(); });
 $("saveNo").addEventListener("click", function () { var h = savedAs(nowIds()); saveOpen = null; if (h) tryDrop(h); else renderAll(); });
-["tryStrip", "favStrip"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-id], [data-x], [data-f]"), x = b && looks.find(function (y) { return y.id === (b.dataset.id || b.dataset.x || b.dataset.f); }); if (x) { if (b.dataset.f) { tryFav(x, true); toast("Moved to My outfits.", function () { tryFav(x, false); }); } else if (b.dataset.x) tryDrop(x); else { if (bday < todayKey()) { goDay(eveningDay()); bdayKeep = false; } sugOpen(x.ids, ctx(), x.id); } } }); });
+["tryStrip", "favStrip"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-id], [data-x], [data-f]"), x = b && looks.find(function (y) { return y.id === (b.dataset.id || b.dataset.x || b.dataset.f); }); if (x) { if (b.dataset.f) { tryFav(x, true); toast("Moved to My outfits.", function () { tryFav(x, false); }); } else if (b.dataset.x) tryDrop(x); else { if (dayOf(bday) < todayKey()) { goDay(eveningDay()); bdayKeep = false; } sugOpen(x.ids, ctx(), x.id); } } }); });
 $("likeBox").addEventListener("click", function (e) {
   var b = e.target.closest("[data-l]"), x = b && looks.find(function (y) { return y.id === $("likeBox").dataset.id; }); if (!x) return;
   if (b.dataset.l === "yes") { tryFav(x, true); toast("Saved in My outfits, in your wardrobe."); } else if (b.dataset.l === "no") tryDrop(x); else { x = clean(x); x.asked = triedOn(x); put("looks", x); renderAll(); toast("Fitbox asks again after you wear it again."); }
@@ -3845,14 +3866,22 @@ $("mSave").addEventListener("click", function () { if (mk.cart) { mk.crit = true
 $("mWhere").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"), fav = b && b.dataset.w === "fav"; if (!b) return; put("looks", Object.assign({ id: newId(), v: "try", ids: Object.assign({}, mk.ids), occ: [mk.occ], band: mk.c.band, mine: true, at: Date.now() }, fav ? { fav: Date.now() } : {}, mk.sock ? { sock: mk.sock } : {})); lsSet("fx-otab", oTab = b.dataset.w); toast(savedMsg(fav)); paintMine(); });
 
 /* where an outfit is worn can differ from the tab it was found under */
-function wearAt(d, occ) { var w = wornOn(d); if (!w || !w.ids || w.occ === occ) return; w = clean(w); w.occ = occ; if (drafts[d]) { delete drafts[d]; lsSet("fx-drafts", drafts); } put("wears", w); toast(w.id > todayKey() ? "Planned for " + occName(occ).toLowerCase() + "." : "Saved under " + occName(occ).toLowerCase() + "."); }
+function wearAt(d, occ) { var w = wornOn(d); if (!w || !w.ids || w.occ === occ) return; w = clean(w); w.occ = occ; if (drafts[d]) { delete drafts[d]; lsSet("fx-drafts", drafts); } put("wears", w); toast(dayOf(w.id) > todayKey() ? "Planned for " + occName(occ).toLowerCase() + "." : "Saved under " + occName(occ).toLowerCase() + "."); }
 $("whereOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (b) wearAt(bday, b.dataset.o); });
 var lackS = "", whenGo = null;
 /* "Wear this" always asks: today or tomorrow. go(day) only runs once a day is picked */
 function askDay(go) {
-  whenGo = go; setHTML("nDays", [todayKey(), dayPlus(1)].map(function (d) { var w = wornOn(d); return '<button type="button" class="btn" data-d="' + d + '"><b>' + dayName(d) + "</b><small>" + (w ? d === todayKey() ? "Replaces today's outfit" : "Replaces your plan" : dayWord2(d)) + "</small></button>"; }).join("")); $("ndlg").showModal();
+  whenGo = go; $("nTitle").textContent = "When will you wear it?"; setHTML("nDays", [todayKey(), dayPlus(1)].map(function (d) { var n = wornAll(d); return '<button type="button" class="btn" data-d="' + d + '"><b>' + dayName(d) + "</b><small>" + (n.length > 1 ? n.length + " outfits so far" : n.length ? "Has an outfit for " + occName(n[0].occ).toLowerCase() : dayWord2(d)) + "</small></button>"; }).join("")); $("ndlg").showModal();
 }
-$("nDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), go = whenGo; if (!b) return; whenGo = null; $("ndlg").close(); if (go) go(b.dataset.d); });
+/* that day already has an outfit: wear both, or this one instead */
+$("nDays").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-d], [data-k]"), go = whenGo; if (!b) return; var k = b.dataset.k || b.dataset.d, n = b.dataset.k ? [] : wornAll(k), free = freeKey(k), w = dayName(k).toLowerCase();
+  if (n.length) {
+    $("nTitle").textContent = n.length > 1 ? "You have " + n.length + " outfits for " + w : "You already have an outfit for " + w;
+    setHTML("nDays", (free ? '<button type="button" class="btn" data-k="' + free + '"><b>' + (n.length > 1 ? "Wear it too" : "Wear both") + "</b><small>Adds this one</small></button>" : "") + n.map(function (o) { return '<button type="button" class="btn" data-k="' + o.id + '" data-r="1"><b>Replace' + (n.length > 1 ? "" : " it") + "</b><small>The one for " + occName(o.occ).toLowerCase() + "</small></button>"; }).join("")); return;
+  }
+  whenGo = null; $("ndlg").close(); if (go) go(k);
+});
 $("nX").addEventListener("click", function () { $("ndlg").close(); }); $("ndlg").addEventListener("close", function () { whenGo = null; }); $("ndlg").addEventListener("click", function (e) { if (e.target === this) this.close(); });
 /* the outfit on the page goes to the day you picked. The day it was made for gets a new one */
 function wearOn(d) {
@@ -3868,12 +3897,12 @@ $("lkWear").addEventListener("click", function () {
 });
 function wearNow() {
   if (dayFree) { var was = wornOn(bday); dayFree = ""; if (was && !draft()) { slotOpen = null; if (fromLog === bday) backToLog(bday); else renderAll(); return; } }
-  var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if (wornOn(bday) && wornOn(bday).sky) w.sky = wornOn(bday).sky;
+  var c = ctx(), ids = nowIds(), w = { id: bday, ids: ids, occ: c.occ, band: c.band, auto: c.auto, at: Date.now() }; if (c.feel) w.feel = c.feel; var sk = $("sockRow").hidden || $("sockBox").hidden ? null : $("sockRow").querySelector('[aria-pressed="true"]'); if (sk) w.sock = sk.dataset.k; if (sk && ((draft() || wornOn(bday) || {}).sockU)) w.sockU = 1; if (c.sky) w.sky = c.sky; else if ((wornAll(bday)[0] || {}).sky) w.sky = wornAll(bday)[0].sky;
   var old = wornOn(bday), day = bday; delete drafts[bday]; lsSet("fx-drafts", drafts); slotOpen = null; put("wears", w);
-  if (fromLog === day) { backToLog(day); toast(day > todayKey() ? "The plan is changed." : old ? "Changed in your log." : "Added to your log.", function () { if (old) put("wears", old); else delMany("wears", [day]); renderAll(); }); return; }
-  toast(bday > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log.", old && !sameLook(live(old.ids), ids) ? function () { put("wears", old); renderAll(); } : null); $("toast").classList.add("low"); fxWear(); if (fxWearEnd) fxWearEnd.scroll = scrollY; else bring("whereBox");
+  if (fromLog === day) { backToLog(day); toast(dayOf(day) > todayKey() ? "The plan is changed." : old ? "Changed in your log." : "Added to your log.", function () { if (old) put("wears", old); else delMany("wears", [day]); renderAll(); }); return; }
+  toast(dayOf(bday) > todayKey() ? "Planned. It counts as worn unless you change it." : "Saved in your wear log.", old && !sameLook(live(old.ids), ids) ? function () { put("wears", old); renderAll(); } : null); $("toast").classList.add("low"); fxWear(); if (fxWearEnd) fxWearEnd.scroll = scrollY; else bring("whereBox");
 }
-$("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); toast("Removed from your wear log."); });
+$("lkDrop").addEventListener("click", function () { var d = bday, ids = nowIds(), c = ctx(); if (!draft()) saveDraft({ ids: ids, lock: {}, occ: c.occ, feel: c.feel, band: c.band }); delMany("wears", [d]); if (wornAll(d).length) { delete drafts[d]; dayTidy(d); goDay(dayOf(d)); renderAll(); } toast("Removed from your wear log."); });
 $("lkKind").addEventListener("click", function () { wTab = ""; wdF = "all"; wdRest = false; wdOnly = "nokind"; setView("wardrobe"); });
 $("lkTodo").addEventListener("click", function () { wTab = ""; wdF = "all"; wdRest = false; wdOnly = "todo"; setView("wardrobe"); });
 /* from an item's page: a look around this piece */
@@ -3887,8 +3916,8 @@ function wornTimes(days) { var n = {}, t = todayKey(); wears.forEach(function (w
 function resting() { var n = wornTimes(60); return items.filter(function (i) { return !n[i.id]; }); }
 function renderLog() {
   var list = wears.filter(function (w) { return w.ids; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; }); $("lgOff").hidden = list.length > 0; $("lgOn").hidden = !list.length; if (!list.length) return;
-  lgList = list.reverse(); if (!wornOn(lgCur)) { lgCur = (lgList.filter(function (w) { return w.id <= todayKey(); }).pop() || lgList[0]).id; lgWeek = sunOf(lgCur); }
-  var day = function (w) { return new Date(w.id + "T12:00:00"); }, wd = function (w) { return WDS[day(w).getDay()]; };
+  lgList = list.reverse(); if (!wornOn(lgCur)) { lgCur = (lgList.filter(function (w) { return dayOf(w.id) <= todayKey(); }).pop() || lgList[0]).id; lgWeek = sunOf(lgCur); }
+  var day = function (w) { return new Date(dayOf(w.id) + "T12:00:00"); }, wd = function (w) { return WDS[day(w).getDay()]; };
   var a = setHTML("lgBig", lgList.map(function (w) { return '<div data-d="' + esc(w.id) + '" data-t="' + DAYCOL[day(w).getDay()] + '"><button type="button" class="lgopen" aria-label="' + esc("Open " + dayName(w.id)) + '"></button><span class="dw" aria-hidden="true">' + wd(w) + '</span><div class="dt"></div></div>'; }).join(""));
   var last = sunOf(dayPlus(1)), k = plusDays(sunOf(lgList[0].id), -28), W = []; if (lgList[lgList.length - 1].id > last) last = sunOf(lgList[lgList.length - 1].id); while (k <= last) { W.push(k); k = plusDays(k, 7); } lgWeeks = W; if (W.indexOf(lgWeek) < 0) lgWeek = sunOf(lgCur);
   var b = setHTML("lgDays", W.map(function (x) { return '<div class="wk" data-w="' + x + '"></div>'; }).join(""));
@@ -3897,8 +3926,8 @@ function renderLog() {
 /* weeks run from Sunday to Saturday and are known by their Sunday */
 var WDS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var lgList = [], lgCur = "", lgWeek = "", lgWeeks = [], lgYear = 0;
-function plusDays(d, n) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return ymd(x); }
-function sunOf(d) { return plusDays(d, -new Date(d + "T12:00:00").getDay()); }
+function plusDays(d, n) { var x = new Date(dayOf(d) + "T12:00:00"); x.setDate(x.getDate() + n); return ymd(x); }
+function sunOf(d) { return plusDays(d, -new Date(dayOf(d) + "T12:00:00").getDay()); }
 var weekNames = {}; function weekName(k) { return weekNames[k] || (weekNames[k] = weekName1(k)); }
 function weekName1(k) {
   var a = new Date(k + "T12:00:00"), b = new Date(plusDays(k, 6) + "T12:00:00"), m = function (x) { return x.toLocaleDateString("en-GB", { month: "short" }).replace("Sept", "Sep"); }, ya = a.getFullYear(), yb = b.getFullYear();
@@ -3907,7 +3936,7 @@ function weekName1(k) {
 function weekShort(k) { var a = new Date(k + "T12:00:00"), e = plusDays(k, 6), b = lgShort(e); return a.getMonth() === new Date(e + "T12:00:00").getMonth() ? a.getDate() + "\u2013" + b : lgShort(k) + " \u2013 " + b; }
 function days7(k) { return [0, 1, 2, 3, 4, 5, 6].map(function (n) { return plusDays(k, n); }); }
 /* of a week: the outfit on the same weekday, or the one closest to it */
-function lgSame(L) { var dow = new Date(lgCur + "T12:00:00").getDay(), far = function (w) { return Math.abs(new Date(w.id + "T12:00:00").getDay() - dow); }; return L.sort(function (a, b) { return far(a) - far(b); })[0]; }
+function lgSame(L) { var dow = new Date(dayOf(lgCur) + "T12:00:00").getDay(), far = function (w) { return Math.abs(new Date(dayOf(w.id) + "T12:00:00").getDay() - dow); }; return L.sort(function (a, b) { return far(a) - far(b); })[0]; }
 var lgS = null, lgRaf = 0; function lgSoon() { clearTimeout(lgS); lgS = setTimeout(function () { if (lgHold) { lgSoon(); return; } if (view === "log" && lgList.length) { lgFill(); fxWave(); } }, 520); }
 /* the hat hangs on the right, right under "In my outfits": keep it clear of that */
 var lgRO = window.ResizeObserver && new ResizeObserver(function (l) { l.forEach(function (x) { var d = x.target; if (d.isConnected && d.offsetHeight) { if (d.className !== "dw") d.parentNode.style.setProperty("--dtb", d.offsetTop + d.offsetHeight + 16 + "px"); lgWord(d.parentNode); } else if (!d.isConnected) lgRO.unobserve(d); }); });
@@ -3921,7 +3950,7 @@ function lgWord(p) {
 }
 addEventListener("resize", function () { document.querySelectorAll("#lgBig > div").forEach(lgWord); });
 function lgAt() { return lgList.findIndex(function (w) { return w.id === lgCur; }); }
-function lgIn(k) { var e = plusDays(k, 6); return lgList.filter(function (w) { return w.id >= k && w.id <= e; }); }
+function lgIn(k) { var e = plusDays(k, 6); return lgList.filter(function (w) { return dayOf(w.id) >= k && dayOf(w.id) <= e; }); }
 /* pictures and words only for the days near the one you look at, a year of outfits would be thousands */
 function lgFill(quick) { /* quick = only what is missing right now; the rest follows when nothing moves */
   var at = lgAt(), S = $("lgDays"), near = {}; if (!quick) [-1, 1].forEach(function (n) { var k = lgWeeks[lgWeeks.indexOf(lgWeek) + n], w = k && lgSame(lgIn(k)); if (w) near[w.id] = 1; });
@@ -3929,14 +3958,14 @@ function lgFill(quick) { /* quick = only what is missing right now; the rest fol
   var put = function (el, w) { var h = w.at + "/" + w.sock + w.occ + JSON.stringify(w.ids); if (!el || el._w === h) return; el._w = h; var old = el.querySelector(".ot"); if (old) old.remove(); var l = live(w.ids), pos = places(l); el.insertAdjacentHTML("beforeend", '<span class="ot">' + miniLook(l, pos) + miniSock(l, pos, dayCtx(w), w.sock) + "</span>"); lgRight(el.lastChild); };
   /* what lies on the right of the trousers (rt); the upper part of it (up) keeps its order when it moves down */
   var lgRight = function (o) { var R = Array.prototype.filter.call(o.children, function (g) { return parseFloat(g.style.left) >= 60; }), U = R.filter(function (g) { return parseFloat(g.style.top) < 45; }), y = Math.min.apply(null, U.map(function (g) { return parseFloat(g.style.top); })); R.forEach(function (g) { g.classList.add("rt"); }); o.classList.toggle("ly", U.some(function (g) { return parseFloat(g.style.width) > 36; })); U.forEach(function (g) { g.classList.add("up"); g.style.setProperty("--t", g.style.top); g.style.setProperty("--x", parseFloat(g.style.top) - y + "%"); }); };
-  lgList.forEach(function (w, i) { var el = $("lgBig").children[i], by = Math.abs(i - at); if (el) el.classList.toggle("nr", by < 2); if (quick ? by || el && el._w : by > 2 && !near[w.id]) return; var sv = savedAs(live(w.ids)), h = t + JSON.stringify(w) + items.length + (sv ? sv.fav ? 2 : 1 : 0) + !!badOf(w.ids) + (badOpen && w.id === lgCur); if (!el) return; put(el, w); if (el._m !== h) { el._m = h; el.querySelector(".dt").outerHTML = lgMeta(w, w.id); lgClear(el.querySelector(".dt")); } });
+  lgList.forEach(function (w, i) { var el = $("lgBig").children[i], by = Math.abs(i - at); if (el) el.classList.toggle("nr", by < 2); if (quick ? by || el && el._w : by > 2 && !near[w.id]) return; var sv = savedAs(live(w.ids)), h = t + JSON.stringify(w) + items.length + (sv ? sv.fav ? 2 : 1 : 0) + !!badOf(w.ids) + (badOpen && w.id === lgCur) + wornAll(w.id).map(function (x) { return x.id + x.occ; }).join(); if (!el) return; put(el, w); if (el._m !== h) { el._m = h; el.querySelector(".dt").outerHTML = lgMeta(w, w.id); lgClear(el.querySelector(".dt")); } });
   lgWeeks.forEach(function (k, i) {
-    var p = S.children[i], was = i === wi && p ? hopOn(p) : null, slide = function () { var on = was && was.isConnected && view === "log" ? hopOn(p) : null; if (on && on !== was) hopLit(p, on, was); }; if (quick ? i !== wi && i !== seen : Math.abs(i - wi) > 1 && Math.abs(i - seen) > 1) return; if (quick && p && p._h) { days7(k).forEach(function (d, n) { p.children[n].setAttribute("aria-pressed", String(d === lgCur && k === lgWeek)); }); slide(); return; } var days = days7(k), h; if (!p) return;
-    h = days.map(function (d) { var x = new Date(d + "T12:00:00"), w = wornOn(d), on = w && w.ids; return '<button type="button" data-d="' + d + '"' + (on ? ' data-t="' + DAYCOL[x.getDay()] + '"' : "") + ' class="' + (on ? "" : "no") + (d === t ? " now" : "") + '"' + (!on && d > max ? " disabled" : "") + ' aria-label="' + esc(dayName(d) + (on ? "" : d > max ? "" : ", nothing logged. Add an outfit")) + '"><b>' + WDS[x.getDay()] + " " + x.getDate() + "</b>" + (on || d > max ? "" : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>') + "</button>"; }).join("");
-    if (p._h !== h) { p._h = h; p.innerHTML = h; } days.forEach(function (d, n) { var w = wornOn(d), e = p.children[n]; if (w && w.ids) put(e, w); e.setAttribute("aria-pressed", String(d === lgCur && k === lgWeek)); }); slide();
+    var p = S.children[i], was = i === wi && p ? hopOn(p) : null, slide = function () { var on = was && was.isConnected && view === "log" ? hopOn(p) : null; if (on && on !== was) hopLit(p, on, was); }; if (quick ? i !== wi && i !== seen : Math.abs(i - wi) > 1 && Math.abs(i - seen) > 1) return; if (quick && p && p._h) { days7(k).forEach(function (d, n) { p.children[n].setAttribute("aria-pressed", String(d === dayOf(lgCur) && k === lgWeek)); }); slide(); return; } var days = days7(k), h; if (!p) return;
+    h = days.map(function (d) { var x = new Date(d + "T12:00:00"), w = wornAll(d)[0], nw = wornAll(d).length, on = w && w.ids; return '<button type="button" data-d="' + d + '"' + (on ? ' data-t="' + DAYCOL[x.getDay()] + '"' : "") + ' class="' + (on ? "" : "no") + (d === t ? " now" : "") + '"' + (!on && d > max ? " disabled" : "") + ' aria-label="' + esc(dayName(d) + (on ? nw > 1 ? ", " + nw + " outfits" : "" : d > max ? "" : ", nothing logged. Add an outfit")) + '"><b>' + WDS[x.getDay()] + " " + x.getDate() + "</b>" + (nw > 1 ? '<em class="nout" aria-hidden="true">' + nw + "</em>" : "") + (on || d > max ? "" : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>') + "</button>"; }).join("");
+    if (p._h !== h) { p._h = h; p.innerHTML = h; } days.forEach(function (d, n) { var w = wornAll(d)[0], e = p.children[n]; if (w && w.ids) put(e, w); e.setAttribute("aria-pressed", String(d === dayOf(lgCur) && k === lgWeek)); }); slide();
   });
   ["lgBig", "lgDays"].forEach(function (id) { $(id).querySelectorAll(quick ? "img:not([src]):not([data-ph])" : "img").forEach(function (g) { var it = itemById(g.dataset.i); if (it && it.pv) phShow(g, phShown(it)); }); });
-  $("lgPrev").disabled = empty || at < 1; $("lgNext").disabled = empty || at < 0 || at >= lgList.length - 1; $("lgNone").hidden = !empty; $("lgMks").hidden = empty; if (empty) badOpen = false; $("lgOpenT").textContent = lgCur > t ? "Change plan" : "Change outfit"; $("lgPic").disabled = lgCur > t; yoMark("lgPic", lgAt() < 0 ? [] : yoAll().filter(function (x) { return x.day === lgCur; })); paintBad(lgAt() < 0 ? {} : live(wornOn(lgCur).ids)); $("lgBig").inert = empty;
+  $("lgPrev").disabled = empty || at < 1; $("lgNext").disabled = empty || at < 0 || at >= lgList.length - 1; $("lgNone").hidden = !empty; $("lgMks").hidden = empty; if (empty) badOpen = false; $("lgOpenT").textContent = dayOf(lgCur) > t ? "Change plan" : "Change outfit"; $("lgPic").disabled = dayOf(lgCur) > t; yoMark("lgPic", lgAt() < 0 ? [] : yoAll().filter(function (x) { return x.day === lgCur; })); paintBad(lgAt() < 0 ? {} : live(wornOn(lgCur).ids)); $("lgBig").inert = empty;
   $("lgWkL").disabled = wi < 1; $("lgWkR").disabled = wi >= lgWeeks.length - 1; if (lgWeek) { $("lgWkT").textContent = weekShort(lgWeek) + (plusDays(lgWeek, 6).slice(0, 4) === t.slice(0, 4) ? "" : " ’" + plusDays(lgWeek, 6).slice(2, 4)); $("lgWk").classList.toggle("long", $("lgWkT").textContent.length > 15); $("lgWk").setAttribute("aria-label", weekName(lgWeek) + ". Choose a month"); }
 }
 /* date, place and weather stand in the rectangle beside the big letters. The date and the place open on a tap. Moving to another day is asked first: if that day has an outfit too, they trade places */
@@ -3945,7 +3974,7 @@ var PICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4 L6 9 L11 4
 function lgMark(a, on, icon, t) { return '<button type="button" class="mk' + (on ? " had" : "") + '" data-j="' + a + '"' + (a === "no" ? ' aria-expanded="' + badOpen + '"' : "") + pressed(on) + '><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + "</svg><span>" + t + "</span></button>"; }
 function badOf(ids) { var l = live(ids); return looks.find(function (x) { return x.v === "bad" && x.ids && sameLook(live(x.ids), l); }); }
 function lgJudge(w) {
-  var sv = savedAs(live(w.ids)), plan = w.id > todayKey(), no = '<path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/>';
+  var sv = savedAs(live(w.ids)), plan = dayOf(w.id) > todayKey(), no = '<path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/>';
   return '<div class="mkday">' + (plan ? lgMark("save", !!sv, '<path d="M6 4h12v16l-6-4.5L6 20z"/>', sv ? "Saved" : "Save") + lgMark("not", false, no, "Not this") : lgMark("yes", !!(sv && sv.fav), '<path d="M12 20 4.700 12.700a4.600 4.600 0 0 1 6.500-6.500l.8.8.8-.8a4.600 4.600 0 0 1 6.500 6.500z"/>', sv && sv.fav ? "In my outfits" : "Add to my outfits") + lgMark("no", !!badOf(w.ids), no, "Didn't work")) + "</div>";
 }
 function lgBad(why) { var w = wornOn(lgCur), sv = savedAs(live(w.ids)); badOpen = false; pairSel = null; if (sv) delMany("looks", [sv.id]); put("looks", { id: newId(), v: "bad", why: why, ids: clean(w.ids), occ: w.occ || "everyday", band: w.band, at: Date.now() }); renderAll(); toast("Noted. It won't be suggested again."); }
@@ -3968,22 +3997,23 @@ function wPick(d) {
   return [["Seen in Shuffle", wAll ? saw : saw.slice(0, max), saw.length > max && !wAll ? saw.length : 0], ["My outfits", mine.filter(function (x) { return x.fav; }), 0], ["To try", mine.filter(function (x) { return !x.fav; }), 0]].filter(function (g) { return g[1].length; });
 }
 function wPaint() {
-  $("wTitle").textContent = lgCur > todayKey() ? "What will you wear?" : "What did you wear?";
+  $("wTitle").textContent = dayOf(lgCur) > todayKey() ? "What will you wear?" : "What did you wear?";
   wPaint.g = wPick(lgCur); setHTML("wSets", wPaint.g.map(function (g, n) { return '<b class="wh">' + g[0] + '</b><div class="trygrid">' + g[1].map(function (x, i) { return '<span class="tcard" data-t="' + DAYCOL[(i + n * 2) % 7] + '"><button type="button" data-id="' + n + "/" + i + '" aria-label="' + esc(listOf(Object.keys(x.ids).map(function (s) { return calls(itemById(x.ids[s])); }))) + '"><span class="mini">' + miniLook(x.ids, places(x.ids)) + miniSock(x.ids, places(x.ids), Object.assign(dayCtx(wornOn(lgCur)), { occ: x.occ }), x.sock) + "</span><b>" + occName(x.occ) + "</b></button></span>"; }).join("") + "</div>" + (g[2] ? '<button type="button" class="link" data-all="1">Show all ' + g[2] + "</button>" : ""); }).join("")); showPics("wSets");
 }
-$("lgOpen").addEventListener("click", function () { wAll = false; $("wSets")._h = null; wPaint(); $("wdlg").showModal(); $("wdlg").scrollTop = 0; });
+$("lgOpen").addEventListener("click", function () { wAll = false; $("wSets")._h = null; wPaint(); $("wMore").hidden = !freeKey(lgCur); $("wdlg").showModal(); $("wdlg").scrollTop = 0; });
+$("wMore").addEventListener("click", function () { $("wdlg").close(); moreOn(lgCur); });
 $("wX").addEventListener("click", function () { $("wdlg").close(); }); $("wShuf").addEventListener("click", function () { $("wdlg").close(); shufDay(lgCur); }); $("wEdit").addEventListener("click", function () { $("wdlg").close(); openDay(lgCur); });
 $("wSets").addEventListener("click", function (e) {
   var b = e.target.closest("[data-id], [data-all]"), w = wornOn(lgCur); if (!b || !w) return; if (b.dataset.all) { wAll = true; wPaint(); return; }
   var p = b.dataset.id.split("/"), x = wPaint.g[p[0]][1][p[1]], old = clean(w), n = clean(w), set = function (o) { delete drafts[o.id]; lsSet("fx-drafts", drafts); put("wears", o); renderAll(); }; if (!x) return;
-  n.ids = Object.assign({}, x.ids); n.at = Date.now(); delete n.sock; delete n.sockU; if (x.sock) { n.sock = x.sock; n.sockU = 1; } badOpen = false; $("wdlg").close(); if (drafts[n.id] && n.id === bday) remember(); set(n); toast(n.id > todayKey() ? "Your plan is updated." : "Your log is updated.", function () { old.at = Date.now(); set(old); });
+  n.ids = Object.assign({}, x.ids); n.at = Date.now(); delete n.sock; delete n.sockU; if (x.sock) { n.sock = x.sock; n.sockU = 1; } badOpen = false; $("wdlg").close(); if (drafts[n.id] && n.id === bday) remember(); set(n); toast(dayOf(n.id) > todayKey() ? "Your plan is updated." : "Your log is updated.", function () { old.at = Date.now(); set(old); });
 });
 var shorts = {}; function lgShort(d) { return shorts[d] || (shorts[d] = lgShort1(d)); }
-function lgShort1(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }).replace("Sept", "Sep"); }
+function lgShort1(d) { return new Date(dayOf(d) + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }).replace("Sept", "Sep"); }
 function lgMeta(w, to) {
-  var fine = /^\d{4}-\d\d-\d\d$/.test(to) && to >= "2000-01-01" && to <= dayPlus(1), mv = to !== w.id && fine, two = mv && wornOn(to), gone = SLOTS.some(function (s) { return w.ids[s] && !itemById(w.ids[s]); });
-  return '<div class="dt' + (mv ? " mv" : "") + '"><label class="pk"><b>' + lgShort(mv ? to : w.id) + "</b>" + PICK + '<input type="date" aria-label="' + (w.id > todayKey() ? "Planned for" : "Worn on") + '" max="' + dayPlus(1) + '" value="' + esc(mv ? to : w.id) + '"></label>' + (mv ? '<span class="mvb"><button type="button" class="link" data-mv="0">Cancel</button><button type="button" class="btn pri sm" data-mv="' + esc(to) + '">' + (two ? "Trade days" : "Move here") + "</button></span>" + (two ? '<small class="say" role="status">That day has an outfit too, so the two trade days.</small>' : "")
-    : '<label class="pk"><span>' + occName(w.occ) + "</span>" + PICK + '<select aria-label="Where you wore it">' + tagVals("occ").map(function (v) { return '<option value="' + v[0] + '"' + (v[0] === (w.occ || "everyday") ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>" + (w.id > todayKey() ? "<small>Planned" + (w.sky ? ", " + skyText(w.sky).split(" · ")[0] : "") + "</small>" : w.sky ? "<small>" + skyText(w.sky) + "</small>" : "") + (gone ? "<small>Some of it is deleted</small>" : "") + lgJudge(w)) + "</div>";
+  var fine = /^\d{4}-\d\d-\d\d$/.test(to) && to >= "2000-01-01" && to <= dayPlus(1), mv = to !== dayOf(w.id) && fine, all = wornAll(w.id), nx = all[(all.findIndex(function (x) { return x.id === w.id; }) + 1) % all.length], two = mv && wornOn(to), gone = SLOTS.some(function (s) { return w.ids[s] && !itemById(w.ids[s]); });
+  return '<div class="dt' + (mv ? " mv" : "") + '"><label class="pk"><b>' + lgShort(mv ? to : w.id) + "</b>" + PICK + '<input type="date" aria-label="' + (dayOf(w.id) > todayKey() ? "Planned for" : "Worn on") + '" max="' + dayPlus(1) + '" value="' + esc(mv ? to : dayOf(w.id)) + '"></label>' + (mv ? '<span class="mvb"><button type="button" class="link" data-mv="0">Cancel</button><button type="button" class="btn pri sm" data-mv="' + esc(to) + '">' + (two ? "Trade days" : "Move here") + "</button></span>" + (two ? '<small class="say" role="status">That day has an outfit too, so the two trade days.</small>' : "")
+    : '<label class="pk"><span>' + occName(w.occ) + "</span>" + PICK + '<select aria-label="Where you wore it">' + tagVals("occ").map(function (v) { return '<option value="' + v[0] + '"' + (v[0] === (w.occ || "everyday") ? " selected" : "") + ">" + v[1] + "</option>"; }).join("") + "</select></label>" + (dayOf(w.id) > todayKey() ? "<small>Planned" + (w.sky ? ", " + skyText(w.sky).split(" · ")[0] : "") + "</small>" : w.sky ? "<small>" + skyText(w.sky) + "</small>" : "") + (gone ? "<small>Some of it is deleted</small>" : "") + (all.length > 1 ? '<button type="button" class="link also" data-go="' + nx.id + '">Also: ' + occName(nx.occ) + "</button>" : "") + lgJudge(w)) + "</div>";
 }
 $("lgBig").addEventListener("click", function (e) { var f = e.target; if (f.type === "date" && f.showPicker) try { f.showPicker(); } catch (x) { /* it opens by itself there */ } });
 $("lgBig").addEventListener("change", function (e) {
@@ -3995,7 +4025,7 @@ function lgMove(from, v) {
   /* the weather belongs to the day, not to the clothes */
   var sky = function (o, x) { if (x) o.sky = x; else delete o.sky; }; sky(a, other && other.sky); a.id = v; if (b) { sky(b, w.sky); b.id = from; list.push(b); }
   [from, v].forEach(function (d) { delete drafts[d]; delete occLooks[d]; }); lsSet("fx-drafts", drafts); lsSet("fx-occs", occLooks);
-  yoMove(from, v); lgCur = v; putMany("wears", list); if (!b) delMany("wears", [from]); lgGo(v, true); toast(b ? "The two outfits traded days." : "Moved to " + new Date(v + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".");
+  yoMove(from, v); lgCur = v; putMany("wears", list); if (!b) { delMany("wears", [from]); dayTidy(from); } lgGo(v, true); toast(b ? "The two outfits traded days." : "Moved to " + new Date(v + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".");
 }
 function lgStrip(now) { var i = lgWeeks.indexOf(lgWeek), S = $("lgDays"); if (i < 0) return; if (Math.abs(S.scrollLeft / (S.clientWidth || 1) - i) > 1.5) now = true; lgAuto = Date.now() + 700; S.scrollTo({ left: i * S.clientWidth, behavior: now ? "auto" : "smooth" }); }
 function lgGo(d, now) {
@@ -4031,11 +4061,11 @@ $("lgDays").addEventListener("scroll", function () { /* only a hand that swipes 
 window.addEventListener("resize", function () { if (view === "log" && lgList.length) { if (sunOf(lgCur) === lgWeek) lgGo(lgCur, true); else lgStrip(true); } });
 $("lgPrev").addEventListener("click", function () { lgStep(-1); }); $("lgNext").addEventListener("click", function () { lgStep(1); }); $("lgWkL").addEventListener("click", function () { lgWeekStep(-1); }); $("lgWkR").addEventListener("click", function () { lgWeekStep(1); });
 $("lgBig").addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); lgStep(e.key === "ArrowRight" ? 1 : -1); } });
-$("lgDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), w = b && wornOn(b.dataset.d); if (b) if (w && w.ids) lgGo(b.dataset.d); else openDay(b.dataset.d); });
-$("lgBig").addEventListener("click", function (e) { var m = e.target.closest("[data-mv]"), b = e.target.closest("[data-d]"), jb = e.target.closest("[data-j]"); if (jb) { lgJudged(jb.dataset.j); return; } if (m) { if (m.dataset.mv === "0") m.closest(".dt").outerHTML = lgMeta(wornOn(b.dataset.d), b.dataset.d); else lgMove(b.dataset.d, m.dataset.mv); return; } if (b && !e.target.closest(".dt")) openDay(b.dataset.d); });
+$("lgDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), n = b && wornAll(b.dataset.d), i = b && n.findIndex(function (w) { return w.id === lgCur; }); if (b) if (n.length) lgGo(n[(i + 1) % n.length].id); else openDay(b.dataset.d); /* tapping it again shows the other outfit of that day */ });
+$("lgBig").addEventListener("click", function (e) { var gk = e.target.closest("[data-go]"); if (gk) { lgGo(gk.dataset.go); return; } var m = e.target.closest("[data-mv]"), b = e.target.closest("[data-d]"), jb = e.target.closest("[data-j]"); if (jb) { lgJudged(jb.dataset.j); return; } if (m) { if (m.dataset.mv === "0") m.closest(".dt").outerHTML = lgMeta(wornOn(b.dataset.d), b.dataset.d); else lgMove(b.dataset.d, m.dataset.mv); return; } if (b && !e.target.closest(".dt")) openDay(b.dataset.d); });
 /* the log opens what was worn or planned, not a look you were only trying out for that day */
-function openDay(d) { goDay(d); if (wornOn(d) && drafts[d]) { if (draft()) remember(); delete drafts[d]; lsSet("fx-drafts", drafts); } bdayKeep = d < todayKey(); fromLog = view === "log" ? d : ""; setView("outfit"); }
-function shufDay(d) { openDay(d); if (d === todayKey()) dayFree = d; $("lkGo").click(); }
+function openDay(d) { goDay(d); if (wornOn(d) && drafts[d]) { if (draft()) remember(); delete drafts[d]; lsSet("fx-drafts", drafts); } bdayKeep = dayOf(d) < todayKey(); fromLog = view === "log" ? d : ""; setView("outfit"); }
+function shufDay(d) { openDay(d); if (dayOf(d) === todayKey()) dayFree = d; $("lkGo").click(); }
 function backToLog(d) { goDay(eveningDay()); bdayKeep = false; lgCur = d; lgWeek = sunOf(d); setView("log"); lgGo(d, true); }
 
 /* ---------- What is it? The AI's guess for a new photo ----------
@@ -4214,7 +4244,7 @@ $("bkDown").addEventListener("click", function () {
   items.concat(cart(), yoAll()).reduce(function (a, i) { return a.concat(phAll(i)); }, []).concat(mePic() || []).reduce(function (p, it) {
     return p.then(function () { return phLoad(it); }).then(function (b) { if (!b) { miss++; return; } return toDataUrl(b).then(function (d) { photos[it.id] = { pv: it.pv, data: d }; }); });
   }, Promise.resolve()).then(function () {
-    var blob = new Blob([JSON.stringify({ app: "fitbox", v: 2, at: new Date().toISOString(), items: items, wears: wears, looks: looks, photos: photos })], { type: "application/json" });
+    var blob = new Blob([JSON.stringify({ app: "fitbox", v: 2, at: new Date().toISOString(), items: items, wears: wears.map(wearOut), looks: looks, photos: photos })], { type: "application/json" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fitbox-backup-" + todayKey() + ".json"; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     $("bkMsg").textContent = "Backup made: " + count(items.length, "item") + ", " + count(Object.keys(photos).length, "photo") + " and " + count(wears.length, "worn day") + "." + (miss ? " " + count(miss, "photo") + " couldn't be loaded. Connect to the internet and try again." : "");
@@ -4231,7 +4261,7 @@ $("bkFile").addEventListener("change", function () {
       var p = Object.prototype.hasOwnProperty.call(ph, x.id) ? ph[x.id] : null; if (!p || p.pv !== x.pv || !/^data:image\/(webp|png|jpeg);base64,/.test(p.data)) return;
       return fetch(p.data).then(function (r) { return r.blob(); }).then(function (b) { return phSet({ id: x.id, pv: x.pv, blob: b, up: false }); });
     })).then(function () {
-      putMany("items", it.map(clean)); putMany("wears", we.map(clean)); putMany("looks", lo.map(clean));
+      putMany("items", it.map(clean)); putMany("wears", we.map(clean).map(wearIn)); putMany("looks", lo.map(clean));
       $("bkMsg").textContent = "Restored " + count(it.length, "item") + " and " + count(we.length, "worn day") + ". Anything not in the backup was left as it is.";
     });
   }).catch(function () { $("bkMsg").textContent = "Couldn't restore that file."; });
@@ -4252,7 +4282,7 @@ var yo = null;
 function yoOpen(ids, day) { yo = { ids: live(ids), day: day || "" }; $("yMsg").textContent = ""; $("yPics")._h = null; yoPaint(); if (!$("ydlg").open) $("ydlg").showModal(); $("ydlg").scrollTop = 0; }
 function yoPaint() {
   var d = yo.day, L = yoOf(yo.ids); if (d) L = L.filter(function (x) { return x.day === d; }).concat(L.filter(function (x) { return x.day !== d; }));
-  setHTML("yPics", L.map(function (x) { var k = x.day || ymd(new Date(x.at)), t = new Date(k + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: k.slice(0, 4) === todayKey().slice(0, 4) ? undefined : "numeric" }).replace("Sept", "Sep").replace(",", ""); return '<figure><img alt="' + esc("You in this outfit, " + t) + '" data-w="' + esc(x.id) + '" data-v="' + x.pv + '"><figcaption><b>' + t + '</b><span><button type="button" class="link" data-crop="' + esc(x.id) + '" aria-label="' + esc("Crop the photo of " + t) + '">Crop</button><button type="button" class="link" data-del="' + esc(x.id) + '" aria-label="' + esc("Remove the photo of " + t) + '">Remove</button></span></figcaption></figure>'; }).join("")); showPics("yPics");
+  setHTML("yPics", L.map(function (x) { var k = x.day || ymd(new Date(x.at)), t = new Date(dayOf(k) + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: k.slice(0, 4) === todayKey().slice(0, 4) ? undefined : "numeric" }).replace("Sept", "Sep").replace(",", ""); return '<figure><img alt="' + esc("You in this outfit, " + t) + '" data-w="' + esc(x.id) + '" data-v="' + x.pv + '"><figcaption><b>' + t + '</b><span><button type="button" class="link" data-crop="' + esc(x.id) + '" aria-label="' + esc("Crop the photo of " + t) + '">Crop</button><button type="button" class="link" data-del="' + esc(x.id) + '" aria-label="' + esc("Remove the photo of " + t) + '">Remove</button></span></figcaption></figure>'; }).join("")); showPics("yPics");
   $("yNone").hidden = L.length > 0; $("yTake").textContent = L.length ? "Take another" : "Take a photo"; $("yPick").textContent = L.length ? "Choose another" : "Choose a photo";
 }
 /* c = the photo, r = the part that stays: a JPEG that fits in one document of the database */
@@ -4268,7 +4298,7 @@ function yoAdd(file) {
   readPhoto(file).then(function (p) { c = p; $("yMsg").textContent = ""; return cropOpen(c, null); }).then(function (q) {
     if (!q) return; r = q; $("yMsg").textContent = "Saving it…";
     return Promise.all([yoJpg(c, r, 1200), isWhole(r) ? null : yoJpg(c, WHOLE, 1600)]).then(function (b) {
-      var id = newId(), now = Date.now(), t = wornOn(todayKey()), day = y.day || (t && yoSame(live(t.ids), y.ids) ? t.id : ""), o = { id: id, v: "wore", ids: y.ids, pv: now, at: now }; if (day) o.day = day; if (b[1]) { o.crop = r; o.bv = now; }
+      var id = newId(), now = Date.now(), t = wornAll(todayKey()).find(function (w) { return yoSame(live(w.ids), y.ids); }), day = y.day || (t ? t.id : ""), o = { id: id, v: "wore", ids: y.ids, pv: now, at: now }; if (day) o.day = day; if (b[1]) { o.crop = r; o.bv = now; }
       return Promise.all([phSet({ id: id, pv: now, blob: b[0], up: false }), b[1] && phSet({ id: id + "-b", pv: now, blob: b[1], up: false })]).then(function () { put("looks", o); yoDone(y); });
     });
   }).catch(function () { $("yMsg").textContent = "This photo couldn't be saved. Try another one."; });
@@ -4638,7 +4668,7 @@ function paintSug() {
   var l = ss.ids, k = ss.pick, tile = function (o, extra) { return '<button type="button" data-s="' + o.s + '"' + pressed(l[o.s] === o.i.id) + '><img alt="" data-i="' + esc(o.i.id) + '">' + esc(fullName(o.i)) + (extra || "") + "</button>"; };
   var sv0 = ss.id && looks.find(function (y) { return y.id === ss.id; }); setHTML("sLook", k ? tryOn(k.x, function () { var t = Object.assign({}, l); t[k.s] = k.x.id; return buyLook(t, k.x); }) : '<span class="mini">' + miniLook(l, places(l)) + miniSock(l, places(l), sv0 ? lookCtx(sv0) : ss.c, sv0 && sv0.sock) + "</span>"); showPics("sLook");
   $("sShow").hidden = !onOk(l); var sv = ss.id && looks.find(function (y) { return y.id === ss.id; }); $("sKeep").hidden = !sv; if (sv) yoMark("sPic", yoOf(l)); $("sFav").classList.toggle("had", !!(sv && sv.fav)); $("sFavT").textContent = sv && sv.fav ? "Back to try" : "To my outfits"; $("sTitle").textContent = ss.id ? sv && sv.fav ? "My outfit" : "Outfit to try" : "Improve it";
-  var moved = !sameLook(l, ss.was); $("sGo").hidden = !ss.id && !moved && !k; $("sGo").classList.toggle("one", !ss.id || !!k); $("sOpen").hidden = $("sWear").hidden = !ss.id || !!k; $("sUse").hidden = !!ss.id || !!k; $("sUse").textContent = ss.day && ss.day <= todayKey() ? "Save for next time" : "Use this outfit"; $("sNew").hidden = !k; if (k) $("sNew").textContent = "Shops for the " + buyName(k.x).toLowerCase();
+  var moved = !sameLook(l, ss.was); $("sGo").hidden = !ss.id && !moved && !k; $("sGo").classList.toggle("one", !ss.id || !!k); $("sOpen").hidden = $("sWear").hidden = !ss.id || !!k; $("sUse").hidden = !!ss.id || !!k; $("sUse").textContent = ss.day && dayOf(ss.day) <= todayKey() ? "Save for next time" : "Use this outfit"; $("sNew").hidden = !k; if (k) $("sNew").textContent = "Shops for the " + buyName(k.x).toLowerCase();
     $("sOwnSay").textContent = ss.own.length || ss.swap.length ? "Tap a piece to see it on the outfit. Tap again to take it off." : "Nothing you own would make it better."; if (setHTML("sOwn", ss.own.map(function (o) { return tile(o, "<small>To add</small>"); }).join(""))) showPics("sOwn");
     $("sSwapBox").hidden = !ss.swap.length; if (setHTML("sSwap", ss.swap.map(function (o) { return tile(o, "<small>Instead of your " + esc(calls(itemById(ss.was[o.s]))) + "</small>"); }).join(""))) showPics("sSwap");
   ss.r = buyFor(l, ss.c); $("sSay").textContent = ss.r.length ? "Not in your wardrobe yet. Tap one to see it on the outfit." : "This outfit is good as it is. Nothing to buy for it.";
@@ -4654,7 +4684,7 @@ $("sOwn").addEventListener("click", function (e) {
 $("sSwap").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"), o = b && ss.swap.find(function (z) { return z.s === b.dataset.s; }); if (!o) return; ss.pick = null; ss.ids = Object.assign({}, ss.ids); ss.ids[o.s] = ss.ids[o.s] === o.i.id ? ss.was[o.s] : o.i.id; paintSug(); });
 $("sUse").addEventListener("click", function () { var ids = ss.ids; $("sdlg").close();
   /* a day that is over stays as it was worn: the better version waits for next time */
-  if (ss.day && ss.day <= todayKey()) { if (!savedAs(ids)) put("looks", { id: newId(), v: "try", ids: live(ids), occ: [ss.c.occ], band: ss.c.band, at: Date.now() }); toast("Saved in Wardrobe, under Outfits to try."); return; }
+  if (ss.day && dayOf(ss.day) <= todayKey()) { if (!savedAs(ids)) put("looks", { id: newId(), v: "try", ids: live(ids), occ: [ss.c.occ], band: ss.c.band, at: Date.now() }); toast("Saved in Wardrobe, under Outfits to try."); return; }
   if (ss.day) openDay(ss.day); remember(); slotOpen = null; badOpen = false; saveOpen = null; handEdit(function (o) { o.ids = live(ids); }); window.scrollTo({ top: 0, behavior: "smooth" }); });
 function sugUse(go) { remember(); slotOpen = null; badOpen = false; saveOpen = null; $("sdlg").close(); change(function (o) { o.ids = live(ss.ids); o.lock = {}; delete o.sock; delete o.sockU; var x = looks.find(function (y) { return y.id === ss.id; }); if (x && x.sock) { o.sock = x.sock; o.sockU = 1; } if (x && x.occ && x.occ.length && x.occ.indexOf(o.occ) < 0) o.occ = x.occ[0]; }); if (view === "wardrobe") setView("outfit"); if (go) window.scrollTo({ top: 0, behavior: "smooth" }); }
 $("sOpen").addEventListener("click", function () { sugUse(true); }); $("sWear").addEventListener("click", function () { askDay(function (d) { goDay(d); bdayKeep = false; sugUse(false); wearNow(); }); });
