@@ -656,6 +656,7 @@ main { overflow-x: clip; }
   </div><div id="cmpFit" class="cmpfit" hidden><button id="cmpHide" class="link" type="button" aria-label="Hide comparison">Hide</button><div id="cmpOld" hidden><b>Results so far</b><div id="cmpTry" class="trs" role="group" aria-label="Results so far"></div></div><b>Colours of the tidied picture</b><div id="cmpSeg" class="chips" role="group" aria-label="Colours of the tidied picture"></div><button id="edFlip" class="link" type="button" hidden>Point the toes the other way</button><div class="tnote"><label for="edNote">Not right? Say why, or just try again</label><input id="edNote" class="txt" type="text" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="Sleeves are too short"><button id="edNoteGo" class="btn" type="button">Try again</button></div></div><div id="tiles" class="tiles"></div></div>
   <input id="fCam" class="sr" type="file" accept="image/*" capture="environment" tabindex="-1"><input id="fPick" class="sr" type="file" accept="image/*" tabindex="-1">
   <p id="cutMsg" class="msg bad" role="status" style="margin-top:10px"></p>
+  <button id="qRm" class="btn" type="button" style="display:block;margin:8px auto 0" hidden>Remove this photo</button>
   <div id="picTools" class="mks five" hidden><button id="cmpBtn" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h6.500v13H4zM13.500 5.500H20v13h-6.500z"/></svg><span>Compare</span></button><button id="tidyBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/></svg><span id="tidyT">Tidy up</span></button><button id="loopBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5.500c5 0 8 2.500 8 5.500s-4 6-9.500 6S3 14.500 3 11.500 7 5.500 13 5.500zM8 17.500c-.5 2-1.500 3-3 3"/></svg><span>Circle it</span></button><button id="tintBtn" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500s6 6.200 6 10.500a6 6 0 0 1-12 0c0-4.300 6-10.500 6-10.500z"/></svg><span>Fix colours</span></button><button id="edOpen" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.500 4 14.500 14.500 4l5.500 5.500L10 19.500zM9 19.500h11M9.500 9l5.500 5.500"/></svg><span>Fix edges</span></button><button id="retake" class="mk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h4l1.500-2.500h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Other photo</span></button><button id="cutAgain" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8.200 8.300 20 17M8.200 15.700 20 7"/></svg><span id="cutT">Try again</span></button><button id="keepBg" class="mk" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 2.500-2.500L20 16"/></svg><span>Keep background</span></button></div>
   <div id="tidyPick" class="two2 wfl" role="group" aria-label="How to tidy it up" hidden><button type="button" class="btn" data-w="0"><b>Flat</b><small>Ironed and laid out</small></button><button type="button" class="btn" data-w="1"><b>Worn</b><small>Filled out, as if somebody invisible wears it</small></button></div>
   <p id="loopTip" class="msg" style="margin-top:12px;font-size:15px" hidden>Draw a line around the clothes with your finger. Stay close where a hand or hanger should go. Everything outside the line disappears.</p>
@@ -836,7 +837,45 @@ function phOpen() {
     r.onsuccess = function () { r.result.onversionchange = function () { r.result.close(); phDb = null; }; res(r.result); }; r.onerror = function () { phDb = null; rej(r.error); };
   }));
 }
-function phDo(mode, fn, store) { store = store || "photos"; return phOpen().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = function () { res(q.result); }; t.onerror = t.onabort = function () { rej(t.error); }; }); }); }
+/* An iPhone sometimes ends the part of Safari that holds stored data while Fitbox stays open. Every picture taken from storage before that is unreadable
+   from then on, and the storage itself often only opens again on a fresh page. So: open it once more, and if that fails start Fitbox again at a quiet moment. */
+var phGone = false, phIts = {}, phBad = {};
+function phCut(e) { return !e || /InvalidState|Unknown|Abort/.test(e.name || ""); }
+function phDo(mode, fn, store) {
+  store = store || "photos";
+  var go = function () { return phOpen().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = function () { res(q.result); }; t.onerror = t.onabort = function () { rej(t.error); }; }); }); };
+  if (phGone) return Promise.reject(new Error("gone"));
+  return go().catch(function (e) {
+    if (!phCut(e)) throw e; phDb = null;
+    return new Promise(function (r) { setTimeout(r, 250); }).then(go).then(function (v) { setTimeout(phSweep, 50); return v; }, function (e2) { return phLost().then(function () { throw e2; }); });
+  });
+}
+/* is the storage really gone, or was it only this one thing? */
+function phLost() {
+  if (phGone) return Promise.resolve(); phDb = null;
+  return phOpen().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction("photos"); t.objectStore("photos").count(); t.oncomplete = res; t.onerror = t.onabort = rej; }); }).catch(function () { if (!phGone) { phGone = true; phAgain(); } });
+}
+function phAgain() {
+  var a = document.activeElement, last = 0; try { last = +sessionStorage.getItem("fx-fresh") || 0; } catch (e) {}
+  if (Date.now() - last < 60000) { toast("Some pictures can't be shown right now. Close Fitbox and open it again."); return; }
+  if (qSaving || document.querySelector("dialog[open]") || a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || !document.hidden && Date.now() - busyAt < 1200) { setTimeout(phAgain, 700); return; }
+  phFresh();
+}
+function phFresh(open) { try { sessionStorage.setItem("fx-fresh", String(Date.now())); if (open) sessionStorage.setItem("fx-reopen", open); } catch (e) {} location.reload(); }
+/* a picture that doesn't load is taken from this device again, then from the account */
+function phHeal(g) {
+  var u = g.getAttribute("src") || "", b = g.closest("[data-q]"); if (u.indexOf("blob:")) return;
+  if (b) { var r = qList.find(function (x) { return x.id === b.dataset.q; }); if (!r || (r.re = (r.re || 0) + 1) > 5) return; qRec(r).then(function (x) { if (!x || !x.thumb) return; r.thumb = x.thumb; r.fresh = false; var n = qPic(r); setTimeout(function () { if (g.isConnected) g.src = n; }, 400 * r.re); }).catch(function () {}); return; }
+  var k = g.dataset.ph, it = phIts[k]; if (!it || (phBad[k] || 0) > 6) return; phBad[k] = (phBad[k] || 0) + 1;
+  var n = phUrl[it.id], again = function () { g.removeAttribute("src"); phShow(g, it); }; if (n && (n.url === u || n.small === u)) phForget(it.id); if (litTmp[k] === u) delete litTmp[k];
+  if (phBad[k] !== 5) { setTimeout(function () { if (g.isConnected) again(); }, 150 * Math.pow(2, phBad[k])); return; }
+  /* still broken: this device's copy is bad. Only one that can be made or fetched again is thrown away */
+  phGet(it.id).then(function (r) { if (r && r.up && (it.lit || cloud && navigator.onLine !== false)) return phDrop([it.id]); }).then(again);
+}
+document.addEventListener("error", function (e) { if (e.target.tagName === "IMG") phHeal(e.target); }, true);
+function phSweep() { document.querySelectorAll('img[src^="blob:"]').forEach(function (g) { if (g.complete && !g.naturalWidth) phHeal(g); }); }
+function phLook() { if (document.hidden) return; phGet("-").then(function () { setTimeout(phSweep, 400); }); }
+document.addEventListener("visibilitychange", phLook); window.addEventListener("pageshow", function (e) { if (e.persisted) phLook(); });
 function phGet(id) { return phDo("readonly", function (o) { return o.get(id); }).catch(function () { return null; }); }
 function phSet(rec) { phForget(rec.id); return phDo("readwrite", function (o) { return o.put(rec); }); }
 function phForget(id) { if (phUrl[id]) { URL.revokeObjectURL(phUrl[id].url); if (phUrl[id].small) URL.revokeObjectURL(phUrl[id].small); delete phUrl[id]; } }
@@ -887,13 +926,13 @@ var smallQ = Promise.resolve(), busyAt = 0;
 /* heavy work on pictures waits until nothing has moved for a moment */
 function calm() { return new Promise(function (r) { (function t() { var d = busyAt + 900 - Date.now(); if (d > 0) setTimeout(t, d); else setTimeout(r, 30); })(); }); }
 function phShow(img, it) {
-  var u = phUrl[it.id]; if (u && u.pv === it.pv) { phPut(img, u); return; }
-  var k = it.id + "/" + it.pv; img.dataset.ph = k; if (phWait[k]) { if (litTmp[k] && !img.src) img.src = litTmp[k]; return; }
+  var u = phUrl[it.id], k = it.id + "/" + it.pv; img.dataset.ph = k; phIts[k] = it; if (u && u.pv === it.pv) { phPut(img, u); return; }
+  if (phWait[k]) { if (litTmp[k] && !img.src) img.src = litTmp[k]; return; }
   phWait[k] = phLoad(it).then(function (b) {
     delete phWait[k]; if (!b) return;
     phForget(it.id); var n = phUrl[it.id] = { pv: it.pv, url: URL.createObjectURL(b) };
     document.querySelectorAll('img[data-ph="' + k + '"]').forEach(function (i) { phPut(i, n); });
-  });
+  }).catch(function () { delete phWait[k]; });
 }
 /* an item can arrive before its photo has: look again for a while */
 var phTries = 0, phT = null;
@@ -1588,7 +1627,7 @@ function openItem(it, q, list, toCart, idea) {
   ed = { cart: toCart, q: q || null, tags: it ? clean(it) : {}, cols: it && it.cols || null, colFix: !!(it && it.colFix), pan: "", loop: null, lasso: false, tint: false, src0: null, wb: null, wbNew: false, raw: null, touched: false, sig: "", it: it || null, type: it ? it.type : "", src: null, mask: null, box: null, undo: [], brush: false, dirty: false, seq: 0, job: 0, cmpOpen: false, tries: [], tryK: 0, trOwn: false, tidyWait: !!(it && it.tidy && it.tv), tidy: null, useTidy: !!(it && it.tidy && it.tv), tidyNew: false, worn: !!(it && it.worn) }; $("tidyPick").hidden = true; $("edNote").value = "";
   $("dlg").classList.toggle("queue", !!q); $("fPick").multiple = !it && !toCart; $("pickLbl").textContent = it || toCart ? "Choose a photo" : "Choose photos"; $("pickNote").hidden = !!it; $("pick").classList.toggle("cartp", toCart); $("pickPaste").hidden = !toCart || !(navigator.clipboard && navigator.clipboard.read); $("pickNote").textContent = toCart ? (matchMedia("(pointer: fine)").matches ? "Right-click the picture in the shop and copy it, then paste it here. A picture without a person in it works best." : "In the shop, press on the picture to copy or save it, or take a screenshot. A picture without a person in it works best.") : "Choose as many as you like. Fitbox cuts them out one after the other."; $("cLink").value = toCart && it && it.link || ""; priceIn(toCart && it && it.price || ""); $("dlgCancel").textContent = q ? "Close" : "Cancel";
   $("dlgTitle").textContent = it ? "Edit item" : toCart ? "Add to Finds" : "New item"; $("fName").value = it ? it.brand || "" : ""; ed.name = it && it.name || "";
-  $("delItem").hidden = !it; $("delItem").textContent = toCart ? "Take it out of Finds" : "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = "";
+  $("delItem").hidden = !it; $("delItem").textContent = toCart ? "Take it out of Finds" : "Delete this item"; delete $("delItem").dataset.sure; $("cutMsg").textContent = ""; $("qRm").hidden = true;
   if (idea) { var ix = buyItem(idea.kind, idea.n); ed.idea = ideaKey(idea.kind, idea.n); ed.type = ix.type; ed.tags = { kind: ix.kind, occ: ix.occ.slice() }; $("dlgTitle").innerHTML = "Add to Finds<small>" + esc(buyName(ix)) + "</small>"; }
   ed.tags.type = ed.type; ed.was = edState(ed); if (it && edList.length > 1) $("dlgTitle").innerHTML = "Edit item<small>" + (edList.indexOf(it.id) + 1) + " of " + edList.length + "</small>";
   panOpen(""); paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
@@ -2349,7 +2388,8 @@ $("saveItem").addEventListener("click", function () {
   }).then(function () {
     if (ed !== me) return; if (me.cart) { phTries = 0; closeItem(); put("looks", it); if (me.it) { toast("Saved."); if ($("cdlg").open) paintCart(); } else { if (!$("bdlg").open) { dTab = "shop"; renderAll(); } cartOpen(it.id); } return; } if (!me.it) keepLast(it); if (me.q) { me.q = null; qDrop(me.from); fxNew.push(it.id); put("items", it); toast("Saved as " + whatIs(it) + "."); qNext(); return; }
     phTries = 0; if (me.moving) { put("items", it); toast("Saved."); if (itemById(me.moving)) return openItem(itemById(me.moving), null, edList); } closeItem(); if (!me.moving) { put("items", it); toast(me.it ? "Saved." : "Added to your wardrobe."); if (!me.it) { fxNew.push(it.id); setTimeout(fxLand, 60); } }
-  }).catch(function (e) { if (ed !== me) return; me.moving = ""; $("cutMsg").textContent = e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
+  }).catch(function (e) { if (ed !== me) return; me.moving = ""; if (phGone && me.q) { qKeep(me); qStash(me.q); if (qFresh(me.q.id)) return; }
+    $("cutMsg").textContent = phGone ? "Your phone cut Fitbox off from its storage, so this can't be saved. Close Fitbox, open it again and do it once more." : e.message === "empty" ? "Everything was erased. Bring some of it back first." : "Couldn't save the photo. This device may be out of space."; paintEd(); });
 });
 function itemById(id) { return items.find(function (i) { return i.id === id; }) || looks.find(function (x) { return x.v === "cart" && x.id === id; }); }
 $("delItem").addEventListener("click", function () {
@@ -4236,7 +4276,7 @@ function gUse(me, g) {
 /* one photo at a time, also while you check another one */
 function gPump() {
   clearTimeout(gT); if (gBusy || !TIDY_URL || gNo) return; var r = qList.find(function (x) { return x.st === "check" && x.mask && !x.gd; }); if (!r) return; if (!gCan()) { gT = setTimeout(gPump, 30000); return; }
-  gBusy = r; Promise.all([readPhoto(r.src), readPhoto(r.mask)]).then(function (p) { var c = newCanvas(p[0].width, p[0].height), x = c.getContext("2d"); x.drawImage(tinted(p[0], gains(r.wb)), 0, 0); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(p[1], 0, 0, c.width, c.height); return gAsk(c); })
+  gBusy = r; qRead(r).then(function (p) { var c = newCanvas(p[0].width, p[0].height), x = c.getContext("2d"); x.drawImage(tinted(p[0], gains(r.wb)), 0, 0); x.globalCompositeOperation = "destination-in"; x.imageSmoothingQuality = "high"; x.drawImage(p[1], 0, 0, c.width, c.height); return gAsk(c); })
     .then(function (g) { r.guess = g; r.gd = 1; }, function (e) { r.gn = (r.gn || 0) + (e.message === "limit" ? 0 : 1); if (r.gn > 1) r.gd = 1; })
     .then(function () { gBusy = null; if (qList.indexOf(r) >= 0) qPut(r).catch(function () {}); if (ed && ed.from === r && ed.q === r && ed.gWait) gUse(ed, r.guess); gT = setTimeout(gPump, 200); });
 }
@@ -4249,20 +4289,44 @@ function gNow(me) { /* the open photo, just cut out */
    Every photo first goes into the "queue" store on this device: {id, at, sig, src, st, mask, thumb, loop, tries, said: tags chosen so far}.
    st: wait (to cut out) -> check (cut out, for you to look at) or fail. Saving it as an item takes it out, so closing the app loses nothing. */
 var qList = [], qBusy = null, qSaving = null, qSeen = {}, qUrl = {}, qHTML = "", qT = null, qStep = "", qLock = null, qOff = false;
-function qPut(r) { return phDo("readwrite", function (o) { return o.put(r); }, "queue"); }
+/* In memory src and mask are only "true" once they are stored: a picture held for long can go bad (see phDo), and many photos would fill the phone's memory */
+function qPut(r) {
+  var s = r.src, m = r.mask, h = r.thumb;
+  return phDo("readwrite", function (o) {
+    var q = o.get(r.id); q.onsuccess = function () { var old = q.result, n = Object.assign({}, r); delete n.fresh; delete n.re; if (!old && s === true) return; if (s === true) n.src = old.src; if (m === true) n.mask = old.mask || null; if (old && !r.fresh) n.thumb = old.thumb; o.put(n); }; return q;
+  }, "queue").then(function () { if (r.src === s) r.src = true; if (m && r.mask === m) r.mask = true; if (r.thumb === h) r.fresh = false; }, function (e) { if (phGone) qStash(r); throw e; });
+}
+function qRec(r) { return phDo("readonly", function (o) { return o.get(r.id); }, "queue"); }
+/* the photo and its mask, ready to draw. mask is null when there is none */
+function qRead(r, n) {
+  return qRead1(r).catch(function (e) { if (phGone || n > 5) throw e; return new Promise(function (t) { setTimeout(t, 500 + 500 * (n || 0)); }) /* right after a fresh start Safari needs a few seconds */.then(function () { return qRead(r, (n || 0) + 1); }); });
+}
+function qRead1(r) {
+  return (r.src === true || r.mask === true ? qRec(r) : Promise.resolve(null)).then(function (x) {
+    var s = r.src === true ? x && x.src : r.src, m = r.mask === true ? x && x.mask : r.mask; if (!s) throw new Error("photo");
+    return readPhoto(s).then(function (c) { return m ? readPhoto(m).then(function (k) { return [c, k]; }) : [c, null]; });
+  });
+}
+/* what you chose, kept until Fitbox has started again */
+function qStash(r) { if (qList.indexOf(r) < 0) return; var k = lsGet("fx-qkeep", {}); k[r.id] = { said: r.said, loop: r.loop, wb: r.wb, guess: r.guess, gd: r.gd }; lsSet("fx-qkeep", clean(k)); }
 function qPic(r) { var u = qUrl[r.id]; if (u && u.b === r.thumb) return u.url; if (u) URL.revokeObjectURL(u.url); qUrl[r.id] = { b: r.thumb, url: r.thumb ? URL.createObjectURL(r.thumb) : "" }; return qUrl[r.id].url; }
 function qForget() { Object.keys(qUrl).forEach(function (k) { URL.revokeObjectURL(qUrl[k].url); }); qUrl = {}; qList = []; }
-function qDrop(r) { qList = qList.filter(function (x) { return x !== r; }); if (qUrl[r.id]) { URL.revokeObjectURL(qUrl[r.id].url); delete qUrl[r.id]; } phDo("readwrite", function (o) { return o.delete(r.id); }, "queue").catch(function () {}); if (view === "wardrobe") renderWardrobe(); }
+function qDrop(r) { qList = qList.filter(function (x) { return x !== r; }); if (qUrl[r.id]) { URL.revokeObjectURL(qUrl[r.id].url); delete qUrl[r.id]; } phDo("readwrite", function (o) { return o.delete(r.id); }, "queue").catch(function () { lsSet("fx-qgone", lsGet("fx-qgone", []).concat([r.id])); }); if (view === "wardrobe") renderWardrobe(); }
 function small(c, side, type) { var k = Math.min(1, side / Math.max(c.width, c.height)), t = newCanvas(c.width * k, c.height * k), x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, t.width, t.height); return toBlob(t, type, .8); }
 /* keep a cut-out with its photo: the mask, and a small picture for the strip */
 function qStore(r, src, mask) {
   var pic = newCanvas(src.width, src.height), x = pic.getContext("2d"); x.drawImage(src, 0, 0); x.globalCompositeOperation = "destination-in"; x.drawImage(mask, 0, 0);
-  return Promise.all([small(mask, 1000, "image/png"), shrink(220, pic)]).then(function (b) { r.mask = b[0]; r.thumb = b[1]; r.st = "check"; });
+  return Promise.all([small(mask, 1000, "image/png"), shrink(220, pic)]).then(function (b) { r.mask = b[0]; r.thumb = b[1]; r.fresh = true; r.st = "check"; });
 }
 function qLoad() {
   phDo("readonly", function (o) { return o.getAll(); }, "queue").then(function (l) {
-    qList = (l || []).sort(function (a, b) { return a.at - b.at; }); qList.forEach(function (r) { if (r.st === "wait" && r.tries > 2) r.st = "fail"; });
+    var gone = lsGet("fx-qgone", []), keep = lsGet("fx-qkeep", {}), n = Object.keys(keep).length; l = (l || []).filter(function (r) { return gone.indexOf(r.id) < 0; });
+    if (gone.length) phDo("readwrite", function (o) { gone.forEach(function (id) { o.delete(id); }); return {}; }, "queue").then(function () { localStorage.removeItem("fx-qgone"); }).catch(function () {});
+    l.forEach(function (r) { r.src = true; r.mask = !!r.mask || null; if (keep[r.id]) Object.assign(r, keep[r.id]); });
+    qList = l.sort(function (a, b) { return a.at - b.at; }); qList.forEach(function (r) { if (r.st === "wait" && r.tries > 2) r.st = "fail"; });
+    if (n) Promise.all(qList.filter(function (r) { return keep[r.id]; }).map(qPut)).then(function () { localStorage.removeItem("fx-qkeep"); }).catch(function () {});
     if (view === "wardrobe") renderWardrobe(); qPump(); gPump();
+    var ro = null; try { ro = sessionStorage.getItem("fx-reopen"); sessionStorage.removeItem("fx-reopen"); } catch (e) {} ro = ro && qList.find(function (r) { return r.id === ro; }); if (ro && !document.querySelector("dialog[open]")) { qSeen = {}; qOpen(ro); }
   }).catch(function () {});
 }
 function addMany(files) {
@@ -4272,26 +4336,27 @@ function addMany(files) {
     return job.then(function () {
       var sig = f.size + "-" + f.lastModified; if (have[sig]) { skip++; return; } have[sig] = 1;
       return readPhoto(f).then(function (c) { var t = ownCut(c) ? "image/png" : "image/jpeg"; return Promise.all([toBlob(c, t, .9), small(c, 220, t)]); }).then(function (b) {
-        var r = { id: newId(), at: Date.now(), sig: sig, src: b[0], st: "wait", mask: null, thumb: b[1], loop: null, tries: 0 };
-        return qPut(r).then(function () { qList.push(r); qPump(); }, function () { full = true; bad++; });
+        var r = { id: newId(), at: Date.now(), sig: sig, src: b[0], st: "wait", mask: null, thumb: b[1], loop: null, tries: 0, fresh: true };
+        return qPut(r).then(function () { qList.push(r); qPump(); }, function () { full = !phGone; bad++; });
       }, function () { bad++; });
     }).then(function () { qSaving.n++; paintQ(); });
   }, Promise.resolve()).then(function () {
     qSaving = null; renderWardrobe();
-    if (bad) toast(full ? "This device is out of space. " + count(bad, "photo") + " not added." : count(bad, "photo") + " couldn't be opened.");
+    if (bad && phGone) { try { sessionStorage.setItem("fx-lost", String(bad)); } catch (e) {} } /* said after the fresh start */
+    else if (bad) toast(full ? "This device is out of space. " + count(bad, "photo") + " not added." : count(bad, "photo") + " couldn't be opened.");
     else if (skip) toast(count(skip, "photo") + (skip === 1 ? " was" : " were") + " already here, so I skipped " + (skip === 1 ? "it." : "them."));
   });
 }
 function qWaiting() { return qList.filter(function (r) { return r.st === "wait" && !(ed && ed.q === r); }); }
 function qPump() {
-  clearTimeout(qT); if (qBusy) return; var r = qWaiting()[0]; awake(working()); paintQ(); if (!r) return;
+  clearTimeout(qT); if (qBusy || phGone) return; var r = qWaiting()[0]; awake(working()); paintQ(); if (!r) return;
   if (cutJob || (ed && ed.job)) { qT = setTimeout(qPump, 1000); return; } /* the open photo goes first */
   var t0 = Date.now(), off = false; qBusy = r; r.tries++; qStep = "";
-  qPut(r).then(function () { return readPhoto(r.src); }).then(function (c) {
+  qPut(r).then(function () { return qRead(r); }).then(function (p) { var c = p[0];
     if (cutJob || (ed && ed.job)) throw new Error("stopped"); c = tinted(c, gains(r.wb));
     return cutWith(c, r.loop, function (s) { if (s === "run") t0 = Date.now(); if (s !== qStep) { qStep = s; paintQ(); } }).then(function (m) { return qStore(r, c, m); });
   }).then(function () { r.tries = 0; qOff = false; var ms = Date.now() - t0, old = lsGet("fx-cutms", 0); lsSet("fx-cutms", Math.round(old ? old * .7 + ms * .3 : ms)); }, function (e) {
-    if (e.message === "stopped") r.tries--; else if (e.message === "download") { r.tries--; off = qOff = true; } else if (e.message !== "empty" && r.tries < 2) cutStop(); /* something technical: once more, with a fresh start */ else { r.st = "fail"; r.tries = 0; }
+    if (phGone) r.tries = 0; else if (e.message === "stopped") r.tries--; else if (e.message === "download") { r.tries--; off = qOff = true; } else if (e.message !== "empty" && r.tries < 2) cutStop(); /* something technical: once more, with a fresh start */ else { r.st = "fail"; r.tries = 0; }
   }).then(function () { return qList.indexOf(r) >= 0 ? qPut(r) : null; }).catch(function () {}).then(function () { qBusy = null; paintQ(); gPump(); qT = setTimeout(qPump, off ? 15000 : 60); });
 }
 window.addEventListener("online", function () { qPump(); gPump(); });
@@ -4326,12 +4391,19 @@ function qOpen(r) {
   if (r.said) { me.tags = clean(r.said.tags); me.type = me.tags.type || ""; me.tagged = r.said.tagged; me.filled = r.said.filled; if (r.said.brand == null) me.name = r.said.name || ""; else { me.name = r.said.old || ""; $("fName").value = r.said.brand; } if (r.said.cols) { me.cols = r.said.cols; me.colFix = true; } me.g = r.said.g || null; }
   if (!(r.said && r.said.g)) { if (r.guess) gUse(me, r.guess); else if (r.st === "check" && !r.gd && gCan()) { me.gWait = true; gPump(); } }
   paintEd(); $("dlg").scrollTop = 0; var left = qLeft(); $("dlgTitle").textContent = left ? left + " more after this" : "Last one";
-  readPhoto(r.src).then(function (c) { return (r.mask ? readPhoto(r.mask) : Promise.resolve(null)).then(function (m) {
-    if (ed !== me) return; me.src0 = c; me.src = tinted(c, gains(me.wb));
+  $("qRm").hidden = true; setTimeout(function () { if (ed === me && !me.src && $("qRm").hidden) { $("cutMsg").textContent = "This photo is slow to open."; $("qRm").hidden = false; } }, 6000);
+  qRead(r).then(function (p) { var c = p[0], m = p[1];
+    if (ed !== me) return; $("qRm").hidden = true; $("cutMsg").textContent = ""; me.src0 = c; me.src = tinted(c, gains(me.wb));
     if (m) { me.mask = newCanvas(c.width, c.height); var x = me.mask.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(m, 0, 0, c.width, c.height); me.box = maskBox(me.mask, .06) || [0, 0, c.width, c.height]; me.touched = !!r.hand; if (!r.loop && !r.hand) me.raw = me.mask; seeCols(me); }
     me.changed = me.mask; if (r.st === "fail") $("cutMsg").textContent = "No clear piece of clothing found. Circle it, and Fitbox tries again."; paintEd();
-  }); }).catch(function () { if (ed === me) $("cutMsg").textContent = "This photo couldn't be opened."; });
+  }).catch(function () {
+    if (ed !== me) return; if (phGone && qFresh(r.id)) return;
+    $("cutMsg").textContent = "This photo can't be opened any more. Remove it here, then add it again."; $("qRm").hidden = false;
+  });
 }
+/* start again and come back to this photo, unless that was just tried */
+function qFresh(id) { var last = 0; try { last = +sessionStorage.getItem("fx-fresh") || 0; } catch (e) {} if (Date.now() - last < 15000) return false; phFresh(id); return true; }
+$("qRm").addEventListener("click", function () { var r = ed && ed.q; if (!r) return; ed.q = null; qDrop(r); toast("Removed."); qNext(); });
 /* leaving a photo for later keeps what you did to it */
 function qKeep(me) {
   var r = me.q; if (qList.indexOf(r) < 0 || !me.src) return;
@@ -5635,7 +5707,8 @@ function newer(reg) {
 (function start() {
   var t = lsGet("fx-tab", "outfit");
   setView(VIEWS.indexOf(t) >= 0 ? t : "outfit");
-  try { if (sessionStorage.getItem("fx-signedout")) { sessionStorage.removeItem("fx-signedout"); toast("Signed out. Your clothes are safe in your account."); } } catch (e) {}
+  try { if (sessionStorage.getItem("fx-signedout")) { sessionStorage.removeItem("fx-signedout"); phClear(); toast("Signed out. Your clothes are safe in your account."); } } catch (e) {}
+  try { var lost = +sessionStorage.getItem("fx-lost"); if (lost) { sessionStorage.removeItem("fx-lost"); toast(count(lost, "photo") + (lost === 1 ? " wasn't" : " weren't") + " added. Please choose " + (lost === 1 ? "it" : "them") + " again."); clearTimeout(toastT); toastT = setTimeout(function () { $("toast").hidden = true; }, 12000); } } catch (e) {}
   startSync(); qLoad(); tPump();
   if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").then(newer).catch(function () {});
   /* "Today" moves at midnight */
