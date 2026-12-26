@@ -241,7 +241,7 @@ dialog.sheet::backdrop { background: rgba(20,16,12,.5); }
 .stage { position: relative; height: 44dvh; min-height: 250px; border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; background: conic-gradient(var(--check) 25%, var(--stage) 0 50%, var(--check) 0 75%, var(--stage) 0) 0 0 / 20px 20px; display: grid; place-items: center; }
 .sheet.editing .stage { height: 64dvh; }
 .stage canvas { max-width: 100%; max-height: 100%; display: block; min-height: 0; }
-.editing .stage canvas { touch-action: none; cursor: crosshair; } #tintTools label { flex-wrap: nowrap; }
+.editing .stage canvas { touch-action: none; cursor: crosshair; } .stage.zoomy { touch-action: none; } .stage.zoomy.grab canvas { cursor: grab; } #edZoom { grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; margin: -9px 0 -9px -12px; } #dlgCancel:has(~ #edZoom:not([hidden])) { grid-column: 1; grid-row: 1; } @media (max-width: 480px) { .shead:has(#edZoom:not([hidden])) h2 { visibility: hidden; } } #edZoom[hidden] { display: none; } #edZoom button { min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font: 600 14px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; } #edZoom button:disabled { color: var(--muted); opacity: .5; cursor: default; } #edZoom svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } #tintTools label { flex-wrap: nowrap; }
 .stage .pick { display: flex; flex-direction: column; gap: 10px; padding: 20px; text-align: center; position: absolute; inset: 0; justify-content: center; background: var(--card); }
 .stage .busy { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 11px 13px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); font-size: 13.5px; }
 .cmp { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--card); }
@@ -665,7 +665,7 @@ main { overflow-x: clip; }
   <button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Log</button>
 </nav>
 <dialog id="dlg" class="sheet" aria-labelledby="dlgTitle">
-  <div class="shead"><button id="dlgCancel" class="link" type="button">Cancel</button><h2 id="dlgTitle">New item</h2><button id="edDone" class="link end" type="button" hidden>Done</button><button id="qLater" class="link end" type="button" hidden>Later</button><span id="edNav" class="ednav" hidden><button id="edPrev" type="button" aria-label="Previous item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="edNext" type="button" aria-label="Next item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></span></div>
+  <div class="shead"><button id="dlgCancel" class="link" type="button">Cancel</button><h2 id="dlgTitle">New item</h2><button id="edDone" class="link end" type="button" hidden>Done</button><div id="edZoom" role="group" aria-label="Zoom" hidden><button type="button" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-z="all" aria-label="Show the whole picture">1×</button><button type="button" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><button id="qLater" class="link end" type="button" hidden>Later</button><span id="edNav" class="ednav" hidden><button id="edPrev" type="button" aria-label="Previous item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><button id="edNext" type="button" aria-label="Next item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button></span></div>
   <div id="edName" class="edname" aria-hidden="true"></div><div id="edGrid" class="edgrid"><div class="stage"><canvas id="cv" hidden></canvas>
     <div id="cmp" class="cmp" role="group" aria-label="Which picture to use" hidden><button type="button" data-use="0"><canvas id="cvA"></canvas><span>Original</span></button><button type="button" data-use="1"><canvas id="cvB"></canvas><span>Tidied up</span></button></div>
     <div id="pick" class="pick"><label class="btn pri" for="fCam">Take a photo</label><label class="btn" for="fPick" id="pickLbl">Choose photos</label><button id="pickPaste" class="btn" type="button" hidden>Paste the picture</button><p id="pickNote" class="msg">Choose as many as you like. Fitbox cuts them out one after the other.</p></div>
@@ -1672,13 +1672,13 @@ function openItem(it, q, list, toCart, idea) {
 function closeItem() { if (ed && ed.ctl) ed.ctl.abort(); if (cutJob && ed && ed.job) cutStop(); if (ed && ed.q) qKeep(ed); if (ed) trShow(ed, []); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
 function paintEd() {
   var ok = !!(ed.src && ed.mask), busy = !!ed.job, hand = ed.brush || ed.lasso || ed.tint;
-  $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved ? "Wipe away what doesn't belong." : "Wipe away what doesn't belong, or bring back what's missing."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
+  $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved ? "Wipe away what doesn't belong." : "Wipe away what doesn't belong, or bring back what's missing."; if (ed.brush) $("edTip").textContent += matchMedia("(pointer: coarse)").matches ? " Two fingers zoom in and move." : " Scroll to zoom in, hold the space bar and drag to move."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
   $("pick").hidden = !!ed.src || !!ed.q || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
   $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("loopT").textContent = ok && (!ed.saved || ed.it && ed.it.ov && ed.whole !== null) ? "Cut out again" : "Circle it"; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok ? !ed.loop && !ed.touched : ed.none); $("cutT").textContent = ok ? "First cut-out" : "Cut it out";
   $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyT").textContent = ed.tidy || ed.tries.length ? "Tidy up again" : "Tidy up";
   if (hand || busy || !ok || $("tidyBtn").hidden || !canWear({ type: ed.type })) $("tidyPick").hidden = true; $("cmp").hidden = !(ok && ed.tidy && ed.cmpOpen) || hand || busy; $("cmpFit").hidden = true; if (ok && ed.tidy && !hand && !busy) paintCmp();
   $("cmpBtn").hidden = !(ok && (ed.tidy || ed.tries.length)) || !!(ed.cmpOpen && ed.tidy); $("picTools").classList.toggle("open", !$("cmp").hidden); $("picTools").classList.toggle("six", !$("cmpBtn").hidden && !$("tidyBtn").hidden); $("edOpen").hidden = !ed.src || !ok && ed.saved || !$("cmp").hidden; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src || !$("cmp").hidden;
-  $("edTools").hidden = !ed.brush; $("edDone").hidden = !hand; $("form").hidden = hand || (!ed.src && !ed.it); $("dlgCancel").style.visibility = hand ? "hidden" : ""; $("edUndo").disabled = !ed.undo.length;
+  $("edTools").hidden = !ed.brush; paintZoom(); $("edDone").hidden = !hand; $("form").hidden = hand || (!ed.src && !ed.it); $("dlgCancel").style.visibility = hand ? "hidden" : ""; $("edUndo").disabled = !ed.undo.length;
   /* a saved cut-out has no background left to bring back */
   $("edMode").hidden = !!ed.saved;
   ed.tags.type = ed.type; paintTags($("edTags"), [ed.tags]);
@@ -1701,7 +1701,7 @@ function drawEd() {
   if (!ed || !ed.src) return;
   /* closed up, a tidied item shows the picture in use. Its original isn't shown first while that one loads */
   if (!ed.brush && !ed.lasso && !ed.tint && !ed.job) { if (ed.tidyWait) return; if (ed.tidy && ed.useTidy) { fit(cv, ed.tidy, 1100); return; } }
-  var b = ed.mask && !ed.lasso ? ed.box : [0, 0, ed.src.width, ed.src.height], k = Math.min(1, 1100 / Math.max(b[2], b[3])), w = Math.round(b[2] * k), h = Math.round(b[3] * k);
+  var b = ed.mask && !ed.lasso ? ed.box : [0, 0, ed.src.width, ed.src.height], k = ed.brush ? 1100 / Math.max(b[2], b[3]) : Math.min(1, 1100 / Math.max(b[2], b[3])), w = Math.round(b[2] * k), h = Math.round(b[3] * k); if (ed.brush && ed.view) b = ed.view;
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   var x = cv.getContext("2d"); x.clearRect(0, 0, w, h);
   if (ed.tint) {
@@ -2419,7 +2419,7 @@ function edBrush() {
   if (ed.tidy && ed.useTidy) holdTidy();
   else if (!ed.mask) { ed.mask = newCanvas(ed.src.width, ed.src.height); ed.box = [0, 0, ed.src.width, ed.src.height]; ed.fresh = true; edMode = "back"; }
   else if (ed.mask === ed.raw) { ed.mask = newCanvas(ed.raw.width, ed.raw.height); ed.mask.getContext("2d").drawImage(ed.raw, 0, 0); }
-  ed.brush = true; ed.undo = []; paintMode(); paintEd(); $("dlg").scrollTop = 0;
+  ed.brush = true; ed.view = null; ed.undo = []; paintMode(); paintEd(); $("dlg").scrollTop = 0;
 }
 function edBrushOn() { if (ed.tidy && ed.useTidy) edBrush(); else wholeIn(edBrush); }
 $("edOpen").addEventListener("click", edBrushOn); $("edWipe").addEventListener("click", edBrushOn);
@@ -2437,34 +2437,86 @@ function freeTidy(was) {
 }
 function fullBlob(full, cut) { var b = maskBox(cut, .01); if (!b) return Promise.resolve(null); var k = Math.min(1, 900 / Math.max(b[2], b[3])), c = newCanvas(b[2] * k, b[3] * k), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(full, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height); return toBlob(c, "image/jpeg", .86); }
 function brushDone() {
-  var was = ed.undo.length; ed.brush = ed.fresh = false; ed.lit = null; ed.undo = []; if (ed.hold) { freeTidy(was); paintEd(); return; }
+  var was = ed.undo.length; ed.brush = ed.fresh = false; ed.view = null; zEnd(); ed.lit = null; ed.undo = []; if (ed.hold) { freeTidy(was); paintEd(); return; }
   if (was) { dropBits(ed.mask); ed.touched = true; seeCols(ed); } var b = maskBox(ed.mask, .06); if (b) ed.box = b; else if (!ed.saved) { ed.mask = null; ed.touched = false; } paintEd();
 }
 $("edDone").addEventListener("click", function () { if (ed.lasso) loopDone(null); else if (ed.tint) tintDone(); else brushDone(); });
 function paintMode() { $("edMode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === edMode)); }); }
 $("edMode").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) { edMode = b.dataset.m; paintMode(); } });
 $("edUndo").addEventListener("click", function () { var m = ed.undo.pop(); if (m) { ed.mask = m; paintEd(); } });
-function brushAt(e) { var r = cv.getBoundingClientRect(), k = ed.box[2] / r.width; return { x: ed.box[0] + (e.clientX - r.left) * k, y: ed.box[1] + (e.clientY - r.top) * k, w: Number($("edSize").value) * k }; }
+function brushAt(e) { var r = cv.getBoundingClientRect(), b = ed.view || ed.box, k = b[2] / r.width; return { x: b[0] + (e.clientX - r.left) * k, y: b[1] + (e.clientY - r.top) * k, w: Number($("edSize").value) * k }; }
 var drawQ = 0;
+function drawSoon() { if (!drawQ) drawQ = requestAnimationFrame(function () { drawQ = 0; drawEd(); }); }
+/* ---------- Zoom while fixing edges ----------
+   ed.view = the part of the photo that is shown, [left, top, width, height] in the shape of ed.box; not set = all of it. The brush is measured on the screen, so it gets finer by itself.
+   One finger paints, two fingers zoom and move. A stroke that turns out to be the first finger of two is taken back. Mouse: the wheel zooms where it points, sideways or with Shift it moves, and so does dragging with the space bar */
+var ZMAX = 10, zPts = {}, zPin = null, zLast = null, zSpace = false, zDrag = null;
+function zNow() { return ed && ed.view ? ed.box[2] / ed.view[2] : 1; }
+function zSet(z, x, y, fx, fy) { /* the point x, y of the photo comes to fx, fy of the picture (0 to 1) */
+  var b = ed.box; z = Math.min(ZMAX, Math.max(1, z)); if (z < 1.02) ed.view = null;
+  else { var w = b[2] / z, h = b[3] / z; ed.view = [Math.min(b[0] + b[2] - w, Math.max(b[0], x - fx * w)), Math.min(b[1] + b[3] - h, Math.max(b[1], y - fy * h)), w, h]; }
+  paintZoom(); drawSoon();
+}
+function zAt(cx, cy) { var r = cv.getBoundingClientRect(), b = ed.view || ed.box, fx = Math.min(1, Math.max(0, (cx - r.left) / r.width)), fy = Math.min(1, Math.max(0, (cy - r.top) / r.height)); return { fx: fx, fy: fy, x: b[0] + fx * b[2], y: b[1] + fy * b[3] }; }
+function paintZoom() {
+  var on = !!(ed && ed.brush), z = on ? zNow() : 1; $("edZoom").hidden = !on; cv.parentNode.classList.toggle("zoomy", on); if (!on) return;
+  $("edZoom").querySelector("[data-z=all]").textContent = (z >= 9.95 || Math.abs(z - Math.round(z)) < .05 ? Math.round(z) : z.toFixed(1)) + "×"; $("edZoom").querySelector("[data-z=out]").disabled = $("edZoom").querySelector("[data-z=all]").disabled = z === 1; $("edZoom").querySelector("[data-z=in]").disabled = z >= ZMAX;
+}
+function zEnd() { zPts = {}; zPin = zLast = zDrag = null; }
+/* the buttons zoom in on the spot you worked on last */
+$("edZoom").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-z]"); if (!b || !ed || !ed.brush) return; var v = ed.view || ed.box, z = zNow(), k = b.dataset.z, x = v[0] + v[2] / 2, y = v[1] + v[3] / 2;
+  if (k === "in" && zLast && zLast.x >= v[0] && zLast.x <= v[0] + v[2] && zLast.y >= v[1] && zLast.y <= v[1] + v[3]) { x = zLast.x; y = zLast.y; } zSet(k === "all" ? 1 : k === "in" ? z * 1.6 : z / 1.6, x, y, .5, .5);
+});
+function zTwo() { var k = Object.keys(zPts), a = zPts[k[0]], b = zPts[k[1]]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; }
+(function () {
+  var st = cv.parentNode;
+  st.addEventListener("pointerdown", function (e) {
+    if (!ed || !ed.brush) return;
+    if (e.pointerType === "mouse") { if ((zSpace || e.button === 1) && ed.view) { e.preventDefault(); e.stopPropagation(); zDrag = zAt(e.clientX, e.clientY); try { st.setPointerCapture(e.pointerId); } catch (x) {} } else if (e.button) e.stopPropagation(); return; }
+    if (e.isPrimary) zEnd(); zPts[e.pointerId] = [e.clientX, e.clientY]; var n = Object.keys(zPts).length; if (n < 2) return;
+    e.preventDefault(); e.stopPropagation(); if (n > 2) return; try { st.setPointerCapture(e.pointerId); } catch (x) {}
+    if (stroke) { if (!stroke.wait) { var m = ed.undo.pop(); if (m) ed.mask = m; $("edUndo").disabled = !ed.undo.length; } stroke = null; }
+    var t = zTwo(), p = zAt(t.x, t.y); zPin = { z: zNow(), d: t.d, x: p.x, y: p.y }; drawSoon();
+  }, true);
+  st.addEventListener("pointermove", function (e) {
+    if (!ed || !ed.brush) return; var r;
+    if (zDrag) { e.stopPropagation(); r = zAt(e.clientX, e.clientY); zSet(zNow(), zDrag.x, zDrag.y, r.fx, r.fy); return; }
+    if (!zPts[e.pointerId]) return; zPts[e.pointerId] = [e.clientX, e.clientY]; if (!zPin) return; e.stopPropagation(); if (Object.keys(zPts).length < 2) return;
+    var t = zTwo(); r = zAt(t.x, t.y); zSet(zPin.z * t.d / zPin.d, zPin.x, zPin.y, r.fx, r.fy);
+  }, true);
+  ["pointerup", "pointercancel"].forEach(function (n) { st.addEventListener(n, function (e) { if (zDrag) { zDrag = null; e.stopPropagation(); return; } delete zPts[e.pointerId]; if (zPin) { e.stopPropagation(); if (!Object.keys(zPts).length) zPin = null; } }, true); });
+  st.addEventListener("wheel", function (e) {
+    if (!ed || !ed.brush) return; e.preventDefault(); if (stroke) return; var u = e.deltaMode ? 30 : 1, dx = e.deltaX * u, dy = e.deltaY * u, r = cv.getBoundingClientRect(), v = ed.view || ed.box; if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+    if (Math.abs(dx) > Math.abs(dy)) { if (ed.view) zSet(zNow(), v[0] + dx * v[2] / r.width, v[1], 0, 0); return; }
+    var p = zAt(e.clientX, e.clientY); zSet(zNow() * Math.exp(-Math.max(-120, Math.min(120, dy)) * (e.ctrlKey ? .012 : .0035)), p.x, p.y, p.fx, p.fy);
+  }, { passive: false });
+  /* Safari zooms the page with two fingers even here; not while painting */
+  ["gesturestart", "gesturechange"].forEach(function (n) { st.addEventListener(n, function (e) { if (ed && ed.brush) e.preventDefault(); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === " " && ed && ed.brush && ed.view && !/^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); zSpace = true; st.classList.add("grab"); } });
+  document.addEventListener("keyup", function (e) { if (e.key === " ") { zSpace = false; st.classList.remove("grab"); } });
+})();
 function brushTo(p) {
   var x = ed.mask.getContext("2d"); x.globalCompositeOperation = edMode === "erase" ? "destination-out" : "source-over"; x.lineCap = x.lineJoin = "round"; x.lineWidth = p.w;
-  x.beginPath(); x.moveTo(stroke.x, stroke.y); x.lineTo(p.x + .01, p.y); x.stroke(); x.globalCompositeOperation = "source-over"; stroke = p;
-  if (!drawQ) drawQ = requestAnimationFrame(function () { drawQ = 0; drawEd(); });
+  x.beginPath(); x.moveTo(stroke.x, stroke.y); x.lineTo(p.x + .01, p.y); x.stroke(); x.globalCompositeOperation = "source-over"; stroke = zLast = p; drawSoon();
 }
 function loopAt(e) { var r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; }
 cv.addEventListener("pointerdown", function (e) {
   if (ed && ed.tint) { e.preventDefault(); tintTap(loopAt(e)); return; }
   if (ed && ed.lasso && !stroke) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} stroke = { pts: [loopAt(e)] }; return; }
   if (!ed || !ed.brush || stroke) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  if (zPin) return; if (e.pointerType === "touch") { stroke = { wait: 1, e: { clientX: e.clientX, clientY: e.clientY } }; return; } brushOn(e);
+});
+function brushOn(e) {
   var m = newCanvas(ed.mask.width, ed.mask.height); m.getContext("2d").drawImage(ed.mask, 0, 0); ed.undo.push(m); if (ed.undo.length > 8) ed.undo.shift(); $("edUndo").disabled = false;
   if (!ed.hold) { ed.dirty = true; dropTidy(); } stroke = brushAt(e); brushTo(stroke);
-});
+}
 cv.addEventListener("pointermove", function (e) {
-  if (!stroke || !ed) return; if (!stroke.pts) { brushTo(brushAt(e)); return; }
+  if (!stroke || !ed) return; if (stroke.wait) { if (Math.hypot(e.clientX - stroke.e.clientX, e.clientY - stroke.e.clientY) < 5) return; brushOn(stroke.e); } if (!stroke.pts) { brushTo(brushAt(e)); return; }
   var p = loopAt(e), l = stroke.pts[stroke.pts.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < .004) return;
   stroke.pts.push(p); if (!drawQ) drawQ = requestAnimationFrame(function () { drawQ = 0; drawEd(); });
 });
-["pointerup", "pointercancel"].forEach(function (t) { cv.addEventListener(t, function () { var p = stroke && stroke.pts; stroke = null; if (p && ed && ed.lasso) { if (t === "pointerup") loopDone(p); else drawEd(); } }); });
+["pointerup", "pointercancel"].forEach(function (t) { cv.addEventListener(t, function () { if (stroke && stroke.wait && ed && ed.brush && t === "pointerup") brushOn(stroke.e); var p = stroke && stroke.pts; stroke = null; if (p && ed && ed.lasso) { if (t === "pointerup") loopDone(p); else drawEd(); } }); });
 
 /* Save. WebP keeps a cut-out around 100 KB; browsers that can't write it (Safari) get a smaller PNG. A Firestore doc holds 1 MB. */
 function toBlob(c, type, q) { return new Promise(function (res) { c.toBlob(res, type, q); }); }
@@ -3750,7 +3802,7 @@ var HELP = {
       ["Tidy up", "The AI irons it and lays it flat, or fills it out as if worn. Shoes point right."],
       ["Compare", "The original beside the tidied picture, and every earlier result to go back to. Try again makes a new one."],
       ["What's wrong with it?", "Write what isn't right, and the AI tries again."],
-      ["Fix edges", "Wipe away or bring back parts with your finger, on your photo and on the tidied picture."]]],
+      ["Fix edges", "Wipe away or bring back parts, on your photo and on the tidied picture. Zoom in with two fingers, with the wheel of a mouse or with + and −: the brush gets finer too."]]],
     ["Outfits", [
       ["My outfits", "The ones you like and wear again."],
       ["Your photo", "Open an outfit to add a photo of you in it, and crop it. Photos from the log show here too."],
