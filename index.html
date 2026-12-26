@@ -4054,7 +4054,7 @@ function lgMove(from, v) {
 }
 function lgStrip(now) { var i = lgWeeks.indexOf(lgWeek), S = $("lgDays"); if (i < 0) return; if (Math.abs(S.scrollLeft / (S.clientWidth || 1) - i) > 1.5) now = true; lgAuto = Date.now() + 700; S.scrollTo({ left: i * S.clientWidth, behavior: now ? "auto" : "smooth" }); }
 function lgGo(d, now) {
-  if (d !== lgCur) badOpen = false; var was = lgCur; lgCur = d; var i = lgAt(), B = $("lgBig"); if (i < 0) return; lgWeek = sunOf(d); var W = B.clientWidth, far = Math.abs(B.scrollLeft / (W || 1) - i) > 1.5;
+  if (d !== lgCur) badOpen = false; var was = lgCur; lgCur = d; var i = lgAt(), B = $("lgBig"); if (i < 0) return; lgWeek = sunOf(d); var W = B.clientWidth, far = dayOf(was) !== dayOf(d) && Math.abs(B.scrollLeft / (W || 1) - i) > 1.5; /* outfits of one day always slide, also from the last to the first */
   lgFill(!now); B.scrollTo({ left: i * W, behavior: now || far ? "auto" : "smooth" }); lgStrip(now); if (!now) lgSoon();
   /* a far day comes in from its own side, without running past all the others */
   if (!now && far && !fxOff()) B.children[i].querySelectorAll(".dw, .dt, .ot").forEach(function (e, n) { fxGo(e, [{ translate: (d > was ? 1 : -1) * (n === 2 ? 130 : 60) + "px 0", opacity: 0 }, {}], 380, 0, "cubic-bezier(.2,.8,.3,1)"); });
