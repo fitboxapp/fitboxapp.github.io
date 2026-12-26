@@ -932,6 +932,14 @@ function phLoad(it) {
     }, function () { return null; });
   });
 }
+/* a picture to work on. After an iPhone cut Fitbox off from its storage, a stored picture can be found but not read for a while: try again, then take the one in the account */
+function phPic(o) {
+  var n = 0, ask = function () { return phLoad(o).then(function (b) { return b ? readPhoto(b) : null; }).catch(function () {
+    if (++n < 3) return new Promise(function (r) { setTimeout(r, 400 * n); }).then(ask); if (!cloud) return null;
+    return cloud.photos.doc(o.id).get().then(function (d) { var x = d.exists ? d.data() : null; return x && x.pv === o.pv ? readPhoto(new Blob([x.img.toUint8Array()], { type: x.type })) : null; }).catch(function () { return null; });
+  }); };
+  return ask();
+}
 /* one picture at a time, with a pause between them, so the page keeps moving. The original shows until its lit one is ready */
 var litQ = Promise.resolve();
 function litMake(it) {
@@ -1675,21 +1683,19 @@ function openItem(it, q, list, toCart, idea) {
   panOpen(""); paintEd(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0;
   if (it && it.pv) { var me = ed; phLoad(it).then(function (b) { return b && ed === me ? readPhoto(b) : null; }).then(function (c) {
     if (!c || ed !== me || me.src) return; me.src = me.src0 = c; me.saved = true; me.mask = newCanvas(c.width, c.height); me.mask.getContext("2d").drawImage(c, 0, 0); me.box = [0, 0, c.width, c.height]; paintEd(); trKeep(it).then(function (l) { if (ed !== me || me.trOwn || me.tries.length || !l.length) return; if (!me.tryK) me.tryK = (l.find(function (e) { return e.tv === it.tv; }) || {}).k || 0; trShow(me, l); paintEd(); }); if (me.tidyWait) setTimeout(function () { if (ed === me && me.tidyWait) { me.tidyWait = false; drawEd(); } }, 2500);
-    if (it.tv) return phLoad(phTidy(it)).then(function (t) { return t ? readPhoto(t) : null; }).catch(function () { return null; }).then(function (t) { me.tidyWait = false; if (!t && ed === me) drawEd(); if (t && ed === me && !me.dirty && !me.tidy) { me.tidy = me.tidy0 = t; paintEd(); phGet(it.id + "-f").then(function (f) { return f && f.pv === it.tv ? readPhoto(f.blob) : null; }).then(function (f) { if (f && ed === me && !me.tidyNew) me.full = f; }).catch(function () {}); return it.bv && phLoad(phBase(it)).then(function (b) { return b ? readPhoto(b) : null; }).then(function (b) { if (!b || ed !== me || me.tidy !== t) return; me.tidy0 = b; me.based = true; me.tidyHow = it.how || ""; me.tidyFit = it.how === "pick" ? JSON.stringify(it.cols) : ""; paintEd(); }); } });
+    if (it.tv) return me.tidyP = phPic(phTidy(it)).then(function (t) { me.tidyWait = false; if (!t && ed === me) drawEd(); if (t && ed === me && !me.dirty && !me.tidy) { me.tidy = me.tidy0 = t; paintEd(); var fullP = phGet(it.id + "-f").then(function (f) { return f && f.pv === it.tv ? readPhoto(f.blob) : null; }).then(function (f) { if (f && ed === me && !me.tidyNew) me.full = f; }).catch(function () {}); return Promise.all([fullP, it.bv && phLoad(phBase(it)).then(function (b) { return b ? readPhoto(b) : null; }).then(function (b) { if (!b || ed !== me || me.tidy !== t) return; me.tidy0 = b; me.based = true; me.tidyHow = it.how || ""; me.tidyFit = it.how === "pick" ? JSON.stringify(it.cols) : ""; paintEd(); })]); } }).catch(function () {}).then(function () { me.tidyP = null; });
   }).catch(function () {}); }
 }
 function closeItem() { if (ed && ed.ctl) ed.ctl.abort(); if (cutJob && ed && ed.job) cutStop(); if (ed && ed.q) qKeep(ed); if (ed) trShow(ed, []); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
 function paintEd() {
   var ok = !!(ed.src && ed.mask), busy = !!ed.job, hand = ed.brush || ed.lasso || ed.tint;
-  $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved ? "Wipe away what doesn't belong." : "Wipe away what doesn't belong, or bring back what's missing."; if (ed.brush) $("edTip").textContent += matchMedia("(pointer: coarse)").matches ? " Two fingers zoom in and move." : " Scroll to zoom in, hold the space bar and drag to move."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
+  $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved || ed.hold && !ed.full ? "What you wipe away now can come back, the old background can't." + (ed.whole === null && !ed.hold ? " For that, close Fitbox and open it again." : "") : "Wipe away what doesn't belong, or bring back what's missing."; if (ed.brush) $("edTip").textContent += matchMedia("(pointer: coarse)").matches ? " Two fingers zoom in and move." : " Scroll to zoom in, hold the space bar and drag to move."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
   $("pick").hidden = !!ed.src || !!ed.q || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
   $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("loopT").textContent = ok && (!ed.saved || ed.it && ed.it.ov && ed.whole !== null) ? "Cut out again" : "Circle it"; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok ? !ed.loop && !ed.touched : ed.none); $("cutT").textContent = ok ? "First cut-out" : "Cut it out";
   $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyT").textContent = ed.tidy || ed.tries.length ? "Tidy up again" : "Tidy up";
   if (hand || busy || !ok || $("tidyBtn").hidden || !canWear({ type: ed.type })) $("tidyPick").hidden = true; $("cmp").hidden = !(ok && ed.tidy && ed.cmpOpen) || hand || busy; $("cmpFit").hidden = true; if (ok && ed.tidy && !hand && !busy) paintCmp();
   $("cmpBtn").hidden = !(ok && (ed.tidy || ed.tries.length)) || !!(ed.cmpOpen && ed.tidy); $("picTools").classList.toggle("open", !$("cmp").hidden); $("picTools").classList.toggle("six", !$("cmpBtn").hidden && !$("tidyBtn").hidden); $("edOpen").hidden = !ed.src || !ok && ed.saved || !$("cmp").hidden; $("loopBtn").hidden = $("tintBtn").hidden = !ed.src || !$("cmp").hidden;
   $("edTools").hidden = !ed.brush; paintZoom(); $("edDone").hidden = !hand; $("form").hidden = hand || (!ed.src && !ed.it); $("dlgCancel").style.visibility = hand ? "hidden" : ""; $("edUndo").disabled = !ed.undo.length;
-  /* a saved cut-out has no background left to bring back */
-  $("edMode").hidden = !!ed.saved;
   ed.tags.type = ed.type; paintTags($("edTags"), [ed.tags]);
   var gs = !ed.it && ed.g ? Object.keys(ed.g).length : 0; $("lastTip").hidden = !ed.filled && !gs; $("lastTip").textContent = (gs ? "Guess means the AI read it from your photo. Tap it if it’s wrong. " : "") + (ed.filled ? (gs ? "The rest is from your last " : "Filled in from your last ") + (typeof ed.filled === "string" ? ed.filled.replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }) : { outer: "outer layer", base: "base layer", shoes: "pair of shoes" }[ed.type] || typeName(ed.type).toLowerCase()) + ". Change what's different." : "");
   var solo = hand || $("form").hidden; $("edGrid").className = "edgrid" + (solo ? " solo" : !$("cmp").hidden ? " both" : ""); $("tiles").hidden = solo; if (solo && ed.pan) panOpen("");
@@ -1723,7 +1729,7 @@ function drawEd() {
     x.beginPath(); p.forEach(function (q, i) { x[i ? "lineTo" : "moveTo"](q[0] * w, q[1] * h); }); x.lineJoin = x.lineCap = "round";
     x.lineWidth = w / 60; x.strokeStyle = "#fff"; x.stroke(); x.lineWidth = w / 110; x.strokeStyle = "#1F2028"; x.stroke(); return;
   }
-  if (!ed.mask || (ed.brush && !ed.saved)) { x.globalAlpha = ed.mask ? .22 : .6; x.drawImage(ed.src, b[0], b[1], b[2], b[3], 0, 0, w, h); x.globalAlpha = 1; }
+  if (!ed.mask || ed.brush) { x.globalAlpha = ed.mask ? .22 : .6; x.drawImage(ed.src, b[0], b[1], b[2], b[3], 0, 0, w, h); x.globalAlpha = 1; }
   if (ed.mask) x.drawImage(ed.brush ? cutTo(b, w, h) : edLit(), 0, 0, w, h);
 }
 /* where the kept part is, with room around it */
@@ -2430,7 +2436,11 @@ function edBrush() {
   else if (ed.mask === ed.raw) { ed.mask = newCanvas(ed.raw.width, ed.raw.height); ed.mask.getContext("2d").drawImage(ed.raw, 0, 0); }
   ed.brush = true; ed.view = null; ed.undo = []; paintMode(); paintEd(); $("dlg").scrollTop = 0;
 }
-function edBrushOn() { if (ed.tidy && ed.useTidy) edBrush(); else wholeIn(edBrush); }
+function edBrushOn() {
+  var me = ed, seq, go = function () { if (ed.tidy && ed.useTidy) edBrush(); else { if (ed.useTidy && !ed.tidy && fixFresh(ed)) return; if (ed.whole === null) ed.whole = false; wholeIn(edBrush); } }; if (!me.tidyP || !me.useTidy || me.dirty) return go();
+  /* the tidied picture is still on its way: that is the one you want to fix */
+  seq = ++me.seq; me.job = seq; busyBar("Getting the picture\u2026", null); paintEd(); Promise.race([me.tidyP, new Promise(function (r) { setTimeout(r, 8000); })]).then(function () { if (ed !== me || me.seq !== seq) return; me.job = 0; paintEd(); go(); });
+}
 $("edOpen").addEventListener("click", edBrushOn); $("edWipe").addEventListener("click", edBrushOn);
 /* The tidied picture takes the photo's place under the brush. full = the AI's picture before its background was cut away, kept with the newest result
    on this device ("{item id}-f"), so parts that were cut off can come back. Without it only what you wipe away now can */
@@ -2447,11 +2457,13 @@ function freeTidy(was) {
 function fullBlob(full, cut) { var b = maskBox(cut, .01); if (!b) return Promise.resolve(null); var k = Math.min(1, 900 / Math.max(b[2], b[3])), c = newCanvas(b[2] * k, b[3] * k), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(full, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height); return toBlob(c, "image/jpeg", .86); }
 function brushDone() {
   var was = ed.undo.length; ed.brush = ed.fresh = false; ed.view = null; zEnd(); ed.lit = null; ed.undo = []; if (ed.hold) { freeTidy(was); paintEd(); return; }
-  if (was) { dropBits(ed.mask); ed.touched = true; seeCols(ed); } var b = maskBox(ed.mask, .06); if (b) ed.box = b; else if (!ed.saved) { ed.mask = null; ed.touched = false; } paintEd();
+  if (was) { if (ed.saved) onlySrc(); dropBits(ed.mask); ed.touched = true; seeCols(ed); } var b = maskBox(ed.mask, .06); if (b) ed.box = b; else if (!ed.saved) { ed.mask = null; ed.touched = false; } paintEd();
 }
 $("edDone").addEventListener("click", function () { if (ed.lasso) loopDone(null); else if (ed.tint) tintDone(); else brushDone(); });
 function paintMode() { $("edMode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === edMode)); }); }
 $("edMode").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) { edMode = b.dataset.m; paintMode(); } });
+/* without a background, painting back must not count empty places as clothes */
+function onlySrc() { var c = newCanvas(ed.src.width, ed.src.height), x = c.getContext("2d"), i, m = ed.mask.getContext("2d"); for (i = 0; i < 5; i++) x.drawImage(ed.src, 0, 0); /* five times: soft edges stay as they are */ m.globalCompositeOperation = "destination-in"; m.drawImage(c, 0, 0, ed.mask.width, ed.mask.height); m.globalCompositeOperation = "source-over"; }
 $("edUndo").addEventListener("click", function () { var m = ed.undo.pop(); if (m) { ed.mask = m; paintEd(); } });
 function brushAt(e) { var r = cv.getBoundingClientRect(), b = ed.view || ed.box, k = b[2] / r.width; return { x: b[0] + (e.clientX - r.left) * k, y: b[1] + (e.clientY - r.top) * k, w: Number($("edSize").value) * k }; }
 var drawQ = 0;
@@ -2567,12 +2579,17 @@ function wholeKeep(me, it, now) {
   return go(1500, .84).then(function (b) { if (!b) return; return phSet({ id: it.id + "-o", pv: now, blob: b, up: false }).then(function () { it.ov = now; it.ob = four(r); }); }).catch(function () { delete it.ov; delete it.ob; });
 }
 /* brings the whole photo of a saved piece back under its cut-out, then goes on */
+/* cut off from the storage: a fresh start of the page brings the pictures back, and then the same piece opens again, under the brush */
+function fixFresh(me) { return !!(phGone && me.it && !me.q && !me.cart && edState(me) === me.was && qFresh("fix:" + me.it.id)); }
+function fixAgain(id) {
+  var it = itemById(id), n = 0; if (!it || document.querySelector("dialog[open]")) return; openItem(it); var me = ed; (function go() { if (ed !== me || me.brush || me.job) return; if (me.mask) return edBrushOn(); if (n++ < 40) setTimeout(go, 200); })();
+}
 function wholeIn(then) {
   var me = ed, it = me.it; if (!me.saved || !it || !it.ov || !it.ob || me.whole === null) { then(); return; }
   var seq = ++me.seq; me.job = seq; $("cutMsg").textContent = ""; busyBar("Getting the whole photo\u2026", null); paintEd();
-  phLoad(phWhole(it)).then(function (b) { return b ? readPhoto(b) : null; }).catch(function () { return null; }).then(function (c) {
+  phPic(phWhole(it)).then(function (c) {
     if (ed !== me || me.seq !== seq) return; me.job = 0;
-    if (!c) { me.whole = null; paintEd(); then(); if (!ed.lasso && !ed.brush) return; toast("The whole photo isn't here right now, so only what's left of the cut-out can be changed."); return; }
+    if (!c) { if (then === edBrush && fixFresh(me)) return; me.whole = null; paintEd(); then(); if (!ed.lasso) return; toast("The whole photo isn't here right now, so only what's left of the cut-out can be changed."); return; }
     var W = c.width, H = c.height, o = it.ob, m = newCanvas(W, H), x = m.getContext("2d"), src = newCanvas(W, H), y = src.getContext("2d"); x.imageSmoothingQuality = y.imageSmoothingQuality = "high";
     x.drawImage(me.mask, o[0] * W, o[1] * H, o[2] * W, o[3] * H); y.drawImage(c, 0, 0);
     me.src = me.src0 = src; me.mask = m; me.box = maskBox(m, .06) || [0, 0, W, H]; me.wb = null; me.saved = false; me.whole = true; me.raw = null; me.touched = false; me.lit = null; paintEd(); then();
@@ -4574,7 +4591,7 @@ function qLoad() {
     qList = l.sort(function (a, b) { return a.at - b.at; }); qList.forEach(function (r) { if (r.st === "wait" && r.tries > 2) r.st = "fail"; });
     if (n) Promise.all(qList.filter(function (r) { return keep[r.id]; }).map(qPut)).then(function () { localStorage.removeItem("fx-qkeep"); }).catch(function () {});
     if (view === "wardrobe") renderWardrobe(); qPump(); gPump();
-    var ro = null; try { ro = sessionStorage.getItem("fx-reopen"); sessionStorage.removeItem("fx-reopen"); } catch (e) {} ro = ro && qList.find(function (r) { return r.id === ro; }); if (ro && !document.querySelector("dialog[open]")) { qSeen = {}; qOpen(ro); }
+    var ro = null; try { ro = sessionStorage.getItem("fx-reopen"); sessionStorage.removeItem("fx-reopen"); } catch (e) {} if (ro && !ro.indexOf("fix:")) setTimeout(fixAgain, 0, ro.slice(4)); ro = ro && qList.find(function (r) { return r.id === ro; }); if (ro && !document.querySelector("dialog[open]")) { qSeen = {}; qOpen(ro); }
   }).catch(function () {});
 }
 function addMany(files) {
