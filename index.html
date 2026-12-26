@@ -299,6 +299,7 @@ main { overflow-x: clip; }
 .link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .link.bad { color: var(--bad); }
 .shead h2, .qcard h2, .swh h2, .empty h2, .phead h3, .sec > summary { font-weight: 700; } .phead h3 { font: 400 34px/1.2 var(--poster); text-transform: uppercase; }
 /* text tabs: day, occasion, type */
+.ofil { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 10px; } .ofil[hidden] { display: none; } .ofil button { display: grid; justify-items: center; gap: 5px; min-width: 0; min-height: 62px; padding: 6px 2px 10px; border: 0; background: none; color: var(--muted); font: 600 13.5px/1.2 var(--body); white-space: nowrap; cursor: pointer; } .ofil .oi { width: 25px; height: 25px; } .ofil button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 50% calc(100% - 1px) / min(64px, 90%) 2.5px no-repeat; } @media (hover: hover) { .ofil button:hover { color: var(--ink); } }
 .fbar .chips { gap: 22px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; }
 .fbar .chips button { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 16px; font-weight: 600; box-shadow: none; }
 .fbar .chips button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 2.5px no-repeat; }
@@ -499,7 +500,7 @@ main { overflow-x: clip; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
 /* weather behind the clothes */
 #lkOn { isolation: isolate; } .skyw { position: relative; z-index: -1; height: 0; margin: -10px -20px 0; } #sky { position: absolute; inset: 0 0 auto; top: -56px; height: calc(min(var(--fit, calc(100svh - 318px)), 106vw) + 40px); overflow: hidden; pointer-events: none; container-type: size; -webkit-mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); }
-#sky .dr { position: absolute; top: -40px; width: 9px; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: var(--w-top); opacity: .7; animation: drip 1.6s cubic-bezier(.35,.1,.8,.75) 6 both; will-change: transform; } @keyframes drip { to { transform: translateY(calc(100cqh + 80px)); } }
+#sky .dr { position: absolute; top: -40px; width: 5px; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: var(--w-top); opacity: .38; animation: drip 3.6s linear 3 both; will-change: transform; } @keyframes drip { to { transform: translateY(calc(100cqh + 80px)); } }
 #sky .lf { position: absolute; left: -40px; width: 30px; height: 30px; opacity: .85; animation: blow 4s cubic-bezier(.35,.1,.6,.9) 3 both; will-change: transform; } #sky .lf svg { width: 100%; height: 100%; fill: var(--w-bottom); animation: flap 1.2s ease-in-out infinite alternate; } @keyframes blow { 35% { transform: translate(38cqw, 34px); } 65% { transform: translate(70cqw, -26px); } to { transform: translate(calc(100cqw + 80px), 22px); } } @keyframes flap { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
 @media (prefers-reduced-motion: reduce) { #sky { display: none; } }
 .fbar { margin: 0; } .fbar #fChips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0 -6px; padding: 0; overflow: visible; } .fbar #fChips button { min-width: 0; min-height: 60px; gap: 3px; padding: 4px 0 9px; font-size: 13px; background-size: 56px 2.5px; } .fbar #fChips span { white-space: nowrap; } @media (max-width: 699px) { .fbar #fChips button { font-size: 12px; } #fChips .big { display: none; } #fChips .cap1 { display: inline-block; } #fChips .cap1::first-letter { text-transform: uppercase; } } #fChips span i { font-style: normal; } @media (max-width: 370px) { .fbar #fChips button { font-size: 10.2px; } } .ftool { margin-top: 2px; } .fnone { padding: 34px 0 40px; text-align: center; } .fnone[hidden] { display: none; } .fnone p { margin: 0 0 16px; font-size: 16px; }
@@ -567,7 +568,7 @@ main { overflow-x: clip; }
 
 <section id="view-wardrobe" hidden>
   <div id="wTabs" class="toptabs tline" role="group" aria-label="Wardrobe"></div>
-  <div id="wLooks" hidden><div id="oTabs" class="chips occ4" role="group" aria-label="Outfits"></div><p id="oSay" class="osay"></p><div id="favBox" class="trybox" hidden><div id="favStrip" class="trygrid"></div></div><div id="tryBox" class="trybox" hidden><div id="tryStrip" class="trygrid"></div></div>
+  <div id="wLooks" hidden><div id="oTabs" class="chips occ4" role="group" aria-label="Outfits"></div><div id="oOcc" class="ofil" role="group" aria-label="Only show outfits for"></div><p id="oSay" class="osay"></p><div id="favBox" class="trybox" hidden><div id="favStrip" class="trygrid"></div></div><div id="tryBox" class="trybox" hidden><div id="tryStrip" class="trygrid"></div></div>
   <div id="wNone" class="empty" hidden><h2 id="wNoneH"></h2><p id="wNoneT"></p><button id="wMake" class="btn pri" type="button">Go to clothes</button></div>
   <button id="wMine" class="btn pri fab" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make an outfit</button></div>
   <div id="wClothes">
@@ -1555,13 +1556,15 @@ function paintLooks() {
   setHTML("wTabs", [["", "Clothes"], ["looks", "Outfits"]].map(function (x) { return '<button type="button" data-d="' + x[0] + '"' + pressed(x[0] === wTab) + ">" + x[1] + "</button>"; }).join(""));
   $("wClothes").hidden = !!wTab; $("wLooks").hidden = !wTab; if (!wTab) return;
   getForecast(); var c = ctx(), all = tries(), fav = all.filter(function (x) { return x.fav; }).sort(function (a, b) { return b.fav - a.fav; }), list = all.filter(function (x) { return !x.fav; }), can = items.some(function (i) { return i.pv; });
-  var tab = oTab || lsGet("fx-otab", "") || (fav.length || !list.length ? "fav" : "try"), none = !(tab === "fav" ? fav : list).length;
+  var tab = oTab || lsGet("fx-otab", "") || (fav.length || !list.length ? "fav" : "try"), any = (tab === "fav" ? fav : list).length > 0, here = function (x) { return !oOcc || (x.occ || []).indexOf(oOcc) >= 0; }; if (!any) oOcc = ""; fav = fav.filter(here); list = list.filter(here); var none = !(tab === "fav" ? fav : list).length;
+  $("oOcc").hidden = !any; setHTML("oOcc", OCCS4.map(function (o) { return '<button type="button" data-o="' + o + '"' + pressed(o === oOcc) + ">" + occIc(o) + "<span>" + occName(o) + "</span></button>"; }).join(""));
   setHTML("oTabs", [["fav", "My outfits"], ["try", "To try"]].map(function (x) { return '<button type="button" data-o="' + x[0] + '"' + pressed(x[0] === tab) + ">" + x[1] + "</button>"; }).join(""));
   [["try", list], ["fav", fav]].forEach(function (z) { $(z[0] + "Box").hidden = z[0] !== tab || !z[1].length; setHTML(z[0] + "Strip", z[1].map(function (x, i) { return tryCard(x, {}, c).replace('class="tcard"', 'class="tcard" data-t="' + DAYCOL[(i + (z[0] === "try" ? 3 : 0)) % 7] + '"'); }).join("")); if (z[1].length) showPics(z[0] + "Strip"); });
-  $("oSay").hidden = none; $("oSay").textContent = tab === "fav" ? "Outfits you like and wear again." : "Outfits you\u2019re not sure about yet. The heart moves one to My outfits."; $("wNone").hidden = !none; $("wNoneH").textContent = tab === "fav" ? "None yet" : "Nothing to try"; $("wNoneT").textContent = !can ? "Add some clothes first. The outfits you save wait here." : tab === "fav" ? "For outfits you like and wear again. Tap Save on one and choose My outfits, or tap the heart in To try." : "For outfits you're not sure about yet. Tap Save on one and choose To try."; $("wMake").hidden = can; $("wMine").hidden = !can;
+  $("oSay").hidden = none; $("oSay").textContent = tab === "fav" ? "Outfits you like and wear again." : "Outfits you\u2019re not sure about yet. The heart moves one to My outfits."; $("wNone").hidden = !none; $("wNoneH").textContent = oOcc ? "None for " + occName(oOcc) : tab === "fav" ? "None yet" : "Nothing to try"; $("wNoneT").textContent = oOcc ? "Tap " + occName(oOcc) + " again to see all of them." : !can ? "Add some clothes first. The outfits you save wait here." : tab === "fav" ? "For outfits you like and wear again. Tap Save on one and choose My outfits, or tap the heart in To try." : "For outfits you're not sure about yet. Tap Save on one and choose To try."; $("wMake").hidden = can; $("wMine").hidden = !can;
 }
 $("wTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (!b || b.dataset.d === wTab) return; if (sel) selEnd(); wTab = b.dataset.d; renderAll(); window.scrollTo(0, 0); });
-var oTab = "";
+var oTab = "", oOcc = "", OCCS4 = ["everyday", "work", "out", "dressy"]; /* no occasion chosen = all of them, and tapping the chosen one lets go of it, like the filters in Clothes */
+$("oOcc").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (!b) return; oOcc = oOcc === b.dataset.o ? "" : b.dataset.o; renderAll(); });
 $("oTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-o]"); if (!b) return; oTab = b.dataset.o; lsSet("fx-otab", oTab); renderAll(); });
 $("wMake").addEventListener("click", function () { wTab = ""; renderAll(); }); $("wMine").addEventListener("click", function () { mineOpen(); });
 /* accessories: the ones you wear a lot first, then belts with belts and scarves with scarves. The group with the most worn piece comes first */
@@ -3241,6 +3244,9 @@ function choices(slot, c) {
 /* keep = {slot: id} stays. skip = looks already shown. Returns {ids, why} or null when nothing goes without a clash. */
 /* while it looks for an outfit nothing changes, so every colour is worked out once */
 function makeLook() { toneRun = new Map(); try { return makeLook1.apply(null, arguments); } finally { toneRun = null; } }
+/* a tie takes turns instead of winning points: a plain dark one never adds a colour, so it always lost, and a striped one always won */
+var TIEP = { dressy: .5, work: .2 };
+function tieOn(t, b) { return !!t && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && (!(t.occ || []).length || both(t.occ, ["dressy", "work"])); }
 /* does the check on the outfit page have anything real against it? */
 function faulty(l, c) { return critFix(l, c).some(function (f) { return f.sev > 1; }); }
 var noneBetter = {}; /* outfits shown although something is off, because nothing passed: "kept" when that's due to pieces you kept */
@@ -3249,6 +3255,7 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
   /* dresses take turns with tops, about as often as there are of them, so points don't decide between two different sorts of outfit */
   var dr = keep.top ? [] : pool.top.filter(function (i) { return i.type === "dress"; }), sep = dr.length ? pool.top.filter(function (i) { return i.type !== "dress"; }) : [], both1 = dr.length && sep.length && pool.bottom.length && !keep.bottom;
   if (dr.length) { if (both1 && !turn) turn = Math.random() < Math.max(shopFor() === "m" ? 0 : .25, Math.min(.6, 2.2 * dr.length / (dr.length + sep.length))) ? "dress" : "top"; if (keep.bottom || both1 && turn === "top") pool.top = sep; else if (both1 || !sep.length || !pool.bottom.length) pool.top = dr; if (pool.top === dr && keep.bottom) pool.top = sep; }
+  if (!keep.tie && !(Math.random() < (TIEP[c.occ] || 0))) pool.tie = []; var tied = !keep.tie && pool.tie.length > 0;
   var any = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   for (var round = 0; round < 3 && !best; round++) { all = []; for (var n = 0; n < 1100; n++) {
     var l = {}; SLOTS.forEach(function (t) { if (keep[t]) l[t] = keep[t]; });
@@ -3266,7 +3273,7 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
       if (s === "over") { /* only over something it can be worn over */
         if (!t || !kindOf(t) || t.kind === "othertop" || Math.random() > (m.snug && !snug(t) ? 1 : D.how.over || 0)) return; var fits = pool.over.filter(function (i) { return i.id !== l.top && (!m.snug || snug(t) || snug(i)) && (c.occ !== "dressy" || i.kind !== "shirt") && wearsOn(i, t) !== NO; }); if (fits.length) l.over = any(fits).id; return;
       }
-      var p = s === "belt" ? (gym || (b && (b.kind === "joggers" || bib(b))) ? 0 : .95) : s === "tie" ? (t && !gym && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && both(t.occ, ["dressy", "work"]) ? { dressy: .6, work: .3 }[c.occ] || 0 : 0) : ACCS.indexOf(s) >= 0 ? { watch: shopFor() === "f" ? .5 : 1, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? (shopFor() === "m" ? 0 : .4) : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2, ears: .75, hair: .15 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
+      var p = s === "belt" ? (gym || (b && (b.kind === "joggers" || bib(b))) ? 0 : .95) : s === "tie" ? (!gym && tieOn(t, b) ? .9 : 0) : ACCS.indexOf(s) >= 0 ? { watch: shopFor() === "f" ? .5 : 1, eyes: c.band === "hot" ? .7 : c.band === "warm" ? .5 : .2, wrist: c.occ === "dressy" ? .08 : .3, neck: c.occ === "dressy" ? (shopFor() === "m" ? 0 : .4) : .25, ring: .3, bag: c.occ === "work" ? .7 : .35, extra: .2, ears: .75, hair: .15 }[s] : D.how[s] || 0; if (s === "outer" && c.band !== "hot" && (c.wet || c.chill)) p = Math.max(p, .85); if (s === "base" && l.over) p *= .25;
       if (Math.random() < p) l[s] = any(beltP || pool[s]).id;
     });
     if (l.extra && m.by[l.extra].kind === "suspenders") { /* instead of a belt, on trousers with a shirt */ var hold = b && ["trousers", "chinos", "jeans"].indexOf(b.kind) >= 0 && t && t.kind === "shirt" && (!l.over || m.by[l.over].kind === "waistcoat" || m.by[l.over].kind === "cardigan") && !keep.belt; if (hold || keep.extra) { if (!keep.belt) delete l.belt; } else delete l.extra; }
@@ -3278,7 +3285,7 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
     all.push([s, l]);
     }
     /* the best one the check has nothing against. Outfits you've seen are at the end, so a new good one goes first */
-    all.sort(function (a, b) { return b[0] - a[0]; }); var hit = all.find(function (x) { return !faulty(x[1], c); }); if (hit) { top = hit[0]; best = hit[1]; clean1 = true; }
+    all.sort(function (a, b) { return b[0] - a[0]; }); var hit = all.find(function (x) { return !faulty(x[1], c); }), th = tied && hit && !hit[1].tie && all.find(function (x) { return x[1].tie && !(skip && skip[lookKey(x[1])]) && !faulty(x[1], c); }); if (th && th[0] > hit[0] - 30) hit = th; if (hit) { top = hit[0]; best = hit[1]; clean1 = true; }
   }
   if (!best && all.length) { var cost = function (x) { return x[0] - critFix(x[1], c).reduce(function (n, f) { return n + [0, 3, 16, 60][f.sev]; }, 0); }; all.slice(0, 80).forEach(function (x) { var v = cost(x); if (v > top) { top = v; best = x[1]; } }); }
   if (both1 && (!best || !clean1 || skip && skip[lookKey(best)]) && !makeLook.again) { makeLook.again = 1; var alt = makeLook(c, keep, skip, now, wild, turn === "dress" ? "top" : "dress"); makeLook.again = 0; if (alt && !(best && alt.seen) && (alt.clean || !clean1)) return alt; }
@@ -3944,7 +3951,8 @@ var HELP = {
     ["Outfits", [
       ["My outfits", "The ones you like and wear again."],
       ["Your photo", "Open an outfit to add a photo of you in it, and crop it. Photos from the log show here too."],
-      ["To try", "You're not sure yet. The heart moves one to My outfits, and Fitbox asks once you've worn it."]]]]],
+      ["To try", "You're not sure yet. The heart moves one to My outfits, and Fitbox asks once you've worn it."],
+      ["Everyday, Work, Going out, Dressy", "Shows only the outfits for that. Tap it again to see all of them."]]]]],
   discover: ["Discover", "Clothes to buy that go with what you already own.", [
     ["Ideas", [
       ["Tap an idea", "See it with your clothes, change its colour, search the shops, and add photos of the ones you find."],
@@ -4007,7 +4015,7 @@ function fxGo(e, frames, ms, wait, ease) { return e.animate(frames, { duration: 
 function fxLayer() { var l = $("fxl"); if (!l) { l = document.createElement("div"); l.id = "fxl"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); } return l; }
 /* hop: where you pick one of several things, the mark moves from the old choice to the new one, the way the line under the tabs does: the edge in front leaves first, the other catches up. Only within a row (hopRow).
    [which buttons, how the choice is marked, the part of the button that carries the mark]. The first match counts; a group where several can be on at once is left alone */
-var HOPS = [[".toptabs button", "word"], [".chips.occ4 button", "line"], [".trs button", "line"], [".fbar .chips button", "line"], [".bcols button, .dots button", "ring", "i"], ['.picks :is([data-set="mat"], [data-set="pat"]) button', "ring", ".mt"],
+var HOPS = [[".toptabs button", "word"], [".chips.occ4 button", "line"], [".ofil button", "line"], [".trs button", "line"], [".fbar .chips button", "line"], [".bcols button, .dots button", "ring", "i"], ['.picks :is([data-set="mat"], [data-set="pat"]) button', "ring", ".mt"],
   [".trystrip [data-id], .strip button, #sockRow button, .mpick button", "frame"], ["#sGrid button", "frame"], ["#lgCal .mo button", "fill"], [".cmp button", "fill", "span"], [".chips button, .seg button, .fsub button, #wxBands button, #saveGo .btn, .cor > .cseg button", "fill"]];
 /* the choices that are only brighter: the big words, and the days in the log */
 function hopGroup(b) { for (var g = b.parentElement, i = 0; g && i < 4; i++, g = g.parentElement) if (hopAll(g).length > 1) return g; return null; }
@@ -4168,7 +4176,7 @@ function fxSky(c, ids) {
   var S = $("sky"), k = c.sky || {}, wet = k.wet != null, wind = (k.wind || 0) >= WINDY, on = FX.sky && !fxOff() && bday >= todayKey() && (wet || wind) && Object.keys(ids).length > 0, key = on ? bday + (wet ? "r" : "") + (wind ? "w" : "") : "", h = "", i;
   var e = on && wind && $("board").querySelector('.pc[data-s="scarf"]'); if (e && !e._sw) { e._sw = 1; var H = e.offsetHeight; e.animate([{}, fxAt(fxTurn(H, 7), .25), fxAt(fxTurn(H, -3), .55), fxAt(fxTurn(H, 5), .8), {}], { duration: 2600, delay: 900, iterations: 5, easing: "ease-in-out" }); }
   if (key === skyFor) return; skyFor = key; S.hidden = !on; if (!on) { S.innerHTML = ""; return; }
-  if (wet) for (i = 0; i < 18; i++) h += '<i class="dr" style="left:' + (3 + i * 37 % 95) + "%;height:" + (22 + i * 5 % 14) + "px;animation-duration:" + (1.9 + i * 7 % 5 * .2) + "s;animation-delay:" + (.2 + i * 5 % 18 * .13).toFixed(2) + 's"></i>';
+  if (wet) for (i = 0; i < 9; i++) h += '<i class="dr" style="left:' + (5 + i * 43 % 91) + "%;height:" + (17 + i * 5 % 8) + "px;animation-duration:" + (3.4 + i * 7 % 5 * .25) + "s;animation-delay:" + (.3 + i * 5 % 9 * .42).toFixed(2) + 's"></i>';
   if (wind) for (i = 0; i < 9; i++) h += '<i class="lf" style="top:' + (4 + i * 47 % 84) + "%;animation-duration:" + (3 + i * 3 % 4 * .4) + "s;animation-delay:" + (.3 + i * .55).toFixed(1) + 's"><svg viewBox="0 0 24 24" style="animation-duration:' + (1.1 + i % 3 * .25) + 's"><path d="M3 21 Q4 6 21 3 Q20 19 6 18.500Z"/></svg></i>';
   S.innerHTML = h;
 }
