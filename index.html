@@ -192,6 +192,17 @@ main { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top) 20px 
 .m-synthetic { background: radial-gradient(circle,#1F2A33 0 1px,#0000 1.6px) 0 0/6px 6px,#4B6474; }
 .m-silver { background: linear-gradient(115deg,#8E9499,#E6E9EB 32%,#A2A8AD 50%,#F2F4F5 70%,#8A9095); } .m-gold { background: linear-gradient(115deg,#A47A2C,#F0D58C 32%,#B98B36 50%,#F6E3AB 70%,#A0762A); }
 .m-velvet { background: linear-gradient(115deg,#3E1730,#7C3A63 35%,#4A1B39 55%,#8A4A72 75%,#3A142D); } .m-lace { background: radial-gradient(circle at 50% 50%,#B9A48F 0 18%,transparent 20%) 0 0/9px 9px, radial-gradient(circle at 50% 50%,#CDBBA8 0 14%,transparent 16%) 4.5px 4.5px/9px 9px, #F3ECE3; }
+.p-herringbone { background: repeating-linear-gradient(45deg,#4B4F57 0 2px,#0000 2px 5px) 0 0/9px 100%,repeating-linear-gradient(-45deg,#4B4F57 0 2px,#D3CFC7 2px 5px); }
+.p-paisley { background: radial-gradient(ellipse 5px 8px at 35% 35%,#E7B844 0 38%,#7A1F33 42% 60%,#E9D9C2 64% 96%,#0000) 0 0/19px 21px,radial-gradient(ellipse 4px 6px at 70% 70%,#E9D9C2 0 40%,#C2703A 44% 92%,#0000) 4px 2px/19px 21px,#6E1C30; }
+.p-fade { background: linear-gradient(180deg,#EADFCB,#5B86A8 62%,#22384F); }
+.p-tiedye { background: repeating-conic-gradient(from 20deg at 46% 48%,#D9798F 0 9%,#E7B844 13% 20%,#4F9C96 25% 32%,#5A4B8C 37% 44%,#D9798F 50%); }
+.m-wool { background: repeating-linear-gradient(45deg,#5E554A 0 1.5px,#0000 1.5px 4px),repeating-linear-gradient(-45deg,#A79A86 0 1.5px,#7F7362 1.5px 4px); }
+.m-viscose { background: linear-gradient(100deg,#7E9A92,#B9CDC5 28%,#86A29A 46%,#C5D6CF 68%,#7A968E); }
+.m-straw { background: repeating-linear-gradient(90deg,#B98F4A99 0 2px,#0000 2px 7px),repeating-linear-gradient(0deg,#E6CC92 0 4px,#C9A560 4px 6px); }
+.m-mesh { background: radial-gradient(circle,#26323C 0 1.8px,#0000 2.3px) 0 0/7px 7px,radial-gradient(circle,#26323C 0 1.8px,#0000 2.3px) 3.5px 3.5px/7px 7px,#A9B8C2; }
+.m-rubber { background: linear-gradient(160deg,#5C6B4A,#3F4B33 70%); }
+.m-patent { background: linear-gradient(120deg,#0E0E10 0 30%,#F4F4F6 36%,#1A1A1D 44% 66%,#8A8A92 72%,#0E0E10 80%); }
+.m-beads { background: radial-gradient(circle at 35% 30%,#fff 0 12%,#E8DFD2 34%,#B5A893 62%,#0000 66%) 0 0/13px 13px,#6B5F52; }
 .m-silk { background: linear-gradient(115deg,#8E3B5A,#D98DA8 30%,#A34A6B 48%,#E9B3C6 70%,#93405F); }
 /* the choices, opening from the bottom */
 .panx { position: fixed; inset: 0; z-index: 8; border: 0; background: rgba(20,16,12,.42); }
@@ -1280,7 +1291,7 @@ function sqOf(o) { return o.kind && SQK[o.kind] || { belt: "small", scarf: "smal
 function sqKind(k) { return sqOf({ kind: k[0], type: k[1] }); }
 function manyOf(i) { return i.type === "bottom" && !isSkirt(i) || i.type === "shoes" || ["gloves", "suspenders", "sunglasses", "glasses", "earrings"].indexOf(i.kind) >= 0; }
 function bib(i) { return !!i && (i.kind === "dungarees" || i.kind === "pinafore"); }
-var MATS = [["cotton", "Cotton"], ["denim", "Denim"], ["corduroy", "Corduroy"], ["linen", "Linen"], ["knit", "Wool or knit"], ["fleece", "Fleece"], ["plush", "Plush or teddy"], ["leather", "Leather"], ["suede", "Suede"], ["canvas", "Canvas"], ["synthetic", "Synthetic"], ["silk", "Silk or satin"], ["velvet", "Velvet"], ["lace", "Lace"], ["silver", "Silver or steel"], ["gold", "Gold"]];
+var MATS = [["cotton", "Cotton"], ["denim", "Denim"], ["corduroy", "Corduroy"], ["linen", "Linen"], ["viscose", "Viscose"], ["knit", "Knit"], ["wool", "Wool or tweed"], ["fleece", "Fleece"], ["plush", "Plush or teddy"], ["leather", "Leather"], ["patent", "Patent leather"], ["suede", "Suede"], ["canvas", "Canvas"], ["straw", "Straw"], ["synthetic", "Synthetic"], ["mesh", "Mesh"], ["rubber", "Rubber"], ["silk", "Silk or satin"], ["velvet", "Velvet"], ["lace", "Lace"], ["silver", "Silver or steel"], ["gold", "Gold"], ["beads", "Beads or pearls"]];
 /* what only shows for women or both. Skirt and blouse were there before, so they stay for everyone */
 var HERK = "daydress shirtdress wrapdress slipdress fitdress knitdress evedress playsuit croptop camisole bodysuit corset tunic pencilskirt pleatskirt skort leggings culottes pinafore heels blockheels heelsandals wedges flats maryjanes mules ankleboots kneeboots cropjacket cape kimono beret headscarf waistbelt handbag shoulderbag clutch earrings headband hairclip scrunchie brooch anklet".split(" ");
 var SKIRTS = ["skirt", "pencilskirt", "pleatskirt", "pinafore", "skort"];
@@ -1302,7 +1313,7 @@ var TAGS = [
   { k: "sty", name: "Style (optional)", many: true, v: [["casual", "Casual"], ["smart", "Smart"], ["sporty", "Sporty"], ["retro", "Retro"], ["street", "Street"], ["work", "Workwear"]] },
   { k: "warm", name: "Warmth", v: [[1, "Light"], [2, "Medium"], [3, "Warm"]] },
   { k: "mat", name: "Material (optional)", v: MATS },
-  { k: "pat", name: "Pattern (optional)", v: [["plain", "Plain"], ["stripes", "Stripes"], ["checks", "Checks"], ["print", "All-over print"], ["graphic", "Picture or text"], ["blocks", "Colour blocks"], ["floral", "Flowers"], ["dots", "Dots"], ["camo", "Camouflage"], ["nordic", "Knit pattern"], ["animal", "Animal print"], ["otherpat", "Something else"]] },
+  { k: "pat", name: "Pattern (optional)", v: [["plain", "Plain"], ["stripes", "Stripes"], ["checks", "Checks"], ["herringbone", "Herringbone"], ["print", "All-over print"], ["graphic", "Picture or text"], ["blocks", "Colour blocks"], ["floral", "Flowers"], ["paisley", "Paisley"], ["dots", "Dots"], ["fade", "Colour fade"], ["tiedye", "Tie-dye"], ["camo", "Camouflage"], ["nordic", "Knit pattern"], ["animal", "Animal print"], ["otherpat", "Something else"]] },
   /* real length, cut and closing: only the AI drawing on the mannequin uses them */
   { k: "len", name: "Length", on: function (o) { return o.type === "top" || o.type === "outer" || isSkirt(o) || o.type === "dress" && o.kind !== "playsuit"; }, v: [["waist", "To the waist"], ["hip", "To the hips"], ["thigh", "Mid-thigh"], ["knee", "To the knees"], ["calf", "Below the knees"], ["floor", "To the floor"]] },
   { k: "cut", name: "Cut", on: function (o) { return (o.type === "bottom" || o.kind === "jumpsuit") && !isSkirt(o) && ["shorts", "leggings"].indexOf(o.kind) < 0; }, v: [["slim", "Slim"], ["straight", "Straight"], ["wide", "Wide"], ["tapered", "Tapered"]] },
@@ -1317,8 +1328,8 @@ var TAGS = [
   { k: "often", name: "Habit", v: [[true, "I wear this a lot"]] }
 ];
 /* the materials each type, or kind of accessory, comes in */
-var MATOF = { dress: "cotton linen knit denim corduroy leather suede silk velvet lace synthetic", ears: "silver gold leather synthetic", hair: "cotton silk velvet leather synthetic silver gold", top: "cotton linen knit fleece plush denim corduroy silk velvet lace synthetic", bottom: "velvet lace cotton linen knit fleece denim corduroy leather suede canvas synthetic silk", outer: "cotton linen knit fleece plush denim corduroy leather suede canvas synthetic silk velvet", base: "cotton linen knit synthetic silk", shoes: "leather suede canvas knit synthetic denim", hat: "cotton linen knit fleece plush denim corduroy leather suede canvas synthetic", belt: "leather suede canvas synthetic", scarf: "cotton linen knit fleece silk synthetic", tie: "silk knit cotton linen synthetic",
-  watch: "silver gold leather suede canvas synthetic", eyes: "synthetic silver gold", wrist: "silver gold leather suede canvas synthetic", neck: "silver gold leather synthetic", ring: "silver gold synthetic", bag: "leather suede canvas cotton denim corduroy synthetic", gloves: "leather suede knit fleece cotton synthetic", suspenders: "leather synthetic cotton silk" };
+var MATOF = { dress: "cotton linen viscose knit wool denim corduroy leather suede silk velvet lace synthetic", ears: "silver gold beads leather synthetic", hair: "beads cotton silk velvet leather synthetic silver gold", top: "cotton linen viscose mesh knit fleece plush denim corduroy silk velvet lace synthetic", bottom: "velvet lace cotton linen viscose wool knit fleece denim corduroy leather suede canvas synthetic silk", outer: "cotton linen knit wool fleece plush denim corduroy leather suede canvas synthetic silk velvet", base: "cotton linen viscose knit synthetic silk", shoes: "patent rubber mesh leather suede canvas knit synthetic denim", hat: "straw wool mesh cotton linen knit fleece plush denim corduroy leather suede canvas synthetic", belt: "patent leather suede canvas synthetic", scarf: "wool viscose cotton linen knit fleece silk synthetic", tie: "wool silk knit cotton linen synthetic",
+  watch: "rubber silver gold leather suede canvas synthetic", eyes: "synthetic silver gold", wrist: "beads rubber silver gold leather suede canvas synthetic", neck: "beads silver gold leather synthetic", ring: "silver gold synthetic", bag: "straw patent leather suede canvas cotton denim corduroy synthetic", gloves: "wool leather suede knit fleece cotton synthetic", suspenders: "leather synthetic cotton silk" };
 function matOk(o, v) { var l = MATOF[o.type === "acc" ? MATOF[o.kind] ? o.kind : ACCOF[o.kind] : o.type]; return !l || l.split(" ").indexOf(v) >= 0; }
 /* choices that make no sense for this piece: a skirt to the waist, a zip on a blazer */
 function noSense(o, k, v) {
@@ -2609,7 +2620,7 @@ var DRESS = {
 var KINDW = { shorts: [5, 2, -9, -24], skirt: [3, 2, -3, -10], tank: [3, 0, -8, -14], tshirt: [2, 1, 0, 0], sweater: [-6, -2, 1, 3], sandals: [4, 1, -10, -22], moccasins: [2, 2, -2, -9], boots: [-7, -2, 1, 3], beanie: [-10, -8, 0, 3], puffer: [-20, -10, -2, 4], blazer: [-8, 0, 1, 0], joggers: [-3, 0, 0, 0],
   leggings: [-2, 0, 1, 1], pencilskirt: [0, 1, 0, -4], pleatskirt: [2, 2, -1, -6], culottes: [3, 2, -4, -10], dungarees: [-3, 1, 1, 0], pinafore: [-1, 1, 1, -2], heels: [1, 1, 0, -5], blockheels: [1, 1, 0, -4], heelsandals: [4, 2, -8, -18], wedges: [4, 2, -7, -16], flats: [2, 2, -1, -8], maryjanes: [1, 2, 0, -4], mules: [3, 2, -4, -12], espadrilles: [4, 2, -7, -16], ankleboots: [-7, -1, 2, 3], kneeboots: [-12, -5, 3, 5],
   croptop: [4, 1, -4, -10], camisole: [4, 1, -3, -8], corset: [2, 1, -2, -7], tunic: [2, 1, 0, -1], daydress: [2, 1, 0, -2], shirtdress: [1, 2, 1, -2], wrapdress: [1, 2, 0, -2], slipdress: [4, 2, -3, -7], playsuit: [5, 2, -8, -20], jumpsuit: [0, 1, 0, -1], knitdress: [-10, -3, 2, 4], beret: [-8, -3, 1, 1], headscarf: [1, 1, 0, 0], cape: [-12, -3, 3, 1], trench: [-10, 0, 4, -1], biker: [-9, 0, 2, 1], cropjacket: [-8, 1, 1, 0], kimono: [2, 2, -2, -8] };
-var MATW = { linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], plush: [-12, -7, 1, 4], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1], velvet: [-8, -3, 2, 3], lace: [2, 1, -1, -3] };
+var MATW = { viscose: [3, 2, -1, -3], wool: [-6, -2, 2, 3], straw: [4, 1, -9, -20], mesh: [4, 1, -5, -12], linen: [4, 2, -4, -10], corduroy: [-7, -2, 2, 2], knit: [-7, -3, 1, 3], fleece: [-10, -5, 1, 3], plush: [-12, -7, 1, 4], leather: [-6, 0, 1, 1], suede: [-4, 0, 1, 0], denim: [-2, 0, 0, 0], silk: [1, 1, 0, -1], velvet: [-8, -3, 2, 3], lace: [2, 1, -1, -3] };
 /* When it is cold (from 12 degrees down, or your own limit) an outfit needs a sweater, a hoodie or something as warm, as the top or over it. A coat on a shirt isn't enough. */
 var SNUG = ["sweater", "hoodie", "cardigan", "fleecejacket", "plushjacket"];
 function snug(i) { return !!i && i.kind !== "gilet" && (SNUG.indexOf(i.kind) >= 0 || ((i.type === "top" || i.type === "dress") && warmOf(i) >= 3)); }
@@ -2621,7 +2632,7 @@ function suitsIn(it, l, by, c) {
 }
 function suits(it, band) { /* how well an item fits the weather */
   var b = BANDS.findIndex(function (x) { return x[0] === band; }), d = DRESS[band][it.type], w = warmOf(it), k = kindOf(it), thing = it.type === "belt" || it.type === "shoes" || it.type === "acc";
-  return (d && w ? d[w - 1] : 0) + (k && KINDW[k[0]] ? KINDW[k[0]][b] : 0) + (MATW[it.mat] && !thing ? MATW[it.mat][b] : 0);
+  return (d && w ? d[w - 1] : 0) + (k && KINDW[k[0]] ? KINDW[k[0]][b] : 0) + (MATW[it.mat] && (!thing || it.mat === "straw" || it.mat === "mesh") ? MATW[it.mat][b] : 0);
 }
 /* ---------- What goes with what ----------
    From style guides (Mr Porter on layers and hoodies, Man of Many, Real Men Real Style on layers and overshirts, FashionBeans, Permanent Style on high and low, Ape to Gentleman, Boss Hunting; links in the project notes).
@@ -2656,7 +2667,7 @@ var SUITS = {
 /* how smart a kind is, 0 = for sport, 4 = very smart */
 var SMART = { tank: .5, hoodie: 1, tshirt: 1.1, longtee: 1.3, sshirt: 1.8, polo: 2, sweater: 2.2, shirt: 2.7, blouse: 2.7, joggers: .5, shorts: 1, cargos: 1, jeans: 1.6, chinos: 2.3, skirt: 2, trousers: 3, sport: .4, sandals: .9, sneakers: 1.5, hightops: 1.3, tabi: 1.6, boots: 2.1, loafers: 2.7, moccasins: 2, laceups: 3.5, puffer: 1.2, fleecejacket: 1.1, plushjacket: 1.2, gilet: 1.4, raincoat: 1.5, denimjacket: 1.3, bomber: 1.5, lightjacket: 1.6, overshirt: 1.7, cardigan: 2.2, coat: 2.7, blazer: 3 };
 function smartOf(it) { if (["top", "bottom", "shoes", "outer", "dress"].indexOf(it.type) < 0) return null; var k = kindOf(it), v = k ? SMART[k[0]] : null, t = it.sty || []; if (v == null) { if (t.length !== 1) return null; return { sporty: .8, casual: 1.5, smart: 2.7, street: 1.2, work: 1.6, retro: 1.8 }[t[0]] || null; }
-  return v + (it.mat === "denim" && it.type === "top" ? -.7 : it.mat === "fleece" || it.mat === "plush" ? -.5 : it.mat === "silk" ? .4 : it.mat === "linen" ? -.2 : it.mat === "leather" && k[0] === "sneakers" ? .3 : 0) + (t.length === 1 ? { sporty: -.3, smart: .3 }[t[0]] || 0 : 0); }
+  return v + (it.mat === "denim" && it.type === "top" ? -.7 : it.mat === "fleece" || it.mat === "plush" ? -.5 : it.mat === "silk" ? .4 : it.mat === "wool" ? .3 : it.mat === "patent" ? .6 : it.mat === "mesh" ? -.6 : it.mat === "rubber" ? -.5 : it.mat === "linen" ? -.2 : it.mat === "leather" && k[0] === "sneakers" ? .3 : 0) + (it.pat === "tiedye" ? -.7 : it.pat === "herringbone" ? .2 : 0) + (t.length === 1 ? { sporty: -.3, smart: .3 }[t[0]] || 0 : 0); }
 /* pairs [upper, under] from the outside in */
 function layersOf(l, by) { var a = ["outer", "over", "top"].map(function (s) { return by[l[s]]; }).filter(Boolean), out = []; for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) out.push([a[i], a[j], j === i + 1]); return out; }
 /* Women's clothes. From Who What Wear (boots with mini, midi and maxi; dresses in winter), Charles & Keith (shoes per dress), Petite Dressing (proportions), HuffPost (tights): fitted with full, heels or slim boots with anything long,
@@ -2739,11 +2750,11 @@ function together(l, c, by) {
   var ST = { retro: "retro", street: "streetwear", work: "workwear" }, core = [up, b, o, sh].filter(Boolean); Object.keys(ST).some(function (y) { var n = core.filter(function (i) { return (i.sty || []).indexOf(y) >= 0; }); if (n.length < 2) return false; add(n.length > 2 ? 6 : 4, "The " + nm(n[0]) + " and the " + nm(n[1]) + " share a " + ST[y] + " feel."); return true; });
   var d = Math.abs(light(up) - light(b)), X = tone(up).all[0], Y = tone(b).all[0]; if (X && Y) { if (d > 30) add(2.5, "Clear contrast: " + X.n.toLowerCase() + " on top, " + Y.n.toLowerCase() + " below."); }
   if (o && X && light(o) < light(up) - 8) add(1.5);
-  var M = [up, o, b, v && t].filter(function (i) { return i && i.mat; }), kinds = M.map(function (i) { return i.mat; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), rough = ["corduroy", "knit", "denim", "leather", "suede", "fleece", "plush", "linen", "canvas"];
+  var M = [up, o, b, v && t].filter(function (i) { return i && i.mat; }), kinds = M.map(function (i) { return i.mat; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), rough = ["corduroy", "knit", "wool", "mesh", "denim", "leather", "suede", "fleece", "plush", "linen", "canvas"];
   var W = it("watch"), Bt = it("belt"), Me = ACCS.map(it).filter(function (i) { return i && (i.mat === "silver" || i.mat === "gold"); });
-  if (W && W.mat === "leather") { var fam1 = LEATHER[tone(W).all[0] && tone(W).all[0].n], mate = [sh && sh.mat === "leather" && sh, Bt].find(function (i) { return i && fam1 && tone(i).all.length && LEATHER[tone(i).all[0].n] === fam1; }); if (mate) why.push([2.6, "The " + fam1 + " watch strap matches the " + (mate === Bt ? "belt" : nm(sh)) + "."]); }
+  if (W && W.mat === "leather") { var fam1 = LEATHER[tone(W).all[0] && tone(W).all[0].n], mate = [sh && (sh.mat === "leather" || sh.mat === "patent") && sh, Bt].find(function (i) { return i && fam1 && tone(i).all.length && LEATHER[tone(i).all[0].n] === fam1; }); if (mate) why.push([2.6, "The " + fam1 + " watch strap matches the " + (mate === Bt ? "belt" : nm(sh)) + "."]); }
   if (Me.length > 1 && Me.every(function (i) { return i.mat === Me[0].mat; })) why.push([2.2, "All the metal is " + Me[0].mat + ", so it looks planned."]);
-  var MN = { knit: "wool or knit", synthetic: "synthetic fabric", plush: "plush" }; if (kinds.length > 1 && kinds.some(function (x) { return rough.indexOf(x) >= 0; })) add(3, kinds.slice(0, 2).map(function (x) { return MN[x] || x; }).join(" next to ").replace(/^./, function (x) { return x.toUpperCase(); }) + " gives it texture."); else if (M.length > 2 && kinds.length === 1) add(-4);
+  var MN = { knit: "knit", patent: "patent leather", synthetic: "synthetic fabric", plush: "plush" }; if (kinds.length > 1 && kinds.some(function (x) { return rough.indexOf(x) >= 0; })) add(3, kinds.slice(0, 2).map(function (x) { return MN[x] || x; }).join(" next to ").replace(/^./, function (x) { return x.toUpperCase(); }) + " gives it texture."); else if (M.length > 2 && kinds.length === 1) add(-4);
   return { s: s, why: why };
 }
 /* the same for a dress or jumpsuit: the shoes and what goes over it decide */
@@ -2814,14 +2825,16 @@ function pairHit(ids) { var l = Object.keys(ids).filter(function (s) { return s 
 function clashes(a, b) { return ruledOut(a, b) || tone(a).acc.some(function (x) { return tone(b).acc.some(function (y) { return fight(x, y) > CLASH; }); }); }
 function both(a, b) { return (a || []).some(function (x) { return (b || []).indexOf(x) >= 0; }); }
 /* a print goes well with everything, so it never clashes with another pattern. Its colours still count */
-function printed(a, b) { return a.pat === "print" || b.pat === "print"; }
+function printed(a, b) { return a.pat === "print" || b.pat === "print" || quiet(a, b) || quiet(b, a); }
+/* from a few steps away herringbone and a colour fade look plain, and a paisley tie or scarf is made for a striped or checked shirt */
+function quiet(a, b) { return a.pat === "fade" || a.pat === "herringbone" || a.pat === "paisley" && b.pat !== "paisley" && (a.type === "tie" || a.type === "scarf"); }
 function duo(a, b) { /* points for two items worn together. Mixed styles are fine, so style tags don't count here */
   var s = 0, A = tone(a), B = tone(b), t = [a.type, b.type].sort().join("+"), under = a.type === "base" || b.type === "base";
   if (under) return s;
   A.acc.forEach(function (x) { B.acc.forEach(function (y) { s -= 26 * fight(x, y) * (x.main ? 1 : .7) * (y.main ? 1 : .7); }); });
   if (A.pat && B.pat && !printed(a, b)) s -= a.pat && a.pat === b.pat ? 14 : a.pat === "blocks" || b.pat === "blocks" ? 5 : 10;
   s += (LOOSE[a.kind] || {})[b.kind] || (LOOSE[b.kind] || {})[a.kind] || 0;
-  if (a.mat && a.mat === b.mat && ["corduroy", "leather", "suede", "fleece", "silk", "velvet", "lace"].indexOf(a.mat) >= 0 && ![a, b].some(function (i) { return i.type === "belt" || i.type === "shoes" || i.type === "acc"; })) s -= 8; /* corduroy on corduroy */
+  if (a.mat && a.mat === b.mat && ["corduroy", "leather", "patent", "suede", "fleece", "silk", "velvet", "lace"].indexOf(a.mat) >= 0 && ![a, b].some(function (i) { return i.type === "belt" || i.type === "shoes" || i.type === "acc"; })) s -= 8; /* corduroy on corduroy */
   var x = A.all[0], y = B.all[0]; if (!x || !y) return s;
   if (t === "top+top") return s;
   if (t === "bottom+top" || t === "bottom+outer") {
@@ -2830,7 +2843,7 @@ function duo(a, b) { /* points for two items worn together. Mixed styles are fin
   if ((x.n === "Black" && y.n === "Navy") || (x.n === "Navy" && y.n === "Black")) s -= t.indexOf("bottom") >= 0 && t !== "belt+bottom" && t !== "bottom+shoes" ? 3 : t === "belt+bottom" || t === "bottom+shoes" ? 2 : 6;
   if (t === "belt+shoes" && LEATHER[x.n] && LEATHER[y.n]) s += LEATHER[x.n] === LEATHER[y.n] ? 5 : -14;
   if (a.type === "acc" || b.type === "acc") { /* leather with leather, metal with metal */
-    var L = function (i) { return (i.type === "shoes" || i.type === "belt" || i.mat === "leather" || i.mat === "suede") && !(i.type === "shoes" && ["sneakers", "hightops", "sport", "sandals", "slides", "tabi", "espadrilles"].indexOf(i.kind) >= 0) ? LEATHER[tone(i).all[0].n] : ""; }, p = L(a), q = L(b), M = ["silver", "gold"];
+    var L = function (i) { return (i.type === "shoes" || i.type === "belt" || i.mat === "leather" || i.mat === "patent" || i.mat === "suede") && !(i.type === "shoes" && ["sneakers", "hightops", "sport", "sandals", "slides", "tabi", "espadrilles"].indexOf(i.kind) >= 0) ? LEATHER[tone(i).all[0].n] : ""; }, p = L(a), q = L(b), M = ["silver", "gold"];
     if (p && q && (slotOf(a) === "watch" || slotOf(b) === "watch" || slotOf(a) === "bag" || slotOf(b) === "bag" || slotOf(a) === "wrist" || slotOf(b) === "wrist")) s += p === q ? 3 : -5;
     if (M.indexOf(a.mat) >= 0 && M.indexOf(b.mat) >= 0) s += a.mat === b.mat ? 3 : -18;
   }
@@ -2871,7 +2884,7 @@ function lookKey(l) { return CORE4.map(function (s) { return l[s] || "-"; }).joi
 function scoreLook(l, c, m) {
   var list = Object.keys(l).map(function (s) { return m.by[l[s]]; }).filter(Boolean), s = 0, pick = 0, i, j, D = DRESS[c.band];
   for (i = 0; i < list.length; i++) {
-    var it = list[i], fit = suitsIn(it, l, m.by, c); s += fit; if (c.wet) s += it.kind === "raincoat" ? 7 : it.mat === "suede" ? -7 : ["sandals", "slides", "moccasins", "heelsandals", "flats", "espadrilles", "mules", "wedges"].indexOf(it.kind) >= 0 || it.mat === "canvas" ? -3 : 0; s -= again(it, m.h); if (!(it.occ || []).length) s -= 3; if ((m.bad1[it.id] || 0) > 2) s -= 3; s += (m.lean[it.id] || 0) - (m.away[it.id] ? 60 : 0);
+    var it = list[i], fit = suitsIn(it, l, m.by, c); s += fit; if (c.wet) s += it.kind === "raincoat" || it.mat === "rubber" && it.type === "shoes" ? 7 : it.mat === "straw" ? -9 : it.mat === "suede" ? -7 : ["sandals", "slides", "moccasins", "heelsandals", "flats", "espadrilles", "mules", "wedges"].indexOf(it.kind) >= 0 || it.mat === "canvas" ? -3 : 0; s -= again(it, m.h); if (!(it.occ || []).length) s -= 3; if ((m.bad1[it.id] || 0) > 2) s -= 3; s += (m.lean[it.id] || 0) - (m.away[it.id] ? 60 : 0);
     for (j = i + 1; j < list.length; j++) { var k = it.id < list[j].id ? it.id + "|" + list[j].id : list[j].id + "|" + it.id; if (m.duo[k] == null) { m.duo[k] = duo(it, list[j]) - 9 * Math.min(2, m.bad2[k] || 0); m.pick[k] = picks(it, list[j]); } s += m.duo[k]; pick += m.pick[k]; }
   }
   if (m.taste) { var ts = 0, tl = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean); for (i = 0; i < tl.length; i++) for (j = i + 1; j < tl.length; j++) { var tk2 = tl[i].id + "|" + tl[j].id; if (m.tp[tk2] == null) m.tp[tk2] = tastePair(tl[i], tl[j], m.taste); ts += m.tp[tk2]; } s += Math.max(-9, Math.min(4, ts)); } /* your likes and dislikes. Dislikes weigh more, so it doesn't always end at the same outfit */
@@ -3171,7 +3184,7 @@ function places(l) {
   return p;
 }
 function metal(it) { return it.type === "acc" && (it.mat === "silver" || it.mat === "gold") ? it.mat : ""; }
-var PATW = { stripes: "striped", checks: "checked", print: "patterned", graphic: "printed", floral: "floral", dots: "dotted", camo: "camo", nordic: "patterned", animal: "animal print", otherpat: "patterned" };
+var PATW = { stripes: "striped", checks: "checked", print: "patterned", graphic: "printed", floral: "floral", dots: "dotted", camo: "camo", nordic: "patterned", herringbone: "herringbone", paisley: "paisley", fade: "faded", tiedye: "tie-dye", animal: "animal print", otherpat: "patterned" };
 /* the label of an item, the same everywhere: colour, brand, type. What is missing is left out; pattern, material and an old typed name are on its own page */
 function oneW() { return shopFor() === "m" ? "one-piece" : "dress"; }
 function fullName(it) { var k = kindOf(it), o = !k || !k[0].indexOf("other"), t = o ? { outer: "jacket", base: "base layer", bottom: "bottoms", acc: "accessory", dress: oneW() }[it.type] || typeName(it.type).toLowerCase() : k[4] || k[2].replace(/^[A-Z](?!-)/, function (x) { return x.toLowerCase(); }); return [metal(it) && it.cols ? metal(it) : it.cols && it.cols[0] ? it.cols[0].n.toLowerCase() : "", it.brand, t].filter(Boolean).join(" ").replace(/^./, function (z) { return z.toUpperCase(); }); }
@@ -3195,12 +3208,13 @@ var DRAWS = {
 /* material: [how much the eye stops at it, how it looks, rough or smooth] */
 var FEELS = {
   corduroy: [2.6, "ridges that catch the light and throw small shadows", 1], plush: [2.6, "a deep, fluffy pile", 1], leather: [2.4, "a soft shine and sharp folds", 1], suede: [2, "a soft, brushed surface that swallows the light", 1], knit: [1.6, "visible stitches and some thickness", 1], fleece: [1.7, "a fuzzy, matt surface", 1], linen: [1.6, "a dry, slightly creased surface", 1], silk: [2, "a clear shine", 0],
-  wool: [1.1, "a soft, matt surface with a little fuzz", 1], denim: [1.1, "a sturdy, dry weave with uneven colour", 1], canvas: [.9, "a coarse, sturdy weave", 1], padded: [2, "smooth cloth pushed into round ridges", 1], cotton: [0, "a flat, matt surface", 0], synthetic: [.3, "a smooth surface with a slight sheen", 0]
+  wool: [1.1, "a soft, matt surface with a little fuzz", 1], denim: [1.1, "a sturdy, dry weave with uneven colour", 1], canvas: [.9, "a coarse, sturdy weave", 1], straw: [2, "a dry, open weave", 1], mesh: [1.3, "tiny holes that let the light through", 1], patent: [2.6, "a shine like a mirror", 0], rubber: [.8, "a smooth, matt surface", 0], viscose: [.9, "a soft fall that moves with every step", 0], padded: [2, "smooth cloth pushed into round ridges", 1], cotton: [0, "a flat, matt surface", 0], synthetic: [.3, "a smooth surface with a slight sheen", 0]
 };
 /* pattern: [how much it stands out, what it does] */
 var PATS = {
   stripes: [2.6, "Stripes pull the eye along their direction: sideways they make you look broader, up and down they make you look taller"], checks: [2.8, "Checks are lines in two directions, so up close there is a lot to see, and from far away they melt into one mixed colour"], print: [2.9, "A print over the whole piece keeps the eye moving, because there is no single spot to stop at"],
   graphic: [2.9, "A picture or text works like a sign: people read it before they see anything else"], blocks: [2.4, "Big blocks of colour cut the piece into parts, so it looks built, almost like two pieces in one"], floral: [2.9, "Flowers are round and irregular, so they soften the straight lines of everything next to them"],
+  herringbone: [1.5, "Herringbone is a small zigzag in the weave: up close it has depth, from a few steps away it looks plain"], paisley: [2.8, "Paisley is all curls and drops, so it looks rich and a little old-fashioned"], fade: [2.2, "The colour changes slowly from one end to the other, so the eye glides along it without stopping"], tiedye: [3, "Tie-dye has no edges and no order, so it looks relaxed and takes over the outfit"],
   dots: [2.5, "Dots repeat evenly, so they look playful but still tidy"], camo: [2.9, "Camouflage has no straight lines, and its muted greens and browns behave almost like neutrals"], nordic: [2.7, "A knitted pattern has colour and depth at once, because the shapes are part of the stitches"], animal: [3, "Animal print is loud in shape but quiet in colour, mostly browns, so it can stand next to any neutral"], otherpat: [2.6, "A pattern gives the eye more to look at than plain cloth"]
 };
 Object.assign(DRAWS, {
@@ -3211,7 +3225,7 @@ Object.assign(DRAWS, {
 });
 Object.assign(FEELS, { velvet: [2.7, "a deep pile that changes from light to dark as you move", 1], lace: [2.6, "a pattern of holes that lets the skin or the lining through", 1] });
 var USUAL = { knitdress: "knit", jeans: "denim", denimjacket: "denim", sweater: "knit", sweatervest: "knit", cardigan: "knit", puffer: "padded", fleecejacket: "fleece", plushjacket: "plush", beanie: "knit", warmscarf: "knit" };
-var CLOTHNAME = { knit: "knit", padded: "padding", synthetic: "synthetic cloth", silk: "silk" };
+var CLOTHNAME = { knit: "knit", padded: "padding", synthetic: "synthetic cloth", silk: "silk", patent: "patent leather", wool: "woven wool" };
 function feelOf(i) { return i.kind === "puffer" ? "padded" : i.mat === "knit" && ["blazer", "coat", "trousers", "chinos", "lightjacket", "overshirt"].indexOf(i.kind) >= 0 ? "wool" : FEELS[i.mat] ? i.mat : USUAL[i.kind] || ""; }
 /* [upper, under] = why this pair of layers works */
 var PAIRS = {
@@ -3280,7 +3294,7 @@ function lessonOf(ids, c) {
   var Q = [], pats = shown.filter(function (i) { return tone(i).pat && PATS[i.pat]; }), p1 = pats.sort(function (x, y) { return PATS[y.pat][0] - PATS[x.pat][0]; })[0], p2 = pats[1];
   if (p1) {
     Q.push(PATS[p1.pat][1] + "."); var above = p1 === t || p1 === v || p1 === o;
-    if (p2) Q.push("There are two patterns here, on the " + bare(p1) + " and the " + bare(p2) + ". " + (printed(p1, p2) ? "One of them is a print, and a print goes with everything, so they get along." : p1.pat === p2.pat ? "They are the same kind, so one of them has to be clearly bigger, or they start to flicker." : "They are of different kinds, so they don't look like a failed match. Let one of them show more than the other."));
+    if (p2) Q.push("There are two patterns here, on the " + bare(p1) + " and the " + bare(p2) + ". " + (printed(p1, p2) ? p1.pat === "print" || p2.pat === "print" ? "One of them is a print, and a print goes with everything, so they get along." : quiet(p1, p2) && p1.pat === "paisley" || quiet(p2, p1) && p2.pat === "paisley" ? "Paisley at the neck is an old partner of stripes and checks: round shapes beside straight lines." : "One of them is so quiet that it looks plain from a few steps away, so they get along." : p1.pat === p2.pat ? "They are the same kind, so one of them has to be clearly bigger, or they start to flicker." : "They are of different kinds, so they don't look like a failed match. Let one of them show more than the other."));
     else if (still.length) Q.push(say("p", ["The " + listOf(still.slice(0, 3).map(bare)) + (still.length > 1 || pl(still[0]) ? " have" : " has") + " none, and that empty space is what lets you see the pattern clearly.", "It's the only pattern in the outfit, so it looks chosen." + (p1.pat === "print" ? "" : " A second one would ask for the same attention."), "Plain " + (above ? "below" : "above") + ", pattern " + (above ? "on top" : "below") + ": the eye knows where to look, and then it can rest."]));
   }
   add("Pattern", Q);
@@ -4302,10 +4316,10 @@ var gBusy = null, gT = null, gNo = false;
 function gCan() { return !!TIDY_URL && !!(fbAuth && fbAuth.currentUser) && navigator.onLine !== false && !tOff() && !gNo; }
 function gAsk(pic) {
   var b = maskBox(pic, .01); if (!b) return Promise.reject(new Error("empty")); var near = closeUp(pic, b), ks = KINDS.filter(function (k) { return !/^other/.test(k[0]) && !forHer(k[0]); }), ms = MATS.filter(function (m) { return !forHer(m[0]); }), ps = TAGS.find(function (t) { return t.k === "pat"; }).v.filter(function (p) { return p[0] !== "otherpat"; });
-  var ids = function (l) { return l.map(function (x) { return x[0]; }); }, all = function (l, n) { return l.map(function (x) { return x[0] + " (" + x[n] + ")"; }).join(", "); };
+  var ids = function (l) { return l.map(function (x) { return x[0]; }); }, all = function (l, n) { return l.map(function (x) { return x[0] + (x[n].toLowerCase() === x[0] ? "" : " (" + x[n] + ")"); }).join(", "); };
   var say = "Picture 1 is one piece of clothing or one accessory, cut out on grey." + (near ? " Picture 2 is a close-up of its fabric." : "") + " Say which kind it is, what it is made of, and its pattern. Look for ridges, weave, stitches and thin lines before deciding.\nkind, one of:\n" +
     TYPES.map(function (t) { var l = ks.filter(function (k) { return k[1] === t[0]; }); return l.length ? t[1] + ": " + all(l, 2) : ""; }).filter(Boolean).join("\n") +
-    "\nA jacket without sleeves is a gilet, a knitted top without sleeves a sweatervest, the vest of a suit a waistcoat. Trousers with a bib and straps are dungarees. Boots with elastic at the sides are chelsea. A shirt with buttons and short sleeves is sshirt.\nmat, one of: " + all(ms, 1) + ". T-shirts, sweatshirts and shorts of smooth jersey are cotton; knit is only for visible stitches or wool. Shiny sports shirts are synthetic.\npat, one of: " + all(ps, 1) + ". Lines in one direction are stripes, lines that cross are checks, even when they are very thin. Big parts in different colours are blocks.";
+    "\nA jacket without sleeves is a gilet, a knitted top without sleeves a sweatervest, the vest of a suit a waistcoat. Trousers with a bib and straps are dungarees. Boots with elastic at the sides are chelsea. A shirt with buttons and short sleeves is sshirt.\nmat, one of: " + all(ms, 1) + ". T-shirts, sweatshirts and shorts of smooth jersey are cotton; knit is only for visible stitches; the woven cloth of suits and coats is wool. Shiny sports shirts are synthetic.\npat, one of: " + all(ps, 1) + ". Lines in one direction are stripes, lines that cross are checks, even when they are very thin. Big parts in different colours are blocks.";
   return Promise.all([fbAuth.currentUser.getIdToken(), toDataUrlOf(onGrey(pic, b, 640, .04)), near ? toDataUrlOf(onGrey(pic, near, 448, 0)) : null]).then(function (r) {
     var c = [{ type: "text", text: say }, { type: "image_url", image_url: { url: r[1] } }], e = function (l) { return { type: "string", enum: ids(l) }; }; if (r[2]) c.push({ type: "image_url", image_url: { url: r[2] } });
     return fetch(TIDY_URL + "/ask", { method: "POST", headers: { Authorization: "Bearer " + r[0] }, body: JSON.stringify({ messages: [{ role: "user", content: c }], schema: { type: "object", properties: { kind: e(ks), mat: e(ms), pat: e(ps) }, required: ["kind", "mat", "pat"] }, max: 120, temperature: 0 }) });
@@ -4957,7 +4971,7 @@ $("lkFix").addEventListener("click", function () { sugOpen(nowIds(), ctx(), "");
    words alone don't work. Picture 2 = clothes above the waist, 3 = below it. The drawing is kept as photo "on-..." of exactly these clothes. */
 var ONKIND = { henley: "long-sleeve T-shirt with a short row of buttons at the neck", sweatervest: "knitted sweater vest without sleeves", waistcoat: "buttoned suit waistcoat without sleeves", chelsea: "Chelsea boots with elastic sides", slides: "slides", parka: "parka", trackjacket: "zip-up track jacket", flatcap: "flat cap", skort: "short skirt", tshirt: "crew neck T-shirt", longtee: "long-sleeve T-shirt", sshirt: "short-sleeve button-up shirt", shirt: "button-up shirt", hoodie: "hoodie or sweatshirt", tank: "tank top", cargos: "cargo trousers", sport: "running shoes", laceups: "lace-up dress shoes", moccasins: "soft slip-on moccasins with a stitched seam around the toe", boots: "lace-up boots", hightops: "high-top sneakers", tabi: "split-toe tabi boots", lightjacket: "light jacket", denimjacket: "denim jacket", bomber: "bomber jacket", raincoat: "rain jacket", puffer: "puffer jacket", gilet: "sleeveless jacket", fleecejacket: "fleece jacket", plushjacket: "plush jacket", bucket: "bucket hat", brim: "brimmed hat", dressbelt: "belt", casualbelt: "belt", lightscarf: "light scarf", warmscarf: "scarf", necktie: "tie", bowtie: "bow tie" };
 Object.assign(ONKIND, { daydress: "dress", evedress: "evening gown", fitdress: "close-fitting dress", knitdress: "knitted dress", camisole: "camisole with thin straps", corset: "corset top", bodysuit: "bodysuit", rollneck: "thin turtleneck", pleatskirt: "pleated skirt", pencilskirt: "narrow pencil skirt", leggings: "tight leggings", pinafore: "pinafore dress with shoulder straps", dungarees: "bib overalls with a bib and two shoulder straps", heels: "high-heeled pumps", blockheels: "pumps with a block heel", heelsandals: "strappy high-heeled sandals", wedges: "wedge sandals", flats: "flat ballet shoes", maryjanes: "Mary Jane shoes with a strap", ankleboots: "ankle boots", kneeboots: "knee-high boots", trench: "belted trench coat", biker: "leather jacket", cropjacket: "short jacket ending at the waist", waistbelt: "belt around the waist", croptop: "short crop top" });
-var ONTYPE = { dress: "dress", top: "top", bottom: "trousers", shoes: "shoes", outer: "jacket", hat: "hat", belt: "belt", scarf: "scarf", tie: "tie" }, ONPAT = { plain: "plain", stripes: "striped", checks: "checked", floral: "floral", dots: "dotted", camo: "camouflage" };
+var ONTYPE = { dress: "dress", top: "top", bottom: "trousers", shoes: "shoes", outer: "jacket", hat: "hat", belt: "belt", scarf: "scarf", tie: "tie" }, ONPAT = { plain: "plain", stripes: "striped", checks: "checked", floral: "floral", dots: "dotted", camo: "camouflage", herringbone: "herringbone", paisley: "paisley", tiedye: "tie-dye", fade: "colour-gradient" };
 var ONLEN = { waist: "ending at the waist", hip: "long, its hem ending at the hips, well below the belt", thigh: "long, its hem ending at mid-thigh", knee: "long, its hem ending at the knees", calf: "very long, its hem ending below the knees", floor: "very long, its hem ending just above the floor" };
 var ONCUT = { slim: "slim, close to the leg", straight: "the same width from knee to shoe, not tapered", wide: "wide and loose all the way down to the shoe", tapered: "narrower towards the ankle" };
 var ONFIT = { slim: ", slim fit, close to the body", regular: ", regular fit", over: ", oversized fit, clearly wide and boxy with dropped shoulders" }, ONSLV = { rolled: ", its sleeves rolled up to the elbows so the white plastic forearms show", down: ", its sleeves down to the wrists" };
@@ -4968,7 +4982,7 @@ function onOk(l) { return !!TIDY_URL && needOf(l).every(function (s) { var i = l
 function onLen(i) { return i.len || ONUSUAL[i.kind] || "hip"; }
 function onName(i) {
   var c = colsOf(i).map(function (x) { return x.n.toLowerCase(); });
-  return [c[0], c.length > 1 ? "and " + c.slice(1).join(" and ") : "", ONPAT[i.pat], i.mat === "knit" ? "knitted" : ["denim", "corduroy", "linen", "leather", "suede", "fleece", "plush"].indexOf(i.mat) >= 0 && (ONKIND[i.kind] || "").indexOf(i.mat) < 0 ? i.mat : "", i.kind === "hoodie" && { yes: "hoodie with a hood", no: "crew neck sweatshirt without a hood" }[i.hood] || ONKIND[i.kind] || (!i.kind || !i.kind.indexOf("other") ? ONTYPE[i.type] : i.kind)].filter(Boolean).join(" ");
+  return [c[0], c.length > 1 ? "and " + c.slice(1).join(" and ") : "", ONPAT[i.pat], i.mat === "knit" ? "knitted" : i.mat === "patent" ? "shiny patent leather" : ["wool", "straw", "mesh", "rubber", "denim", "corduroy", "linen", "leather", "suede", "fleece", "plush"].indexOf(i.mat) >= 0 && (ONKIND[i.kind] || "").indexOf(i.mat) < 0 ? i.mat : "", i.kind === "hoodie" && { yes: "hoodie with a hood", no: "crew neck sweatshirt without a hood" }[i.hood] || ONKIND[i.kind] || (!i.kind || !i.kind.indexOf("other") ? ONTYPE[i.type] : i.kind)].filter(Boolean).join(" ");
 }
 function hasSlv(i) { return TAGS.find(function (t) { return t.k === "slv"; }).on(i); }
 /* shut = the jacket is worn closed. One without a zip or buttons is always open */
@@ -5618,7 +5632,7 @@ COLOUR
 
 PATTERN
 - Every item gives its main colour first, then "with" its other colours. "plain" or "pattern:" says what they set by hand. A small pattern colour can be picked up by another plain piece.
-- "pattern: print" goes with everything, also with a second pattern, so never call that a clash. Colours still have to agree. For the other patterns: one patterned piece is easiest, two only if they are different kinds (stripes and checks) and one is clearly quieter. The rest is plain.
+- "pattern: print" goes with everything, also with a second pattern, so never call that a clash. The same goes for herringbone and fade, which look plain from a distance, and for a paisley tie or scarf with stripes or checks. Colours still have to agree. For the other patterns: one patterned piece is easiest, two only if they are different kinds (stripes and checks) and one is clearly quieter. The rest is plain.
 
 SMART WITH CASUAL
 - Keep the pieces within about one step of each other. A casual jacket over smart clothes, or plain clean sneakers with smart trousers, works. Sporty pieces with smart trousers or a tie do not.
@@ -5662,7 +5676,7 @@ var CSCH = { type: "object", properties: { verdict: { type: "string", enum: ["wo
 function styList(L) { var to = {}, from = {}; L.forEach(function (i, n) { to[i.id] = "c" + (n + 1); from["c" + (n + 1)] = i.id; }); return { to: to, from: from }; }
 function styLine(it, id, h) {
   var c = colsOf(it).map(function (x) { return x.n.toLowerCase(); }), w = warmOf(it);
-  return [id, (it.type === "acc" ? "accessory" : it.type) + (it.kind ? " (" + (it.kind.indexOf("other") ? QKIND[it.kind] || it.kind : "other") + ")" : ""), it.name ? '"' + String(it.name).slice(0, 40) + '"' : "", { knit: "wool or knit", silk: "silk or satin" }[it.mat] || it.mat || "", c[0] || "colour unknown", c.length > 1 ? "with " + c.slice(1).join(" + ") : "",
+  return [id, (it.type === "acc" ? "accessory" : it.type) + (it.kind ? " (" + (it.kind.indexOf("other") ? QKIND[it.kind] || it.kind : "other") + ")" : ""), it.name ? '"' + String(it.name).slice(0, 40) + '"' : "", { knit: "knit", wool: "woven wool or tweed", patent: "patent leather", beads: "beads or pearls", silk: "silk or satin" }[it.mat] || it.mat || "", c[0] || "colour unknown", c.length > 1 ? "with " + c.slice(1).join(" + ") : "",
     it.pat && it.pat !== "otherpat" ? it.pat === "plain" ? "plain" : "pattern: " + it.pat : "", (it.sty || []).join("/"), "for " + ((it.occ || []).join("/") || "anything"), w ? "warm " + w : "", it.often ? "worn a lot" : rare(it, h) ? "rarely worn" : ""].filter(Boolean).join(" | ");
 }
 /* what the stylist may choose from: right for the occasion and the weather, without the tops and bottoms of the last days (unless too few are left) */
