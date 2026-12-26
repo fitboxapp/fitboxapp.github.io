@@ -3883,7 +3883,7 @@ var FX = { hang: 1, fold: 1, toss: 1, sky: 1, wave: 1, hop: 1 };
 function fxOff() { return !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches; }
 function fxGo(e, frames, ms, wait, ease) { return e.animate(frames, { duration: ms, delay: wait || 0, easing: ease || "ease-out", fill: "backwards" }); }
 function fxLayer() { var l = $("fxl"); if (!l) { l = document.createElement("div"); l.id = "fxl"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); } return l; }
-/* hop: where you pick one of several things, the mark moves from the old choice to the new one, the way the line under the tabs does: the edge in front leaves first, the other catches up.
+/* hop: where you pick one of several things, the mark moves from the old choice to the new one, the way the line under the tabs does: the edge in front leaves first, the other catches up. Only within a row (hopRow).
    [which buttons, how the choice is marked, the part of the button that carries the mark]. The first match counts; a group where several can be on at once is left alone */
 var HOPS = [[".toptabs button", "word"], [".chips.occ4 button", "line"], [".trs button", "line"], [".fbar .chips button", "line"], [".bcols button, .dots button", "ring", "i"], ['.picks :is([data-set="mat"], [data-set="pat"]) button', "ring", ".mt"],
   [".trystrip [data-id], .strip button, #sockRow button, .mpick button", "frame"], ["#sGrid button", "frame"], ["#lgCal .mo button", "fill"], [".cmp button", "fill", "span"], [".chips button, .seg button, .fsub button, #wxBands button, #saveGo .btn, .cor > .cseg button", "fill"]];
@@ -3904,8 +3904,10 @@ document.addEventListener("click", function (e) {
   requestAnimationFrame(look);
 }, true);
 /* where the chosen one is only brighter than the rest, the brightness slides: a copy of the row with everything lit lies on top, and only a window of it shows. The window moves from the old choice to the new one. */
+/* another row: across the rest it looks odd, so there the mark fades out at the old place and in at the new one */
+function hopRow(a, b) { return Math.abs(a[1] + a[3] / 2 - b[1] - b[3] / 2) > Math.min(a[3], b[3]) / 2; }
 function hopLit(g, now, old) {
-  if (!old || old === now || fxOff() || !FX.hop) return; g.querySelectorAll(".hoplit").forEach(function (x) { x.remove(); });
+  if (!old || old === now || fxOff() || !FX.hop || hopRow(hopBox(g, old), hopBox(g, now))) return; g.querySelectorAll(".hoplit").forEach(function (x) { x.remove(); });
   var a = hopBox(g, old), b = hopBox(g, now), W = g.offsetWidth, D = 560, c = g.cloneNode(true), F = [], st = getComputedStyle(g).position === "static", ez = function (t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }, i;
   c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(function (x) { x.removeAttribute("id"); }); c.querySelectorAll("[aria-pressed]").forEach(function (x) { x.removeAttribute("aria-pressed"); }); c.classList.add("hop", "hoplit"); c.setAttribute("aria-hidden", "true"); c.inert = true; c.style.cssText = "position:absolute;left:0;top:0;width:" + W + "px;margin:0;pointer-events:none;z-index:7";
   for (i = 0; i <= 20; i++) { var t = i / 20, x = ez(t / .72), y = ez((t - .28) / .72), right = b[0] > a[0], l = a[0] + (b[0] - a[0]) * (right ? y : x), r = a[0] + a[2] + (b[0] + b[2] - a[0] - a[2]) * (right ? x : y); F.push({ clipPath: "inset(-12px " + (W - r - 3) + "px -12px " + (l - 3) + "px)" }); }
@@ -3915,22 +3917,22 @@ function hopLit(g, now, old) {
 }
 /* the mark is a filled block: two copies of the row lie on top while it moves, one with nothing chosen and one with everything chosen. Of the second only a window shows, and that window is the mark. So pictures and words stay in front of it all the way. */
 function hopFill(g, now, part, a) {
-  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), b = hopBox(g, m), D = 560, rad = getComputedStyle(m).borderTopLeftRadius, gs = getComputedStyle(g), W = g.clientWidth, H = g.clientHeight, real = hopAll(g), F = [], lag = Math.abs(a[0] - b[0]) > 9 && Math.abs(a[1] - b[1]) > 9 ? .12 : .28, i; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 2) return;
+  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), b = hopBox(g, m), far = hopRow(a, b), D = far ? 300 : 560, rad = getComputedStyle(m).borderTopLeftRadius, gs = getComputedStyle(g), W = g.clientWidth, H = g.clientHeight, real = hopAll(g), F = [], lag = .28, i; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 2) return;
   var ez = function (t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }, side = function (t, p, q, first) { return p + (q - p) * (first ? ez(t / (1 - lag)) : ez((t - lag) / (1 - lag))); };
   var at = function (t) { var l = side(t, a[0], b[0], b[0] < a[0]), r = side(t, a[0] + a[2], b[0] + b[2], b[0] > a[0]), u = side(t, a[1], b[1], b[1] < a[1]), d = side(t, a[1] + a[3], b[1] + b[3], b[1] > a[1]); return [l, u, r - l, d - u]; };
   var copy = function (on) {
     var c = g.cloneNode(true), s = c.style; c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(function (x) { x.removeAttribute("id"); }); c.querySelectorAll("[aria-pressed]").forEach(function (x) { x.setAttribute("aria-pressed", String(on)); }); c.classList.add("hop"); c.setAttribute("aria-hidden", "true"); c.inert = true;
     s.cssText = "position:absolute;left:0;top:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible;box-sizing:border-box;pointer-events:none;transform:none;max-width:none;max-height:none;min-width:0;z-index:3;width:" + Math.max(W, g.scrollWidth) + "px;height:" + H + "px"; ["display", "gridTemplateColumns", "gridAutoFlow", "gridAutoColumns", "columnGap", "rowGap", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "flexWrap", "flexDirection", "justifyContent", "alignItems", "font", "textAlign"].forEach(function (k) { s[k] = gs[k]; }); return c;
   };
-  var off = copy(false), lit = copy(true), end = function () { off.remove(); lit.remove(); if (g.dataset.hp && !g.querySelector(".hop")) { g.style.position = ""; delete g.dataset.hp; } }; if (gs.position === "static") { g.style.position = "relative"; g.dataset.hp = 1; } g.appendChild(off); g.appendChild(lit);
+  var off = copy(false), lit = copy(true), was = far && copy(true), end = function () { off.remove(); lit.remove(); if (was) was.remove(); if (g.dataset.hp && !g.querySelector(".hop")) { g.style.position = ""; delete g.dataset.hp; } }; if (gs.position === "static") { g.style.position = "relative"; g.dataset.hp = 1; } g.appendChild(off); if (was) g.appendChild(was); g.appendChild(lit);
   var q = lit.querySelectorAll("[aria-pressed]")[real.indexOf(now)], z = q && hopBox(g, part(q)); if (!z || Math.abs(z[0] - b[0]) + Math.abs(z[1] - b[1]) + Math.abs(z[2] - b[2]) + Math.abs(z[3] - b[3]) > 2) return end(); /* the copy lies differently: better no slide than a crooked one */
-  lit.style.background = getComputedStyle(part(q)).backgroundColor; var LW = lit.offsetWidth, LH = lit.offsetHeight; for (i = 0; i <= 24; i++) { var r = at(i / 24); F.push({ clipPath: "inset(" + r[1] + "px " + (LW - r[0] - r[2]) + "px " + (LH - r[1] - r[3]) + "px " + r[0] + "px round " + rad + ")" }); }
-  var hide = real.map(function (x) { return x.animate([{ opacity: 0 }, { opacity: 0 }], { duration: D + 60 }); }), run = lit.animate(F, { duration: D, fill: "both" }); off._at = lit._at = function () { return at(Math.min(1, (run.currentTime || 0) / D)); };
+  lit.style.background = getComputedStyle(part(q)).backgroundColor; var LW = lit.offsetWidth, LH = lit.offsetHeight; var cut = function (r) { return "inset(" + r[1] + "px " + (LW - r[0] - r[2]) + "px " + (LH - r[1] - r[3]) + "px " + r[0] + "px round " + rad + ")"; }; if (far) { was.style.background = lit.style.background; was.style.clipPath = cut(a); lit.style.clipPath = cut(b); was.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * .7, easing: "ease-out", fill: "both" }); F = [{ opacity: 0 }, { opacity: 0, offset: .2 }, { opacity: 1 }]; } else for (i = 0; i <= 24; i++) F.push({ clipPath: cut(at(i / 24)) });
+  var hide = real.map(function (x) { return x.animate([{ opacity: 0 }, { opacity: 0 }], { duration: D + 60 }); }), run = lit.animate(F, { duration: D, fill: "both" }); off._at = lit._at = function () { return far ? b : at(Math.min(1, (run.currentTime || 0) / D)); };
   run.onfinish = function () { hide.forEach(function (x) { x.cancel(); }); end(); };
 }
 function hopTo(g, now, old, part, how, a) {
   if (how === "word") return hopLit(g, now, old); if (how === "fill") return hopFill(g, now, part, a);
-  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), c = getComputedStyle(m), b = hopBox(g, m), o = old && getComputedStyle(part(old)), D = 640, i = document.createElement("i"), s = i.style, hold = {};
+  g.querySelectorAll(".hop").forEach(function (x) { x.remove(); }); var m = part(now), c = getComputedStyle(m), b = hopBox(g, m), o = old && getComputedStyle(part(old)), far = hopRow(a, b), D = far ? 300 : 640, i = document.createElement("i"), s = i.style, hold = {};
   i.className = "hop"; i.setAttribute("aria-hidden", "true"); s.cssText = "position:absolute;margin:0;padding:0;width:auto;height:auto;min-width:0;display:block;box-shadow:none;opacity:1;pointer-events:none;box-sizing:border-box;z-index:3;border-radius:" + c.borderRadius;
   if (how === "line") {
     var chips = !!now.closest(".fbar"), sub = chips && now.closest("#fChips"), t = chips ? 2.5 : sub ? 2.5 : now.closest(".trs") ? 3 : 3.5, up = sub ? 2 : chips ? 7 : 0, cut = function (r) { return sub ? [r[0] + r[2] / 2 - 28, r[1] + r[3] - up - t, 56, t] : [r[0], r[1] + r[3] - up - t, r[2], t]; };
@@ -3939,10 +3941,13 @@ function hopTo(g, now, old, part, how, a) {
   else if (how === "frame") { s.border = "2.5px solid " + getComputedStyle(document.body).getPropertyValue("--ink"); s.background = "none"; hold.boxShadow = "none"; if (now.closest("#sockRow")) hold.borderColor = "transparent"; }
   if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 2) return;
   var st = getComputedStyle(g).position === "static", W = g.clientWidth, H = g.clientHeight; if (st) { g.style.position = "relative"; g.dataset.hp = 1; } g.style.isolation = "isolate"; g.appendChild(i);
-  var go = function (k, x, y, first) { i.animate([{ [k]: x + "px" }, { [k]: y + "px" }], { duration: first ? 380 : 500, delay: first ? 0 : 130, easing: first ? "cubic-bezier(.3,0,.2,1)" : "cubic-bezier(.5,0,.2,1)", fill: "both" }); };
+  if (far) { /* two marks that stay where they are */
+    var w = i.cloneNode(), set = function (e, r) { e.style.left = r[0] + "px"; e.style.top = r[1] + "px"; e.style.width = r[2] + "px"; e.style.height = r[3] + "px"; }; set(w, a); set(i, b); g.appendChild(w); w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * .7, easing: "ease-out", fill: "both" }); i.animate([{ opacity: 0 }, { opacity: 0, offset: .2 }, { opacity: 1 }], { duration: D, fill: "both" });
+  }
+  var go = far ? function () {} : function (k, x, y, first) { i.animate([{ [k]: x + "px" }, { [k]: y + "px" }], { duration: first ? 380 : 500, delay: first ? 0 : 130, easing: first ? "cubic-bezier(.3,0,.2,1)" : "cubic-bezier(.5,0,.2,1)", fill: "both" }); };
   go("left", a[0], b[0], b[0] < a[0]); go("right", W - a[0] - a[2], W - b[0] - b[2], b[0] > a[0]); go("top", a[1], b[1], b[1] < a[1]); go("bottom", H - a[1] - a[3], H - b[1] - b[3], b[1] > a[1]);
   var both = function (x) { return [x, x]; }; m.animate(both(hold), { duration: D });
-  var end = function () { i.remove(); if (g.querySelector(".hop")) return; if (g.dataset.hp) { g.style.position = ""; delete g.dataset.hp; } g.style.isolation = ""; };
+  var end = function () { i.remove(); if (w) w.remove(); if (g.querySelector(".hop")) return; if (g.dataset.hp) { g.style.position = ""; delete g.dataset.hp; } g.style.isolation = ""; };
   setTimeout(end, D);
 }
 function fxPieces() { var o = {}; $("board").querySelectorAll(".pc:not(.none)").forEach(function (e) { var g = e.querySelector("img"); o[e.dataset.s || "socks"] = { e: e, id: g ? g.dataset.i : e.getAttribute("aria-label") }; }); return o; }
