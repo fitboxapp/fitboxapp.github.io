@@ -480,7 +480,7 @@ main { overflow-x: clip; }
 .mk .yth { flex: none; width: 26px; height: 26px; object-fit: cover; object-position: 50% 20%; } .mk .yth[hidden], .mk:has(.yth:not([hidden])) svg { display: none; } #lgMks .yth { width: 32px; height: 32px; margin: -3px 0; }
 .trygrid .mini .yth { left: 0; bottom: 0; z-index: 6; width: 27%; height: 36%; object-fit: cover; border: 2px solid var(--bg); filter: none; } .yadd { margin: 14px 0; } .yadd .btn { display: grid; place-items: center; min-height: 52px; text-align: center; } @media (hover: hover) and (pointer: fine) { #yTake { display: none; } .yadd { grid-template-columns: 1fr; } }
 .xwrap { display: grid; place-items: center; margin: 0 -20px; background: var(--stage); } .xbox { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: move; } .xbox canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 215px); } .xframe { position: absolute; box-sizing: border-box; border: 1.5px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.6); background: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 33.3% 0 / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 66.6% 0 / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 33.3% / 100% 1px no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 66.6% / 100% 1px no-repeat; } .xframe i { position: absolute; width: 26px; height: 26px; border: 0 solid #fff; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.6)); } .xframe i:nth-child(1) { left: 0; top: 0; border-width: 5px 0 0 5px; } .xframe i:nth-child(2) { right: 0; top: 0; border-width: 5px 5px 0 0; } .xframe i:nth-child(3) { right: 0; bottom: 0; border-width: 0 5px 5px 0; } .xframe i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 5px 5px; } .xhow { margin: 10px 0 0; text-align: center; } #xdlg .bgo { margin-top: 10px; } #yPics figcaption span { display: flex; gap: 20px; }
-#yPics figure { margin: 0 -20px 18px; } #yPics img { display: block; width: 100%; height: auto; max-height: 78dvh; min-height: 200px; object-fit: contain; background: var(--stage); } #yPics figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0; } #yPics figcaption b { font: 400 26px/1.1 var(--poster); text-transform: uppercase; } #lkOn .mks.five { margin: -6px -8px 2px; } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
+#yPics figure { margin: 0 -20px 18px; } #yPics img { display: block; width: 100%; height: auto; max-height: 78dvh; min-height: 200px; object-fit: contain; background: var(--stage); } #yPics figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0; } #yPics .yseg { margin: 8px 20px 0; } #yPics figure .msg { margin: 8px 20px 0; } #yPics figcaption b { font: 400 26px/1.1 var(--poster); text-transform: uppercase; } #lkOn .mks.five { margin: -6px -8px 2px; } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
 .mkday { gap: 9px; } @media (max-width: 400px) { .hero .mkday .mk { min-width: 42px; } } @media (max-width: 340px) { .hero .mkday { gap: 4px; } .hero .mkday .mk { white-space: normal; width: 44px; min-width: 0 !important; } } @media (max-width: 370px) { #lgMks .mk { white-space: normal; } .mkday .mk { font-size: 11.5px; } #lkOn #board { margin-top: -16px; } .hero .side { padding-top: 6px; } #lgMks .mk { font-size: 12px; } }
 #sGo.one { grid-template-columns: 1fr; } #sGrid [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #lgOn #badBox { margin: 4px 0 12px; }
 .lgbig .nr .ot { will-change: transform; } 
@@ -4010,7 +4010,7 @@ var HELP = {
       ["Fix edges", "Wipe away or bring back parts, on your photo and on the tidied picture. Zoom in with two fingers, with the wheel of a mouse or with + and −: the brush gets finer too."]]],
     ["Outfits", [
       ["My outfits", "The ones you like and wear again."],
-      ["Your photo", "Open an outfit to add a photo of you in it, and crop it. Photos from the log show here too."],
+      ["Your photo", "Open an outfit to add a photo of you in it. Clean puts you on the colour of the day, Room only improves the light and straightens it, Original undoes both."],
       ["To try", "You're not sure yet. The heart moves one to My outfits, and Fitbox asks once you've worn it."],
       ["Everyday, Work, Going out, Dressy", "Shows only the outfits for that. Tap it again to see all of them."]]]]],
   discover: ["Discover", "Clothes to buy that go with what you already own.", [
@@ -4038,7 +4038,7 @@ var HELP = {
     ["Say how it was", [
       ["Add to my outfits", "You liked it. Keeps it in Wardrobe, under Outfits."],
       ["Didn't work", "Asks why, so it isn't suggested again."],
-      ["Add photo", "You in that outfit, to look back at. Crop it now or later. It shows in Wardrobe too."]]]]],
+      ["Add photo", "You in that outfit, in better light and cut out. Original brings back the photo as you took it. It shows in Wardrobe too."]]]]],
   settings: ["Settings", "Tap a line to change it. An arrow down opens it right there, an arrow to the right opens a window.", [
     ["You", [
       ["Mannequin", "Gets your build from height, weight and measurements. Only you see them."],
@@ -4984,7 +4984,7 @@ $("bkFile").addEventListener("change", function () {
 
 /* ---------- Photos of you in an outfit ----------
    looks {v: "wore", ids, day (when it belongs to a day in the log), pv, at}; the photo is stored under the same id, about 1200 px high.
-   A cropped one also has crop: [x, y, width, height] as parts of the whole photo, and the whole photo under "{id}-b" (version bv), so the crop can be changed or undone at any time.
+   The photo as taken is under "{id}-b" (version bv), so everything can be changed or undone at any time. A cropped one also has crop: [x, y, width, height] as parts of it.
    On a logged day the photo goes with whatever is logged there; otherwise with ids. The same main clothes = the same outfit, another watch or belt doesn't matter. */
 function yoAll() { return looks.filter(function (x) { return x.v === "wore"; }).sort(function (a, b) { return (b.day || ymd(new Date(b.at))) < (a.day || ymd(new Date(a.at))) ? -1 : 1; }); }
 function yoIds(x) { var w = x.day && wornOn(x.day); return live(w ? w.ids : x.ids); }
@@ -4997,7 +4997,7 @@ var yo = null;
 function yoOpen(ids, day) { yo = { ids: live(ids), day: day || "" }; $("yMsg").textContent = ""; $("yPics")._h = null; yoPaint(); if (!$("ydlg").open) $("ydlg").showModal(); $("ydlg").scrollTop = 0; }
 function yoPaint() {
   var d = yo.day, L = yoOf(yo.ids); if (d) L = L.filter(function (x) { return x.day === d; }).concat(L.filter(function (x) { return x.day !== d; }));
-  setHTML("yPics", L.map(function (x) { var k = x.day || ymd(new Date(x.at)), t = new Date(dayOf(k) + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: k.slice(0, 4) === todayKey().slice(0, 4) ? undefined : "numeric" }).replace("Sept", "Sep").replace(",", ""); return '<figure><img alt="' + esc("You in this outfit, " + t) + '" data-w="' + esc(x.id) + '" data-v="' + x.pv + '"><figcaption><b>' + t + '</b><span><button type="button" class="link" data-crop="' + esc(x.id) + '" aria-label="' + esc("Crop the photo of " + t) + '">Crop</button><button type="button" class="link" data-del="' + esc(x.id) + '" aria-label="' + esc("Remove the photo of " + t) + '">Remove</button></span></figcaption></figure>'; }).join("")); showPics("yPics");
+  setHTML("yPics", L.map(function (x) { var k = x.day || ymd(new Date(x.at)), t = new Date(dayOf(k) + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: k.slice(0, 4) === todayKey().slice(0, 4) ? undefined : "numeric" }).replace("Sept", "Sep").replace(",", ""); return '<figure><img alt="' + esc("You in this outfit, " + t) + '" data-w="' + esc(x.id) + '" data-v="' + x.pv + '"><figcaption><b>' + t + '</b><span><button type="button" class="link" data-crop="' + esc(x.id) + '" aria-label="' + esc("Crop the photo of " + t) + '">Crop</button><button type="button" class="link" data-del="' + esc(x.id) + '" aria-label="' + esc("Remove the photo of " + t) + '">Remove</button></span></figcaption><div class="seg yseg" role="group" aria-label="How the photo looks">' + [["clean", "Clean"], ["room", "Room"], ["", "Original"]].map(function (l) { return '<button type="button" data-look="' + l[0] + '" data-for="' + esc(x.id) + '"' + pressed((x.edit || "") === l[0]) + ">" + l[1] + "</button>"; }).join("") + '</div><p class="msg" role="status" data-st="' + esc(x.id) + '"' + (yoBusy[x.id] ? ">" + esc(yoBusy[x.id]) : " hidden>") + "</p></figure>"; }).join("")); showPics("yPics");
   $("yNone").hidden = L.length > 0; $("yTake").textContent = L.length ? "Take another" : "Take a photo"; $("yPick").textContent = L.length ? "Choose another" : "Choose a photo";
 }
 /* c = the photo, r = the part that stays: a JPEG that fits in one document of the database */
@@ -5012,9 +5012,9 @@ function yoAdd(file) {
   var y = yo, c, r; $("yMsg").textContent = "Opening it…";
   readPhoto(file).then(function (p) { c = p; $("yMsg").textContent = ""; return cropOpen(c, null); }).then(function (q) {
     if (!q) return; r = q; $("yMsg").textContent = "Saving it…";
-    return Promise.all([yoJpg(c, r, 1200), isWhole(r) ? null : yoJpg(c, WHOLE, 1600)]).then(function (b) {
-      var id = newId(), now = Date.now(), t = wornAll(todayKey()).find(function (w) { return yoSame(live(w.ids), y.ids); }), day = y.day || (t ? t.id : ""), o = { id: id, v: "wore", ids: y.ids, pv: now, at: now }; if (day) o.day = day; if (b[1]) { o.crop = r; o.bv = now; }
-      return Promise.all([phSet({ id: id, pv: now, blob: b[0], up: false }), b[1] && phSet({ id: id + "-b", pv: now, blob: b[1], up: false })]).then(function () { put("looks", o); yoDone(y); });
+    return Promise.all([yoJpg(c, r, 1200), yoJpg(c, WHOLE, 1600)]).then(function (b) {
+      var id = newId(), now = Date.now(), t = wornAll(todayKey()).find(function (w) { return yoSame(live(w.ids), y.ids); }), day = y.day || (t ? t.id : ""), o = { id: id, v: "wore", ids: y.ids, pv: now, bv: now, at: now }; if (day) o.day = day; if (!isWhole(r)) o.crop = r;
+      return Promise.all([phSet({ id: id, pv: now, blob: b[0], up: false }), phSet({ id: id + "-b", pv: now, blob: b[1], up: false })]).then(function () { put("looks", o); yoDone(y); yoLook(id, "clean"); });
     });
   }).catch(function () { $("yMsg").textContent = "This photo couldn't be saved. Try another one."; });
 }
@@ -5026,11 +5026,148 @@ function yoCrop(id) {
     return readPhoto(b).then(function (c) { return cropOpen(c, old).then(function (r) {
       if (!r || JSON.stringify(r) === JSON.stringify(old)) return; $("yMsg").textContent = "Saving it…";
       return (isWhole(r) ? Promise.resolve(full) : yoJpg(c, r, 1200)).then(function (b) {
-        var now = Date.now(), o = clean(looks.find(function (z) { return z.id === id; }) || x), first = !o.bv; o.pv = now; if (isWhole(r)) delete o.crop; else o.crop = r; if (first) o.bv = now;
-        return Promise.resolve(first && phSet({ id: id + "-b", pv: now, blob: full, up: false })).then(function () { return phSet({ id: id, pv: now, blob: b, up: false }); }).then(function () { put("looks", o); yoDone(y); });
+        var now = Date.now(), o = clean(looks.find(function (z) { return z.id === id; }) || x), first = !o.bv, look = yoBusy[id] != null ? yoWant[id] : o.edit; delete o.edit; o.pv = now; if (isWhole(r)) delete o.crop; else o.crop = r; if (first) o.bv = now;
+        return Promise.resolve(first && phSet({ id: id + "-b", pv: now, blob: full, up: false })).then(function () { return phSet({ id: id, pv: now, blob: b, up: false }); }).then(function () { put("looks", o); yoDone(y); if (look) yoLook(id, look); });
       });
     }); });
   }).catch(function () { $("yMsg").textContent = "Cropping didn't work. Your photo is unchanged."; });
+}
+/* ---------- Better photos of you ----------
+   Better light, straightened, and on request cut out onto the colour of the day. All on the device, and only light, colour, cutting and turning: nothing is drawn, so face, body and clothes stay as they were.
+   edit of the document (not "look": wearIn uses that name): "clean", "room" (light and straight, the room stays) or nothing (as it was taken). The photo as taken is always kept as "{id}-b", so any look can be made again or undone.
+   "{id}-c" and "{id}-r" are the two looks on this device, so changing between them is quick. They are never uploaded or backed up: only the one that shows is, under the id itself */
+var YOV = 1, YOBG = ["#F5DDC8", "#D5E1EC", "#EFD5E0", "#F2E7C3", "#DFD9EC", "#D6E6DC", "#F0DAD6"]; /* the pastel of every day, in the order of DAYCOL. Part of the photo, so the same in dark */
+var yoBusy = {}, yoWant = {}, yoLine = Promise.resolve();
+function rest(v) { return new Promise(function (r) { setTimeout(function () { r(v); }, 20); }); }
+function yoKey(x) { return [YOV, x.bv || x.pv, JSON.stringify(x.crop || 0), new Date((x.day ? dayOf(x.day) : ymd(new Date(x.at))) + "T12:00:00").getDay()].join("/"); }
+/* the mean around every pixel */
+function boxM(a, w, h, r) {
+  var b = new Float32Array(a.length), o = new Float32Array(a.length), x, y, s, c, t;
+  for (y = 0; y < h; y++) { t = y * w; s = c = 0; for (x = 0; x < Math.min(r, w); x++) { s += a[t + x]; c++; } for (x = 0; x < w; x++) { if (x + r < w) { s += a[t + x + r]; c++; } if (x - r > 0) { s -= a[t + x - r - 1]; c--; } b[t + x] = s / c; } }
+  var S = new Float64Array(w); c = 0; for (y = 0; y < Math.min(r, h); y++) { c++; for (x = 0; x < w; x++) S[x] += b[y * w + x]; }
+  for (y = 0; y < h; y++) { if (y + r < h) { c++; t = (y + r) * w; for (x = 0; x < w; x++) S[x] += b[t + x]; } if (y - r > 0) { c--; t = (y - r - 1) * w; for (x = 0; x < w; x++) S[x] -= b[t + x]; } t = y * w; for (x = 0; x < w; x++) o[t + x] = S[x] / c; }
+  return o;
+}
+/* takes out grain and leaves edges alone (a guided filter) */
+function calmGrain(a, w, h, r, e) {
+  var n = a.length, i, m = boxM(a, w, h, r), k = new Float32Array(n), q; for (i = 0; i < n; i++) k[i] = a[i] * a[i]; q = boxM(k, w, h, r);
+  for (i = 0; i < n; i++) { var v = Math.max(0, q[i] - m[i] * m[i]); k[i] = v / (v + e); q[i] = m[i] * (1 - k[i]); } k = boxM(k, w, h, r); q = boxM(q, w, h, r); for (i = 0; i < n; i++) q[i] += k[i] * a[i]; return q;
+}
+/* the colour of the light, from the room only: something white or grey, else a bright wall that is yellow all over */
+function roomLight(d, A) {
+  var P = [], o = [0, 0, 0], i, q = function (l, f) { var s = l.map(f).sort(function (a, b) { return a - b; }); return s[s.length >> 1]; };
+  for (i = 0; i < A.length; i += 23) if (A[i] < .02) { toLab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2], o); P.push([o[0], o[1], o[2], i * 4]); } if (P.length < 300) return null;
+  var W = P.filter(function (p) { return p[0] > 65 && p[0] < 98 && Math.hypot(p[1], p[2]) < 10; }), k = .5;
+  if (W.length < P.length * .04) { W = P.slice().sort(function (a, b) { return b[0] - a[0]; }).slice(0, Math.round(P.length * .15)); var a = q(W, function (p) { return p[1]; }), b = q(W, function (p) { return p[2]; }); if (b < 8 || b > 45 || Math.abs(a) > b * .7) return null; k = .65; }
+  var m = [0, 1, 2].map(function (c) { return Math.max(.01, q(W, function (p) { return LIN[d[p[3] + c]]; })); }), y = (m[0] + m[1] + m[2]) / 3; m = m.map(function (v) { return Math.max(.72, Math.min(1.35, Math.pow(y / v, k))); }); y = .2126 * m[0] + .7152 * m[1] + .0722 * m[2]; return m.map(function (v) { return v / y; });
+}
+/* c = the photo, A = how much each pixel is the person (0 to 1) */
+function yoLit(c, A) {
+  var w = c.width, h = c.height, n = w * h, S = Math.max(w, h), i, j; c = tinted(c, roomLight(c.getContext("2d").getImageData(0, 0, w, h).data, A));
+  var o = newCanvas(w, h), im = c.getContext("2d").getImageData(0, 0, w, h), d = im.data, Y = new Float32Array(n), U = new Float32Array(n), V = new Float32Array(n);
+  for (i = j = 0; i < n; i++, j += 4) { Y[i] = (.299 * d[j] + .587 * d[j + 1] + .114 * d[j + 2]) / 255; U[i] = d[j + 2] / 255 - Y[i]; V[i] = d[j] / 255 - Y[i]; }
+  var f = calmGrain(Y, w, h, Math.max(1, Math.round(S / 800)), .0012); for (i = 0; i < n; i++) f[i] = Y[i] * .25 + f[i] * .75; U = calmGrain(U, w, h, Math.max(1, Math.round(S / 480)), .001); V = calmGrain(V, w, h, Math.max(1, Math.round(S / 480)), .001);
+  /* how bright the brightest things are, of the person or in the room */
+  var H = [new Uint32Array(256), new Uint32Array(256)], N = [0, 0]; for (i = 0; i < n; i += 3) { j = A[i] > .9 ? 0 : A[i] < .02 ? 1 : 2; if (j < 2) { H[j][Math.min(255, Math.round(f[i] * 255))]++; N[j]++; } }
+  var top = function (j, p) { var s = 0, v = 255; if (N[j] < 200) return 0; while (v > 0 && (s += H[j][v]) < N[j] * p) v--; return v / 255; }, k = Math.max(1, Math.min(1.6, .9 / Math.max(.2, top(0, .01), top(1, .05))));
+  for (i = 0; i < n; i++) { var y = Math.min(1, f[i] * k); f[i] = y + .4 * y * Math.pow(1 - y, 3); } var b = blur(f.slice(), w, h, S / 170), ones = blur(new Float32Array(n).fill(1), w, h, S / 170);
+  for (i = j = 0; i < n; i++, j += 4) {
+    y = Math.max(0, Math.min(1, f[i] + .22 * (f[i] - b[i] / ones[i]) * Math.min(1, f[i] * 4))); var u = U[i], v = V[i], m = Math.hypot(u * .564, v * .713), g = Math.pow(k, .8);
+    if (m > .115 && u < 0 && v > 0) g *= 1 - (1 - (.115 + (m - .115) * .45) / m) * (1 - A[i]); /* strong orange or yellow light on the room is calmed, the person keeps their colours */
+    u *= g; v *= g; d[j] = 255 * (y + v); d[j + 1] = 255 * (y - (.299 * v + .114 * u) / .587); d[j + 2] = 255 * (y + u);
+  }
+  o.getContext("2d", { willReadFrequently: true }).putImageData(im, 0, 0); return o;
+}
+/* near the edge the colour decides: is a pixel more like the person just inside, or like the room just outside? */
+function yoMatte(d, A, w, h) {
+  var n = w * h, R = Math.max(3, Math.round(Math.max(w, h) * .00375)), i, c, on = new Uint8Array(n), off = new Uint8Array(n), O = new Float32Array(n); for (i = 0; i < n; i++) { on[i] = A[i] > .5 ? 1 : 0; off[i] = 1 - on[i]; } on = chamfer(on, w, h); off = chamfer(off, w, h);
+  var side = function (D) { var W = new Float32Array(n), F = [0, 1, 2].map(function () { return new Float32Array(n); }), i, c; for (i = 0; i < n; i++) if (D[i] > 3 * R) { W[i] = 1; for (c = 0; c < 3; c++) F[c][i] = d[i * 4 + c] / 255; } blur(W, w, h, R); F.forEach(function (f) { blur(f, w, h, R); for (i = 0; i < n; i++) f[i] /= W[i] + 1e-6; }); return [F, W]; }, I = side(off), B = side(on);
+  for (i = 0; i < n; i++) {
+    O[i] = A[i]; if (off[i] > 3 * R || on[i] > 3 * R || I[1][i] < 1e-3 || B[1][i] < 1e-3) continue; var q = 0, t = 0;
+    for (c = 0; c < 3; c++) { var D = I[0][c][i] - B[0][c][i]; q += D * D; t += (d[i * 4 + c] / 255 - B[0][c][i]) * D; }
+    t = Math.max(0, Math.min(1, (t / (q + 1e-6) - .3) / .45)); q = Math.max(0, Math.min(1, (Math.sqrt(q) - .12) / .15)); q *= Math.max(0, Math.min(1, (R * .8 - off[i] / 3) / (R * .45))); O[i] = A[i] * (1 - q + t * q); /* only the very rim: a cheek in bright light looks like the wall too */
+  }
+  return O;
+}
+/* how far the room leans, in degrees, from the lines in it: at the right angle the edges fall on top of each other. 0 when it isn't clear */
+function yoTilt(c, A) {
+  var k = Math.min(1, 1000 / Math.max(c.width, c.height)), t = newCanvas(c.width * k, c.height * k), w = t.width, h = t.height, x = t.getContext("2d", { willReadFrequently: true }), n = w * h, i, j, g = new Float32Array(n), me = new Uint8Array(n); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, w, h);
+  var d = x.getImageData(0, 0, w, h).data; for (i = 0; i < n; i++) { g[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2]; me[i] = A[Math.min(c.height - 1, Math.floor((Math.floor(i / w) + .5) / k)) * c.width + Math.min(c.width - 1, Math.floor((i % w + .5) / k))] > .1 ? 1 : 0; } me = chamfer(me, w, h); g = boxM(boxM(g, w, h, 1), w, h, 1);
+  var E = [[], []], M = []; for (var y = 4; y < h - 4; y++) for (var q = 4; q < w - 4; q++) { i = y * w + q; if (me[i] < 24) continue; var a = g[i + 1] - g[i - 1], b = g[i + w] - g[i - w], m = Math.hypot(a, b); if (m > 3) M.push([m, q - w / 2, y - h / 2, Math.abs(b) > Math.abs(a) ? 0 : 1, Math.min(Math.abs(a), Math.abs(b)) / m]); }
+  M.sort(function (a, b) { return b[0] - a[0]; }); M.slice(0, Math.round(n * .06)).forEach(function (p) { if (p[4] < .5) E[p[3]].push(p); }); if (E[0].length + E[1].length < 400) return 0;
+  var L = Math.ceil(Math.hypot(w, h)) + 4, H = new Float32Array(L), out = []; for (var r = -15; r <= 15.01; r += .25) {
+    var C = Math.cos(r * Math.PI / 180), Z = Math.sin(r * Math.PI / 180), s = 0;
+    for (j = 0; j < 2; j++) { H.fill(0); E[j].forEach(function (p) { var v = (j ? p[1] * C + p[2] * Z : p[2] * C - p[1] * Z) + L / 2, f = Math.floor(v); H[f] += 1 - v + f; H[f + 1] += v - f; }); for (i = 0; i < L; i++) s += H[i] * H[i]; }
+    out.push(s);
+  }
+  var best = 0; for (i = 1; i < out.length; i++) if (out[i] > out[best]) best = i; var mid = out.slice().sort(function (a, b) { return a - b; })[out.length >> 1]; yoTilt.sure = out[best] / mid; if (yoTilt.sure < 1.25 || best < 2 || best > out.length - 3) return 0;
+  var p = out[best - 1], z = out[best + 1], e = -15 + (best + (p - z) / (2 * (p - 2 * out[best] + z) || 1)) * .25; return Math.abs(e) < .3 ? 0 : e;
+}
+/* cuts the person out: A for c. Waits while clothes are being cut out, and starts again when those came in between */
+function yoCut(c, say) {
+  var tries = 0, w = c.width, h = c.height, free = function () { return new Promise(function (r) { (function t() { if (cutJob || ed && ed.job) setTimeout(t, 700); else r(); })(); }); };
+  var one = function (p) { return free().then(function () { return cutOut(p, say); }).catch(function (e) { if (e.message !== "stopped" || ++tries > 30) throw e; return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return one(p); }); }); };
+  var full = function (m, b) { var t = newCanvas(w, h), x = t.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(m, b[0], b[1], b[2], b[3]); return t; };
+  return one(c).then(function (m) {
+    m = full(m, [0, 0, w, h]); var b = maskBox(m, .04); if (!b || b[2] * b[3] > w * h * .55) return m;
+    var p = newCanvas(b[2], b[3]); p.getContext("2d").drawImage(c, b[0], b[1], b[2], b[3], 0, 0, b[2], b[3]); return one(p).then(function (q) { return full(q, b); }, function (e) { if (e.message === "empty") return m; throw e; }); /* small in the photo: once more from close by, for better edges */
+  }).then(function (m) { var d = m.getContext("2d").getImageData(0, 0, w, h).data, A = new Float32Array(w * h); for (var i = 0; i < A.length; i++) A[i] = d[i * 4 + 3] / 255; return A; });
+}
+/* the person on the pastel col, in a frame of 3 by 4 that is the same for every photo. T = degrees to turn back, edge = the sides where the photo cuts through the person */
+function yoClean(lit, A, T, box, edge, col) {
+  var w = lit.width, h = lit.height, n = w * h, i, j, c, p = newCanvas(w, h), x = lit.getContext("2d"), src = x.getImageData(0, 0, w, h).data, im = new ImageData(w, h), d = im.data, s = Math.max(1, Math.round(Math.max(w, h) / 800)), W = new Float32Array(n), F = [0, 1, 2].map(function () { return new Float32Array(n); });
+  /* what shines through at the edge takes the colour of the person just inside */
+  for (i = 0; i < n; i++) if (A[i] > .97) { W[i] = 1; for (c = 0; c < 3; c++) F[c][i] = src[i * 4 + c]; } blur(W, w, h, s); F.forEach(function (f) { blur(f, w, h, s); });
+  for (i = j = 0; i < n; i++, j += 4) if (A[i] > 0) { var t = Math.max(0, Math.min(1, (.97 - A[i]) / .5)) * Math.min(1, W[i] * 20); for (c = 0; c < 3; c++) d[j + c] = src[j + c] * (1 - t) + (t ? F[c][i] / W[i] * t : 0); d[j + 3] = 255 * A[i]; } p.getContext("2d").putImageData(im, 0, 0);
+  var own = edge.top || edge.left && edge.right, r = Math.abs(Math.sin(T * Math.PI / 180)), fw = 900, fh = 1200, k, cx, cy, b;
+  if (own) { T = 0; k = Math.min(1, 1200 / Math.max(w, h)); fw = Math.round(w * k); fh = Math.round(h * k); cx = fw / 2; cy = fh / 2; } /* cut off at the head or on both sides: stays where it was in the photo */
+  else {
+    b = box(T); if (edge.bottom) b[3] -= r * (b[2] - b[0]); if (edge.left) b[0] += r * (b[3] - b[1]); if (edge.right) b[2] -= r * (b[3] - b[1]); /* no slanted cut may show */
+    k = Math.min(2, fh * (edge.bottom ? .92 : .86) / (b[3] - b[1]), fw * (edge.left || edge.right ? .8 : .9) / (b[2] - b[0])); cy = edge.bottom ? fh - b[3] * k : fh / 2 - (b[1] + b[3]) / 2 * k; cx = edge.left ? -b[0] * k : edge.right ? fw - b[2] * k : fw / 2 - (b[0] + b[2]) / 2 * k;
+  }
+  var q = newCanvas(fw, fh), z = q.getContext("2d"), o = newCanvas(fw, fh), g = o.getContext("2d"); z.imageSmoothingQuality = "high"; z.translate(cx, cy); z.rotate(-T * Math.PI / 180); z.scale(k, k); z.drawImage(p, -w / 2, -h / 2);
+  g.fillStyle = col; g.fillRect(0, 0, fw, fh); k = Math.max(fw, fh) / 1600; [[34, 74, 66, "rgba(24,22,30,.24)"], [14, 30, 24, "rgba(24,22,30,.3)"], [4, 8, 6, "rgba(12,12,16,.34)"]].forEach(function (s) { g.shadowColor = s[3]; g.shadowBlur = 2 * s[2] * k; g.shadowOffsetX = s[0] * k + fw + 300; g.shadowOffsetY = s[1] * k; g.drawImage(q, -fw - 300, 0); });
+  g.shadowColor = "transparent"; g.drawImage(q, 0, 0); return o;
+}
+/* the photo in better light, turned straight as far as nobody loses a head or a foot */
+function yoRoom(lit, T, box, edge) {
+  var w = lit.width, h = lit.height, o, k = 1; [1, .75, .5, .25, 0].some(function (f) {
+    var t = Math.abs(T * f) * Math.PI / 180, b = box(T * f); k = Math.min(w / (w * Math.cos(t) + h * Math.sin(t)), h / (w * Math.sin(t) + h * Math.cos(t))); if (f && b && (!edge.left && b[0] < -w * k * .495 || !edge.right && b[2] > w * k * .495 || !edge.top && b[1] < -h * k * .495 || !edge.bottom && b[3] > h * k * .495)) return false; T *= f; return true;
+  });
+  o = newCanvas(w * k, h * k); var x = o.getContext("2d"); x.imageSmoothingQuality = "high"; x.translate(o.width / 2, o.height / 2); x.rotate(-T * Math.PI / 180); x.drawImage(lit, -w / 2, -h / 2); return o;
+}
+/* full = the photo as taken, r = the part of it to use. Answers {clean, room}; clean is missing when there is nobody to cut out */
+function yoMake(full, r, col, say) {
+  var w = full.width * r[2], h = full.height * r[3], k = Math.min(1, 1600 / Math.max(w, h)), c = newCanvas(w * k, h * k), x = c.getContext("2d", { willReadFrequently: true }), A, lit, T, none = false, edge = {}; w = c.width; h = c.height; x.imageSmoothingQuality = "high"; x.drawImage(full, full.width * r[0], full.height * r[1], full.width * r[2], full.height * r[3], 0, 0, w, h);
+  var box = function (t) { /* the person after turning, from the middle of the photo */
+    if (none) return null; var C = Math.cos(-t * Math.PI / 180), S = Math.sin(-t * Math.PI / 180), b = [1e9, 1e9, -1e9, -1e9]; for (var y = 0; y < h; y += 2) for (var i = 0; i < w; i += 2) if (A[y * w + i] > .5) { var X = i - w / 2, Y = y - h / 2, u = X * C - Y * S, v = X * S + Y * C; if (u < b[0]) b[0] = u; if (u > b[2]) b[2] = u; if (v < b[1]) b[1] = v; if (v > b[3]) b[3] = v; } return b;
+  };
+  return yoCut(c, say).catch(function (e) { if (e.message !== "empty") throw e; none = true; return new Float32Array(w * h); }).then(function (a) {
+    A = a; for (var i = 0, s = 0; i < a.length; i += 5) if (a[i] > .5) s++; if (s < a.length / 5 * .025) none = true; say("light"); var cut = function (at, step, len) { var s = 0; for (var i = 0; i < len; i++) if (A[at + i * step] > .5) s++; return s > len * .02; }; edge = { top: cut(w, 1, w), bottom: cut((h - 2) * w, 1, w), left: cut(1, w, h), right: cut(w - 2, w, h) }; return rest();
+  }).then(function () { T = yoTilt(c, A); return rest(); }).then(function () { lit = yoLit(c, A); return rest(); }).then(function () { return none ? null : rest(yoMatte(x.getImageData(0, 0, w, h).data, A, w, h)); }).then(function (m) {
+    var o = { room: yoRoom(lit, T, box, edge), tilt: T }; if (m) o.clean = yoClean(lit, m, T, box, edge, col); return o;
+  });
+}
+function yoSay(id, t) { if (t == null) delete yoBusy[id]; else yoBusy[id] = t; var e = document.querySelector('#yPics [data-st="' + id + '"]'); if (e) { e.textContent = t || ""; e.hidden = !t; } }
+/* gives a photo one of the looks: "clean", "room" or "". Another look or a new crop while it works: that one is made next */
+function yoLook(id, look) {
+  var find = function () { return looks.find(function (z) { return z.id === id; }); }, x = find(), key, full, y = yo, note = "", again = false; if (!x) return Promise.resolve(); yoWant[id] = look; if (yoBusy[id] != null) { yoSay(id, "One moment…"); return Promise.resolve(); } var asked = look; key = yoKey(x); yoSay(id, look ? "Getting ready…" : "One moment…");
+  var made = function (s) { return phGet(id + s).then(function (r) { return r && r.pv === key ? r.blob : null; }); }, keep = function (s, b) { return phSet({ id: id + s, pv: key, blob: b, up: true }).catch(function () {}); };
+  var job = phLoad(x.bv ? phBase(x) : phOrig(x)).then(function (b) {
+    if (!b) throw new Error("away"); full = b; if (!look) return x.crop ? readPhoto(b).then(function (c) { return yoJpg(c, x.crop, 1200); }) : b;
+    return made(look === "clean" ? "-c" : "-r").then(function (b) {
+      if (b) return b; var turn = yoLine.then(function () {
+        return readPhoto(full).then(function (c) { return yoMake(c, x.crop || WHOLE, YOBG[+key.slice(-1)], function (s, p) { yoSay(id, s === "load" ? "Getting the cut-out tool (57 MB), only the first time: " + Math.round(p * 100) + "%" : s === "light" ? "Improving the light…" : "Finding you in the photo…"); }); });
+      }).then(function (o) { return Promise.all([o.clean && yoJpg(o.clean, WHOLE, 1200), yoJpg(o.room, WHOLE, 1200)]); }).then(function (b) {
+        return Promise.all([b[0] && keep("-c", b[0]), keep("-r", b[1])]).then(function () { if (look === "clean" && !b[0]) { look = "room"; note = "Fitbox couldn't find you in this photo, so the room stays."; } return look === "clean" ? b[0] : b[1]; });
+      });
+      yoLine = turn.catch(function () {}); return turn;
+    });
+  }).then(function (b) {
+    var now = Date.now(), o = find(); if (!o) return; if (yoKey(o) !== key || yoWant[id] !== asked) { again = true; return; } o = clean(o); var first = !o.bv; o.pv = now; if (first) o.bv = now; if (look) o.edit = look; else delete o.edit;
+    return Promise.resolve(first && phSet({ id: id + "-b", pv: now, blob: full, up: false })).then(function () { return first && Promise.all(["-c", "-r"].map(function (s) { return phGet(id + s).then(function (r) { if (r && r.pv === key) { r.pv = yoKey(o); return phSet(r); } }); })); }).then(function () { return phSet({ id: id, pv: now, blob: b, up: false }); }).then(function () { if (find()) put("looks", o); });
+  });
+  return job.catch(function (e) { note = e.message === "away" ? "This photo isn't on this device yet. Connect to the internet and try again." : e.message === "download" ? "The cut-out tool couldn't be downloaded. Your photo is unchanged. Tap Clean to try again." : "That didn't work on this device. Your photo is unchanged."; }).then(function () { yoSay(id); if (again) return yoLook(id, yoWant[id]); if (yo === y || yo && $("ydlg").open) yoPaint(); if (note) { yoSay(id, note); delete yoBusy[id]; } if ($("sdlg").open) paintSug(); });
 }
 /* ---------- Crop ----------
    cropOpen(picture, [x, y, width, height] or null) shows the window and answers with the part that stays, as parts of the picture, or null after Cancel */
@@ -5065,6 +5202,7 @@ $("xdlg").addEventListener("close", function () { var f = xEnd; xEnd = null; if 
 $("yX").addEventListener("click", function () { $("ydlg").close(); });
 $("yPics").addEventListener("click", function (e) {
   var w = e.target.closest("[data-crop]"); if (w) return yoCrop(w.dataset.crop);
+  w = e.target.closest("[data-look]"); if (w) { if (w.getAttribute("aria-pressed") !== "true") yoLook(w.dataset.for, w.dataset.look); return; }
   var b = e.target.closest("[data-del]"), x = b && looks.find(function (z) { return z.id === b.dataset.del; }); if (!x) return; var old = clean(x); $("ydlg").close(); if ($("sdlg").open) $("sdlg").close(); delMany("looks", [x.id]);
   /* the photo itself goes a little later, so Undo brings it back */
   var t = setTimeout(function () { if (!looks.some(function (z) { return z.id === old.id; })) cartPhotos(old.id); }, 9000); toast("Photo removed.", function () { clearTimeout(t); put("looks", old); });
@@ -5195,7 +5333,7 @@ function paintCart() {
   $("cSize").hidden = !k; if (k) $("cSizeT").innerHTML = z.big ? "Your size: <b>" + esc(z.big) + "</b>" + (z.more ? "<small>" + esc(z.more) + "</small>" : "") : "Your size isn't known yet";
   $("cShop").hidden = !u; $("cNoShop").hidden = !!u; if (u) $("cShop").href = u; else $("cShop").removeAttribute("href");
 }
-function cartPhotos(id) { phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f", id + "-o"]); if (cloud) [id, id + "-t", id + "-b", id + "-o"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); }
+function cartPhotos(id) { phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f", id + "-o", id + "-c", id + "-r"]); if (cloud) [id, id + "-t", id + "-b", id + "-o"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); }
 /* the photos go a little later, so Undo brings everything back */
 function cartDrop(id) {
   var old = itemById(id); if (!old || old.v !== "cart") return; old = clean(old); if ($("cdlg").open) $("cdlg").close(); delMany("looks", [id]);
