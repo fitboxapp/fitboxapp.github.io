@@ -25,6 +25,7 @@
   --accent: #1F2028; --on-accent: #FFFFFF; --ghost: #E6E6E3; --bad: #B3261E; --ok: #2F7D4F; --wait: #B25E00; --need: #1F2028;
   --stage: #F1F1EF; --check: #E4E4E1; --word: #1F2028; --b1: #F1F1EF; --b3: #E2E2DF; --onpast: #55565E;
   --sh1: rgba(12,12,16,.34); --sh2: rgba(24,22,30,.3); --sh3: rgba(24,22,30,.24);
+  --sky-sun: rgba(255,196,46,.5); --sky-cl: rgba(255,255,255,.72); --sky-dk: rgba(84,92,112,.3); --sky-sn: #FFFFFF; --sky-ice: rgba(74,122,166,.85); --sky-fog: rgba(255,255,255,.8); --sky-du: rgba(190,140,66,.42); --sky-fl: rgba(255,250,214,.95); --sky-bz: #E9B62F;
   --g-dress: #EBD3E6; --w-dress: #8C5486; --g-top: #D5E1EC; --w-top: #5B7894; --g-bottom: #F0DAD6; --w-bottom: #A87670; --g-shoes: #DFD9EC; --w-shoes: #70639A; --g-outer: #F2E7C3; --w-outer: #9A8349; --g-base: #D6E6DC; --w-base: #4F7F68; --g-hat: #F5DDC8; --w-hat: #B07D58; --g-belt: #E6DFD3; --w-belt: #7E6F58; --g-scarf: #EFD5E0; --w-scarf: #9C5877; --g-tie: #D0E5E6; --w-tie: #437B80; --g-acc: #E3E8CD; --w-acc: #76803F;
   --poster: Anton, Impact, "Arial Narrow", sans-serif; --display: "Instrument Sans", system-ui, sans-serif; --body: "Instrument Sans", system-ui, sans-serif;
   --nav: 58px; --r: 2px;
@@ -38,6 +39,7 @@
   --accent: #F4F4F2; --on-accent: #1F2028; --ghost: #3A3A3E; --bad: #FF9A8F; --ok: #6CC08C; --wait: #F0A548; --need: #F4F4F2;
   --stage: #66666A; --check: #5B5B5F; --word: #F4F4F2; --b1: #5E5E62; --b3: #535357;
   --sh1: rgba(0,0,0,.5); --sh2: rgba(0,0,0,.38); --sh3: rgba(0,0,0,.34); --onpast: #EDEDEE;
+  --sky-sun: rgba(255,205,104,.34); --sky-cl: rgba(255,255,255,.17); --sky-dk: rgba(12,14,22,.34); --sky-sn: #F2F4F8; --sky-ice: rgba(214,232,250,.75); --sky-fog: rgba(255,255,255,.2); --sky-du: rgba(232,178,96,.3); --sky-fl: rgba(255,250,224,.42); --sky-bz: #F6D06A;
   --g-dress: #7A5A76; --w-dress: #F0D3EB; --g-top: #586B80; --w-top: #CFDEEC; --g-bottom: #846460; --w-bottom: #F0D5D1; --g-shoes: #6C6487; --w-shoes: #DED6F2; --g-outer: #7A6D45; --w-outer: #F1E3B4; --g-base: #547062; --w-base: #CFE6D9; --g-hat: #846450; --w-hat: #F5D9C2; --g-belt: #6F665A; --w-belt: #E4DBCC; --g-scarf: #825F72; --w-scarf: #F0D0DF; --g-tie: #4C7174; --w-tie: #C9E6E8; --g-acc: #686F47; --w-acc: #E2E9C4;
 }
 @media (prefers-color-scheme: dark) {
@@ -47,6 +49,7 @@
   --accent: #F4F4F2; --on-accent: #1F2028; --ghost: #3A3A3E; --bad: #FF9A8F; --ok: #6CC08C; --wait: #F0A548; --need: #F4F4F2;
   --stage: #66666A; --check: #5B5B5F; --word: #F4F4F2; --b1: #5E5E62; --b3: #535357;
   --sh1: rgba(0,0,0,.5); --sh2: rgba(0,0,0,.38); --sh3: rgba(0,0,0,.34); --onpast: #EDEDEE;
+  --sky-sun: rgba(255,205,104,.34); --sky-cl: rgba(255,255,255,.17); --sky-dk: rgba(12,14,22,.34); --sky-sn: #F2F4F8; --sky-ice: rgba(214,232,250,.75); --sky-fog: rgba(255,255,255,.2); --sky-du: rgba(232,178,96,.3); --sky-fl: rgba(255,250,224,.42); --sky-bz: #F6D06A;
   --g-dress: #7A5A76; --w-dress: #F0D3EB; --g-top: #586B80; --w-top: #CFDEEC; --g-bottom: #846460; --w-bottom: #F0D5D1; --g-shoes: #6C6487; --w-shoes: #DED6F2; --g-outer: #7A6D45; --w-outer: #F1E3B4; --g-base: #547062; --w-base: #CFE6D9; --g-hat: #846450; --w-hat: #F5D9C2; --g-belt: #6F665A; --w-belt: #E4DBCC; --g-scarf: #825F72; --w-scarf: #F0D0DF; --g-tie: #4C7174; --w-tie: #C9E6E8; --g-acc: #686F47; --w-acc: #E2E9C4;
   }
 }
@@ -499,10 +502,22 @@ main { overflow-x: clip; }
 .osay { margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--muted); } .osay[hidden] { display: none; } #saveBox .savew { margin: 14px 0 6px; } #saveGo { margin: 0; } #mBar[hidden], #mWhere[hidden] { display: none; } #swapBox, #badBox, #saveBox, #whyBox, #whereBox, #addPc { scroll-margin-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 70px); } #lkOn:has(#saveBox:not([hidden]), #badBox:not([hidden])) .shuf { margin-bottom: 0 !important; }
 #saveGo .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } #saveGo .btn[aria-pressed="true"] small { color: inherit; }
 /* weather behind the clothes */
-#lkOn { isolation: isolate; } .skyw { position: relative; z-index: -1; height: 0; margin: -10px -20px 0; } #sky { position: absolute; inset: 0 0 auto; top: -56px; height: calc(min(var(--fit, calc(100svh - 318px)), 106vw) + 40px); overflow: hidden; pointer-events: none; container-type: size; -webkit-mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); }
-#sky .dr { position: absolute; top: -40px; width: 5px; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: var(--w-top); opacity: .38; animation: drip 3.6s linear 3 both; will-change: transform; } @keyframes drip { to { transform: translateY(calc(100cqh + 80px)); } }
-#sky .lf { position: absolute; left: -40px; width: 30px; height: 30px; opacity: .85; animation: blow 4s cubic-bezier(.35,.1,.6,.9) 3 both; will-change: transform; } #sky .lf svg { width: 100%; height: 100%; fill: var(--w-bottom); animation: flap 1.2s ease-in-out infinite alternate; } @keyframes blow { 35% { transform: translate(38cqw, 34px); } 65% { transform: translate(70cqw, -26px); } to { transform: translate(calc(100cqw + 80px), 22px); } } @keyframes flap { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
-@media (prefers-reduced-motion: reduce) { #sky { display: none; } }
+#lkOn { isolation: isolate; } .skyw { position: relative; z-index: -1; height: 0; margin: -10px -20px 0; } #sky { position: absolute; inset: 0 0 auto; top: -56px; height: calc(min(var(--fit, calc(100svh - 318px)), 106vw) + 40px); overflow: hidden; pointer-events: none; animation: skyin 10s linear both; container-type: size; -webkit-mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); mask: linear-gradient(#0000, #000 12%, #000 86%, #0000); }
+#sky[hidden] { display: none; } @keyframes skyin { 0%, 100% { opacity: 0; } 10%, 84% { opacity: 1; } } #sky > * { position: absolute; will-change: transform; }
+#sky .dr { top: -40px; width: 5px; border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; background: var(--w-top); opacity: .38; animation: drip 3.6s linear infinite; } @keyframes drip { to { transform: translateY(calc(100cqh + 80px)); } }
+#sky .su { left: 34%; top: -4%; width: 84cqw; height: 84cqw; background: radial-gradient(closest-side, var(--sky-sun), transparent); animation: glow 5s ease-in-out infinite alternate; } @keyframes glow { from { transform: scale(.88); opacity: .55; } to { transform: scale(1.06) translate(-3%, 3%); opacity: .95; } }
+#sky .ry { left: 16%; top: -20%; width: 120cqw; height: 120cqw; background: repeating-conic-gradient(var(--sky-sun) 0 7deg, transparent 11deg 26deg, var(--sky-sun) 30deg); -webkit-mask: radial-gradient(closest-side, #000 12%, #0000 88%); mask: radial-gradient(closest-side, #000 12%, #0000 88%); opacity: .5; animation: rays 10s linear both; } @keyframes rays { to { transform: rotate(24deg); } }
+#sky .cl { fill: var(--sky-cl); animation: cloud 12s linear both; } #sky .cl.dk { fill: var(--sky-dk); } @keyframes cloud { from { transform: translateX(-9cqw); } to { transform: translateX(17cqw); } }
+#sky .he { left: 0; top: 0; width: 100cqw; height: 5cqw; fill: none; stroke: var(--w-hat); stroke-width: 2.5; stroke-linecap: round; animation: heat 7.5s linear infinite; } @keyframes heat { from { transform: translate(-3cqw, 100cqh); opacity: 0; } 25% { transform: translate(3cqw, 75cqh); opacity: .3; } 50% { transform: translate(-3cqw, 50cqh); } 75% { transform: translate(3cqw, 25cqh); opacity: .3; } to { transform: translate(-3cqw, 0); opacity: 0; } }
+#sky .bo { left: -10cqw; top: 14%; width: 120cqw; height: 120cqw; background: radial-gradient(closest-side, transparent 74%, #8C6FC0 76%, #5C8FD0 80%, #63B07C 84%, #EFCB4C 88%, #EC9650 92%, #DC6262 96%, transparent 99%); -webkit-mask: linear-gradient(#000 25%, #0000 52%); mask: linear-gradient(#000 25%, #0000 52%); animation: arch 3.5s ease-out both; } @keyframes arch { from { opacity: 0; transform: translateY(12px); } to { opacity: .42; } }
+#sky .fl { inset: 0; background: radial-gradient(90% 60% at 68% 14%, var(--sky-fl), transparent); animation: light 10s ease-in-out both; } #sky .bz { left: 82%; top: 25%; width: 46px; height: 76px; fill: var(--sky-bz); animation: light 10s ease-in-out both; } @keyframes light { 0%, 20%, 44%, 58%, 82%, 100% { opacity: 0; } 30%, 68% { opacity: .75; } }
+#sky .ha { top: -14px; width: 9px; height: 9px; border-radius: 50%; background: var(--sky-sn); box-shadow: inset -1.5px -1.5px 0 var(--sky-dk); opacity: .85; animation: drip 2.4s linear infinite; }
+#sky .sn { top: -16px; border-radius: 50%; background: var(--sky-sn); opacity: .9; animation: flake 8s linear infinite; } @keyframes flake { 25% { transform: translate(14px, 25cqh); } 50% { transform: translate(-6px, 50cqh); } 75% { transform: translate(12px, 75cqh); } to { transform: translate(0, calc(100cqh + 30px)); } }
+#sky .fr { fill: none; stroke: var(--sky-ice); stroke-width: 4; stroke-linecap: round; opacity: 0; animation: ice 4.5s ease-out both; } @keyframes ice { from { opacity: 0; transform: scale(.35) rotate(-24deg); } to { opacity: .75; transform: none; } }
+#sky .fo { left: -30cqw; width: 160cqw; height: 26cqh; background: radial-gradient(closest-side, var(--sky-fog), transparent); animation: mist 7s ease-in-out infinite alternate; } #sky .fo.du { background: radial-gradient(closest-side, var(--sky-du), transparent); } @keyframes mist { from { transform: translateX(-17cqw); } to { transform: translateX(17cqw); } }
+#sky .gr { left: -8px; width: 5px; height: 5px; border-radius: 50%; background: var(--w-outer); opacity: .45; animation: grain 7s linear infinite; } @keyframes grain { 50% { transform: translate(50cqw, -16px); } to { transform: translate(calc(100cqw + 20px), 8px); } }
+#sky .lf { left: -40px; width: 30px; height: 30px; opacity: .85; animation: blow 4s cubic-bezier(.35,.1,.6,.9) infinite both; will-change: transform; } #sky .lf svg { width: 100%; height: 100%; fill: var(--w-bottom); animation: flap 1.2s ease-in-out infinite alternate; } @keyframes blow { 35% { transform: translate(38cqw, 34px); } 65% { transform: translate(70cqw, -26px); } to { transform: translate(calc(100cqw + 80px), 22px); } } @keyframes flap { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
+@media (prefers-reduced-motion: reduce) { #sky { display: none; } } @media (min-width: 601px) { #sky { -webkit-mask: linear-gradient(#0000, #000 12%, #000 86%, #0000), linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(#0000, #000 12%, #000 86%, #0000) intersect, linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000); } }
 .fbar { margin: 0; } .fbar #fChips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0 -6px; padding: 0; overflow: visible; } .fbar #fChips button { min-width: 0; min-height: 60px; gap: 3px; padding: 4px 0 9px; font-size: 13px; background-size: 56px 2.5px; } .fbar #fChips span { white-space: nowrap; } @media (max-width: 699px) { .fbar #fChips button { font-size: 12px; } #fChips .big { display: none; } #fChips .cap1 { display: inline-block; } #fChips .cap1::first-letter { text-transform: uppercase; } } #fChips span i { font-style: normal; } @media (max-width: 370px) { .fbar #fChips button { font-size: 10.2px; } } .ftool { margin-top: 2px; } .fnone { padding: 34px 0 40px; text-align: center; } .fnone[hidden] { display: none; } .fnone p { margin: 0 0 16px; font-size: 16px; }
 @media (min-width: 700px) { .fsub { flex-wrap: wrap; overflow: visible; } }
 .tile .pic.fly img { filter: none; }
@@ -3247,6 +3262,12 @@ function makeLook() { toneRun = new Map(); try { return makeLook1.apply(null, ar
 /* a tie takes turns instead of winning points: a plain dark one never adds a colour, so it always lost, and a striped one always won */
 var TIEP = { dressy: .5, work: .2 };
 function tieOn(t, b) { return !!t && (!t.kind || t.kind === "shirt") && !(b && b.kind === "shorts") && (!(t.occ || []).length || both(t.occ, ["dressy", "work"])); }
+/* and only when it really goes with the rest: leather shoes, nothing sporty, no second pattern beside it, no colour next to it that spoils it */
+var NOTIE = ["hoodie", "fleecejacket", "plushjacket", "trackjacket", "joggers", "cargos", "shorts", "dungarees"];
+function tieFits(l, m) {
+  var t = m.by[l.tie], sum = 0, sh = m.by[l.shoes]; if (!t || !tieOn(m.by[l.top], m.by[l.bottom]) || !sh || lowShoe(sh)) return false;
+  return ["top", "over", "outer", "bottom"].every(function (s) { var x = m.by[l[s]]; if (!x) return true; if (NOTIE.indexOf(x.kind) >= 0) return false; var d = duo(t, x); sum += d; return d > -6; }) && sum > -9;
+}
 /* does the check on the outfit page have anything real against it? */
 function faulty(l, c) { return critFix(l, c).some(function (f) { return f.sev > 1; }); }
 var noneBetter = {}; /* outfits shown although something is off, because nothing passed: "kept" when that's due to pieces you kept */
@@ -3279,13 +3300,13 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
     if (l.extra && m.by[l.extra].kind === "suspenders") { /* instead of a belt, on trousers with a shirt */ var hold = b && ["trousers", "chinos", "jeans"].indexOf(b.kind) >= 0 && t && t.kind === "shirt" && (!l.over || m.by[l.over].kind === "waistcoat" || m.by[l.over].kind === "cardigan") && !keep.belt; if (hold || keep.extra) { if (!keep.belt) delete l.belt; } else delete l.extra; }
     if (ACCS.filter(function (y) { return l[y] && y !== "bag" && y !== "ears" && !keep[y]; }).length > 3) continue;
     var k = lookKey(l), full = SLOTS.map(function (y) { return l[y] || ""; }).join(); if (seen[full]) continue; seen[full] = 1;
-    if (m.bad[k] || l.over === l.top || (l.over && l.over === l.outer) || clashIn(l, m) || misfit(l, m.by)) continue;
+    if (m.bad[k] || l.over === l.top || (l.over && l.over === l.outer) || clashIn(l, m) || misfit(l, m.by) || l.tie && !keep.tie && !tieFits(l, m)) continue;
     var s = scoreLook(l, c, m) + (keep.shoes ? 0 : turnS[l.shoes] || 0) + Math.random() * 9 - (skip && skip[k] ? 60 : 0);
     if (now) CORE4.concat("over").forEach(function (x) { if (l[x] && l[x] === now[x] && !keep[x]) s -= 7; });
     all.push([s, l]);
     }
     /* the best one the check has nothing against. Outfits you've seen are at the end, so a new good one goes first */
-    all.sort(function (a, b) { return b[0] - a[0]; }); var hit = all.find(function (x) { return !faulty(x[1], c); }), th = tied && hit && !hit[1].tie && all.find(function (x) { return x[1].tie && !(skip && skip[lookKey(x[1])]) && !faulty(x[1], c); }); if (th && th[0] > hit[0] - 30) hit = th; if (hit) { top = hit[0]; best = hit[1]; clean1 = true; }
+    all.sort(function (a, b) { return b[0] - a[0]; }); var hit = all.find(function (x) { return !faulty(x[1], c); }), th = tied && hit && !hit[1].tie && all.find(function (x) { return x[1].tie && !(skip && skip[lookKey(x[1])]) && !faulty(x[1], c); }); if (th && th[0] > hit[0] - 22) hit = th; if (hit) { top = hit[0]; best = hit[1]; clean1 = true; }
   }
   if (!best && all.length) { var cost = function (x) { return x[0] - critFix(x[1], c).reduce(function (n, f) { return n + [0, 3, 16, 60][f.sev]; }, 0); }; all.slice(0, 80).forEach(function (x) { var v = cost(x); if (v > top) { top = v; best = x[1]; } }); }
   if (both1 && (!best || !clean1 || skip && skip[lookKey(best)]) && !makeLook.again) { makeLook.again = 1; var alt = makeLook(c, keep, skip, now, wild, turn === "dress" ? "top" : "dress"); makeLook.again = 0; if (alt && !(best && alt.seen) && (alt.clean || !clean1)) return alt; }
@@ -3302,7 +3323,9 @@ function rankFor(slot, l, c) {
 }
 
 /* ---------- Weather: Holon, from Open-Meteo (free, no key). Kept on the device so it works offline ---------- */
-var FC_URL = "https://api.open-meteo.com/v1/forecast?latitude=32.01&longitude=34.78&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m,wind_gusts_10m&timezone=Asia%2FJerusalem&forecast_days=3";
+var FC_URL = "https://api.open-meteo.com/v1/forecast?latitude=32.01&longitude=34.78&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m&timezone=Asia%2FJerusalem&forecast_days=3";
+/* sand in the air isn't in the forecast, it comes from their air quality service. Fails quietly */
+var DUST_URL = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=32.01&longitude=34.78&hourly=dust&timezone=Asia%2FJerusalem&forecast_days=3";
 var fc = lsGet("fx-fc", null), fcBusy = false, fcTried = 0;
 var SEASON = ["cold", "cold", "cool", "warm", "warm", "hot", "hot", "hot", "hot", "warm", "cool", "cool"];
 /* cold goes by the real temperature in the colder half of the day (morning and evening), the rest by how it feels on average */
@@ -3314,14 +3337,23 @@ function readForecast(j) { /* one line a day, from 7 in the morning to 11 at nig
   var h = j.hourly, days = {};
   h.time.forEach(function (t, i) {
     var d = t.slice(0, 10), hr = Number(t.slice(11, 13)), T = h.temperature_2m[i], F = h.apparent_temperature[i], R = (h.precipitation_probability || [])[i] || 0, W = Math.max((h.wind_speed_10m || [])[i] || 0, ((h.wind_gusts_10m || [])[i] || 0) / 1.6); if (hr < 7 || hr > 22 || T == null) return;
-    var x = days[d] = days[d] || { lo: 99, hi: -99, f: 0, n: 0, wet: null, w: 0, t: [] }; x.w = Math.max(x.w, W); x.t.push(T); x.lo = Math.min(x.lo, T); x.hi = Math.max(x.hi, T); x.f += F == null ? T : F; x.n++; if (R >= 50 && x.wet == null) x.wet = hr;
+    var x = days[d] = days[d] || { lo: 99, hi: -99, f: 0, n: 0, wet: null, w: 0, t: [], k: [], cl: [] }; if ((h.weather_code || [])[i] != null) x.k.push(h.weather_code[i]); if ((h.cloud_cover || [])[i] != null) x.cl.push(h.cloud_cover[i]); x.w = Math.max(x.w, W); x.t.push(T); x.lo = Math.min(x.lo, T); x.hi = Math.max(x.hi, T); x.f += F == null ? T : F; x.n++; if (R >= 50 && x.wet == null) x.wet = hr;
   });
-  Object.keys(days).forEach(function (d) { var x = days[d]; if (x.n < 8) { delete days[d]; return; } var half = x.t.sort(function (a, b) { return a - b; }).slice(0, Math.ceil(x.n / 2)); days[d] = { c: Math.round(half.reduce(function (a, b) { return a + b; }, 0) / half.length * 10) / 10, lo: Math.round(x.lo), hi: Math.round(x.hi), f: Math.round(x.f / x.n * 10) / 10, wet: x.wet, wind: Math.round(x.w) }; });
+  Object.keys(days).forEach(function (d) { var x = days[d]; if (x.n < 8) { delete days[d]; return; } var half = x.t.sort(function (a, b) { return a - b; }).slice(0, Math.ceil(x.n / 2)); days[d] = { c: Math.round(half.reduce(function (a, b) { return a + b; }, 0) / half.length * 10) / 10, lo: Math.round(x.lo), hi: Math.round(x.hi), f: Math.round(x.f / x.n * 10) / 10, wet: x.wet, wind: Math.round(x.w) }; var k = skyKind(x); if (k) days[d].k = k; });
   return days;
 }
+/* what the day looks like, for the animation: WMO weather codes per hour and how much of the sky is covered */
+function skyKind(x) {
+  var n = function () { var a = [].slice.call(arguments); return x.k.filter(function (c) { return a.indexOf(c) >= 0; }).length; }; if (!x.k.length) return "";
+  var cl = x.cl.length ? x.cl.reduce(function (a, b) { return a + b; }, 0) / x.cl.length : 50;
+  if (n(96, 99)) return "hail"; if (n(95, 97)) return "storm"; if (n(71, 73, 75, 77, 85, 86) > 1) return "snow";
+  if (x.wet != null) return n(65, 67, 82) || n(63, 81) > 3 ? "pour" : cl < 60 ? "bow" : "rain";
+  if (n(45, 48) > 2) return "fog"; return cl >= 70 ? "cloud" : cl >= 35 ? "part" : "sun";
+}
+function readDust(j) { var o = {}; j.hourly.time.forEach(function (t, i) { var v = j.hourly.dust[i], h = Number(t.slice(11, 13)), d = t.slice(0, 10); if (v != null && h > 6 && h < 23) (o[d] = o[d] || []).push(v); }); Object.keys(o).forEach(function (d) { var m = o[d].reduce(function (a, b) { return a + b; }, 0) / o[d].length; if (m >= 120 && fc.days[d]) fc.days[d].dust = 1; }); }
 function getForecast() {
-  if (fcBusy || (fc && Date.now() - fc.at < 36e5) || Date.now() - fcTried < 6e4) return; fcBusy = true; fcTried = Date.now();
-  fetch(FC_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fc = { at: Date.now(), days: readForecast(j) }; lsSet("fx-fc", fc); }).catch(function () {}).then(function () { fcBusy = false; if (view === "outfit" || view === "wardrobe" && wTab) renderAll(); });
+  if (fcBusy || (fc && fc.v === 2 && Date.now() - fc.at < 36e5) || Date.now() - fcTried < 6e4) return; fcBusy = true; fcTried = Date.now();
+  fetch(FC_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { fc = { v: 2, at: Date.now(), days: readForecast(j) }; lsSet("fx-fc", fc); return fetch(DUST_URL).then(function (r) { return r.json(); }).then(readDust).then(function () { lsSet("fx-fc", fc); }).catch(function () {}); }).catch(function () {}).then(function () { fcBusy = false; if (view === "outfit" || view === "wardrobe" && wTab) renderAll(); });
 }
 function skyOf(day) { day = dayOf(day); return fc && fc.days[day] && Date.now() - fc.at < 48 * 36e5 ? fc.days[day] : null; }
 
@@ -3920,7 +3952,7 @@ var HELP = {
       ["Shuffle", "Only shows outfits Fitbox finds nothing wrong with, if your clothes allow it. The arrows go back."],
       ["Not this", "Asks why, and that outfit won't come back."],
       ["Occasions", "In the corner at the bottom left. Everyday, Work, Going out and Dressy each have their own outfit. After \u201cWear this\u201d it only changes where you wear it."],
-      ["Weather", "Tap it to dress warmer or cooler than the forecast."]]],
+      ["Weather", "Tap it to dress warmer or cooler than the forecast. For ten seconds you see it behind the clothes: sun, clouds, rain, wind, fog and more."]]],
     ["Change this one", [
       ["Tap a piece", "Swap it, keep it while you shuffle, edit it or take it off. Tap the socks for other colours."],
       ["A dress or jumpsuit", "Takes the place of top and bottom. Swap it for a top to go back. Set the length, cut and neckline under How it fits, and Shuffle picks shoes, coats and jewellery to match."],
@@ -4170,16 +4202,41 @@ function fxBall(c) {
   var w = c.offsetWidth; c.style.transformOrigin = "50% 46%";
   c.animate([{}, { offset: .31 }, { scale: ".8 .68", offset: .38 }, { scale: ".7 .8", rotate: "-14deg", offset: .46 }, { scale: ".72", rotate: "-20deg", translate: "-22px 12px", offset: .54, easing: "cubic-bezier(.2,.5,.6,1)" }, { scale: ".66", rotate: "150deg", translate: w * .42 + "px -150px", offset: .76, easing: "cubic-bezier(.4,0,.8,.5)" }, { scale: ".6", rotate: "330deg", translate: innerWidth * .5 + w * .5 + "px 60px" }], { duration: 1150, fill: "both" });
 }
-/* the day's weather behind the clothes: a few drops, or leaves in the wind. A scarf sways along. It plays when the page opens or the day changes, then rests */
-var skyFor = "", WINDY = 30;
+/* the day's weather behind the clothes, calm and pale, for ten seconds when the page opens or the day changes. Then it's gone. A scarf sways along in the wind.
+   ?sky=snow in the address shows one, ?sky=all shows them one after another */
+var skyFor = "", swayNow = null, WINDY = 30, SKYN = { sun: "Sunny", part: "Sun and clouds", cloud: "Cloudy", heat: "Very hot", rain: "Rain", bow: "Showers and sun", pour: "Heavy rain", storm: "Thunderstorm", hail: "Hail", snow: "Snow", frost: "Freezing cold", fog: "Fog", dust: "Sand in the air", wind: "Windy" };
+var skyShow = (function () { var q = (/[?&]sky=(\w+)/.exec(location.search) || [])[1]; return q === "all" ? Object.keys(SKYN) : SKYN[q] ? [q] : []; })();
+function skyOfDay(k) { var s = k.k || ""; if (!s) return k.wet != null ? "rain" : ""; if (["sun", "part", "cloud", "fog"].indexOf(s) < 0) return s; return k.dust ? "dust" : k.hi >= 32 ? "heat" : k.lo <= 4 ? "frost" : s; }
 function fxSky(c, ids) {
-  var S = $("sky"), k = c.sky || {}, wet = k.wet != null, wind = (k.wind || 0) >= WINDY, on = FX.sky && !fxOff() && bday >= todayKey() && (wet || wind) && Object.keys(ids).length > 0, key = on ? bday + (wet ? "r" : "") + (wind ? "w" : "") : "", h = "", i;
-  var e = on && wind && $("board").querySelector('.pc[data-s="scarf"]'); if (e && !e._sw) { e._sw = 1; var H = e.offsetHeight; e.animate([{}, fxAt(fxTurn(H, 7), .25), fxAt(fxTurn(H, -3), .55), fxAt(fxTurn(H, 5), .8), {}], { duration: 2600, delay: 900, iterations: 5, easing: "ease-in-out" }); }
-  if (key === skyFor) return; skyFor = key; S.hidden = !on; if (!on) { S.innerHTML = ""; return; }
-  if (wet) for (i = 0; i < 9; i++) h += '<i class="dr" style="left:' + (5 + i * 43 % 91) + "%;height:" + (17 + i * 5 % 8) + "px;animation-duration:" + (3.4 + i * 7 % 5 * .25) + "s;animation-delay:" + (.3 + i * 5 % 9 * .42).toFixed(2) + 's"></i>';
-  if (wind) for (i = 0; i < 9; i++) h += '<i class="lf" style="top:' + (4 + i * 47 % 84) + "%;animation-duration:" + (3 + i * 3 % 4 * .4) + "s;animation-delay:" + (.3 + i * .55).toFixed(1) + 's"><svg viewBox="0 0 24 24" style="animation-duration:' + (1.1 + i % 3 * .25) + 's"><path d="M3 21 Q4 6 21 3 Q20 19 6 18.500Z"/></svg></i>';
-  S.innerHTML = h;
+  var k = c.sky || {}, show = skyShow[0], kind = show || skyOfDay(k), wind = show ? show === "wind" : (k.wind || 0) >= WINDY && kind !== "dust", on = FX.sky && !fxOff() && (show || bday >= todayKey() && (kind || wind) && Object.keys(ids).length > 0), key = on ? (show ? "" : bday) + kind + (wind ? "w" : "") : "";
+  if (key !== skyFor) { skyFor = key; skyDraw(on ? kind : "", on && wind); if (on && show) toast(SKYN[show]); }
+  /* a scarf only while the leaves blow, not with every shuffle after that */
+  var e = on && wind && !$("sky").hidden && $("board").querySelector('.pc[data-s="scarf"]'); if (e && !e._sw) { e._sw = 1; var H = e.offsetHeight; swayNow = e.animate([{}, fxAt(fxTurn(H, 7), .25), fxAt(fxTurn(H, -3), .55), fxAt(fxTurn(H, 5), .8), {}], { duration: 2950, delay: 900, iterations: 3, easing: "ease-in-out" }); }
 }
+function skyDraw(kind, wind) {
+  var S = $("sky"), h = "", many = function (n, f) { var o = "", i; for (i = 0; i < n; i++) o += f(i); return o; }, r = function (i, a, b) { return (i * a + 3) % b; };
+  /* negative delays: everything is already on its way when it fades in */
+  var go = function (d, i, n) { return "animation-duration:" + d.toFixed(2) + "s;animation-delay:-" + (d * ((i * 5) % n) / n).toFixed(2) + "s"; };
+  var drops = function (n, d) { return many(n, function (i) { return '<i class="dr" style="left:' + (4 + r(i, 43, 91)) + "%;height:" + (17 + r(i, 5, 8)) + "px;" + go(d + r(i, 7, 5) * .25, i, n) + '"></i>'; }); };
+  var cloud = function (n, x) { return many(n, function (i) { return '<svg class="cl ' + (x || "") + '" viewBox="0 0 100 44" style="left:' + [-4, 58, 26, 72, 6][i] + "%;top:" + [12, 7, 34, 46, 60][i] + "%;width:" + [44, 36, 30, 38, 34][i] + "%;animation-duration:" + (11 + i * 1.5) + 's"><path d="M17 42a15 15 0 0 1 0-30 21 21 0 0 1 39-5 17 17 0 0 1 26 13 11 11 0 0 1 0 22Z"/></svg>'; }); };
+  var sun = '<i class="su"></i><i class="ry"></i>', bands = function (x) { return many(5, function (i) { return '<i class="fo ' + x + '" style="top:' + (6 + i * 19) + "%;animation-duration:" + (6 + i % 3) + "s;animation-delay:-" + i * 2.300 + 's"></i>'; }); };
+  if (kind === "sun") h = sun;
+  if (kind === "part") h = sun + cloud(3);
+  if (kind === "cloud") h = cloud(5);
+  if (kind === "heat") h = sun + many(6, function (i) { return '<svg class="he" viewBox="0 0 400 20" style="' + go(7.500, i, 6) + '"><path d="M0 10Q12.500 2 25 10' + many(15, function () { return "t25 0"; }) + '"/></svg>'; });
+  if (kind === "rain") h = drops(9, 3.400);
+  if (kind === "bow") h = '<i class="bo"></i>' + drops(6, 3.400);
+  if (kind === "pour") h = drops(17, 2.300);
+  if (kind === "storm") h = '<i class="fl"></i>' + cloud(2, "dk") + '<svg class="bz" viewBox="0 0 24 40"><path d="M14 0 2 22h8L7 40 22 15h-9Z"/></svg>' + drops(9, 2.800);
+  if (kind === "hail") h = cloud(2, "dk") + many(11, function (i) { return '<i class="ha" style="left:' + (4 + r(i, 37, 91)) + "%;" + go(2.300 + i % 3 * .25, i, 11) + '"></i>'; }) + drops(4, 3);
+  if (kind === "snow") h = many(16, function (i) { var z = 7 + r(i, 5, 7); return '<i class="sn" style="left:' + (3 + r(i, 41, 93)) + "%;width:" + z + "px;height:" + z + "px;" + go(7 + i % 4, i, 16) + '"></i>'; });
+  if (kind === "frost") h = many(8, function (i) { var z = [84, 46, 78, 44, 56, 80, 48, 52][i]; return '<svg class="fr" viewBox="-50 -50 100 100" style="left:' + [2, 30, 76, 66, 5, 74, 58, 86][i] + "%;top:" + [62, 82, 12, 40, 44, 58, 82, 32][i] + "%;width:" + z + "px;height:" + z + "px;animation-delay:" + (i * .35).toFixed(2) + 's">' + many(6, function (n) { return '<path transform="rotate(' + n * 60 + ')" d="M0 0V-44M0-20 11-31M0-20-11-31M0-33 7-40M0-33-7-40"/>'; }) + "</svg>"; });
+  if (kind === "fog") h = bands("");
+  if (kind === "dust") h = bands("du") + many(12, function (i) { return '<i class="gr" style="top:' + (6 + r(i, 37, 86)) + "%;" + go(6 + i % 4 * .600, i, 12) + '"></i>'; });
+  if (wind) h += many(9, function (i) { return '<i class="lf" style="top:' + (4 + i * 47 % 84) + "%;animation-duration:" + (3.400 + i * 3 % 4 * .4) + "s;animation-delay:" + (.3 + i * .55).toFixed(1) + 's"><svg viewBox="0 0 24 24" style="animation-duration:' + (1.1 + i % 3 * .25) + 's"><path d="M3 21 Q4 6 21 3 Q20 19 6 18.500Z"/></svg></i>'; });
+  S.hidden = true; S.innerHTML = h; void S.offsetWidth; S.hidden = !h; /* shown afresh, so the ten seconds start now */
+}
+$("sky").addEventListener("animationend", function (e) { if (e.target !== this) return; if (swayNow) { swayNow.cancel(); swayNow = null; } this.hidden = true; this.innerHTML = ""; if (!skyShow.length) return; skyShow.shift(); skyFor = ""; if (skyShow.length && view === "outfit") renderAll(); else skyFor = bday + skyOfDay(ctx().sky || {}) + (((ctx().sky || {}).wind || 0) >= WINDY ? "w" : ""); });
 /* seven days logged in a row: the week's outfits wave. Once for each week and each new day, until Fitbox is opened again */
 var waved = {};
 function fxWave() {
