@@ -480,7 +480,7 @@ main { overflow-x: clip; }
 .mk .yth { flex: none; width: 26px; height: 26px; object-fit: cover; object-position: 50% 20%; } .mk .yth[hidden], .mk:has(.yth:not([hidden])) svg { display: none; } #lgMks .yth { width: 32px; height: 32px; margin: -3px 0; }
 .trygrid .mini .yth { left: 0; bottom: 0; z-index: 6; width: 27%; height: 36%; object-fit: cover; border: 2px solid var(--bg); filter: none; } .yadd { margin: 14px 0; } .yadd .btn { display: grid; place-items: center; min-height: 52px; text-align: center; } @media (hover: hover) and (pointer: fine) { #yTake { display: none; } .yadd { grid-template-columns: 1fr; } }
 .xwrap { display: grid; place-items: center; margin: 0 -20px; background: var(--stage); } .xbox { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: move; } .xbox canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 215px); } .xframe { position: absolute; box-sizing: border-box; border: 1.5px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.6); background: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 33.3% 0 / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 66.6% 0 / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 33.3% / 100% 1px no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 66.6% / 100% 1px no-repeat; } .xframe i { position: absolute; width: 26px; height: 26px; border: 0 solid #fff; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.6)); } .xframe i:nth-child(1) { left: 0; top: 0; border-width: 5px 0 0 5px; } .xframe i:nth-child(2) { right: 0; top: 0; border-width: 5px 5px 0 0; } .xframe i:nth-child(3) { right: 0; bottom: 0; border-width: 0 5px 5px 0; } .xframe i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 5px 5px; } .xhow { margin: 10px 0 0; text-align: center; } #xdlg .bgo { margin-top: 10px; } #yPics figcaption span { display: flex; gap: 20px; }
-#yPics figure { margin: 0 -20px 18px; } #yPics img { display: block; width: 100%; height: auto; max-height: 78dvh; min-height: 200px; object-fit: contain; background: var(--stage); } #yPics figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0; } #yPics .yseg { margin: 8px 20px 0; } #yPics figure .msg { margin: 8px 20px 0; } #yPics figcaption b { font: 400 26px/1.1 var(--poster); text-transform: uppercase; } #lkOn .mks.five { margin: -10px -8px 2px; } #lkOn .shuf { margin-top: -18px; pointer-events: none; } #lkOn .shuf button { pointer-events: auto; } @media (max-width: 600px) { #lkOn .hero { margin-top: -20px; } } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
+#yPics figure { margin: 0 -20px 18px; } #yPics img { display: block; width: 100%; height: auto; max-height: 78dvh; min-height: 200px; object-fit: contain; background: var(--stage); } #yPics figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0; } #yPics .yfix { display: block; min-height: 44px; margin: 4px 20px 0; } #yPics .yseg { margin: 8px 20px 0; } #yPics figure .msg { margin: 8px 20px 0; } #yPics figcaption b { font: 400 26px/1.1 var(--poster); text-transform: uppercase; } #lkOn .mks.five { margin: -10px -8px 2px; } #lkOn .shuf { margin-top: -18px; pointer-events: none; } #lkOn .shuf button { pointer-events: auto; } @media (max-width: 600px) { #lkOn .hero { margin-top: -20px; } } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
 .mkday { gap: 9px; } @media (max-width: 400px) { .hero .mkday .mk { min-width: 42px; } } @media (max-width: 340px) { .hero .mkday { gap: 4px; } .hero .mkday .mk { white-space: normal; width: 44px; min-width: 0 !important; } } @media (max-width: 370px) { #lgMks .mk { white-space: normal; } .mkday .mk { font-size: 11.5px; } #lkOn #board { margin-top: -16px; } .hero .side { padding-top: 6px; } #lgMks .mk { font-size: 12px; } }
 #sGo.one { grid-template-columns: 1fr; } #sGrid [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #lgOn #badBox { margin: 4px 0 12px; }
 .lgbig .nr .ot { will-change: transform; } 
@@ -754,6 +754,7 @@ main { overflow-x: clip; }
   <input id="yCam" type="file" accept="image/*" capture="environment" class="sr" tabindex="-1"><input id="yFile" type="file" accept="image/*" class="sr">
   <div class="two2 yadd"><label id="yTake" class="btn" for="yCam">Take a photo</label><label id="yPick" class="btn" for="yFile">Choose a photo</label></div>
   <p class="msg">Kept only on your devices and in your account.</p>
+  <div id="yGo" class="two2 bgo" hidden><button id="yDone" class="btn pri" type="button">Done</button></div>
 </dialog>
 <dialog id="ndlg" class="nbox" aria-labelledby="nTitle"><h2 id="nTitle">When will you wear it?</h2><div id="nDays" class="two2 wfl"></div><button id="nX" class="link" type="button">Cancel</button></dialog>
 <dialog id="wdlg" class="sheet" aria-labelledby="wTitle">
@@ -936,7 +937,9 @@ function phTidy(it) { return { id: it.id + "-t", pv: it.tv }; }
 /* "{item id}-l": the original in studio light. Each device makes it from the original by itself, so it is never uploaded or backed up */
 function phLit(it) { var h = lightHow(it); return { id: it.id + "-l", pv: it.pv + "-" + h, lit: phOrig(it), how: h }; }
 function phShown(it) { return it.tidy && it.tv ? phTidy(it) : phLit(it); }
-function phAll(it) { return (it.pv ? [phOrig(it)] : []).concat(it.tv ? [phTidy(it)] : [], (it.tv || it.v === "wore") && it.bv ? [phBase(it)] : [], it.ov ? [phWhole(it)] : []); }
+function phAll(it) { return (it.pv ? [phOrig(it)] : []).concat(it.tv ? [phTidy(it)] : [], (it.tv || it.v === "wore") && it.bv ? [phBase(it)] : [], it.ov ? [phWhole(it)] : [], it.v === "wore" && it.mv ? [phMask(it)] : []); }
+/* "{photo of you}-m" with version mv: what Fix edges made of the cut-out, as big as the photo as taken. mc = the crop it was made in */
+function phMask(it) { return { id: it.id + "-m", pv: it.mv }; }
 /* "{item id}-b" with version bv: the tidied picture before it was coloured, so the colours can be changed later. it.how = "photo" or "pick" */
 /* "{item id}-o" with version ov: the whole photo, for cutting out again. ob = [left, top, width, height] of the cut-out in it, as parts of its size */
 function phWhole(it) { return { id: it.id + "-o", pv: it.ov }; }
@@ -1716,7 +1719,7 @@ function openItem(it, q, list, toCart, idea) {
 function closeItem() { if (ed && ed.ctl) ed.ctl.abort(); if (cutJob && ed && ed.job) cutStop(); if (ed && ed.q) qKeep(ed); if (ed) trShow(ed, []); ed = null; $("dlg").close(); cv.width = cv.height = 1; }
 function paintEd() {
   var ok = !!(ed.src && ed.mask), busy = !!ed.job, hand = ed.brush || ed.lasso || ed.tint;
-  $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved || ed.hold && !ed.full ? "What you wipe away now can come back, the old background can't." + (ed.whole === null && !ed.hold ? " For that, close Fitbox and open it again." : "") : "Wipe away what doesn't belong, or bring back what's missing."; if (ed.brush) $("edTip").textContent += matchMedia("(pointer: coarse)").matches ? " Two fingers zoom in and move." : " Scroll to zoom in, hold the space bar and drag to move."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
+  $("dlg").classList.toggle("editing", hand); $("loopTip").hidden = !ed.lasso; $("loopHow").hidden = !ed.lasso || ed.saved; if (ed.lasso) paintLoop(); $("edTip").hidden = !ed.brush; $("edTip").textContent = ed.yo ? "Wipe away what isn't you, or bring back what's missing." : ed.fresh ? "Paint over the clothes with your finger. What you paint stays." : ed.saved || ed.hold && !ed.full ? "What you wipe away now can come back, the old background can't." + (ed.whole === null && !ed.hold ? " For that, close Fitbox and open it again." : "") : "Wipe away what doesn't belong, or bring back what's missing."; if (ed.brush) $("edTip").textContent += matchMedia("(pointer: coarse)").matches ? " Two fingers zoom in and move." : " Scroll to zoom in, hold the space bar and drag to move."; $("tintTools").hidden = !ed.tint; $("edDone").textContent = ed.lasso ? "Cancel" : "Done"; $("qLater").hidden = !ed.q || hand; $("edNav").hidden = !ed.it || hand || edList.length < 2; $("edPrev").disabled = busy || !!ed.moving || !edAt(-1); $("edNext").disabled = busy || !!ed.moving || !edAt(1);
   $("pick").hidden = !!ed.src || !!ed.q || !!(ed.it && ed.it.pv); cv.hidden = !ed.src; $("busy").hidden = !busy;
   $("picTools").hidden = hand || busy || !(ed.src || (ed.it && ed.it.pv)); $("loopBtn").hidden = $("tintBtn").hidden = !ed.src; $("loopT").textContent = ok && (!ed.saved || ed.it && ed.it.ov && ed.whole !== null) ? "Cut out again" : "Circle it"; $("retake").hidden = !!ed.q; $("keepBg").hidden = ok || !ed.src; $("cutAgain").hidden = !ed.src || ed.saved || (ok ? !ed.loop && !ed.touched : ed.none); $("cutT").textContent = ok ? "First cut-out" : "Cut it out";
   $("cv").parentNode.classList.toggle("steam", !!ed.job && ed.job === ed.steam); $("tidyBtn").hidden = !ok || ed.type === "acc" /* the AI would redraw a watch face */ || !TIDY_URL || !!ed.q; $("tidyT").textContent = ed.tidy || ed.tries.length ? "Tidy up again" : "Tidy up";
@@ -2483,6 +2486,7 @@ function freeTidy(was) {
 }
 function fullBlob(full, cut) { var b = maskBox(cut, .01); if (!b) return Promise.resolve(null); var k = Math.min(1, 900 / Math.max(b[2], b[3])), c = newCanvas(b[2] * k, b[3] * k), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(full, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height); return toBlob(c, "image/jpeg", .86); }
 function brushDone() {
+  if (ed.yo) { var f = ed.yo, m = ed.undo.length ? ed.mask : null; zEnd(); ed.view = null; closeItem(); if (m) f(m); return; }
   var was = ed.undo.length; ed.brush = ed.fresh = false; ed.view = null; zEnd(); ed.lit = null; ed.undo = []; if (ed.hold) { freeTidy(was); paintEd(); return; }
   if (was) { if (ed.saved) onlySrc(); dropBits(ed.mask); ed.touched = true; seeCols(ed); } var b = maskBox(ed.mask, .06); if (b) ed.box = b; else if (!ed.saved) { ed.mask = null; ed.touched = false; } paintEd();
 }
@@ -2557,7 +2561,7 @@ cv.addEventListener("pointerdown", function (e) {
 });
 function brushOn(e) {
   var m = newCanvas(ed.mask.width, ed.mask.height); m.getContext("2d").drawImage(ed.mask, 0, 0); ed.undo.push(m); if (ed.undo.length > 8) ed.undo.shift(); $("edUndo").disabled = false;
-  if (!ed.hold) { ed.dirty = true; dropTidy(); } stroke = brushAt(e); brushTo(stroke);
+  if (!ed.hold && !ed.yo) { ed.dirty = true; dropTidy(); } stroke = brushAt(e); brushTo(stroke);
 }
 cv.addEventListener("pointermove", function (e) {
   if (!stroke || !ed) return; if (stroke.wait) { if (Math.hypot(e.clientX - stroke.e.clientX, e.clientY - stroke.e.clientY) < 5) return; brushOn(stroke.e); } if (!stroke.pts) { brushTo(brushAt(e)); return; }
@@ -4013,7 +4017,7 @@ var HELP = {
       ["Fix edges", "Wipe away or bring back parts, on your photo and on the tidied picture. Zoom in with two fingers, with the wheel of a mouse or with + and −: the brush gets finer too."]]],
     ["Outfits", [
       ["My outfits", "The ones you like and wear again."],
-      ["Your photo", "Open an outfit to add a photo of you in it. It shows beside the clothes. Clean puts you on the colour of the day, Room only improves the light and straightens it, Original undoes both."],
+      ["Your photo", "Open an outfit to add a photo of you in it. It shows beside the clothes. Clean puts you on the colour of the day, Room only improves the light and straightens it, Original undoes both. Fix edges wipes away or brings back parts of the cut-out."],
       ["To try", "You're not sure yet. The heart moves one to My outfits, and Fitbox asks once you've worn it."],
       ["Everyday, Work, Going out, Dressy", "Shows only the outfits for that. Tap it again to see all of them."]]]]],
   discover: ["Discover", "Clothes to buy that go with what you already own.", [
@@ -5002,8 +5006,8 @@ var yo = null;
 function yoOpen(ids, day) { yo = { ids: live(ids), day: day || "" }; $("yMsg").textContent = ""; $("yPics")._h = null; yoPaint(); if (!$("ydlg").open) $("ydlg").showModal(); $("ydlg").scrollTop = 0; }
 function yoPaint() {
   var d = yo.day, L = yoOf(yo.ids); if (d) L = L.filter(function (x) { return x.day === d; }).concat(L.filter(function (x) { return x.day !== d; }));
-  setHTML("yPics", L.map(function (x) { var k = x.day || ymd(new Date(x.at)), t = new Date(dayOf(k) + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: k.slice(0, 4) === todayKey().slice(0, 4) ? undefined : "numeric" }).replace("Sept", "Sep").replace(",", ""); return '<figure><img alt="' + esc("You in this outfit, " + t) + '" data-w="' + esc(x.id) + '" data-v="' + x.pv + '"><figcaption><b>' + t + '</b><span><button type="button" class="link" data-crop="' + esc(x.id) + '" aria-label="' + esc("Crop the photo of " + t) + '">Crop</button><button type="button" class="link" data-del="' + esc(x.id) + '" aria-label="' + esc("Remove the photo of " + t) + '">Remove</button></span></figcaption><div class="seg yseg" role="group" aria-label="How the photo looks">' + [["clean", "Clean"], ["room", "Room"], ["", "Original"]].map(function (l) { return '<button type="button" data-look="' + l[0] + '" data-for="' + esc(x.id) + '"' + pressed((x.edit || "") === l[0]) + ">" + l[1] + "</button>"; }).join("") + '</div><p class="msg" role="status" data-st="' + esc(x.id) + '"' + (yoBusy[x.id] ? ">" + esc(yoBusy[x.id]) : " hidden>") + "</p></figure>"; }).join("")); showPics("yPics");
-  $("yNone").hidden = L.length > 0; $("yTake").textContent = L.length ? "Take another" : "Take a photo"; $("yPick").textContent = L.length ? "Choose another" : "Choose a photo";
+  setHTML("yPics", L.map(function (x) { var k = x.day || ymd(new Date(x.at)), t = new Date(dayOf(k) + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: k.slice(0, 4) === todayKey().slice(0, 4) ? undefined : "numeric" }).replace("Sept", "Sep").replace(",", ""); return '<figure><img alt="' + esc("You in this outfit, " + t) + '" data-w="' + esc(x.id) + '" data-v="' + x.pv + '"><figcaption><b>' + t + '</b><span><button type="button" class="link" data-crop="' + esc(x.id) + '" aria-label="' + esc("Crop the photo of " + t) + '">Crop</button><button type="button" class="link" data-del="' + esc(x.id) + '" aria-label="' + esc("Remove the photo of " + t) + '">Remove</button></span></figcaption><div class="seg yseg" role="group" aria-label="How the photo looks">' + [["clean", "Clean"], ["room", "Room"], ["", "Original"]].map(function (l) { return '<button type="button" data-look="' + l[0] + '" data-for="' + esc(x.id) + '"' + pressed((x.edit || "") === l[0]) + ">" + l[1] + "</button>"; }).join("") + "</div>" + (x.edit === "clean" ? '<button type="button" class="link yfix" data-fix="' + esc(x.id) + '">Fix edges</button>' : "") + '<p class="msg" role="status" data-st="' + esc(x.id) + '"' + (yoBusy[x.id] ? ">" + esc(yoBusy[x.id]) : " hidden>") + "</p></figure>"; }).join("")); showPics("yPics");
+  $("yNone").hidden = L.length > 0; $("yGo").hidden = !L.length; $("yX").style.visibility = L.length ? "hidden" : ""; /* everything is saved at once, so with a photo there is only Done */ $("yTake").textContent = L.length ? "Take another" : "Take a photo"; $("yPick").textContent = L.length ? "Choose another" : "Choose a photo";
 }
 /* c = the photo, r = the part that stays: a JPEG that fits in one document of the database */
 function yoJpg(c, r, side) {
@@ -5032,6 +5036,7 @@ function yoCrop(id) {
       if (!r || JSON.stringify(r) === JSON.stringify(old)) return; $("yMsg").textContent = "Saving it…";
       return (isWhole(r) ? Promise.resolve(full) : yoJpg(c, r, 1200)).then(function (b) {
         var now = Date.now(), o = clean(looks.find(function (z) { return z.id === id; }) || x), first = !o.bv, look = yoBusy[id] != null ? yoWant[id] : o.edit; delete o.edit; o.pv = now; if (isWhole(r)) delete o.crop; else o.crop = r; if (first) o.bv = now;
+        if (o.mv) { var m = o.mc || WHOLE; if (r[0] < m[0] - .002 || r[1] < m[1] - .002 || r[0] + r[2] > m[0] + m[2] + .002 || r[1] + r[3] > m[1] + m[3] + .002) { delete o.mv; delete o.mc; } } /* there is more to see now than was cut out: a new cut-out */
         return Promise.resolve(first && phSet({ id: id + "-b", pv: now, blob: full, up: false })).then(function () { return phSet({ id: id, pv: now, blob: b, up: false }); }).then(function () { put("looks", o); yoDone(y); if (look) yoLook(id, look); });
       });
     }); });
@@ -5044,7 +5049,7 @@ function yoCrop(id) {
 var YOV = 1, YOBG = ["#F5DDC8", "#D5E1EC", "#EFD5E0", "#F2E7C3", "#DFD9EC", "#D6E6DC", "#F0DAD6"]; /* the pastel of every day, in the order of DAYCOL. Part of the photo, so the same in dark */
 var yoBusy = {}, yoWant = {}, yoLine = Promise.resolve();
 function rest(v) { return new Promise(function (r) { setTimeout(function () { r(v); }, 20); }); }
-function yoKey(x) { return [YOV, x.bv || x.pv, JSON.stringify(x.crop || 0), new Date((x.day ? dayOf(x.day) : ymd(new Date(x.at))) + "T12:00:00").getDay()].join("/"); }
+function yoKey(x) { return [YOV, x.bv || x.pv, JSON.stringify(x.crop || 0)].concat(x.mv || [], new Date((x.day ? dayOf(x.day) : ymd(new Date(x.at))) + "T12:00:00").getDay()).join("/"); }
 /* the mean around every pixel */
 function boxM(a, w, h, r) {
   var b = new Float32Array(a.length), o = new Float32Array(a.length), x, y, s, c, t;
@@ -5141,17 +5146,44 @@ function yoRoom(lit, T, box, edge) {
   });
   o = newCanvas(w * k, h * k); var x = o.getContext("2d"); x.imageSmoothingQuality = "high"; x.translate(o.width / 2, o.height / 2); x.rotate(-T * Math.PI / 180); x.drawImage(lit, -w / 2, -h / 2); return o;
 }
-/* full = the photo as taken, r = the part of it to use. Answers {clean, room}; clean is missing when there is nobody to cut out */
-function yoMake(full, r, col, say) {
-  var w = full.width * r[2], h = full.height * r[3], k = Math.min(1, 1600 / Math.max(w, h)), c = newCanvas(w * k, h * k), x = c.getContext("2d", { willReadFrequently: true }), A, lit, T, none = false, edge = {}; w = c.width; h = c.height; x.imageSmoothingQuality = "high"; x.drawImage(full, full.width * r[0], full.height * r[1], full.width * r[2], full.height * r[3], 0, 0, w, h);
+/* the part r of a picture as big as the photo as taken */
+function yoPart(full, r) { var w = full.width * r[2], h = full.height * r[3], k = Math.min(1, 1600 / Math.max(w, h)), c = newCanvas(w * k, h * k), x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(full, full.width * r[0], full.height * r[1], w, h, 0, 0, c.width, c.height); return c; }
+/* full = the photo as taken, r = the part of it to use, mask = the cut-out when there is one already. Answers {clean, room, mask}; clean is missing when there is nobody to cut out */
+function yoMake(full, r, col, say, mask) {
+  var c = yoPart(full, r), w = c.width, h = c.height, x = c.getContext("2d"), A, lit, T, none = false, edge = {}, done = mask && yoPart(mask, r).getContext("2d").getImageData(0, 0, w, h).data;
   var box = function (t) { /* the person after turning, from the middle of the photo */
     if (none) return null; var C = Math.cos(-t * Math.PI / 180), S = Math.sin(-t * Math.PI / 180), b = [1e9, 1e9, -1e9, -1e9]; for (var y = 0; y < h; y += 2) for (var i = 0; i < w; i += 2) if (A[y * w + i] > .5) { var X = i - w / 2, Y = y - h / 2, u = X * C - Y * S, v = X * S + Y * C; if (u < b[0]) b[0] = u; if (u > b[2]) b[2] = u; if (v < b[1]) b[1] = v; if (v > b[3]) b[3] = v; } return b;
   };
-  return yoCut(c, say).catch(function (e) { if (e.message !== "empty") throw e; none = true; return new Float32Array(w * h); }).then(function (a) {
-    A = a; for (var i = 0, s = 0; i < a.length; i += 5) if (a[i] > .5) s++; if (s < a.length / 5 * .025) none = true; say("light"); var cut = function (at, step, len) { var s = 0; for (var i = 0; i < len; i++) if (A[at + i * step] > .5) s++; return s > len * .02; }; edge = { top: cut(w, 1, w), bottom: cut((h - 2) * w, 1, w), left: cut(1, w, h), right: cut(w - 2, w, h) }; return rest();
-  }).then(function () { T = yoTilt(c, A); return rest(); }).then(function () { lit = yoLit(c, A); return rest(); }).then(function () { return none ? null : rest(yoMatte(x.getImageData(0, 0, w, h).data, A, w, h)); }).then(function (m) {
-    var o = { room: yoRoom(lit, T, box, edge), tilt: T }; if (m) o.clean = yoClean(lit, m, T, box, edge, col); return o;
+  if (done) { mask = new Float32Array(w * h); for (var i = 0; i < mask.length; i++) mask[i] = done[i * 4 + 3] / 255; }
+  return (done ? Promise.resolve(mask) : yoCut(c, say)).catch(function (e) { if (e.message !== "empty") throw e; none = true; return new Float32Array(w * h); }).then(function (a) {
+    A = a; for (var i = 0, s = 0; i < a.length; i += 5) if (a[i] > .5) s++; if (s < a.length / 5 * (done ? .002 : .025)) none = true; say("light"); var cut = function (at, step, len) { var s = 0; for (var i = 0; i < len; i++) if (A[at + i * step] > .5) s++; return s > len * .02; }; edge = { top: cut(w, 1, w), bottom: cut((h - 2) * w, 1, w), left: cut(1, w, h), right: cut(w - 2, w, h) }; return rest();
+  }).then(function () { T = yoTilt(c, A); return rest(); }).then(function () { lit = yoLit(c, A); return rest(); }).then(function () { return none ? null : done ? A : rest(yoMatte(x.getImageData(0, 0, w, h).data, A, w, h)); }).then(function (m) {
+    var o = { room: yoRoom(lit, T, box, edge), tilt: T }; if (!m) return o; o.clean = yoClean(lit, m, T, box, edge, col); if (!done) o.mask = yoWhole(full, r, m, w, h); return o;
   });
+}
+/* a cut-out of the part r, put back in its place in the whole photo */
+function yoWhole(full, r, m, w, h) { var a = newCanvas(w, h), im = new ImageData(w, h), i; for (i = 0; i < m.length; i++) im.data[i * 4 + 3] = Math.round(m[i] * 255); a.getContext("2d").putImageData(im, 0, 0); return yoBack(full, r, a); }
+function yoBack(full, r, a) { var c = newCanvas(full.width, full.height), x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(a, full.width * r[0], full.height * r[1], full.width * r[2], full.height * r[3]); return c; }
+/* the cut-out of a photo: as fixed by hand, else the one this device still has, else null */
+function yoMask(x) { return (x.mv ? phLoad(phMask(x)) : phGet(x.id + "-m").then(function (r) { return r && r.pv === "a/" + yoKey(x) ? r.blob : null; })).then(function (b) { return b ? readPhoto(b) : null; }).catch(function () { return null; }); }
+/* Fix edges on a clean photo: the same brush as for the clothes, on the photo as taken */
+function yoFix(id) {
+  var find = function () { return looks.find(function (z) { return z.id === id; }); }, x = find(), y = yo, full, r, key; if (!x || yoBusy[id] != null || ed) return; key = yoKey(x); r = x.crop || WHOLE; yoSay(id, "Getting ready…");
+  var say = function (s, p) { yoSay(id, s === "load" ? "Getting the cut-out tool (57 MB), only the first time: " + Math.round(p * 100) + "%" : "Finding you in the photo…"); };
+  phLoad(x.bv ? phBase(x) : phOrig(x)).then(function (b) { if (!b) throw new Error("away"); return readPhoto(b); }).then(function (c) { full = c; return yoMask(x); }).then(function (m) {
+    if (m) return m; return yoMake(full, r, YOBG[+key.slice(-1)], say).then(function (o) { if (!o.mask) throw new Error("none"); return toBlob(o.mask, "image/png").then(function (b) { return phSet({ id: id + "-m", pv: "a/" + key, blob: b, up: true }).catch(function () {}); }).then(function () { return o.mask; }); }); /* cut out before masks were kept */
+  }).then(function (m) {
+    yoSay(id); x = find(); if (!x || yoKey(x) !== key || yo !== y || !$("ydlg").open || ed) return;
+    var c = yoPart(full, r); m = yoPart(m, r); ed = { yo: function (m) { yoFixed(id, key, full, r, m); }, tags: {}, cols: null, type: "", src: c, mask: m, raw: null, box: maskBox(m, .06) || [0, 0, c.width, c.height], undo: [], tries: [], seq: 0, job: 0, it: null, q: null, pan: "" }; edList = [];
+    $("dlg").classList.remove("queue"); $("dlgTitle").textContent = "Fix edges"; $("cutMsg").textContent = ""; $("qRm").hidden = true; $("dlg").showModal(); edBrush();
+  }).catch(function (e) { yoSay(id, e.message === "away" ? "This photo isn't on this device yet. Connect to the internet and try again." : e.message === "none" ? "Fitbox couldn't find you in this photo." : e.message === "download" ? "The cut-out tool couldn't be downloaded. Try again with internet." : "That didn't work on this device. Your photo is unchanged."); delete yoBusy[id]; });
+}
+function yoFixed(id, key, full, r, m) {
+  if (!maskBox(m, .01)) { toast("Everything was wiped away, so nothing changed."); return; } yoSay(id, "Saving it…");
+  toBlob(yoBack(full, r, m), "image/png").then(function (b) {
+    var now = Date.now(), o = looks.find(function (z) { return z.id === id; }); if (!o || yoKey(o) !== key) return; o = clean(o); o.mv = now; if (isWhole(r)) delete o.mc; else o.mc = r;
+    return phSet({ id: id + "-m", pv: now, blob: b, up: false }).then(function () { put("looks", o); });
+  }).then(function () { yoSay(id); return yoLook(id, "clean"); }, function () { yoSay(id, "That didn't work on this device. Your photo is unchanged."); delete yoBusy[id]; });
 }
 function yoSay(id, t) { if (t == null) delete yoBusy[id]; else yoBusy[id] = t; var e = document.querySelector('#yPics [data-st="' + id + '"]'); if (e) { e.textContent = t || ""; e.hidden = !t; } }
 /* gives a photo one of the looks: "clean", "room" or "". Another look or a new crop while it works: that one is made next */
@@ -5162,15 +5194,15 @@ function yoLook(id, look) {
     if (!b) throw new Error("away"); full = b; if (!look) return x.crop ? readPhoto(b).then(function (c) { return yoJpg(c, x.crop, 1200); }) : b;
     return made(look === "clean" ? "-c" : "-r").then(function (b) {
       if (b) return b; var turn = yoLine.then(function () {
-        return readPhoto(full).then(function (c) { return yoMake(c, x.crop || WHOLE, YOBG[+key.slice(-1)], function (s, p) { yoSay(id, s === "load" ? "Getting the cut-out tool (57 MB), only the first time: " + Math.round(p * 100) + "%" : s === "light" ? "Improving the light…" : "Finding you in the photo…"); }); });
-      }).then(function (o) { return Promise.all([o.clean && yoJpg(o.clean, WHOLE, 1200), yoJpg(o.room, WHOLE, 1200)]); }).then(function (b) {
+        return Promise.all([readPhoto(full), yoMask(x)]).then(function (c) { return yoMake(c[0], x.crop || WHOLE, YOBG[+key.slice(-1)], function (s, p) { yoSay(id, s === "load" ? "Getting the cut-out tool (57 MB), only the first time: " + Math.round(p * 100) + "%" : s === "light" ? "Improving the light…" : "Finding you in the photo…"); }, c[1]); });
+      }).then(function (o) { if (o.mask) toBlob(o.mask, "image/png").then(function (b) { return phSet({ id: id + "-m", pv: "a/" + key, blob: b, up: true }); }).catch(function () {}); return Promise.all([o.clean && yoJpg(o.clean, WHOLE, 1200), yoJpg(o.room, WHOLE, 1200)]); }).then(function (b) {
         return Promise.all([b[0] && keep("-c", b[0]), keep("-r", b[1])]).then(function () { if (look === "clean" && !b[0]) { look = "room"; note = "Fitbox couldn't find you in this photo, so the room stays."; } return look === "clean" ? b[0] : b[1]; });
       });
       yoLine = turn.catch(function () {}); return turn;
     });
   }).then(function (b) {
     var now = Date.now(), o = find(); if (!o) return; if (yoKey(o) !== key || yoWant[id] !== asked) { again = true; return; } o = clean(o); var first = !o.bv; o.pv = now; if (first) o.bv = now; if (look) o.edit = look; else delete o.edit;
-    return Promise.resolve(first && phSet({ id: id + "-b", pv: now, blob: full, up: false })).then(function () { return first && Promise.all(["-c", "-r"].map(function (s) { return phGet(id + s).then(function (r) { if (r && r.pv === key) { r.pv = yoKey(o); return phSet(r); } }); })); }).then(function () { return phSet({ id: id, pv: now, blob: b, up: false }); }).then(function () { if (find()) put("looks", o); });
+    return Promise.resolve(first && phSet({ id: id + "-b", pv: now, blob: full, up: false })).then(function () { return first && Promise.all(["-c", "-r", "-m"].map(function (s) { return phGet(id + s).then(function (r) { if (r && r.pv === (s === "-m" ? "a/" : "") + key) { r.pv = (s === "-m" ? "a/" : "") + yoKey(o); return phSet(r); } }); })); }).then(function () { return phSet({ id: id, pv: now, blob: b, up: false }); }).then(function () { if (find()) put("looks", o); });
   });
   return job.catch(function (e) { note = e.message === "away" ? "This photo isn't on this device yet. Connect to the internet and try again." : e.message === "download" ? "The cut-out tool couldn't be downloaded. Your photo is unchanged. Tap Clean to try again." : "That didn't work on this device. Your photo is unchanged."; }).then(function () { yoSay(id); if (again) return yoLook(id, yoWant[id]); if (yo === y || yo && $("ydlg").open) yoPaint(); if (note) { yoSay(id, note); delete yoBusy[id]; } if ($("sdlg").open) paintSug(); });
 }
@@ -5204,9 +5236,10 @@ $("xNo").addEventListener("click", function () { $("xdlg").close(); });
 $("xOk").addEventListener("click", function () { var f = xEnd; xEnd = null; $("xdlg").close(); if (f) f(xr.slice()); });
 $("xdlg").addEventListener("close", function () { var f = xEnd; xEnd = null; if (f) f(null); });
 ["yCam", "yFile"].forEach(function (id) { $(id).addEventListener("change", function () { var f = this.files[0]; this.value = ""; if (f && yo) yoAdd(f); }); });
-$("yX").addEventListener("click", function () { $("ydlg").close(); });
+["yX", "yDone"].forEach(function (b) { $(b).addEventListener("click", function () { $("ydlg").close(); }); });
 $("yPics").addEventListener("click", function (e) {
   var w = e.target.closest("[data-crop]"); if (w) return yoCrop(w.dataset.crop);
+  w = e.target.closest("[data-fix]"); if (w) return yoFix(w.dataset.fix);
   w = e.target.closest("[data-look]"); if (w) { if (w.getAttribute("aria-pressed") !== "true") yoLook(w.dataset.for, w.dataset.look); return; }
   var b = e.target.closest("[data-del]"), x = b && looks.find(function (z) { return z.id === b.dataset.del; }); if (!x) return; var old = clean(x); $("ydlg").close(); if ($("sdlg").open) $("sdlg").close(); delMany("looks", [x.id]);
   /* the photo itself goes a little later, so Undo brings it back */
@@ -5338,7 +5371,7 @@ function paintCart() {
   $("cSize").hidden = !k; if (k) $("cSizeT").innerHTML = z.big ? "Your size: <b>" + esc(z.big) + "</b>" + (z.more ? "<small>" + esc(z.more) + "</small>" : "") : "Your size isn't known yet";
   $("cShop").hidden = !u; $("cNoShop").hidden = !!u; if (u) $("cShop").href = u; else $("cShop").removeAttribute("href");
 }
-function cartPhotos(id) { phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f", id + "-o", id + "-c", id + "-r"]); if (cloud) [id, id + "-t", id + "-b", id + "-o"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); }
+function cartPhotos(id) { phDrop([id, id + "-t", id + "-b", id + "-l", id + "-h", id + "-f", id + "-o", id + "-c", id + "-r", id + "-m"]); if (cloud) [id, id + "-t", id + "-b", id + "-o", id + "-m"].forEach(function (k) { cloud.photos.doc(k).delete().catch(function () {}); }); }
 /* the photos go a little later, so Undo brings everything back */
 function cartDrop(id) {
   var old = itemById(id); if (!old || old.v !== "cart") return; old = clean(old); if ($("cdlg").open) $("cdlg").close(); delMany("looks", [id]);
