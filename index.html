@@ -480,12 +480,12 @@ main { overflow-x: clip; }
 .mk .yth { flex: none; width: 26px; height: 26px; object-fit: cover; object-position: 50% 20%; } .mk .yth[hidden], .mk:has(.yth:not([hidden])) svg { display: none; } #lgMks .yth { width: 32px; height: 32px; margin: -3px 0; }
 .trygrid .mini .yth { left: 0; bottom: 0; z-index: 6; width: 27%; height: 36%; object-fit: cover; border: 2px solid var(--bg); filter: none; } .yadd { margin: 14px 0; } .yadd .btn { display: grid; place-items: center; min-height: 52px; text-align: center; } @media (hover: hover) and (pointer: fine) { #yTake { display: none; } .yadd { grid-template-columns: 1fr; } }
 .xwrap { display: grid; place-items: center; margin: 0 -20px; background: var(--stage); } .xbox { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: move; } .xbox canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 215px); } .xframe { position: absolute; box-sizing: border-box; border: 1.5px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.6); background: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 33.3% 0 / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 66.6% 0 / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 33.3% / 100% 1px no-repeat, linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)) 0 66.6% / 100% 1px no-repeat; } .xframe i { position: absolute; width: 26px; height: 26px; border: 0 solid #fff; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.6)); } .xframe i:nth-child(1) { left: 0; top: 0; border-width: 5px 0 0 5px; } .xframe i:nth-child(2) { right: 0; top: 0; border-width: 5px 5px 0 0; } .xframe i:nth-child(3) { right: 0; bottom: 0; border-width: 0 5px 5px 0; } .xframe i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 5px 5px; } .xhow { margin: 10px 0 0; text-align: center; } #xdlg .bgo { margin-top: 10px; } #yPics figcaption span { display: flex; gap: 20px; }
-#yPics figure { margin: 0 -20px 18px; } #yPics img { display: block; width: 100%; height: auto; max-height: 78dvh; min-height: 200px; object-fit: contain; background: var(--stage); } #yPics figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0; } #yPics .yseg { margin: 8px 20px 0; } #yPics figure .msg { margin: 8px 20px 0; } #yPics figcaption b { font: 400 26px/1.1 var(--poster); text-transform: uppercase; } #lkOn .mks.five { margin: -6px -8px 2px; } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
+#yPics figure { margin: 0 -20px 18px; } #yPics img { display: block; width: 100%; height: auto; max-height: 78dvh; min-height: 200px; object-fit: contain; background: var(--stage); } #yPics figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0; } #yPics .yseg { margin: 8px 20px 0; } #yPics figure .msg { margin: 8px 20px 0; } #yPics figcaption b { font: 400 26px/1.1 var(--poster); text-transform: uppercase; } #lkOn .mks.five { margin: -10px -8px 2px; } #lkOn .shuf { margin-top: -18px; pointer-events: none; } #lkOn .shuf button { pointer-events: auto; } @media (max-width: 600px) { #lkOn .hero { margin-top: -20px; } } #lgMks { margin: 6px 0 4px; } #view-log .mks { margin-bottom: 4px; } .lgbig .mkday { margin: 0 -4px 0 0; } .lgbig .mk { min-height: 52px; font-size: 12.5px; } .lgbig .mk svg { width: 23px; height: 23px; } .lgbig .mk.had svg { fill: currentColor; } .lgbig .mk[data-j="no"].had svg { fill: none; stroke-width: 3.4; } .lgbig .dt.mv .mkday { display: none; }
 .mkday { gap: 9px; } @media (max-width: 400px) { .hero .mkday .mk { min-width: 42px; } } @media (max-width: 340px) { .hero .mkday { gap: 4px; } .hero .mkday .mk { white-space: normal; width: 44px; min-width: 0 !important; } } @media (max-width: 370px) { #lgMks .mk { white-space: normal; } .mkday .mk { font-size: 11.5px; } #lkOn #board { margin-top: -16px; } .hero .side { padding-top: 6px; } #lgMks .mk { font-size: 12px; } }
 #sGo.one { grid-template-columns: 1fr; } #sGrid [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); } #lgOn #badBox { margin: 4px 0 12px; }
 .lgbig .nr .ot { will-change: transform; } 
 /* clothes stick out: over the next outfit, over the big word, over their own name */
-#oTabs { margin: 6px 0 14px; } #wLooks { padding-bottom: 72px; } #wMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #wLooks .trybox { margin-top: 0; } .trygrid { isolation: isolate; gap: 0; overflow-x: clip; } .trygrid .tcard { display: flex; flex-direction: column; padding-bottom: 10px; } .trygrid .tcard::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--k); } .trygrid [data-id] { background: none; padding-bottom: 6px; } .trygrid .mini { width: 98%; margin: 16px 0 4px 3%; overflow: visible; } .trygrid .tx { top: auto; bottom: 2px; } .trygrid .tofav { position: absolute; z-index: 3; left: 0; bottom: 2px; width: 44px; height: 44px; min-width: 0; min-height: 0; padding: 0; display: grid; place-content: center; justify-items: center; } .trygrid .tofav svg { width: 20px; height: 20px; margin: 0; } .trygrid [data-id] > b, .trygrid [data-id] > small { padding: 0 28px; text-wrap: balance; } .trygrid [data-id]:first-child { overflow: visible; }
+#oTabs { margin: 6px 0 14px; } #wLooks { padding-bottom: 72px; } #wMine { bottom: calc(var(--nav) + env(safe-area-inset-bottom)); } #wLooks .trybox { margin-top: 0; } .trygrid { isolation: isolate; gap: 0; overflow-x: clip; } .trygrid .tcard { display: flex; flex-direction: column; padding-bottom: 10px; } .trygrid .tcard::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--k); } .trygrid [data-id] { background: none; padding-bottom: 6px; } .trygrid .mini { width: 98%; margin: 16px 0 4px 3%; overflow: visible; } .trygrid .tx { top: auto; bottom: 2px; } .trygrid .tofav { position: absolute; z-index: 3; left: 0; bottom: 2px; width: 44px; height: 44px; min-width: 0; min-height: 0; padding: 0; display: grid; place-content: center; justify-items: center; } .trygrid .tofav svg { width: 20px; height: 20px; margin: 0; } .trygrid [data-id] > b, .trygrid [data-id] > small { padding: 0 28px; text-wrap: balance; } .trygrid [data-id] > small { padding: 0 36px; } .trygrid [data-id]:first-child { overflow: visible; }
 .rowx { margin-top: -60px; }
 .edname { display: none; margin: 0 0 -.07em -1px; font: 400 min(66px, calc((100vw - 40px) / var(--n) * 2.25))/1.22 var(--poster); letter-spacing: -.5px; text-transform: uppercase; white-space: nowrap; color: var(--word); } #dlg:not(.editing):not(.queue) .edname:has(+ .edgrid:not(.solo) > .stage.soft) { display: block; } @media (min-width: 601px) { .edname { font-size: min(66px, calc(1080px / var(--n))); } }
 #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft { overflow: visible; z-index: 2; } #dlg:not(.editing):not(.queue) .edgrid:not(.solo):not(.both) .stage.soft > #cv { inset: auto; left: -9%; bottom: 2%; width: 116%; height: 118%; max-width: none; max-height: none; object-fit: contain; object-position: 50% 100%; filter: var(--lift-s); pointer-events: none; }
@@ -3456,7 +3456,7 @@ function tryFav(x, on) { x = clean(x); if (on) x.fav = Date.now(); else delete x
 function tryDrop(x) { var old = clean(x); delMany("looks", [x.id]); renderAll(); toast(x.fav ? "Removed from My outfits." : "Removed from Outfits to try.", function () { old.id = newId(); put("looks", old); renderAll(); }); }
 function tryCard(x, ids, c) {
   var l = live(x.ids), yo = yoOf(l)[0], d = x.fav ? "" : triedOn(x), what = listOf(Object.keys(l).map(function (s) { return calls(itemById(l[s])); }));
-  return '<span class="tcard"><button type="button" data-id="' + esc(x.id) + '"' + pressed(sameLook(l, ids)) + ' aria-label="' + esc((x.fav ? "My outfit: " : "Outfit to try: ") + what) + '"><span class="mini">' + miniLook(l, places(l)) + miniSock(l, places(l), lookCtx(x), x.sock) + (yo ? '<img class="yth" alt="" data-w="' + esc(yo.id) + '" data-v="' + yo.pv + '">' : "") + "</span>" + "<b>" + (x.occ || []).map(occName).join(", ") + "</b>" + (x.fav ? "" : "<small>" + (d ? "Worn" : unfitSay(l, c) || "Not worn yet") + "</small>") + '</button><button class="tx" type="button" data-x="' + esc(x.id) + '" aria-label="' + esc("Remove " + what) + '" title="Remove">\u00d7</button>' + (x.fav ? "" : '<button class="mk tofav" type="button" data-f="' + esc(x.id) + '" aria-label="' + esc("Move to My outfits: " + what) + '" title="To My outfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4.700 12.700a4.600 4.600 0 0 1 6.500-6.500l.8.8.8-.8a4.600 4.600 0 0 1 6.500 6.500z"/></svg></button>') + "</span>";
+  return '<span class="tcard"><button type="button" data-id="' + esc(x.id) + '"' + pressed(sameLook(l, ids)) + ' aria-label="' + esc((x.fav ? "My outfit: " : "Outfit to try: ") + what) + '"><span class="mini">' + miniLook(l, places(l)) + miniSock(l, places(l), lookCtx(x), x.sock) + (yo ? '<img class="yth" alt="" data-w="' + esc(yo.id) + '" data-v="' + yo.pv + '">' : "") + "</span>" + "<b>" + (x.occ || []).map(occName).join(", ") + "</b>" + (function (t) { return t ? "<small>" + t + "</small>" : ""; })(x.fav ? unfitSay(l, c) : d ? "Worn" : unfitSay(l, c) || "Not worn yet") + '</button><button class="tx" type="button" data-x="' + esc(x.id) + '" aria-label="' + esc("Remove " + what) + '" title="Remove">\u00d7</button>' + (x.fav ? "" : '<button class="mk tofav" type="button" data-f="' + esc(x.id) + '" aria-label="' + esc("Move to My outfits: " + what) + '" title="To My outfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4.700 12.700a4.600 4.600 0 0 1 6.500-6.500l.8.8.8-.8a4.600 4.600 0 0 1 6.500 6.500z"/></svg></button>') + "</span>";
 }
 function tries(occ) { return looks.filter(function (x) { return x.v === "try" && x.ids && (!occ || (x.occ || []).indexOf(occ) >= 0) && needOf(live(x.ids)).every(function (s) { return live(x.ids)[s]; }); }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }); }
 function savedAs(ids) { return tries().find(function (x) { return sameLook(live(x.ids), ids); }); }
@@ -3494,15 +3494,16 @@ function unfit(w, c) {
   if (out.indexOf("top") < 0 && bare12(ids, by, c) && matcher(c).snug) out.push("top");
   if (!ids.outer && (c.band === "cold" || uncovered(ids, by, c) || (c.wet && c.band !== "hot")) && choices("outer", c).length) out.push("outer"); return out;
 }
-/* the same in words: too hot, too cold, or only the rain. The pieces that are most wrong decide */
+/* the same in words: too hot, too cold, or only the rain. The pieces that are most wrong decide. It goes by the forecast of the day that is open, not by a weather chosen by hand */
 function unfitSay(ids, c) {
+  c = Object.assign({}, c, { band: c.auto || c.band, feel: null }); var day = c.day === todayKey() ? "today" : c.day === dayPlus(1) ? "tomorrow" : "this weather";
   var bad = unfit({ ids: ids }, c), B = BANDS.map(function (b) { return b[0]; }), n = B.indexOf(c.band), cold = 0, hot = 0; if (!bad.length) return "";
   bad.forEach(function (s) {
     var i = itemById(ids[s]); if (!i) { if (c.band === "cool" || c.band === "cold") cold += 12; return; }
     var d = Math.max(10, -suits(i, c.band)), up = n ? suits(i, B[n - 1]) : -99, down = n < 3 ? suits(i, B[n + 1]) : -99;
     if (!DRESS[c.band][s] || c.band !== "cold" && down > up) hot += d; else cold += d;
   });
-  return !hot && !cold ? "No jacket for the rain" : "Too " + (hot > cold ? "hot" : "cold") + " for this weather";
+  return !hot && !cold ? "No jacket for the rain" : "Too " + (hot > cold ? "hot" : "cold") + " for " + day;
 }
 var ART = { top: "g-shirt", bottom: "g-trousers", shoes: "g-shoe", outer: "g-jacket", hat: "g-hat", tie: "g-tie" };
 /* where the pieces lie, as if worn: left, top, width, height in % of the board, tilt, layer */
@@ -3841,11 +3842,13 @@ function setHTML(id, h) { var e = $(id); if (e._h !== h) { e.innerHTML = e._h = 
 function fitBoard() {
   var b = $("board"), h, p = fitBoard.p; if (view !== "outfit" || !b.offsetWidth) return;
   if (!p) { p = fitBoard.p = document.createElement("i"); p.style.cssText = "position:absolute;top:0;width:0;height:100svh;visibility:hidden"; document.body.appendChild(p); }
-  h = Math.round(p.offsetHeight - b.getBoundingClientRect().top - scrollY - document.querySelector(".shuf").offsetHeight - document.querySelector(".tabs").offsetHeight - 12);
+  /* on the home screen of an iPhone 100svh is less than the screen. No bars come and go there, so the window itself is right */
+  var win = matchMedia("(display-mode: standalone)").matches || navigator.standalone ? Math.max(innerHeight, p.offsetHeight) : p.offsetHeight;
+  h = Math.round(win - b.getBoundingClientRect().top - scrollY - document.querySelector(".shuf").offsetHeight - document.querySelector(".tabs").offsetHeight + 6);
   /* the corner at the bottom holds the occasion and "Make an outfit" */
-  var full = Math.round((b.parentNode.clientWidth + (innerWidth < 601 ? 40 : 0)) / .911), row = document.querySelector("#lkOn .mks.five").offsetHeight - 4; h -= $("lkMine").offsetHeight + 4;
-  /* "Improve it" and the rest follow right under Shuffle. They show without scrolling, unless that would make the clothes a fifth smaller: then they start behind the corner */
-  if (h - row >= .8 * Math.min(h, full)) h -= row;
+  var full = Math.round((b.parentNode.clientWidth + (innerWidth < 601 ? 40 : 0)) / .911), row = document.querySelector("#lkOn .mks.five").offsetHeight - 8; h -= $("lkMine").offsetHeight + 4;
+  /* "Improve it" and the rest follow right under Shuffle. They show without scrolling, unless that would make the clothes a sixth smaller: then they start behind the corner */
+  if (h - row >= .84 * Math.min(h, full)) h -= row;
   if (h !== fitBoard.h) { fitBoard.h = h; b.style.setProperty("--fit", h + "px"); }
 }
 window.addEventListener("resize", fitBoard); if (window.ResizeObserver) { new ResizeObserver(fitBoard).observe($("lkOn")); new ResizeObserver(fitBoard).observe(document.querySelector(".shuf")); }
@@ -4198,7 +4201,7 @@ function fxFly(p, ms) { if (!SAF) return; p.classList.add("fly"); setTimeout(fun
 /* ---------- Shadows in Safari ---------- */
 /* Safari often redraws only the box of a picture and leaves its CSS shadow cut off at the edge of that box. So there the shadow is worked out once, as a
    picture, and hung behind the clothes as a border image: that lies outside the box without taking room or taps, and it can be redrawn in any piece. */
-var shMade = {}, shKeys = [], shLine = [], shBusy = false, shSize = SAF && window.ResizeObserver ? new ResizeObserver(function (l) { l.forEach(function (e) { shAsk(e.target); }); }) : null, SHSEL = "img[data-ph], svg.sock, svg.bart";
+var shMade = {}, shKeys = [], shLine = [], shBusy = false, shSize = SAF && window.ResizeObserver ? new ResizeObserver(function (l) { l.forEach(function (e) { var g = e.target; if (g.tagName !== "IMG") g = g.querySelector("svg.sock"); if (g) shAsk(g); }); }) : null, SHSEL = "img[data-ph], .pc > svg.sock, .msock > svg.sock";
 function shBlur(a, w, h, sig) { /* three box blurs are as good as a real one */
   var t = new Float32Array(w * h), f = Math.sqrt(4 * sig * sig + 1), n = Math.floor(f); if (!(n % 2)) n--; var m = Math.round((12 * sig * sig - 3 * n * n - 12 * n - 9) / (-4 * n - 4));
   var go = function (s, d, len, lines, step, jump, r) { var q = 1 / (2 * r + 1); for (var l = 0; l < lines; l++) { var o = l * jump, v = 0, i; for (i = 0; i < r && i < len; i++) v += s[o + i * step]; for (i = 0; i < len; i++) { if (i + r < len) v += s[o + (i + r) * step]; if (i - r - 1 >= 0) v -= s[o + (i - r - 1) * step]; d[o + i * step] = v * q; } } };
@@ -4207,7 +4210,7 @@ function shBlur(a, w, h, sig) { /* three box blurs are as good as a real one */
 }
 function shDraw(pic, w, h, list, at) { /* list: [{x, y, s, c: [r, g, b, a]}], each next shadow also falls from the ones before it, as in CSS */
   var P = Math.ceil(list.reduce(function (m, l) { return Math.max(m, Math.max(Math.abs(l.x), Math.abs(l.y)) + l.s * 2.6); }, 0)) + 2, W = w + 2 * P, H = h + 2 * P, c = newCanvas(W, H), x = c.getContext("2d", { willReadFrequently: true });
-  var nw = pic.naturalWidth || w, nh = pic.naturalHeight || h, k = Math.min(w / nw, h / nh); x.imageSmoothingQuality = "high"; x.drawImage(pic, P + (w - nw * k) * at[0], P + (h - nh * k) * at[1], nw * k, nh * k);
+  var nw = pic.naturalWidth || pic.width, nh = pic.naturalHeight || pic.height, k = Math.min(w / nw, h / nh); x.imageSmoothingQuality = "high"; x.drawImage(pic, P + (w - nw * k) * at[0], P + (h - nh * k) * at[1], nw * k, nh * k);
   var d = x.getImageData(0, 0, W, H), q = d.data, N = W * H, a = new Float32Array(N), S = new Float32Array(N), i; for (i = 0; i < N; i++) a[i] = q[i * 4 + 3] / 255;
   var A = a.slice(); list.forEach(function (l) { var b = new Float32Array(N), dx = Math.round(l.x), dy = Math.round(l.y), o = l.c[3]; for (var y = Math.max(0, dy); y < Math.min(H, H + dy); y++) for (var z = Math.max(0, dx); z < Math.min(W, W + dx); z++) b[y * W + z] = A[(y - dy) * W + z - dx]; shBlur(b, W, H, l.s); for (i = 0; i < N; i++) { S[i] += (1 - S[i]) * b[i] * o; A[i] = a[i] + (1 - a[i]) * S[i]; } });
   var C = list[list.length - 1].c; for (i = 0; i < N; i++) { q[i * 4] = C[0]; q[i * 4 + 1] = C[1]; q[i * 4 + 2] = C[2]; q[i * 4 + 3] = Math.round(S[i] * 255 + ((i * 7 + (i / W | 0) * 3) % 8) / 8 - .5); } x.putImageData(d, 0, 0); return 'url("' + c.toDataURL("image/png") + '") 0 fill / 0 / ' + P + "px";
@@ -4217,21 +4220,23 @@ function shRead(g) { /* what the style sheet asks for here, light or dark */
   while ((m = r.exec(f))) { var c = m[1].match(/[\d.]+/g).map(Number); if (c.length < 4) c.push(1); l.push({ x: +m[2], y: +m[3], s: +m[4], c: c }); }
   var p = (getComputedStyle(g).objectPosition || "").match(/^([\d.]+)% ([\d.]+)%$/); return { l: l, f: f + (p ? p[0] : ""), at: p ? [p[1] / 100, p[2] / 100] : [.5, .5] };
 }
-function shPut(g, v) { if (g.style.borderImage !== v) g.style.borderImage = v; g.classList.add("bk"); }
 function shAsk(g) { if (shLine.indexOf(g) < 0) shLine.push(g); if (!shBusy) { shBusy = true; setTimeout(shNext, 0); } }
 function shNext() {
-  var t = performance.now(), g; while ((g = shLine.shift())) { try { shOne(g); } catch (e) { g.classList.remove("bk"); g.style.borderImage = ""; } if (performance.now() - t > 12) break; }
+  var t = performance.now(), g; while ((g = shLine.shift())) { try { shOne(g); } catch (e) { g.classList.remove("bk"); (g.tagName === "IMG" ? g : g.parentNode).style.borderImage = ""; } if (performance.now() - t > 12) break; }
   if (shLine.length) setTimeout(shNext, 0); else shBusy = false;
 }
 function shOne(g) {
-  var img = g.tagName === "IMG", w, h; if (!g.isConnected) return; if (shSize && !g._sz) { g._sz = 1; shSize.observe(g); }
-  w = Math.round(img ? g.offsetWidth : g.clientWidth || parseFloat(getComputedStyle(g).width)); h = Math.round(img ? g.offsetHeight : g.clientHeight || parseFloat(getComputedStyle(g).height));
-  if (!w || !h || w * h > 1e6 || img && (!g.complete || !g.naturalWidth)) return;
-  var s = shRead(g); if (!s.l.length) { g.style.borderImage = ""; return; }
-  var who = img ? g.currentSrc || g.src : g.outerHTML.replace(/ style="[^"]*"/, "").replace(/ class="[^"]*"/, ""), key = [who, w, h, s.f].join("|"), v = shMade[key]; if (v) { shPut(g, v); return; }
-  var keep = function (v) { shMade[key] = v; shKeys.push(key); if (shKeys.length > 260) delete shMade[shKeys.shift()]; shPut(g, v); };
-  if (img) { keep(shDraw(g, w, h, s.l, s.at)); return; }
-  var k = g.cloneNode(true), p = new Image(); k.removeAttribute("style"); k.removeAttribute("class"); k.setAttribute("xmlns", "http://www.w3.org/2000/svg"); k.setAttribute("width", w); k.setAttribute("height", h); p.onload = function () { if (g.isConnected) try { keep(shDraw(p, w, h, s.l, s.at)); } catch (e) { g.classList.remove("bk"); } }; p.src = "data:image/svg+xml," + encodeURIComponent(k.outerHTML);
+  var img = g.tagName === "IMG", box = img ? g : g.parentNode, w, h; if (!g.isConnected) return; if (shSize && !box._sz) { box._sz = 1; shSize.observe(box); }
+  w = box.offsetWidth; h = box.offsetHeight; if (!w || !h || w * h > 1e6 || img && (!g.complete || !g.naturalWidth)) return;
+  var s = shRead(g); if (!s.l.length) { box.style.borderImage = ""; return; }
+  var key = [img ? g.currentSrc || g.src : g.outerHTML.replace(/fill="#[^"]*"/g, "").replace(/ class="[^"]*"/, ""), w, h, s.f].join("|"), v = shMade[key];
+  if (!v) { v = shMade[key] = shDraw(img ? g : shSock(g), w, h, s.l, s.at); shKeys.push(key); if (shKeys.length > 260) delete shMade[shKeys.shift()]; }
+  /* Safari doesn't count a border image as part of a drawn SVG and leaves pieces of old ones behind, so the socks' shadow hangs on the box around them */
+  if (!img) { box.style.borderStyle = "solid"; box.style.borderWidth = 0; } if (box.style.borderImage !== v) box.style.borderImage = v; g.classList.add("bk");
+}
+function shSock(g) { /* the outline of drawn socks, from their own paths */
+  var b = g.getAttribute("viewBox").split(" ").map(Number), c = newCanvas(b[2] * 4, b[3] * 4), x = c.getContext("2d");
+  g.querySelectorAll("path").forEach(function (p) { var f = p.getAttribute("fill"), t = /translate\((-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(p.parentNode.getAttribute("transform") || ""); if (!f || f === "none") return; x.setTransform(4, 0, 0, 4, 4 * ((t ? +t[1] : 0) - b[0]), 4 * ((t ? +t[2] : 0) - b[1])); x.fill(new Path2D(p.getAttribute("d"))); }); return c;
 }
 function shAll() { document.querySelectorAll(SHSEL).forEach(shAsk); }
 if (SAF) {
