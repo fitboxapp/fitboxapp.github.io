@@ -2946,9 +2946,13 @@ Object.assign(SMART, { daydress: 1.9, shirtdress: 2.3, wrapdress: 2.5, slipdress
 OVER.push("kimono");
 function wearsOn(up, un) { var a = kindOf(up), b = kindOf(un), r = a && b && WEARS[a[0]]; return r && r[b[0]] || 0; }
 /* a pair of layers that can't be worn, like a hoodie over a shirt */
+/* an oversized piece under one of a normal size bunches up at the shoulders and in the sleeves. No fit given = normal.
+   Fine: something without sleeves on top (vest, sweater vest, cape, kimono), a coat, parka or puffer that is cut wide to go over things, and something without sleeves underneath. A slim one never */
+var ROOMY = ["gilet", "sweatervest", "cape", "kimono", "coat", "trench", "parka", "puffer", "raincoat"], NOARM = ["tank", "camisole", "croptop", "corset", "sweatervest", "gilet"];
+function squeezed(up, un) { return !!up && !!un && un.fit === "over" && up.fit !== "over" && !(ROOMY.indexOf(up.kind) >= 0 && up.fit !== "slim") && NOARM.indexOf(un.kind) < 0 && !(un.type === "dress" && un.arms === "none"); }
 function misfit(l, by) {
   if (l.over && (!by[l.top] || !kindOf(by[l.top]) || !by[l.over])) return [by[l.over], by[l.top]];
-  return layersOf(l, by).find(function (p) { return p[2] && wearsOn(p[0], p[1]) === NO; }) || null;
+  return layersOf(l, by).find(function (p) { return p[2] && wearsOn(p[0], p[1]) === NO || squeezed(p[0], p[1]); }) || null;
 }
 function light(i) { var a = tone(i).all; return a.length ? a[0].l[0] : 50; }
 function same(i, j) { var a = tone(i).all[0], b = tone(j).all[0]; return !!a && !!b && (a.n === b.n || far(a.l, b.l) < 12); }
@@ -4429,7 +4433,7 @@ function critFix(l, c) { /* everything the rules would complain about, worst fir
   Object.keys(l).forEach(function (s) { by[l[s]] = itemById(l[s]); }); var it = function (s) { return by[l[s]] || null; }, t = it("top"), v = it("over"), o = it("outer"), b = it("bottom"), sh = it("shoes"), up = o || v || t, the = function (i) { return "the " + calls(i); }, The = function (i) { return "The " + calls(i); };
   var bare = function (i) { return kindOf(i) ? calls({ type: i.type, kind: i.kind }) : typeName(i.type).toLowerCase(); }, pl = function (i) { return manyOf(i); }, low = function (x) { return x.toLowerCase(); };
   var gone = needOf(l).filter(function (s) { return !it(s); }); if (gone.length) add(3, "missing piece", "It isn't finished yet. " + listOf(gone.map(function (s) { return { top: "a top", bottom: "something for the legs", shoes: "shoes" }[s]; })).replace(/^./, function (x) { return x.toUpperCase(); }) + (gone.length > 1 ? " are" : gone[0] === "shoes" ? " are" : " is") + " missing.");
-  var bad = misfit(l, by); if (bad && bad[0] && bad[1]) add(3, "layers", The(bad[0]) + " doesn't sit well over " + the(bad[1]) + ". " + (bad[0].kind === "mocksweater" && hasCollar(bad[1]) ? "Both have a collar, so there are two at your neck. A T-shirt works better under it." : bad[0].kind === "hoodie" ? "A collar gets squashed under a hood, and it bunches up at the neck." : warmOf(bad[1]) >= warmOf(bad[0]) ? "The lower layer is as thick as the upper one, so it bunches up in the sleeves." : "The two necklines get in each other's way."), bad[0], bad[1]);
+  var bad = misfit(l, by); if (bad && bad[0] && bad[1]) add(3, "layers", The(bad[0]) + " doesn't sit well over " + the(bad[1]) + ". " + (wearsOn(bad[0], bad[1]) !== NO && squeezed(bad[0], bad[1]) ? The(bad[1]) + (manyOf(bad[1]) ? " are" : " is") + " oversized and the layer over it isn't, so it bunches up at the shoulders and in the sleeves. Wear it on its own, or under something just as wide." : bad[0].kind === "mocksweater" && hasCollar(bad[1]) ? "Both have a collar, so there are two at your neck. A T-shirt works better under it." : bad[0].kind === "hoodie" ? "A collar gets squashed under a hood, and it bunches up at the neck." : warmOf(bad[1]) >= warmOf(bad[0]) ? "The lower layer is as thick as the upper one, so it bunches up in the sleeves." : "The two necklines get in each other's way."), bad[0], bad[1]);
   var L = Object.keys(l).filter(function (s) { return s !== "base" && by[l[s]]; }).map(function (s) { return by[l[s]]; }), smart = function (i) { return smartOf(i) || 0; };
   L.forEach(function (a, i) { L.slice(i + 1).forEach(function (z) {
     if (ruledOut(a, z)) return add(3, "pair you ruled out", "You said yourself that " + the(a) + " and " + the(z) + " don't go together.", a, z);
@@ -6287,6 +6291,7 @@ var STYLIST = `You are the stylist inside Fitbox, a wardrobe app. The user lives
 HARD RULES
 - Use only ids from the list. Every outfit has one bottom, one shoes and one top. You may add ONE second layer worn over the top: a sweater, hoodie, open shirt, cardigan, overshirt or sleeveless jacket. Add at most one each of outer, base, hat, belt, scarf, tie. They always wear a watch, so add one if the list has one, and at most two other accessories of different kinds. Metal matches metal.
 - A second layer goes over a T-shirt, or a sweater or cardigan over a shirt. NEVER a hoodie over a shirt, and never a shirt over a shirt or a sweater over a sweater.
+- Never put a piece marked "oversized" under a layer that is not oversized. Fine: under a vest, or under a coat, parka, puffer or raincoat that is not close-fitting.
 - Never invent clothes, brands, fabrics or details that the list does not give.
 - Colours must not clash. This matters more than anything else.
 - Fit the occasion and the weather. warm 1 = light, 2 = medium, 3 = warm. Hot: only warm 1, no outer. Warm: mostly 1, outer only if light. Cool: 1 or 2 plus an outer; a light T-shirt is fine under a jacket of warm 2 or 3. Cold: ALWAYS a sweater, hoodie or other warm knit, as the top or worn over a shirt or T-shirt, plus an outer. Never only a shirt or T-shirt under a jacket or coat. Very cold: the warmest pieces.
@@ -6351,7 +6356,7 @@ function styList(L) { var to = {}, from = {}; L.forEach(function (i, n) { to[i.i
 function styLine(it, id, h) {
   var c = colsOf(it).map(function (x) { return x.n.toLowerCase(); }), w = warmOf(it);
   return [id, (it.type === "acc" ? "accessory" : it.type) + (it.kind ? " (" + (it.kind.indexOf("other") ? QKIND[it.kind] || it.kind : "other") + ")" : ""), it.name ? '"' + String(it.name).slice(0, 40) + '"' : "", { knit: "knit", wool: "woven wool or tweed", patent: "patent leather", beads: "beads or pearls", silk: "silk or satin" }[it.mat] || it.mat || "", c[0] || "colour unknown", c.length > 1 ? "with " + c.slice(1).join(" + ") : "",
-    it.pat && it.pat !== "otherpat" ? it.pat === "plain" ? "plain" : "pattern: " + it.pat : "", shopFor() === "m" ? "" : styShape(it), (it.sty || []).join("/"), "for " + ((it.occ || []).join("/") || "anything"), w ? "warm " + w : "", it.often ? "worn a lot" : rare(it, h) ? "rarely worn" : ""].filter(Boolean).join(" | ");
+    it.pat && it.pat !== "otherpat" ? it.pat === "plain" ? "plain" : "pattern: " + it.pat : "", shopFor() === "m" ? (it.fit === "over" ? "oversized" : "") : styShape(it), (it.sty || []).join("/"), "for " + ((it.occ || []).join("/") || "anything"), w ? "warm " + w : "", it.often ? "worn a lot" : rare(it, h) ? "rarely worn" : ""].filter(Boolean).join(" | ");
 }
 /* what the stylist may choose from: right for the occasion and the weather, without the tops and bottoms of the last days (unless too few are left) */
 function styUsable(c, all) {
