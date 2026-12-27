@@ -3961,7 +3961,7 @@ function renderOutfit() {
   phRetry();
 }
 /* on a low screen Shuffle and Wear this float over the outfit: keep the small buttons above them */
-function menuUp() { var m = $("board").querySelector(".pmenu"), over; if (!m) return; over = m.getBoundingClientRect().bottom - document.querySelector(".shuf").getBoundingClientRect().top + 4; if (over > 0 && over < 300) m.style.marginTop = -Math.min(over, m.offsetTop) + "px"; }
+function menuUp() { var m = $("board").querySelector(".pmenu"), over; if (!m) return; over = m.getBoundingClientRect().bottom - document.querySelector(".shuf").getBoundingClientRect().top + 4; if (over > 0 && over < 300) m.style.marginTop = -Math.min(over, m.offsetTop) + "px"; /* and never under Save and Not this, where a tap on its first button would hit those */ var low1 = $("lkSave").parentNode.getBoundingClientRect(), up = low1.height ? low1.bottom + 2 - m.getBoundingClientRect().top : 0; if (up > 0 && up < 200) m.style.marginTop = (parseFloat(m.style.marginTop) || 0) + up + "px"; }
 /* a wide day beside wide words ("Wearing this"): the big word gives way, nothing runs off the screen */
 function wxRoom() { var p = $("wxPill"), t = p.firstChild, d = $("dayWord"); if (!p._wx || !t || !d.offsetWidth) return; t.data = p._wx[1]; if (p.getBoundingClientRect().left < d.getBoundingClientRect().right + 8) t.data = p._wx[0]; }
 function fitWord() { if ($("wxPill")._wx) $("wxPill").firstChild.data = $("wxPill")._wx[0]; fitWord0(); wxRoom(); }
