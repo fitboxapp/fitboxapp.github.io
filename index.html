@@ -3193,6 +3193,14 @@ function accents(list) {
     });
   }); return fam;
 }
+/* the same for counting how busy a look is: a sweater knitted in five colours is one colourful piece, not five colours too many.
+   Of the colours that only one piece has, its strongest counts, or none when another piece picks one of them up */
+function crowd(list) {
+  var F = accents(list); return F.filter(function (f) {
+    if (f.on.length > 1) return true; var own = F.filter(function (g) { return g.on.indexOf(f.on[0]) >= 0; });
+    return !own.some(function (g) { return g !== f && (g.on.length > 1 || g.w > f.w || g.w === f.w && F.indexOf(g) < F.indexOf(f)); });
+  });
+}
 function dayDiff(a, b) { a = dayOf(a); b = dayOf(b); return Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / 864e5); }
 /* what was worn before (and is planned around) a day: {id: {gap: days to the nearest time, n: times in 60 days}} */
 function history(day) {
@@ -3218,7 +3226,7 @@ function scoreLook(l, c, m) {
   }
   if (m.taste) { var ts = 0, tl = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean); for (i = 0; i < tl.length; i++) for (j = i + 1; j < tl.length; j++) { var tk2 = tl[i].id + "|" + tl[j].id; if (m.tp[tk2] == null) m.tp[tk2] = tastePair(tl[i], tl[j], m.taste); ts += m.tp[tk2]; } s += Math.max(-9, Math.min(4, ts)); } /* your likes and dislikes. Dislikes weigh more, so it doesn't always end at the same outfit */
   s += 8 * Math.min(1.5, pick); /* picking up a pattern colour once looks planned, everywhere looks like a uniform */
-  var w = accents(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
+  var w = crowd(list).reduce(function (a, f) { return a + f.w; }, 0); s += w <= 1 ? 7 + 8 * w : 15 - 13 * (w - 1);
   var core = CORE4.concat("over").map(function (x) { return m.by[l[x]]; }).filter(Boolean), r = core.filter(function (x) { return rare(x, m.h); }).length;
   if (m.snug && bare12(l, m.by, c) || m.cover && uncovered(l, m.by, c)) s -= 150; if (m.dry && soaked(l, m.by, c)) s -= 150; if (c.wet && l.outer) s -= m.rainy && RAINK.indexOf(m.by[l.outer].kind) < 0 ? 25 : ["fleecejacket", "plushjacket"].indexOf(m.by[l.outer].kind) >= 0 ? 5 : 0; if (c.sky && c.sky.c <= feels().cold - 5) s += 3 * ["over", "top", "outer", "scarf"].filter(function (x) { return m.by[l[x]] && warmOf(m.by[l[x]]) >= 3; }).length; /* well below cold the warmest things count for more */
   if (m.outer && !l.outer) s -= c.band === "cold" ? 14 : c.band === "cool" || c.wet ? 7 : c.band === "warm" && c.chill ? 3 : 0; if (l.scarf && !l.outer) s -= 6;
@@ -3251,8 +3259,8 @@ function notOwned(l, m) {
   return s;
 }
 /* how many shuffles ago a pair of shoes came up. It waits a little longer each time, until it is its turn */
-function turnOf(c) { var T = lsGet("fx-turn", {}), o = {}; items.forEach(function (i) { if (i.type === "shoes" && T[i.id] > 0 && suits(i, c.band) > -5) o[i.id] = Math.min(40, 6 * T[i.id]); }); if (!pours(c)) forRain(c).forEach(function (i) { if (T[i.id] > 0) o[i.id] = Math.min(60, 9 * T[i.id]); }); return o; }
-function turnDone(id, c, slot) { var T = lsGet("fx-turn", {}), n = {}, all = (slot === "outer" ? forRain(c) : choices("shoes", c)).map(function (i) { return i.id; }); items.forEach(function (i) { if (i.type !== (slot || "shoes")) { if (T[i.id]) n[i.id] = T[i.id]; return; } var v = i.id === id ? 0 : (T[i.id] || 0) + (all.indexOf(i.id) >= 0 ? 1 : 0); if (v) n[i.id] = Math.min(20, v); }); lsSet("fx-turn", n); }
+function turnOf(c) { var T = lsGet("fx-turn", {}), o = {}; items.forEach(function (i) { if (i.type === "shoes" && T[i.id] > 0 && suits(i, c.band) > -5) o[i.id] = Math.min(40, 6 * T[i.id]); }); if (!pours(c)) forRain(c).forEach(function (i) { if (T[i.id] > 0) o[i.id] = Math.min(60, 9 * T[i.id]); }); items.forEach(function (i) { if (i.type === "top" && T[i.id] > 0 && suits(i, c.band) > -10) o[i.id] = Math.min(18, T[i.id]); }); return o; } /* tops: a small push, so a colourful sweater that is a few points short comes up too */
+function turnDone(id, c, slot) { var T = lsGet("fx-turn", {}), n = {}, all = (slot === "outer" ? forRain(c) : slot === "top" ? choices("top", c).concat(choices("over", c)) : choices("shoes", c)).map(function (i) { return i.id; }); items.forEach(function (i) { if (i.type !== (slot || "shoes")) { if (T[i.id]) n[i.id] = T[i.id]; return; } var v = i.id === id || slot === "top" && id.indexOf(i.id) >= 0 ? 0 : (T[i.id] || 0) + (all.indexOf(i.id) >= 0 ? 1 : 0); if (v) n[i.id] = Math.min(slot === "top" ? 40 : 20, v); }); lsSet("fx-turn", n); }
 /* everything the scoring looks up, collected once per question */
 function matcher(c) {
   var m = { by: {}, tp: {}, duo: {}, pick: {}, h: history(c.day), pair: {}, bad: {}, bad1: {}, bad2: {}, lean: {}, away: {}, habit: false, taste: tasteOf() }; m.belts = choices("belt", c); m.watches = choices("watch", c);
@@ -3337,7 +3345,7 @@ function makeLook1(c, keep, skip, now, wild, turn) { /* wild = make it an experi
     if (ACCS.filter(function (y) { return l[y] && y !== "bag" && y !== "ears" && !keep[y]; }).length > 3) continue;
     var k = lookKey(l), full = SLOTS.map(function (y) { return l[y] || ""; }).join(); if (seen[full]) continue; seen[full] = 1;
     if (m.bad[k] || l.over === l.top || (l.over && l.over === l.outer) || clashIn(l, m) || misfit(l, m.by) || l.tie && !keep.tie && !tieFits(l, m)) continue;
-    var s = scoreLook(l, c, m) + (keep.shoes ? 0 : turnS[l.shoes] || 0) + (keep.outer ? 0 : turnS[l.outer] || 0) + Math.random() * 9 - (skip && skip[k] ? 60 : 0);
+    var s = scoreLook(l, c, m) + (keep.shoes ? 0 : turnS[l.shoes] || 0) + (keep.outer ? 0 : turnS[l.outer] || 0) + Math.max(keep.top ? 0 : turnS[l.top] || 0, keep.over ? 0 : turnS[l.over] || 0) + Math.random() * 9 - (skip && skip[k] ? 60 : 0);
     if (now) CORE4.concat("over").forEach(function (x) { if (l[x] && l[x] === now[x] && !keep[x]) s -= 7; });
     all.push([s, l]);
     }
@@ -3509,7 +3517,7 @@ function deal(quiet, better) {
   if (!got) { if (!quiet) toast(Object.keys(keep).length ? "Nothing goes with the locked pieces without clashing. Unlock one." : "No look fits without clashing colours. Try another occasion."); return false; }
   if (!quiet && sameLook(got.ids, now)) { toast("That's the only look that fits right now."); return false; }
   if (got.seen) { had = shown[c.occ] = {}; if (!quiet) toast("You've seen all the looks that fit, so they start again."); }
-  if (!quiet) remember(); had[lookKey(got.ids)] = 1; if (!keep.shoes && got.ids.shoes) turnDone(got.ids.shoes, c); if (c.wet && !keep.outer && got.ids.outer) turnDone(got.ids.outer, c, "outer");
+  if (!quiet) remember(); had[lookKey(got.ids)] = 1; if (!keep.shoes && got.ids.shoes) turnDone(got.ids.shoes, c); if (c.wet && !keep.outer && got.ids.outer) turnDone(got.ids.outer, c, "outer"); if (!keep.top && got.ids.top) turnDone([got.ids.top, got.ids.over], c, "top");
   saveDraft({ ids: got.ids, lock: lock, occ: c.occ, feel: c.feel, auto: !!quiet && !wornOn(bday), band: c.band }); return true;
 }
 /* a plan that no longer suits the forecast: which pieces are wrong now? */
@@ -4439,7 +4447,7 @@ function critFix(l, c) { /* everything the rules would complain about, worst fir
     }
     if (((x.n === "Black" && y.n === "Navy") || (x.n === "Navy" && y.n === "Black")) && !/acc/.test(T)) return add(1, "black with navy", "Black next to navy: from a distance it looks like you wanted the same colour and missed.", a, z);
   }); });
-  var fam = accents(L), W = fam.reduce(function (s, f) { return s + f.w; }, 0); if (fam.length > 2 || W > 1.9) add(fam.length > 2 ? 2 : 1, "too many colours", "There are " + (fam.length > 2 ? fam.length + " strong colours" : "two strong colours") + ", " + listOf(fam.map(function (f) { return low(f.n); })) + ". The eye doesn't know where to go first. Keep one and calm the rest.");
+  var fam = crowd(L), W = fam.reduce(function (s, f) { return s + f.w; }, 0); if (fam.length > 2 || W > 1.9) add(fam.length > 2 ? 2 : 1, "too many colours", "There are " + (fam.length > 2 ? fam.length + " strong colours" : "two strong colours") + ", " + listOf(fam.map(function (f) { return low(f.n); })) + ". The eye doesn't know where to go first. Keep one and calm the rest.");
   var thin = bare12(l, by, c); if (thin) add(2, "weather", "It\u2019s too cold for " + the(t) + " without a sweater or hoodie, also with a coat on." + (matcher(c).snug ? "" : " You have none for " + occName(c.occ).toLowerCase() + " yet, so this is the warmest Fitbox can make it."));
   Object.keys(l).forEach(function (s) { var i = it(s); if (!i || (v && s === "top") || (s === "top" && thin)) return; var d = anyDay(s) ? 0 : suitsIn(i, l, by, c); if (!anyDay(s) && !DRESS[c.band][s] || d <= -10) { var warm = c.band === "hot" || c.band === "warm"; add(d <= -20 || !DRESS[c.band][s] ? 3 : 2, "weather", The(i) + (pl(i) ? " are" : " is") + (warm ? " too warm" : " not warm enough") + " for " + (c.band === "cool" || c.band === "cold" ? "this " + c.band : "this " + c.band) + " weather.").s = s; } });
   if (!o && c.band === "cold" && t) add(2, "weather", "It's cold and there's no jacket or coat."); else if (soaked(l, by, c)) { var ly = o || by[l.over]; add(2, "weather", "Rain is likely" + (c.sky && c.sky.wet != null ? " from " + pad(c.sky.wet) + ":00" : "") + " and there's no proper jacket on top" + (ly && !proper(ly) ? ". " + The(ly) + " is only a layer." : ".") + (matcher(c).dry ? "" : " You have no jacket for the rain for " + occName(c.occ).toLowerCase() + " yet.")).s = "outer"; }
