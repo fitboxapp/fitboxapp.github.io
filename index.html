@@ -4227,6 +4227,7 @@ function fxWear() {
   var size = parseFloat(getComputedStyle(d).fontSize), k = Math.min(M.width / h.offsetWidth, B.height * .82 / (h.offsetHeight / 1.16)); h.style.fontSize = 100 * k + "px";
   var bw = h.offsetWidth, bh = h.offsetHeight, s = size / (100 * k), from = "translate(" + (o.left - H.left) + "px," + (o.top - H.top + (o.height - bh * s) / 2) + "px) scale(" + s + ")", to = "translate(" + (M.left + (M.width - bw) / 2 - H.left) + "px," + (B.top - H.top + B.height * .47 - bh / 2) + "px)";
   run.push(fxGo(d, [{ opacity: 0 }, { opacity: 0 }], T), fxGo(h, [{ transform: from, easing: "cubic-bezier(.3,1.35,.5,1)" }, { transform: to, offset: .27 }, { transform: to, offset: .68, easing: "cubic-bezier(.5,0,.2,1)" }, { transform: from }], T));
+  h.style.transform = from; run[1].onfinish = function () { h.remove(); }; /* without this the drawn-big letters stood there at full size for a moment, between the end of the movement and the tidying up */
   w.id = "wearWave"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w);
   var x = wear.left + wear.width / 2, y = Math.max(0, wear.top + 18), R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 10, cols = wearCols(nowIds()), last = cols.length;
   cols.concat("var(--k)").forEach(function (c, i) {
