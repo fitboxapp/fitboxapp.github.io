@@ -4131,7 +4131,7 @@ var HELP = {
       ["Swipe", "The outfits go day by day, the row below by week."],
       ["The big dates", "Tap them to jump to a month or year."]]],
     ["Add or change a day", [
-      ["The plus, Add outfit", "The plus fills an empty day. Add outfit puts another one on the same day, up to four."],
+      ["The plus, Add outfit", "The plus fills an empty day, Add outfit puts another on the same day, up to four. Pick from My outfits or To try, or shuffle one."],
       ["Date and place", "Tap them beside the outfit to change them."],
       ["Change it", "Wore something else? Pick an outfit you saw or saved, shuffle a new one for that day, or change single pieces."],
       ["Delete", "Takes this outfit off the day. Others of that day stay, and Undo brings it back."]]],
@@ -4573,7 +4573,7 @@ var MSLOTS = ["top", "bottom", "shoes", "outer", "over", "belt", "watch", "bag",
 function mineCtx() { return Object.assign({}, mk.c, { occ: mk.occ }); }
 function mineOpen() { var c = ctx(); mk = { sock: lsGet("fx-minesock", ""), ids: live(lsGet("fx-mine", {})), c: c, occ: c.occ, slot: "", crit: false }; mk.slot = needOf(mk.ids).find(function (s) { return !mk.ids[s]; }) || "top"; paintMine(); if (!$("mdlg").open) (backOr("mX"), $("mdlg").showModal()); $("mdlg").scrollTop = 0; }
 /* the same page for one more outfit in the log: it starts empty and goes straight to that day (mk.day) */
-function mineDay() { var w = wornOn(lgCur), has = wornAll(lgCur).map(function (x) { return x.occ || "everyday"; }), o = OTHEROCC[has[has.length - 1]]; mk = { day: lgCur, sock: "", ids: {}, c: dayCtx(w), occ: o, slot: "top", crit: false }; paintMine(); backOr("mX"); $("mdlg").showModal(); $("mdlg").scrollTop = 0; }
+function mineDay() { var w = wFor(), has = wornAll(wDay).map(function (x) { return x.occ || "everyday"; }), o = has.length ? OTHEROCC[has[has.length - 1]] : lsGet("fx-occ", "everyday"); mk = { day: wDay, sock: "", ids: {}, c: dayCtx(w), occ: o, slot: "top", crit: false }; paintMine(); backOr("mX"); $("mdlg").showModal(); $("mdlg").scrollTop = 0; }
 /* the same page for a piece from the cart: with your clothes around it, to look at and not to wear. mk.cart = the piece it is about */
 function mineCart(x) {
   bs = null; var y = Object.assign({}, x, { occ: x.occ || [] }), c = buyCtx(y), keep = {}, g; keep[slotOf(x)] = x.id; g = tryOn(x, function () { return makeLook(c, keep, {}, null); });
@@ -4775,21 +4775,24 @@ function lgJudged(a) {
   if (b) delMany("looks", [b.id]); if (sv) tryFav(sv, true); else put("looks", Object.assign({ id: newId(), v: "try", ids: l, occ: [w.occ || "everyday"], band: w.band, at: Date.now() }, a === "yes" ? { fav: Date.now(), liked: 1 } : {})); renderAll(); toast(a === "yes" ? "Saved in My outfits, in your wardrobe." : "Saved in Wardrobe, under Outfits.");
 }
 /* "Wore something else": a whole outfit for that day, from what you saw in Shuffle for it, or from the saved ones */
-var wAll = false, wAdd = false; /* wAdd: the window adds one more outfit to that day */
+var wAll = {}, wAdd = false, wDay = ""; /* wAll: groups shown whole. wAdd: the window adds one more outfit to that day. wDay: the day it is for, also one that is still empty */
+function wFor() { return wornOn(wDay) || { id: wDay, band: skyOf(wDay) ? bandOf(skyOf(wDay)) : undefined }; }
 function sawOn(d) { /* every occasion of that day, the newest first, also the one that was still open */
   var out = [], occ = (wornOn(d) || {}).occ || "everyday", add = function (ids, o) { var l = live(ids); if (needOf(l).every(function (s) { return l[s]; }) && !out.some(function (x) { return sameLook(x.ids, l); })) out.push({ ids: l, occ: o }); }, one = function (o) {
     if (drafts[d] && (drafts[d].occ || "everyday") === o) add(drafts[d].ids, o); (past[d + " " + o] || []).slice().reverse().forEach(function (l) { add(l, o); }); if ((occLooks[d] || {})[o]) add(occLooks[d][o].ids, o); };
   one(occ); tagVals("occ").forEach(function (v) { if (v[0] !== occ) one(v[0]); }); return out;
 }
 function wPick(d) {
-  var now = live(wornOn(d).ids), has = wAdd ? wornAll(d).map(function (w) { return live(w.ids); }) : [now], other = function (x) { return !has.some(function (h) { return sameLook(x.ids, h); }); }, saw = sawOn(d).filter(other), mine = tries().map(function (x) { return { ids: live(x.ids), occ: (x.occ || [])[0] || "everyday", fav: x.fav, sock: x.sock }; }).filter(other), max = 6;
-  return [["Seen in Shuffle", wAll ? saw : saw.slice(0, max), saw.length > max && !wAll ? saw.length : 0], ["My outfits", mine.filter(function (x) { return x.fav; }), 0], ["To try", mine.filter(function (x) { return !x.fav; }), 0]].filter(function (g) { return g[1].length; });
+  var has = wAdd ? wornAll(d).map(function (w) { return live(w.ids); }) : [live(wornOn(d).ids)], other = function (x) { return !has.some(function (h) { return sameLook(x.ids, h); }); }, saw = sawOn(d).filter(other), mine = tries().map(function (x) { return { ids: live(x.ids), occ: (x.occ || [])[0] || "everyday", fav: x.fav, sock: x.sock }; }).filter(other), max = wAdd && innerWidth <= 600 ? 4 : 6; /* on a phone To try must show without a long scroll */
+  /* adding: the saved ones first. Changing: what you saw in Shuffle for that day is the likely one */
+  var g = [["Seen in Shuffle", saw], ["My outfits", mine.filter(function (x) { return x.fav; })], ["To try", mine.filter(function (x) { return !x.fav; })]]; if (wAdd) g.push(g.shift());
+  return g.filter(function (g) { return g[1].length; }).map(function (g) { var cut = g[1].length > max && !wAll[g[0]]; return [g[0], cut ? g[1].slice(0, max) : g[1], cut ? g[1].length : 0]; });
 }
 function wPaint() {
-  $("wTitle").textContent = "What " + (wAdd ? "else " : "") + (dayOf(lgCur) > todayKey() ? "will" : "did") + " you wear?"; $("wShufT").textContent = wAdd ? "Shuffle a new one" : "Shuffle for this day"; $("wEditT").textContent = wAdd ? "Pick the pieces" : "Change single pieces";
-  wPaint.g = wPick(lgCur); setHTML("wSets", wPaint.g.map(function (g, n) { return '<b class="wh">' + g[0] + '</b><div class="trygrid">' + g[1].map(function (x, i) { return '<span class="tcard" data-t="' + DAYCOL[(i + n * 2) % 7] + '"><button type="button" data-id="' + n + "/" + i + '" aria-label="' + esc(listOf(Object.keys(x.ids).map(function (s) { return calls(itemById(x.ids[s])); }))) + '"><span class="mini">' + miniLook(x.ids, places(x.ids)) + miniSock(x.ids, places(x.ids), Object.assign(dayCtx(wornOn(lgCur)), { occ: x.occ }), x.sock) + "</span><b>" + occName(x.occ) + "</b></button></span>"; }).join("") + "</div>" + (g[2] ? '<button type="button" class="link" data-all="1">Show all ' + g[2] + "</button>" : ""); }).join("")); showPics("wSets");
+  $("wTitle").textContent = wornOn(wDay) ? "What " + (wAdd ? "else " : "") + (dayOf(wDay) > todayKey() ? "will" : "did") + " you wear?" : dayName(wDay).replace(",", ""); $("wShufT").textContent = wAdd && wornOn(wDay) ? "Shuffle a new one" : "Shuffle for this day"; $("wEditT").textContent = wAdd ? "Pick the pieces" : "Change single pieces";
+  wPaint.g = wPick(wDay); setHTML("wSets", (tries().length ? "" : '<p class="osay">Outfits you save in My outfits or To try show up here.</p>') + wPaint.g.map(function (g, n) { return '<b class="wh">' + g[0] + '</b><div class="trygrid">' + g[1].map(function (x, i) { return '<span class="tcard" data-t="' + DAYCOL[(i + n * 2) % 7] + '"><button type="button" data-id="' + n + "/" + i + '" aria-label="' + esc(listOf(Object.keys(x.ids).map(function (s) { return calls(itemById(x.ids[s])); }))) + '"><span class="mini">' + miniLook(x.ids, places(x.ids)) + miniSock(x.ids, places(x.ids), Object.assign(dayCtx(wFor()), { occ: x.occ }), x.sock) + "</span><b>" + occName(x.occ) + "</b></button></span>"; }).join("") + "</div>" + (g[2] ? '<button type="button" class="link" data-all="' + g[0] + '">Show all ' + g[2] + "</button>" : ""); }).join("")); showPics("wSets");
 }
-function wOpen(add) { wAdd = add; wAll = false; $("wSets")._h = null; wPaint(); $("wdlg").showModal(); $("wdlg").scrollTop = 0; }
+function wOpen(add, d) { wDay = d || lgCur; wAdd = add; wAll = {}; $("wSets")._h = null; wPaint(); $("wdlg").showModal(); $("wdlg").scrollTop = 0; }
 $("lgOpen").addEventListener("click", function () { wOpen(false); }); $("lgDel").addEventListener("click", function () { lgGone(lgCur); }); $("lgMore").addEventListener("click", function () { if (freeKey(lgCur)) wOpen(true); });
 /* one more outfit in the log, for the day you look at */
 /* an outfit goes from the log, others of that day stay. A photo of you in it stays with those clothes, only no longer on this day */
@@ -4807,13 +4810,17 @@ function lgGone(k) {
   });
 }
 function lgAdd(ids, occ, sock) {
-  var k = freeKey(lgCur), f = wornAll(lgCur)[0], was = lgCur, w; if (!k || !f) return; w = { id: k, ids: Object.assign({}, ids), occ: occ, band: f.band, at: Date.now() }; if (f.feel) w.feel = f.feel; if (f.sky) w.sky = f.sky; if (sock) { w.sock = sock; w.sockU = 1; }
-  delete drafts[k]; lsSet("fx-drafts", drafts); badOpen = false; put("wears", w); backToLog(k); toast(dayOf(k) > todayKey() ? "Added to your plan." : "Added to your log.", function () { delMany("wears", [k]); backToLog(was); });
+  var k = freeKey(wDay), f = wornAll(wDay)[0], was = lgCur, w, dr = drafts[k]; if (!k) return; if (!f) { f = dayCtx(wFor()); if (skyOf(k)) f.sky = skyOf(k); } w = { id: k, ids: Object.assign({}, ids), occ: occ, band: f.band, at: Date.now() }; if (f.feel) w.feel = f.feel; if (f.sky) w.sky = f.sky; if (sock) { w.sock = sock; w.sockU = 1; }
+  delete drafts[k]; lsSet("fx-drafts", drafts); badOpen = false; put("wears", w); backToLog(k); toast(dayOf(k) > todayKey() ? "Added to your plan." : "Added to your log.", function () {
+    lgCur = was; lgWeek = sunOf(k); /* before the log is drawn again, or it jumps to the newest */ delMany("wears", [k]); if (dr) { drafts[k] = dr; lsSet("fx-drafts", drafts); } if (wornOn(was) && sunOf(was) === sunOf(k)) { backToLog(was); return; }
+    goDay(eveningDay()); bdayKeep = false; lgWeek = sunOf(k); setView("log"); lgWeekGo(sunOf(k), true); /* nothing else in that week: it stays open, empty */
+  });
 }
-$("wX").addEventListener("click", function () { $("wdlg").close(); }); $("wShuf").addEventListener("click", function () { $("wdlg").close(); if (wAdd) moreOn(lgCur); else shufDay(lgCur); }); $("wEdit").addEventListener("click", function () { $("wdlg").close(); if (wAdd) mineDay(); else openDay(lgCur); });
+$("wX").addEventListener("click", function () { $("wdlg").close(); }); $("wShuf").addEventListener("click", function () { $("wdlg").close(); if (!wornOn(wDay)) openDay(wDay); else if (wAdd) moreOn(wDay); else shufDay(wDay); }); $("wEdit").addEventListener("click", function () { $("wdlg").close(); if (wAdd) mineDay(); else openDay(wDay); });
 $("wSets").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-id], [data-all]"), w = wornOn(lgCur); if (!b || !w) return; if (b.dataset.all) { wAll = true; wPaint(); return; }
-  var p = b.dataset.id.split("/"), x = wPaint.g[p[0]][1][p[1]], old = clean(w), n = clean(w), set = function (o) { delete drafts[o.id]; lsSet("fx-drafts", drafts); put("wears", o); renderAll(); }; if (!x) return; if (wAdd) { $("wdlg").close(); lgAdd(x.ids, x.occ, x.sock); return; }
+  var b = e.target.closest("[data-id], [data-all]"), w = wornOn(wDay); if (!b || !w && !wAdd) return; if (b.dataset.all) { wAll[b.dataset.all] = true; wPaint(); return; }
+  var p = b.dataset.id.split("/"), x = wPaint.g[p[0]][1][p[1]], old, n, set = function (o) { delete drafts[o.id]; lsSet("fx-drafts", drafts); put("wears", o); renderAll(); }; if (!x) return; if (wAdd) { $("wdlg").close(); lgAdd(x.ids, x.occ, x.sock); return; }
+  old = clean(w); n = clean(w);
   n.ids = Object.assign({}, x.ids); n.at = Date.now(); delete n.sock; delete n.sockU; if (x.sock) { n.sock = x.sock; n.sockU = 1; } badOpen = false; $("wdlg").close(); if (drafts[n.id] && n.id === bday) remember(); set(n); toast(dayOf(n.id) > todayKey() ? "Your plan is updated." : "Your log is updated.", function () { old.at = Date.now(); set(old); });
 });
 var shorts = {}; function lgShort(d) { return shorts[d] || (shorts[d] = lgShort1(d)); }
@@ -4869,7 +4876,7 @@ $("lgDays").addEventListener("scroll", function () { /* only a hand that swipes 
 window.addEventListener("resize", function () { if (view === "log" && lgList.length) { if (sunOf(lgCur) === lgWeek) lgGo(lgCur, true); else lgStrip(true); } });
 $("lgPrev").addEventListener("click", function () { lgStep(-1); }); $("lgNext").addEventListener("click", function () { lgStep(1); }); $("lgWkL").addEventListener("click", function () { lgWeekStep(-1); }); $("lgWkR").addEventListener("click", function () { lgWeekStep(1); });
 $("lgBig").addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); lgStep(e.key === "ArrowRight" ? 1 : -1); } });
-$("lgDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), n = b && wornAll(b.dataset.d), i = b && n.findIndex(function (w) { return w.id === lgCur; }); if (b) if (n.length) lgGo(n[(i + 1) % n.length].id); else openDay(b.dataset.d); /* tapping it again shows the other outfit of that day */ });
+$("lgDays").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"), n = b && wornAll(b.dataset.d), i = b && n.findIndex(function (w) { return w.id === lgCur; }); if (b) if (n.length) lgGo(n[(i + 1) % n.length].id); else wOpen(true, b.dataset.d); /* tapping it again shows the other outfit of that day */ });
 $("lgBig").addEventListener("click", function (e) { var gk = e.target.closest("[data-go]"); if (gk) { lgGo(gk.dataset.go); return; } var m = e.target.closest("[data-mv]"), b = e.target.closest("[data-d]"), jb = e.target.closest("[data-j]"); if (jb) { lgJudged(jb.dataset.j); return; } if (m) { if (m.dataset.mv === "0") m.closest(".dt").outerHTML = lgMeta(wornOn(b.dataset.d), b.dataset.d); else lgMove(b.dataset.d, m.dataset.mv); return; } if (b && !e.target.closest(".dt")) openDay(b.dataset.d); });
 /* the log opens what was worn or planned, not a look you were only trying out for that day */
 function openDay(d) { goDay(d); if (wornOn(d) && drafts[d]) { if (draft()) remember(); delete drafts[d]; lsSet("fx-drafts", drafts); } bdayKeep = dayOf(d) < todayKey(); fromLog = view === "log" ? d : ""; setView("outfit"); }
