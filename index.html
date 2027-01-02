@@ -11,9 +11,15 @@
 <link rel="apple-touch-icon" href="icon4-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fitbox">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="./fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* own copies, so the letters are also there without internet */
+@font-face { font-family: Anton; font-weight: 400; font-display: swap; src: url(./fonts/anton-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Anton; font-weight: 400; font-display: swap; src: url(./fonts/anton.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url(./fonts/instrument-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url(./fonts/instrument.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <script>
 /* theme before paint: saved choice, else the device's */
 (function () { try { var t = localStorage.getItem("fx-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
@@ -1010,6 +1016,23 @@ function phShow(img, it) {
     document.querySelectorAll('img[data-ph="' + k + '"]').forEach(function (i) { phPut(i, n); });
   }).catch(function () { delete phWait[k]; });
 }
+/* Ready for no internet: pictures this device hasn't shown yet are fetched from the account in the background, one by one and only once.
+   Clothes, finds, photos of you and saved drawings; not the big originals that only editing needs. */
+var keepT = null, keepBusy = false, keepTry = {}, keepLeft = 0;
+function keepList() {
+  return items.concat(cart(), yoAll(), looks.filter(function (x) { return x.v === "doll"; })).reduce(function (a, i) { return a.concat(i.pv ? [phOrig(i)] : [], i.tv ? [phTidy(i)] : []); }, []).concat(mePic() || []);
+}
+function keepSoon() { clearTimeout(keepT); keepT = setTimeout(phKeep, 4000); }
+function phKeep() {
+  if (keepBusy) return keepSoon(); var net = navigator.connection, c = cloud, no = function () { return !cloud || cloud !== c || !serverOk || navigator.onLine === false || phGone; }; if (no() || net && net.saveData) return; keepBusy = true;
+  var miss = [], all = keepList();
+  return all.reduce(function (p, o) { return p.then(function () { return phGet(o.id); }).then(function (r) { if ((!r || r.pv !== o.pv) && (keepTry[o.id + "/" + o.pv] || 0) < 3) miss.push(o); }); }, Promise.resolve()).then(function () {
+    keepLeft = miss.length; paintSync();
+    return miss.reduce(function (p, o) { return p.then(calm).then(function () { if (no()) return; var k = o.id + "/" + o.pv; return phLoad(o).then(function (b) { if (!b) keepTry[k] = (keepTry[k] || 0) + 1; }).then(function () { keepLeft--; paintSync(); }); }); }, Promise.resolve());
+  }).catch(function () {}).then(function () { keepBusy = false; keepLeft = 0; paintSync(); });
+}
+/* back online: what was missing can be fetched now */
+window.addEventListener("online", function () { phTries = 0; keepTry = {}; keepSoon(); renderAll(); });
 /* an item can arrive before its photo has: look again for a while */
 var phTries = 0, phT = null;
 function phRetry() { clearTimeout(phT); if (phTries < 8) phT = setTimeout(function () { phTries++; if (document.querySelector("#view-" + view + " img[data-ph]:not([src])")) renderAll(); }, 2000 * Math.pow(1.6, phTries)); }
@@ -1149,7 +1172,7 @@ function serverSync(name, cacheShort) {
 function watchSyncDoc() {
   if (unsubs.sd) unsubs.sd();
   unsubs.sd = cloud.syncDoc.onSnapshot({ includeMetadataChanges: true }, function (d) {
-    if (!d.metadata.fromCache && !serverOk) { serverOk = true; paintSync(); }
+    if (!d.metadata.fromCache && !serverOk) { serverOk = true; paintSync(); keepSoon(); }
     var x = d.exists ? d.data() : {}; syncDels = Array.isArray(x.dels) ? x.dels : [];
     if (d.metadata.hasPendingWrites || !cloud) return;
     var big = x.bigAt && x.bigAt.toMillis ? x.bigAt.toMillis() : 0, k = "fx-sync-big-" + cloud.uid, s2 = syncGet(k);
@@ -1170,7 +1193,7 @@ function listenCol(name, before, uploadAll, pend) {
     /* a cache listener can still report fromCache:false right after a full check, so never read that as "this is a server listener":
        doing so skipped the changes listener and other devices' edits didn't show until the next visit */
     if (!first && !snap.docChanges().length) return;
-    COL[name].set(snap.docs.map(docOf)); persist(name); renderAll();
+    COL[name].set(snap.docs.map(docOf)); persist(name); renderAll(); if (serverOk && name !== "wears") keepSoon();
     if (cacheOnly[name]) { var st = syncGet(sk); st.n = snap.size; syncSet(sk, st); }
     if (first) {
       first = false;
@@ -1216,7 +1239,7 @@ function paintSync() {
   else if (navigator.onLine === false) { s = ""; t = n ? "Offline. " + count(n, "change") + " will sync later" : "Offline. Changes will sync later"; }
   else if (n) { s = "pend"; t = "Saving…"; }
   else if (!serverOk) { s = "pend"; t = "Checking your account…"; }
-  else { s = "ok"; t = "Up to date" + (fbPersist ? " · works offline" : ""); }
+  else { s = "ok"; t = "Up to date" + (!fbPersist ? "" : keepLeft ? " · getting " + count(keepLeft, "photo") + " for offline" : " · works offline"); }
   $("syncDot").dataset.s = s; $("syncDot").title = "Settings. Sync: " + t; $("syncDot").setAttribute("aria-label", "Settings. Sync: " + t);
   $("syncState").textContent = t;
   $("acct").textContent = cloud ? cloud.email || cloud.name || "Signed in" : authKnown || !lsRaw("fx-owner") ? "Not signed in" : "Connecting…";
@@ -1236,14 +1259,16 @@ function startSync() {
   var load = window.firebase && firebase.auth && firebase.firestore ? Promise.resolve() : loadScript(base + "firebase-app-compat.js").then(function () { return Promise.all([loadScript(base + "firebase-auth-compat.js"), loadScript(base + "firebase-firestore-compat.js")]); });
   load.then(function () {
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-    fbDb = firebase.firestore();
+    fbDb = firebase.firestore(); fbDb.settings({ cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED, merge: true }); /* at the usual 40 MB it throws out old data, and photos could push out the list of clothes */
     return fbDb.enablePersistence({ synchronizeTabs: true }).then(function () { fbPersist = true; }, function () { /* private mode: online only */ });
   }).then(function () {
     fbAuth = firebase.auth(); if (syncErr) syncFail("");
     fbAuth.getRedirectResult().catch(function (err) { signInFailed(err); });
-    fbAuth.onAuthStateChanged(function (user) { authKnown = true; if (user) attachCloud(user); else detachCloud(); });
+    fbAuth.onAuthStateChanged(function (user) { authKnown = true; if (user) { attachCloud(user); stayPut(); } else detachCloud(); });
   }).catch(function () { syncBusy = false; syncFail("Couldn't load sync. Check your connection. Fitbox still works on this device."); });
 }
+/* asks the browser not to clear Fitbox's data when space runs low. Firefox would put a question on the screen, so not there */
+function stayPut() { try { if (!/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(function () {}); } catch (e) {} }
 /* the first visit needed a connection to load sync: try again when one is back */
 window.addEventListener("online", function () { if (!fbAuth) startSync(); });
 function signInFailed(err) {
@@ -2349,7 +2374,7 @@ function runTidy(worn, note) {
   var me = ed, user = fbAuth && fbAuth.currentUser; $("cutMsg").textContent = "";
   if (!me.type) { $("cutMsg").textContent = "Pick a type first, so the AI knows what it's looking at."; return; }
   if (!user) { $("cutMsg").textContent = "Sign in first (in Settings). Tidying up only works with your account."; return; }
-  if (navigator.onLine === false) { $("cutMsg").textContent = "Tidying up needs a connection."; return; }
+  if (navigator.onLine === false) { $("cutMsg").textContent = "Tidying up needs internet. Everything else here works without."; return; }
   if (!maskBox(me.mask, .01)) return; var whole = edLit();
   var seq = ++me.seq, stale = function () { return ed !== me || me.seq !== seq; }, ctl = me.ctl = new AbortController(), slow = setTimeout(function () { ctl.abort(); }, 120000);
   me.job = me.steam = seq; busyBar("Tidying up with Cloudflare's AI…", null); paintEd();
@@ -4172,7 +4197,8 @@ var HELP = {
     ["App", [
       ["Theme", "Light or dark, for this device."],
       ["Account", "Keeps phone and computer the same. A green dot means all is saved."],
-      ["Backup", "A file with everything, photos too."]]]]],
+      ["Backup", "A file with everything, photos too."],
+      ["Without internet", "Fitbox opens and works as usual, and what you change is sent later. Only Tidy up, the stylist, new drawings and the shops need internet."]]]]],
   stylist: ["The stylist", "Describe where you're going. You get up to five outfits from your own clothes, each with a reason.", [
     ["", [
       ["What it sees", "Only your clothes in words, never your photos."],
@@ -6448,7 +6474,7 @@ $("oGo").addEventListener("click", function () {
   onBusy[id] = 1; say("");
   onAsk(on.l, on.tuck, on.shut).then(function (b) { return onSave(id, b); }).then(function (r) { delete onBusy[id]; if (on === me && on.id === id) on.rec = r; if (!$("odlg").open) toast("Your outfit is drawn. Tap \u201cTry it on\u201d to look at it."); say(""); }, function (e) {
     delete onBusy[id]; var m = e.message;
-    say(m === "limit" ? USEDUP : m === "account" ? NOTON : m === "signin" ? "Sign in first, in Settings. The drawing is made online." : m === "not found" ? "This needs the new Cloudflare code first. Paste it once and it works." : m === "mephoto" ? "Your photo isn't on this device yet. Connect to the internet and try again." : m === "photo" ? "A photo of these clothes isn't on this device yet. Connect to the internet and try again." : id.indexOf("on-y-") ? "The drawing didn't work this time. You can try again." : "The drawing didn't work this time. The AI sometimes refuses photos of people. You can try again.");
+    say(navigator.onLine === false ? "No internet. Drawing needs it, drawings you made before open without." : m === "limit" ? USEDUP : m === "account" ? NOTON : m === "signin" ? "Sign in first, in Settings. The drawing is made online." : m === "not found" ? "This needs the new Cloudflare code first. Paste it once and it works." : m === "mephoto" ? "Your photo isn't on this device yet. Connect to the internet and try again." : m === "photo" ? "A photo of these clothes isn't on this device yet. Connect to the internet and try again." : id.indexOf("on-y-") ? "The drawing didn't work this time. You can try again." : "The drawing didn't work this time. The AI sometimes refuses photos of people. You can try again.");
   });
 });
 /* A drawing kept on an outfit: looks {v: "doll", ids, pv, at, src (the drawing it was), tuck, shut, up, half, me}, the picture as its own photo under the same id, so drawing again leaves it alone. One for each outfit */
@@ -6582,7 +6608,7 @@ function styRules() {
   var g = shopFor(), t = STYLIST.replace("MENSWEAR", { m: "menswear", f: "womenswear", mf: "both menswear and womenswear" }[g]); if (g === "m") return items.some(function (i) { return i.type === "dress"; }) ? t.replace("Every outfit has one bottom, one shoes and one top.", "Every outfit has one shoes, and either one top and one bottom, or one jumpsuit (its type is dress) instead of both.") : t;
   t = t.replace("Every outfit has one bottom, one shoes and one top.", "Every outfit has one shoes, and either one top and one bottom, or one dress."); if (g === "f") t = t.replace("They always wear a watch, so add one if the list has one, and at most two other accessories", "Add at most three accessories and one bag,").replace(", of different kinds", " of different kinds").replace("- Wedding guest: smart shirt, smart trousers, leather shoes. In winter dark or deep colours and a smart outer. Tie optional. No sneakers", "- Wedding guest: see DRESSES AND WHAT WOMEN WEAR. In winter deep colours and a smart outer. No sneakers"); return t + STYHER;
 }
-function styWhy(e) { var m = e.message; return m === "limit" ? USEDUP : m === "signin" ? "you need to sign in first, in Settings." : m === "account" ? "this Google account isn't on the list of this Fitbox yet. The person who set it up can add it in Cloudflare." : m === "not found" ? "it needs the new Cloudflare code first. Paste it once and it works." : "it didn't answer this time. You can try again."; }
+function styWhy(e) { var m = e.message; return navigator.onLine === false ? "it needs internet." : m === "limit" ? USEDUP : m === "signin" ? "you need to sign in first, in Settings." : m === "account" ? "this Google account isn't on the list of this Fitbox yet. The person who set it up can add it in Cloudflare." : m === "not found" ? "it needs the new Cloudflare code first. Paste it once and it works." : "it didn't answer this time. You can try again."; }
 function styDay(c) { return "Day: " + c.day + ". Weather: " + c.band + (c.sky ? ", feels like " + Math.round(c.sky.f) + " degrees" : "") + (c.wet ? ", rain likely" : "") + "." + (c.sky && c.band === "cold" && c.sky.c <= feels().cold - 5 ? " Very cold for this person." : ""); }
 
 /* a question: up to five outfits */

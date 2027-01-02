@@ -18,6 +18,9 @@ async function download() {
   return buf.subarray(0, at);
 }
 
+/* the engine's own files too, so that after this the tool also works without internet (sw.js keeps them) */
+function engine() { for (const f of ["ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm", "small.json"]) fetch(f).then(r => r.arrayBuffer()).catch(() => {}); }
+
 async function load(size) {
   if (!file) file = download();
   let buf; try { buf = await file; } finally { file = null; }
@@ -52,7 +55,7 @@ function tidy(a, S) {
 
 onmessage = async e => {
   const { size, px } = e.data;
-  if (!px) { if (!file && !ready) { file = download(); file.catch(() => { file = null; }); } return; }
+  if (!px) { if (!file && !ready) { file = download(); file.then(engine, () => { file = null; }); } return; }
   try {
     if (!ready || readySize !== size) { ready = load(size); readySize = size; }
     const ses = await ready, n = size * size, f = new Float32Array(3 * n);
